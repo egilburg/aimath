@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "neraud_selmi_periodic_uncompletable_words",
+  "title": "A counterexample to the Néraud–Selmi conjecture on periodic uncompletable words",
+  "version": "r2",
+  "edition_date": "2026-11-30",
+  "release_date": "2026-11-30",
+  "public_release_status": "released",
+  "public_url": "https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r2/neraud_selmi_periodic_uncompletable_words",
+  "license": "CC-BY-4.0",
+  "source_credit": {
+    "text": "Source: github.com/egilburg/aimath",
+    "url": "https://github.com/egilburg/aimath",
+    "role": null
+  },
+  "professional_mathematical_review": false,
+  "correction_route": "https://github.com/egilburg/aimath/issues",
+  "verification": {
+    "status": "passed",
+    "provenance": "verification/PROVENANCE.json",
+    "claim_map": "verification/CLAIM_MAP.txt",
+    "checksums": "SHA256SUMS"
+  },
+  "changes": "Public title block, citation and verification navigation. The mathematical content matches the reviewed source.",
+  "inventory_algorithm": "SHA-256 of each package file except PUBLICATION.json itself",
+  "files": [
+    {
+      "path": "CORRECTIONS.txt",
+      "bytes": 276,
+      "sha256": "9cb32f0561ae18190c29d59f7ef387c334b25058e9d3f97723f7c0039ff4ebb3"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 17023,
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 1370,
+      "sha256": "28e707994c21236436111360f9ece4f28055de666f4f3c0a79c6e89bba21a065"
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 1566,
+      "sha256": "d9c4435d683536f987366d0b310491630ab5e24b3a6d72217e88748efa33253a"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 245,
+      "sha256": "e1cd8b61767ebdfc3fa6751bc08c00b616561ac986c51a1ad731b7a51f258d26"
+    },
+    {
+      "path": "build_report.sh",
+      "bytes": 199,
+      "sha256": "dac2f0f6282cb1ea6a492635c1914c5155c83516e4d26d3b8ba737994a48e091"
+    },
+    {
+      "path": "citation.bib",
+      "bytes": 445,
+      "sha256": "96354378d599a3b5c223d3ed3a7f8746756e801e596e135f3b0200c29e7da745"
+    },
+    {
+      "path": "disclosure.tex",
+      "bytes": 1596,
+      "sha256": "d5dbb958ff3eb85bac4d0fa747d9599d6d6f80c6d5a6b5d08d0768e8f689e679"
+    },
+    {
+      "path": "lean/PeriodicLiteralCertificate.lean",
+      "bytes": 15586,
+      "sha256": "d32c769bc054ef3a13d312cef36d59dd11bd0eb03b43e075c373d8caf6cd2100"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 25,
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+    },
+    {
+      "path": "neraud_selmi_periodic_uncompletable_words.pdf",
+      "bytes": 268591,
+      "sha256": "0756bdd50f6d1285386156f24844c751a720757ffc8c576fdbeec281090e5689"
+    },
+    {
+      "path": "neraud_selmi_periodic_uncompletable_words.tex",
+      "bytes": 22612,
+      "sha256": "70268613f3360dc51286c8ec15a0a6ae4f87d73ca7fef203fdc290082b15a81c"
+    },
+    {
+      "path": "verification/BUILD_AND_AUDITS.txt",
+      "bytes": 656,
+      "sha256": "98cd798c1d6dbb7fdfb4f8d717185b0f47189968cd0f1f5e43213e75e03a5434"
+    },
+    {
+      "path": "verification/CLAIM_MAP.txt",
+      "bytes": 1382,
+      "sha256": "92f881846be9933c24bed5d5fd5438acf3e79cf239c25c9199229f00f56cd3ba"
+    },
+    {
+      "path": "verification/PROVENANCE.json",
+      "bytes": 3529,
+      "sha256": "143cbf090c10b14fba549f06ec2d9e32ab16cfbd9a99e45581ea7c2d2cee2399"
+    },
+    {
+      "path": "verification/check_finite_claims.py",
+      "bytes": 3675,
+      "sha256": "7fc0b32ffe64048bbd4416c09109eab2c85d612b1c5baf5216f250aefa4dbf60"
+    },
+    {
+      "path": "verification/lean-axioms.txt",
+      "bytes": 502,
+      "sha256": "92331de528b94e3851fc50a86ea95291ba0a773c6ba8f15424ad4af1db082746"
+    },
+    {
+      "path": "verification/source_closure.json",
+      "bytes": 1012,
+      "sha256": "3a5d1975db684f348928e816fbe38f2d9945f4e5300c5da788ed7ca4f343b72b"
+    }
+  ]
+}

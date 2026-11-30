@@ -201,3 +201,12 @@ over variable alphabets, for ordinary and positive inclusion.
 The binary theorem retains its logarithmic length condition.
 Adversarial LLM proof review and exact finite checks are documented.
 Edition archive: https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r4/complexity_of_finite_maximal_code_inclusion
+
+2026-11-30-r2 — A counterexample to the Néraud–Selmi conjecture on periodic uncompletable words
+
+First public edition. A height-five binary prefix code defeats every
+separator of length at most five in the conjectured form. One length-six
+separator succeeds. Height five is minimal at delay zero on finite
+alphabets of at least two letters. The Lean certificate checks the
+explicit binary counterexample; separate finite checks support minimality.
+Edition archive: https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r2/neraud_selmi_periodic_uncompletable_words

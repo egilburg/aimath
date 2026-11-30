@@ -1,0 +1,35 @@
+{
+  "version": "r2",
+  "files": [
+    {
+      "path": "build_report.sh",
+      "bytes": 199,
+      "sha256": "dac2f0f6282cb1ea6a492635c1914c5155c83516e4d26d3b8ba737994a48e091"
+    },
+    {
+      "path": "disclosure.tex",
+      "bytes": 1596,
+      "sha256": "d5dbb958ff3eb85bac4d0fa747d9599d6d6f80c6d5a6b5d08d0768e8f689e679"
+    },
+    {
+      "path": "lean/PeriodicLiteralCertificate.lean",
+      "bytes": 15586,
+      "sha256": "d32c769bc054ef3a13d312cef36d59dd11bd0eb03b43e075c373d8caf6cd2100"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 25,
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+    },
+    {
+      "path": "neraud_selmi_periodic_uncompletable_words.tex",
+      "bytes": 22612,
+      "sha256": "70268613f3360dc51286c8ec15a0a6ae4f87d73ca7fef203fdc290082b15a81c"
+    },
+    {
+      "path": "verification/check_finite_claims.py",
+      "bytes": 3675,
+      "sha256": "7fc0b32ffe64048bbd4416c09109eab2c85d612b1c5baf5216f250aefa4dbf60"
+    }
+  ]
+}

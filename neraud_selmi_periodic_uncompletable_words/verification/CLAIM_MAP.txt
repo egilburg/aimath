@@ -1,0 +1,29 @@
+VERIFICATION SCOPE
+Revision r2
+
+Theorem 1, the explicit height-five binary example
+  CodeDegree.Periodic.dictionary_prefix_free checks prefix-freeness.
+  CodeDegree.Periodic.height_five checks maximum length five.
+  CodeDegree.Periodic.t_root_uncompletable checks that 00101 cannot
+  start a word of the generated monoid. Uniqueness of that excluded
+  length-five root follows from the written proof and was replayed
+  independently.
+  CodeDegree.Periodic.all_powers_factor checks every binary separator
+  of length at most five, including the empty one, at every exponent.
+  CodeDegree.Periodic.excluded_power_missing checks the fifth power
+  with separator 000001. Together these give minimum separator six.
+
+Lemmas 2–3 and Corollary 4
+  The general cycle criterion, finite-power equivalence and least
+  excluded periodic length eleven use the written proof and review.
+  The Lean module checks the concrete missing fifth power at period
+  eleven. Minimality of that period uses the written argument.
+
+Theorem 5, Corollary 6 and Appendix A
+  The 23 normalized root cases and minimum ordinary missing factor
+  length twenty are checked by the Python appendix replay.
+  The passage to every finite alphabet with at least two letters is
+  a written argument reviewed independently.
+
+No human expert review is recorded. The checked endpoints and
+environment are in PROVENANCE.json.

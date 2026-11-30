@@ -16,6 +16,10 @@ A stationary finite-alphabet process of real Hankel dimension $n$ has Markov ord
 
 ## Codes and automata
 
+### A counterexample to the Néraud–Selmi conjecture on periodic uncompletable words
+
+A binary prefix code with maximum word length five refutes Néraud and Selmi’s 2001 conjecture about a missing word formed by repeating a prescribed root and a fixed short separator. Every separator of length at most five fails, and one of length six succeeds. Height five is minimal at delay zero over every finite alphabet with at least two letters. The example has an ordinary missing factor of length 20, while the shortest missing fifth power of the prescribed form has length 55. Lean verifies the explicit binary counterexample. [PDF](https://github.com/egilburg/aimath/blob/neraud_selmi_periodic_uncompletable_words-r2/neraud_selmi_periodic_uncompletable_words/neraud_selmi_periodic_uncompletable_words.pdf) · [Edition r2](https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r2/neraud_selmi_periodic_uncompletable_words) · [Original conjecture, §5.2](https://doi.org/10.1016/S0304-3975(99)00160-7)
+
 ### Completing codes in periodic shifts
 
 Any ordinary code contained in the factor language of one periodic orbit can be completed within the orbit by adding at most one word, with an explicit length bound for finite input. This answers Béal and Perrin’s Remark 2 for irreducible sofic shifts of entropy zero. The construction preserves unique decipherability over the alphabet and extends to finite unions of periodic orbits with at most one addition per orbit. [PDF](https://github.com/egilburg/aimath/blob/completing_codes_in_periodic_shifts-r3/completing_codes_in_periodic_shifts/completing_codes_in_periodic_shifts.pdf) · [Edition r3](https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r3/completing_codes_in_periodic_shifts)

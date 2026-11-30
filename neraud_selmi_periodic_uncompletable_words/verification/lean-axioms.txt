@@ -1,0 +1,5 @@
+'CodeDegree.Periodic.all_powers_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CodeDegree.Periodic.t_root_uncompletable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CodeDegree.Periodic.dictionary_prefix_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CodeDegree.Periodic.height_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CodeDegree.Periodic.excluded_power_missing' depends on axioms: [propext, Classical.choice, Quot.sound]

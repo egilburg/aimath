@@ -1,0 +1,547 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,array,fancyvrb,xcolor}
+\usepackage{hyperref}
+\pdftrailerid{}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{linkblue}{HTML}{174273}
+\hypersetup{colorlinks=true,allcolors=linkblue,pdfauthor={},
+  pdftitle={A counterexample to the N\'eraud--Selmi conjecture on periodic uncompletable words}}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Pref}{Pref}
+\DeclareMathOperator{\Fact}{Fact}
+\newcommand{\eps}{\varepsilon}
+
+\title{A counterexample to the N\'eraud--Selmi conjecture\\
+       on periodic uncompletable words}
+\author{}
+\date{Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\\[0.45em] Revision r2 \(\cdot\) 30 November 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r2/neraud_selmi_periodic_uncompletable_words}{Archived edition}}
+
+\begin{document}
+\maketitle
+\newcommand{\ReportLeanVerified}{}
+\input{disclosure}
+
+
+\begin{abstract}
+For a finite code of maximum codeword length \(k\) and least
+deciphering delay \(d\), the N\'eraud--Selmi conjecture predicts
+that a \(d\)-right-uncompletable word
+\(t\) of length \((d+1)k\) admits a single separator \(s\) of length
+at most \(k\) for which \((ts)^k\) is uncompletable.
+We refute the conjecture with a binary
+prefix code of height five and a unique right-uncompletable word
+of length five. For every separator of length at most five, every
+power of \(ts\) occurs in a codeword concatenation. A separator of
+length six succeeds. The shortest missing fifth power of this form
+has length \(55\), and the shortest missing factor has length \(20\).
+A boundary-cycle argument and a finite check of \(23\) root patterns
+show that height five is minimal for a delay-zero counterexample
+over every alphabet with at least two letters.
+\end{abstract}
+
+\section{The conjecture and the example}
+
+Let \(A\) be a finite alphabet and \(X\subseteq A^+\) a nonempty
+finite set of codewords. Write \(X^*\) for all their concatenations,
+including the empty word \(\eps\). The sets \(\Pref(X^*)\) and
+\(\Fact(X^*)\) consist of their prefixes and contiguous factors,
+respectively. A word outside \(\Fact(X^*)\) is \emph{uncompletable}.
+The dictionary is \emph{incomplete} if it has an uncompletable word.
+Its \emph{height} is \(k=\max_{x\in X}|x|\). It is a code if
+factorization over \(X\) is unique. A prefix code has no codeword
+that is a proper prefix of another.
+
+N\'eraud and Selmi define the delay condition at a nonnegative
+integer \(e\) by requiring \(xX^e A^*\cap x'X^*=\varnothing\)
+for distinct \(x,x'\in X\) \cite[Definition~2.4]{NS}.
+We write \(d\) for the least such \(e\), when it exists.
+The condition at \(e=0\) is exactly prefix-freeness, and a
+prefix code also satisfies it for every \(e\ge1\) because
+\(X^{e+1}A^*\subseteq X^e A^*\).
+
+They write \(m\) for our \(k\) and use
+\(B_X^e=X^e A^+\setminus\Pref(X^*)\) for the
+\(e\)-right-uncompletable words \cite[\S3.1]{NS}.
+Their conjecture fixes a finite code \(X\), a delay parameter \(e\)
+satisfying the condition, and an arbitrary \(t\in B_X^e\)
+of length exactly \((e+1)m\). Its conclusion
+is \textquotedblleft There exists a word \(s\in A^*\) with
+\(|s|\le m\) such that \((ts)^m\) is uncompletable\textquotedblright{}
+\cite[\S5.2, p.~161]{NS}.
+
+We take \(e=d\) for the counterexample and minimum-height
+result. For a prefix code this gives \(d=0\) and
+\(t\in A^k\setminus\Pref(X^*)\). Example~5.1 of \cite{NS} illustrates
+failure of separators of lengths one and two, with a successful
+separator of length three. The next example rules out every
+separator through the conjectured bound \(k\).
+
+\begin{theorem}\label{thm:counterexample}
+Let \(A=\{0,1\}\), \(t=00101\), \(D=01A^2\cup101A\), and
+\[
+        X=D\ \cup\ \bigl(A^5\setminus(DA\cup\{t\})\bigr).
+\]
+Then \(X\) is an incomplete prefix code of height five, and \(t\)
+is its unique length-five word outside \(\Pref(X^*)\). For every
+\(s\in A^*\) of length at most five and every integer \(m\ge1\),
+\((ts)^m\) is a factor of \(X^*\). The word \((t\,000001)^5\)
+is uncompletable. In particular, six is the least length of a
+separator \(s\) for which \((ts)^5\) is uncompletable.
+\end{theorem}
+
+The six words of \(D\) have length four. They are kept as leaves of
+the binary prefix tree. The length-five words with no prefix in
+\(D\) are kept except for \(t\), giving \(6+19=25\) codewords.
+The uniqueness of the rooted failure also covers the variant of the
+conjecture that allows \(t\) to be chosen.
+
+\section{Codeword boundaries on periodic inputs}
+
+\begin{lemma}\label{lem:graph}
+Let \(X\) be any finite nonempty dictionary of nonempty words.
+For a nonempty word \(v\) of length \(p\), form a directed graph
+on \(0,\ldots,p-1\). Put an edge \(i\longrightarrow (i+|x|)\bmod p\)
+for each \(x\in X\) that agrees with the letters of the periodic
+stream \(v^\infty\) starting at position \(i\). The graph has a
+directed cycle if and only if \(v^m\in\Fact(X^*)\) for every
+positive integer \(m\).
+\end{lemma}
+
+\begin{proof}
+The vertices record possible codeword boundaries modulo \(p\).
+Repeating a cycle gives a concatenation of codewords that reads
+arbitrarily many letters of the stream from its starting phase.
+A phase zero occurs among those letters, so a sufficiently long
+concatenation contains \(v^m\) for any specified \(m\).
+
+Conversely, suppose the graph is acyclic. An occurrence of \(v^m\)
+in a codeword concatenation has a sequence of whole codewords
+between at most two partial endpoint codewords. The whole codewords
+give a path in the graph of at most \(p-1\) edges. For a code of
+height \(k\), the length of the occurrence is therefore at most
+\(k(p-1)+2(k-1)\). This excludes all sufficiently large powers.
+\end{proof}
+
+For a prefix code \(X\), let \(Q\) be the set of proper prefixes
+of its codewords, including \(\eps\). Its deterministic reader
+goes from state \(q\) on letter \(a\) to \(\eps\) if \(qa\in X\),
+to \(qa\) if \(qa\in Q\), and is undefined otherwise. A word
+belongs to \(\Pref(X^*)\) exactly when it can be read from
+\(\eps\). A word belongs to \(\Fact(X^*)\) exactly when it can
+be read from some state in \(Q\). An occurrence in a concatenation
+gives the reader path. In the other direction, each starting
+state is reachable from \(\eps\), and each ending state can be
+completed to \(\eps\).
+
+\begin{lemma}\label{lem:finitepower}
+Let \(X\) be a nonempty prefix code of height at most \(h\),
+and let \(t\) have length \(h\) with \(t\notin\Pref(X^*)\).
+For any \(s\in A^*\), the boundary graph of \(ts\) has a cycle
+if and only if \((ts)^h\in\Fact(X^*)\).
+\end{lemma}
+
+\begin{proof}
+The state \(\eps\) cannot read \(t\). Any other state that reads
+all of \(t\) first returns to \(\eps\) after one to \(h-1\)
+letters, since it begins inside a codeword of length at most \(h\).
+Each such return position determines at most one state at the end
+of \(t\). Thus at most \(h-1\) states can occur just after reading
+\(t\). In a reading of \((ts)^h\), the \(h\) states just after its
+successive copies of \(t\) must repeat. Repeating the segment between
+the two equal states gives arbitrarily long readings of the periodic
+input, hence every power of \(ts\) occurs as a factor. The claim
+in both directions now follows from Lemma~\ref{lem:graph}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:counterexample}]
+No two words of \(D\) are comparable by proper prefix, and no
+word of \(D\) prefixes a retained length-five word. Thus \(X\)
+is a prefix code of height five. Both letters begin a codeword
+of \(X\). Every word of length five other than \(t\) either
+belongs to \(X\) or is a word of \(D\) followed by the first
+letter of some codeword. The word \(t\) has neither possibility.
+
+For \(v=ts\), the cyclic five-letter window at a cut determines
+its outgoing edge. The edge is undefined when the window is
+\(00101\). It advances by four when the window starts with
+\(01\) or \(101\), and by five otherwise. The advances are
+taken modulo \(5+|s|\). Table~\ref{tab:cycles} lists a cycle in
+every case of \(|s|\le5\). The conditions within each length
+partition that length's separators. Substituting the cyclic
+five-letter windows verifies the listed edges.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{0.43\linewidth}l@{}}
+\toprule
+\(|s|\) & Condition on \(s\) & Cycle \\
+\midrule
+0 & \(s=\eps\) & \(4\) \\
+1 & any & \(1,5,4,3\) \\
+2 & \(s\ne01\) & \(2,6,4\) \\
+2 & \(s=01\) & \(1,5,2,6,4\) \\
+3 & \texttt{*00} or \texttt{11*} & \(1,5,2,6,3,7,4\) \\
+3 & \texttt{01*} & \(1,5\) \\
+3 & \texttt{*01} & \(2,6\) \\
+4 & ends in a pair other than \(01\) & \(3,7\) \\
+4 & ends in \(01\) and starts with a pair other than \(01\) & \(1,5\) \\
+4 & \(s=0101\) & \(4,8\) \\
+5 & starts with a pair other than \(01\) & \(4,9\) \\
+5 & \(s\in\{01000,01100,01110,01111\}\) & \(1,5,9,4,8,3,7,2,6\) \\
+5 & \texttt{01*01} & \(1,5,9,4,8,2,6\) \\
+5 & \texttt{0101*} & \(1,5,9,4,8,3,7\) \\
+\bottomrule
+\end{tabular}
+\caption{Cycles for the 63 separators. Each cycle returns to its
+first listed vertex. A star denotes either bit.}\label{tab:cycles}
+\end{table}
+
+For instance, write \(s=01b01\) with \(b\in\{0,1\}\).
+At the cuts \(1,5,9,4,8,2,6\), the corresponding windows are
+\(01010,01b01,10010,101b0,01001,10101,1b010\).
+Their advances are \(4,4,5,4,4,4,5\) modulo ten, closing the
+cycle at cut \(1\) for either value of \(b\).
+
+Lemma~\ref{lem:graph} now gives every positive power of \(ts\)
+as a factor for these separators. For \(s=000001\), the successors
+of cuts \(0,\ldots,10\), in that order, are
+\[
+          (\bot,5,6,7,9,10,0,1,2,2,4),
+\]
+where \(\bot\) denotes an undefined edge. The chain
+\[
+       3\to7\to1\to5\to10\to4\to9\to2\to6\to0
+\]
+covers all cuts except cut \(8\), which maps to \(2\). Every cut
+therefore reaches cut zero, where the edge is undefined.
+Lemma~\ref{lem:finitepower} excludes the fifth power, proving
+incompleteness.
+\end{proof}
+
+\begin{corollary}\label{cor:period}
+The shortest period length of any periodic stream with an
+uncompletable factor for \(X\) is eleven.
+\end{corollary}
+
+\begin{proof}
+If a periodic stream contains no window \(t\), every cut has a
+successor. Its graph has a cycle, so every finite factor of the
+stream is contained in a power admitted by Lemma~\ref{lem:graph}.
+If a stream contains \(t\), its period length is at least five
+because \(t\) has no nonempty proper prefix equal to a suffix.
+For any period length from five to ten, rotate the period to begin
+with that occurrence. The period is then \(ts\) with \(|s|\le5\),
+and Table~\ref{tab:cycles} gives a cycle. Finally, the period
+\(t\,000001\) contains the uncompletable fifth power proved above.
+\end{proof}
+
+\section{Minimum height at delay zero}
+
+\begin{theorem}\label{thm:minimum}
+Let \(1\le h\le4\) and let \(X\) be a prefix code of height at
+most \(h\) over any finite alphabet. If \(t\) has length \(h\)
+and \(t\notin\Pref(X^*)\), there is a separator \(s\) of length
+at most \(h\), using only letters of \(t\), for which
+\((ts)^h\notin\Fact(X^*)\).
+\end{theorem}
+
+\begin{proof}
+Write \(B\) for the letters of \(t\). For \(s\in B^*\), any
+codeword matching the periodic stream \((ts)^\infty\) lies in
+\(B^+\). Hence the boundary graph on that stream is determined by
+the codewords of \(X\) in \(B^+\). Suppose every one of these graphs
+for \(|s|\le h\) has a cycle. For each \(s\), choose a simple
+cycle and record the set of its codeword labels. The union of
+those sets is a subset of \(X\). It is prefix-free and still fails
+to read \(t\) from the root. Conversely, if such label sets can
+be chosen with a union having those two properties, the union
+itself realizes a cycle for every \(s\in B^*\) of length at
+most \(h\).
+
+The existence of a compatible choice depends only on the equality
+pattern of the letters in \(t\). Rename its distinct letters
+in order of first occurrence. The number of patterns at lengths
+\(1,2,3,4\) is \(1,2,5,15\), respectively. The exact check in
+Appendix~\ref{app:finite} rules out a compatible choice for all
+23 patterns. Thus one of the boundary graphs for the original
+code is acyclic, and Lemma~\ref{lem:finitepower} makes its
+\(h\)-th power uncompletable.
+\end{proof}
+
+\begin{corollary}\label{cor:alphabet}
+The smallest height of a counterexample with \(d=0\) and
+\(|t|=k\) is five on every finite alphabet of size at least
+two. At this height there is a prefix code whose length-five
+right-uncompletable words all require a separator of length
+at least six, and each admits one of length six.
+\end{corollary}
+
+\begin{proof}
+Let \(B\) be such an alphabet and let \(\pi:B\to A\) be a surjective
+letter map, extended to words. Use the inverse image \(Y=\pi^{-1}(X)\)
+as the code. It is prefix-free and has height five since \(\pi\)
+preserves lengths and prefixes. Moreover,
+\(\Pref(Y^*)=\pi^{-1}(\Pref(X^*))\) and
+\(\Fact(Y^*)=\pi^{-1}(\Fact(X^*))\).
+Indeed, an occurrence of \(\pi(w)\) in a concatenation of
+\(X\)-codewords lifts by using the letters of \(w\) in that
+occurrence and choosing arbitrary inverse images outside it.
+Each lifted codeword lies in \(Y\). The reverse implication
+follows by projection.
+Thus the length-five right-uncompletable words are exactly the
+lifts of \(t\). All separators of length at most five fail by
+Theorem~\ref{thm:counterexample}, and any lift of \(000001\)
+is a successful length-six separator. Theorem~\ref{thm:minimum}
+rules out smaller heights.
+\end{proof}
+
+A prefix code considered at a larger admissible parameter
+\(e\ge1\) has a different root condition, with \(t\in B_X^e\)
+of length \((e+1)k\). The minimum heights for these longer-root
+instances and for codes of positive least delay are separate
+questions.
+
+\section{Comparison with length bounds}
+
+N\'eraud and Selmi's variable-separator theorem permits a
+witness \(t u_1 t\cdots u_r t\) with different gaps
+\(u_i\) of length at most \(k\) \cite[Theorem~3.4]{NS}.
+In the prefix case it gives a witness of length at most
+\(2k^2-k\) \cite[Remark~3.6]{NS}. The conjecture in \S5.2
+prescribes a single repeated separator and a trailing copy of it.
+For our code the shortest missing factor has length \(20\), while
+the shortest missing word of the prescribed form \((ts)^5\)
+has length \(55\).
+
+For arbitrary finite sets, Fici, Pribavkina and Sakarovitch
+computed examples exceeding Restivo's numerical \(2k^2\) bound
+\cite[Example~3]{FPS}. Gusev and Pribavkina proved an infinite
+family with exact shortest missing length \(5k^2-17k+13\)
+\cite{GP}. Mika and Szyku{\l}a later gave examples with
+exponential shortest missing length in \(k\) \cite{MS}.
+
+For finite uniquely decipherable codes, Kiefer and Mascle
+gave a bound polynomial in the total codeword length \cite{KM}.
+Chandelkar and Chadha's preprint gives the height-only bound
+\(4k^2-3k\) for this class \cite[Theorem~1.1]{CC}. At \(k=5\),
+it gives a missing factor of length at most \(85\). The bound
+answers the polynomial-bound question of Carpi and D'Alessandro
+\cite[\S5, question~6]{CD}. These results allow an arbitrary
+missing factor. The example in Theorem~\ref{thm:counterexample}
+measures the cost of prescribing the periodic form.
+
+\appendix
+\section{Two finite checks}\label{app:finite}
+
+\paragraph{Shortest missing factor.}
+Start with all proper-prefix states in the deterministic reader.
+Apply each letter by taking the image under the defined transitions.
+Every further image depends only on the current subset, so it
+suffices to retain each subset at its first appearance in
+breadth-first search. The empty subset first appears at length
+20, and
+\texttt{01001000100101000101} gives that image. The first listing
+checks both claims and assumes the binary alphabet \texttt{01}.
+
+\paragraph{Minimal height.}
+Fix a canonical root \(t\) of length \(h\). Call a set of labels
+admissible if it is prefix-free and \(t\) is outside the prefixes
+of its concatenations. Every subset of an admissible set is
+admissible. For each \(s\) through length \(h\) over the letters
+of \(t\), enumerate the possible simple boundary cycles on
+\(ts\), starting each cycle at its least phase. At every step
+try each codeword length from one to \(h\), using the corresponding
+cyclic window as the label. Keep admissible label sets and discard
+supersets of other label sets for the same period. Replacing a
+label set by a smaller one preserves admissibility by inclusion.
+
+Starting with the empty union, the search chooses a period whose
+list lacks a label set contained in the union. It branches over
+all admissible extensions by a set from that list. Each branch
+adds a label, and the universe of labels is finite. A branch
+succeeds exactly when its union contains a set for every period.
+The second check finds no such branch for any of the 23 patterns.
+The three listings form a single program for Python 3.9 or later.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+from functools import cache
+from itertools import product
+
+
+def words(alphabet, n):
+    return ("".join(chars) for chars in product(alphabet, repeat=n))
+
+
+def reader(tokens):
+    tokens = set(tokens)
+    states = frozenset(x[:i] for x in tokens for i in range(len(x)))
+    edges = {(q, a): ("" if q+a in tokens else q+a)
+             for q in states for a in "01"
+             if q+a in tokens or q+a in states}
+
+    def read(S, w):
+        for a in w:
+            S = frozenset(edges[q, a] for q in S if (q, a) in edges)
+        return S
+
+    return states, read
+
+
+def check_shortest_factor():
+    t = "00101"
+    D = {w for w in words("01", 4) if w.startswith(("01", "101"))}
+    X = D | {w for w in words("01", 5) if w != t and w[:4] not in D}
+    states, read = reader(X)
+    seen = {states}
+    layer = {states}
+    depth = 0
+    while frozenset() not in layer:
+        layer = {read(S, a) for S in layer for a in "01"} - seen
+        assert layer
+        seen |= layer
+        depth += 1
+    assert depth == 20
+    assert not read(states, "01001000100101000101")
+    print("Shortest missing factor length:", depth)
+\end{Verbatim}
+
+\begin{Verbatim}[fontsize=\footnotesize]
+def cycle_label_sets(v, h, admissible):
+    p = len(v)
+    doubled = v + v
+    result = set()
+
+    def visit(start, i, used, tokens):
+        for length in range(1, h + 1):
+            j = (i + length) % p
+            if j < start or j in used:
+                continue
+            extension = tokens | {doubled[i:i + length]}
+            if admissible(extension):
+                if j == start:
+                    result.add(extension)
+                else:
+                    visit(start, j, used | {j}, extension)
+
+    for start in range(p):
+        visit(start, start, set(), frozenset())
+    minimal = []
+    for labels in sorted(result, key=lambda S: (len(S), sorted(S))):
+        if not any(S <= labels for S in minimal):
+            minimal.append(labels)
+    return minimal
+
+
+def compatible_union(groups, admissible):
+    @cache
+    def search(tokens):
+        best = None
+        for group in groups:
+            if any(labels <= tokens for labels in group):
+                continue
+            extensions = {tokens | labels for labels in group
+                          if admissible(tokens | labels)}
+            if not extensions:
+                return False
+            if best is None or len(extensions) < len(best):
+                best = extensions
+                if len(best) == 1:
+                    break
+        if best is None:
+            return True
+        return any(search(extension) for extension in best)
+
+    return search(frozenset())
+\end{Verbatim}
+
+\begin{Verbatim}[fontsize=\footnotesize]
+def has_compatible_cycles(t):
+    h = len(t)
+    alphabet = "".join(dict.fromkeys(t))
+
+    @cache
+    def admissible(tokens):
+        if any(x[:i] in tokens for x in tokens for i in range(1, len(x))):
+            return False
+        suffix = t
+        while suffix:
+            for i in range(1, len(suffix) + 1):
+                if suffix[:i] in tokens:
+                    suffix = suffix[i:]
+                    break
+            else:
+                return not any(x.startswith(suffix) for x in tokens)
+        return False
+
+    groups = [cycle_label_sets(t + s, h, admissible)
+              for n in range(h + 1) for s in words(alphabet, n)]
+    return compatible_union(sorted(groups, key=len), admissible)
+
+
+check_shortest_factor()
+for h, expected in enumerate((1, 2, 5, 15), 1):
+    count = 0
+    for t in words("0123"[:h], h):
+        alphabet = "".join(dict.fromkeys(t))
+        if alphabet == "0123"[:len(alphabet)]:
+            assert not has_compatible_cycles(t), t
+            count += 1
+    assert count == expected
+    print("Height", h, "root patterns:", count)
+\end{Verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{NS}
+Jean N\'eraud and Carla Selmi,
+\emph{On codes with a finite deciphering delay: constructing
+uncompletable words},
+Theoretical Computer Science \textbf{255} (2001), 151--162.
+\href{https://doi.org/10.1016/S0304-3975(99)00160-7}
+{doi:10.1016/S0304-3975(99)00160-7}.
+
+\bibitem{FPS}
+Gabriele Fici, Elena V. Pribavkina and Jacques Sakarovitch,
+\emph{On the minimal uncompletable word problem},
+\href{https://arxiv.org/abs/1002.1928v2}{arXiv:1002.1928v2} (2010).
+
+\bibitem{GP}
+Vladimir V. Gusev and Elena V. Pribavkina,
+\emph{On non-complete sets and Restivo's conjecture},
+Developments in Language Theory, LNCS \textbf{6795} (2011), 239--250.
+\href{https://doi.org/10.1007/978-3-642-22321-1_21}
+{doi:10.1007/978-3-642-22321-1\_21}.
+
+\bibitem{MS}
+Maksymilian Mika and Marek Szyku{\l}a,
+\emph{The Frobenius and factor universality problems of the
+Kleene star of a finite set of words},
+Journal of the ACM \textbf{68} (2021), article 18.
+\href{https://doi.org/10.1145/3447237}{doi:10.1145/3447237}.
+
+\bibitem{KM}
+Stefan Kiefer and Corto Mascle,
+\emph{On finite monoids over nonnegative integer matrices and short killing words},
+STACS 2019, LIPIcs \textbf{126}, 43:1--43:13.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2019.43}
+{doi:10.4230/LIPIcs.STACS.2019.43}.
+
+\bibitem{CC}
+Rahul Chandelkar and Samrath Singh Chadha,
+\emph{Quadratic bounds for uncompletable words and matrix mortality},
+\href{https://arxiv.org/abs/2609.30817v2}{arXiv:2609.30817v2} (2026).
+
+\bibitem{CD}
+Arturo Carpi and Flavio D'Alessandro,
+\emph{On incomplete and synchronizing finite sets},
+\href{https://arxiv.org/abs/1612.07881}{arXiv:1612.07881} (2016).
+\end{thebibliography}
+
+\end{document}

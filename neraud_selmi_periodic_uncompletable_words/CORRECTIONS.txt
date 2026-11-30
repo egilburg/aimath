@@ -1,0 +1,7 @@
+CORRECTIONS
+Revision r2
+
+Report issues at https://github.com/egilburg/aimath/issues
+Include the edition, page or theorem, and evidence or a minimal
+example. Confirmed corrections can be identified in a dated
+later edition. Earlier editions are retrievable through their tags.

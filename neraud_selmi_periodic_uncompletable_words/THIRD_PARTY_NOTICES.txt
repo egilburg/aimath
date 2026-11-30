@@ -1,0 +1,4 @@
+The project-created report and included verification material are
+licensed under CC BY 4.0. The works cited in the report retain their
+own rights. TeX Live, Lean and its standard library are installed
+separately under their respective licenses.

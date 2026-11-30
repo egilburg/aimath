@@ -1,0 +1,63 @@
+{
+  "edition": "r2",
+  "revision": "r2",
+  "edition_date": "2026-11-30",
+  "proof_review": [
+    {
+      "model": "OpenAI Codex LLM",
+      "model_detail": "Exact runtime model label unconfirmed",
+      "role": "Independent adversarial reviewer of the complete written proof",
+      "completed_on": "2026-11-30",
+      "scope": "All abstracted claims, the exact counterexample, separator and period minima, the proof for arbitrary finite alphabets, and the attribution and quantitative comparisons.",
+      "method": "Reviewed the argument and finite-search reduction, ran a separate literal prefix reader, and independently encoded the 23 root cases. Checked the 2001 source and the cited shortest-factor bounds.",
+      "outcome": "No outstanding mathematical issue found. The 23 Boolean systems were UNSAT in an independent Z3 5.4.1 check. The manuscript appendix replay is supplied separately.",
+      "limits": "LLM review, with no recorded human expert review. Bounded prior-art comparison does not establish priority.",
+      "target": "The unchanged mathematical content of the accompanying report, checked against the reviewed text."
+    }
+  ],
+  "human_expert_review": {
+    "status": "not_recorded_for_this_edition"
+  },
+  "lean": {
+    "status": "passed_with_scoped_coverage",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "toolchain_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "command": "cd lean && lean PeriodicLiteralCertificate.lean",
+    "environment": "Linux x86_64; Lean release binary; only Std imported",
+    "checked_on": "2026-11-30",
+    "source": "lean/PeriodicLiteralCertificate.lean",
+    "source_sha256": "d32c769bc054ef3a13d312cef36d59dd11bd0eb03b43e075c373d8caf6cd2100",
+    "declarations": [
+      "CodeDegree.Periodic.all_powers_factor",
+      "CodeDegree.Periodic.t_root_uncompletable",
+      "CodeDegree.Periodic.dictionary_prefix_free",
+      "CodeDegree.Periodic.height_five",
+      "CodeDegree.Periodic.excluded_power_missing"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "coverage": "Concrete dictionary, prefix-freeness, height five, designated root failure, all short separators and all exponents, and the missing fifth power with separator 000001.",
+    "limits": "Minimum height over arbitrary alphabets, the least periodic length, and the minimum ordinary missing factor are outside this Lean module."
+  },
+  "computational_checks": {
+    "checked_on": "2026-11-30",
+    "command": "python3 -I -S -B verification/check_finite_claims.py",
+    "tool": "CPython 3.12.14",
+    "result": "Shortest ordinary missing factor length 20. Root patterns through height four: 1, 2, 5, 15. All 23 have a short successful separator.",
+    "scope": "Standard-library executable copy of the report appendix."
+  },
+  "artifact_validation": {
+    "checked_on": "2026-11-30",
+    "command": "sh build_report.sh",
+    "outcome": "7 pages. Two isolated builds agreed byte for byte. Edition, layout, references, links and blank author metadata checked.",
+    "version_check": "Verified the compact Revision rN title in source and PDF alongside citation, manifests and provenance for this package format.",
+    "pdf_sha256": "0756bdd50f6d1285386156f24844c751a720757ffc8c576fdbeec281090e5689",
+    "source_sha256": {
+      "neraud_selmi_periodic_uncompletable_words.tex": "70268613f3360dc51286c8ec15a0a6ae4f87d73ca7fef203fdc290082b15a81c",
+      "disclosure.tex": "d5dbb958ff3eb85bac4d0fa747d9599d6d6f80c6d5a6b5d08d0768e8f689e679"
+    }
+  }
+}
