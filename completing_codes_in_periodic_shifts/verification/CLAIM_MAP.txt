@@ -1,0 +1,74 @@
+Completing codes in periodic shifts — revision r3
+All declarations below are in the namespace PeriodicShiftCodes.
+
+Theorem 1 (Completion.lean)
+  theorem_1_periodic_completion
+  theorem_1_periodic_completion_explicit
+  theorem_1_periodic_completion_finite
+For an arbitrary code contained in the nonempty factors of one periodic
+orbit over a finite alphabet. The result gives an ordinary uniquely
+decipherable extension complete within the orbit and with at most one
+new word. The explicit version chooses a missing positive power of an
+unbordered least-period block, unless the input is already complete.
+The finite version proves that a finite input gives a finite extension.
+
+Lemma 3 and the preceding rotation argument (Overlap.lean)
+  Unbordered.primitive
+  Primitive.rotate_inj
+  wordPower_overlap_mod
+  isCode_insert_wordPower_of_unbordered
+For an ordinary code X, a nonempty unbordered word u, and m ≥ 1,
+adjoining u^m preserves ordinary unique decipherability when u^m
+is absent from the contiguous factors of X*. There is no finiteness
+assumption on X.
+
+Phase graph and length bound, Section 5 (LengthBound.lean)
+  leastPeriod_ge_two_of_incomplete
+  phaseGraph_acyclic
+  factor_wordMonoid_length_le
+  theorem_length_bound_completion
+A nonempty finite incomplete code with maximum word length h and least
+orbit period p has p ≥ 2. The matched factor bound is h(p + 1) − 2
+and the length of one added word is at most (h + 1)p + h − 2.
+Nonempty codewords give h ≥ 1, so these natural-number subtractions
+have their ordinary intended values.
+
+Corollary 4 (Completion.lean)
+  corollary_4_finite_union_completion
+  corollary_4_finite_union_completion_ncard
+An ordinary code on the factors of a union of r periodic orbits extends
+to a complete ordinary code within the union. The difference is finite
+and its cardinality is at most r.
+
+Examples (Examples.lean)
+  example2_isCode
+  example2_unbordered_in_aba
+  example2_abab_not_mem_fact
+  example2_not_complete
+  example2_insert_abab_isCode
+  example2_insert_abab_complete
+  counterexample_isCode
+  counterexample_ababa_not_mem_fact
+  counterexample_insert_ababa_not_isCode
+For the alternating orbit, Lean checks the code {aba}, incompleteness,
+the unbordered-factor observation and completion by abab. For the
+bordered example, it checks that {b, bab} is an ordinary code, that
+ababa is missing from its factor language, and that adjoining ababa
+breaks ordinary unique decipherability.
+
+Load-bearing definitions (Defs.lean and Lyndon.lean)
+IsCode uses uniqueness of arbitrary lists of codewords with the same
+concatenation. WordMonoid includes the empty concatenation. Fact uses
+contiguous factors. PeriodicOrbit is the integer shift orbit of a
+bi-infinite sequence. CompleteIn is factor-language containment.
+IsLeastPeriod takes the least positive period.
+
+Written background and discussion
+The classification of irreducible entropy-zero sofic shifts, synthesis
+with Béal–Perrin at positive entropy, regularity preservation, and the
+auxiliary period and phase observations after the bordered example are
+outside the declared formal coverage.
+
+Entry point: lean/PeriodicShiftCodes.lean
+Axiom audit: lean/Audit.lean
+Build and toolchain details: verification/BUILD_AND_AUDITS.txt

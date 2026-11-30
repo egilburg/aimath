@@ -1,0 +1,9 @@
+CORRECTIONS
+Report revision r3
+
+Report mathematical, formalization, attribution or exposition issues at
+https://github.com/egilburg/aimath/issues
+
+Include the report and its version, theorem/page/declaration and supporting
+evidence. Confirmed corrections can be identified by a dated later revision.
+Earlier versions remain accessible through edition tags.

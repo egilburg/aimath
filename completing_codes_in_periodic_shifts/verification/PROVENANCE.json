@@ -1,0 +1,39 @@
+{
+  "edition": "r3",
+  "proof_review": [
+    {
+      "model": "GPT 6.2 Astra",
+      "completed_on": null,
+      "recorded_on": "2026-11-28",
+      "scope": "Theorem 1, overlap and deletion in Lemma 3, length bound, Corollary 4 and closest cited statements.",
+      "limits": "Published priority remains open."
+    },
+    {
+      "model": "Gemini Neon",
+      "completed_on": null,
+      "recorded_on": "2026-11-28",
+      "scope": "Theorem 1, Lemma 3, finite length bound, Corollary 4 and examples.",
+      "limits": "The reported 335-instance checks are reviewer-reported and were not replayed as part of this archive."
+    }
+  ],
+  "human_expert_review": {
+    "status": "not_recorded"
+  },
+  "lean": {
+    "status": "passed",
+    "checked_on": "2026-11-29",
+    "toolchain": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "checked_declarations": 35,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "scope": "Theorem 1 and its explicit and finite forms, Lemma 3, the Section 5 length bounds, Corollary 4, and central properties of both examples",
+    "limits": "Regularity preservation, positive-entropy synthesis, sofic classification and auxiliary period and phase observations remain written.",
+    "instructions": "verification/BUILD_AND_AUDITS.txt",
+    "source_closure": "verification/source_closure.json",
+    "checked_input_binding": "The standalone proof, compiler pin, dependency lock, build configuration and audit have identical hashes."
+  }
+}

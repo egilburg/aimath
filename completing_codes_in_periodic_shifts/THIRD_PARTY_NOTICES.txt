@@ -1,0 +1,11 @@
+THIRD-PARTY NOTICES
+
+Lean 4 and Mathlib are obtained separately under their upstream licenses.
+The package pins the Lean toolchain in lean/lean-toolchain and Mathlib and
+its dependencies in lean/lake-manifest.json. Their individual license and
+notice files belong to their respective upstream distributions.
+Lean 4: https://github.com/leanprover/lean4
+Mathlib: https://github.com/leanprover-community/mathlib4
+
+LICENSE.txt applies to the project-controlled report and proof source.
+Cited works retain their own rights. The report includes citations only.

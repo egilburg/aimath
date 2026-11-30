@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\input glyphtounicode
+\pdfgentounicode=1
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{needspace,xcolor,hyperref}
+\definecolor{linkblue}{HTML}{174273}
+\hypersetup{colorlinks=true,allcolors=linkblue,
+  pdftitle={Completing codes in periodic shifts},pdfauthor={}}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Fact}{\operatorname{Fact}}
+
+\title{Completing codes in periodic shifts}
+\author{}
+\date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
+      \small Revision r3 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r3/completing_codes_in_periodic_shifts}{Archived edition}}
+
+\begin{document}
+\maketitle
+
+\newcommand{\ReportLeanVerified}{}
+\input{disclosure}
+
+\begin{abstract}
+Let \(S\) be the orbit of a periodic sequence. Any uniquely decipherable
+code consisting of factors of \(S\) can be made complete in \(S\)
+by adding at most one codeword, while preserving unique decipherability
+over the alphabet.
+This answers a question of B\'eal and Perrin for irreducible sofic shifts
+of entropy zero. The added word can be chosen as a power of an unbordered
+period word. The same construction applies successively to a finite
+union of periodic shifts.
+\end{abstract}
+
+\section{Introduction}
+
+Let \(A\) be a finite alphabet and write \(A^+\) for its nonempty
+finite words. For \(X\subseteq A^+\), let \(X^*\) be the set of all
+concatenations of words of \(X\), including the empty concatenation.
+The set \(X\) is a \emph{code} if every word in \(X^*\) has a
+unique factorization into words of \(X\). A factor of a word is a
+block of consecutive letters.
+For a language \(L\), let \(\Fact(L)\) be the set of factors of its
+words. For a shift \(S\), \(\Fact(S)\) is the set of finite blocks
+appearing in its bi-infinite sequences.
+
+A set \(X\subseteq \Fact(S)\cap A^+\) is an \(S\)-code if each
+word of \(\Fact(S)\) has at most one factorization into words of
+\(X\). Such a code is \emph{complete in \(S\)} if
+\[
+                         \Fact(S)\subseteq\Fact(X^*).
+\]
+B\'eal and Perrin proved that every \(S\)-code in an irreducible
+sofic shift extends to an \(S\)-code complete in the shift
+\cite[Theorem~1]{BP}. For positive entropy, their construction
+preserves the ordinary code property when \(X\) is a code. In \cite[Remark~2]{BP} they ask whether the same holds at
+entropy zero. An irreducible sofic shift of entropy zero is the orbit
+of a single periodic sequence \cite[Section~2.1]{BP}. We answer the
+question in this sofic setting. Irreducible zero-entropy shifts also
+include aperiodic examples, such as Sturmian shifts.
+
+We prove the following statement.
+
+\begin{theorem}\label{thm:periodic}
+Let \(S\) be the orbit of a periodic sequence over \(A\), and let
+\(X\subseteq \Fact(S)\cap A^+\) be a code. There is a code
+\(Y\) with \(X\subseteq Y\subseteq \Fact(S)\cap A^+\), complete in
+\(S\), such that \(Y\setminus X\) has at most one element.
+\end{theorem}
+
+Ehrenfeucht and Rozenberg showed that adjoining an unbordered word
+outside \(\Fact(X^*)\) preserves the code property
+\cite[proof of Theorem~1]{ER}. A nonempty word is
+\emph{unbordered} if it has no nonempty proper prefix that is
+also a suffix. A periodic shift
+can run out of unbordered words before the code is complete in
+the shift. The following example shows why we use powers.
+
+\begin{example}
+Consider the orbit of the alternating sequence \((ab)^{\mathbb Z}\)
+and let \(X=\{aba\}\). The unbordered factors of the orbit are
+\(a,b,ab,ba\), and all four occur in \(aba\). In every concatenation
+of \(aba\), consecutive \(b\)'s are separated by two \(a\)'s, so
+\(abab\) is missing. We will show that \(X\cup\{abab\}\) is a code.
+Powers of \(abab\) contain every factor of the alternating sequence.
+This example also shows that one added word can be necessary.
+\end{example}
+
+For finite bifix codes, the existence of a finite bifix completion
+already follows from the results on uniformly recurrent factor
+languages in \cite[Theorems~4.2.2 and~4.4.3]{Bifix}.
+Theorem~\ref{thm:periodic} applies to arbitrary codes on a
+periodic orbit.
+
+\section{Adding a power of an unbordered word}
+
+A word is \emph{primitive} if it is not a proper power. Fix an
+unbordered word \(u\) of length \(p\). It is primitive, so its \(p\)
+cyclic rotations are distinct. If two occurrences of \(z=u^m\)
+overlap, their starting positions
+differ by a multiple of \(p\). For distinct starting positions,
+an overlap shorter than \(p\) would be a proper nonempty suffix of
+\(u\) equal to a prefix of \(u\). In a longer overlap, including
+one of length \(p\), the first \(p\) letters of the second occurrence
+are \(u\). They also form a rotation of \(u\) read in the first
+occurrence, so the two starting positions agree modulo \(p\).
+
+\begin{lemma}\label{lem:power}
+Let \(X\) be a code, let \(u\) be unbordered and let \(m\geq 1\).
+If \(u^m\notin\Fact(X^*)\), then \(X\cup\{u^m\}\) is a code.
+\end{lemma}
+
+\begin{proof}
+Write \(z=u^m\). Suppose a shortest word with two distinct
+factorizations over \(X\cup\{z\}\) has been chosen.
+At least one factorization uses \(z\), since \(X\) is a code.
+A copy of \(z\) in that factorization must overlap a copy of \(z\)
+in the other. Otherwise it would be contained in a concatenation
+of words of \(X\).
+
+Let the two starting positions be \(i\leq j\), and write
+\(j-i=\ell p\). Their union spells \(u^{m+\ell}\).
+Deleting either copy leaves \(u^\ell\) there and gives the same
+shorter word. The two factorizations left after deletion agree by
+the choice of a shortest word.
+
+The original factorizations are recovered by inserting \(z\)
+at positions \(i\) and \(j\) in this common factorization.
+If \(i=j\), the insertions give identical factorizations.
+If \(i<j\), the block between these two cuts spells \(u^\ell\).
+It is shorter than \(z\), since the two copies overlapped.
+It therefore consists entirely of words of \(X\). Repeating
+this block puts \(z=u^m\) in \(\Fact(X^*)\), a contradiction.
+\end{proof}
+
+The unbordered hypothesis matters even for a shortest period word.
+Take \(S\) to be the orbit of \((ababa)^{\mathbb Z}\) and
+\(X=\{b,bab\}\). Each \(a\) in a concatenation of words of \(X\)
+forces the codeword \(bab\), and the remaining \(b\)'s stand alone.
+Thus \(X\) is a code. Consecutive \(a\)'s in such a concatenation
+are separated by at least two \(b\)'s, so \(ababa\) is missing from
+\(\Fact(X^*)\). Adjoining it gives the ambiguity
+\[
+                        (bab)(ababa)(b)=(b)(ababa)(bab).
+\]
+The common word is outside \(\Fact(S)\), where gaps between
+successive \(b\)'s alternate between one and two \(a\)'s.
+In fact \(ababa\) starts at a position from which no word of \(X\)
+can be read, a choice allowed in the periodic case of
+\cite[proof of Theorem~1]{BP}.
+
+\section{Proof of the completion theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:periodic}]
+If \(X\) is complete in \(S\), take \(Y=X\). Otherwise fix
+\(w\in\Fact(S)\setminus\Fact(X^*)\). Take the lexicographically
+least rotation \(u\) of a shortest period word of \(S\), for an
+arbitrary order on \(A\). This is a Lyndon word, hence unbordered
+\cite[Proposition~5.1.2, p.~65]{Lothaire}.
+
+The word \(w\) occurs in a sufficiently large power \(u^m\).
+That power is a factor of \(S\) and lies outside \(\Fact(X^*)\).
+Lemma~\ref{lem:power} shows that \(Y=X\cup\{u^m\}\) is a code.
+Every factor of \(S\) occurs in a sufficiently large power of
+\(u^m\), and these powers belong to \(Y^*\). Thus \(Y\) is
+complete in \(S\).
+\end{proof}
+
+\needspace{14\baselineskip}
+\section{A length bound and finite unions}
+
+For finite nonempty \(X\), there is also a bound on the length of
+the added word. Let \(h=\max_{x\in X}|x|\) and let \(p=|u|\)
+be the least period. Assume \(X\) is incomplete. Then \(p\geq 2\),
+since a nonempty code on a one-letter orbit already covers that
+orbit. Number the positions in one period modulo \(p\). Draw an
+edge from \(i\) to \(i+|x|\)
+whenever \(x\in X\) can be read starting at \(i\) in the
+periodic sequence. A directed cycle reads a concatenation of
+codewords over a positive number of periods. Repeating that
+concatenation covers every factor of \(S\). The graph is
+therefore acyclic. A factor of the periodic sequence that occurs
+in \(X^*\) either lies inside one codeword or spans at most
+\(p-1\) whole codewords with at most \(h-1\) letters in each
+partial codeword at the ends. Its length is at most
+\(h(p+1)-2\) in either case. We may take \(u^m\) to be the first
+power whose length exceeds this bound. In particular
+\[
+                         |u^m|\le (h+1)p+h-2.
+\]
+
+\begin{corollary}\label{cor:union}
+Let \(S\) be a union of \(r\) periodic orbits. Every code
+\(X\subseteq\Fact(S)\cap A^+\) has an extension complete in
+\(S\) with at most \(r\) additional codewords, all in \(\Fact(S)\).
+\end{corollary}
+
+\begin{proof}
+Consider the orbits one at a time. If some factor of the
+current orbit is missing, add a power containing that factor,
+as in the proof of Theorem~\ref{thm:periodic}. Lemma~\ref{lem:power}
+applies to the current code even when it contains words from
+the other orbits. Each addition preserves unique decipherability
+and the coverage already obtained.
+\end{proof}
+
+Together with the positive-entropy construction of B\'eal and
+Perrin, Theorem~\ref{thm:periodic} gives an ordinary code complete
+in any irreducible sofic shift, starting from a code in its
+factor language. The constructions for one periodic orbit and
+for a finite union both preserve finiteness and regularity,
+since they add only finitely many words.
+
+\section{Lean verification}
+The accompanying Lean development checks Theorem~\ref{thm:periodic},
+Lemma~\ref{lem:power}, the length bound and Corollary~\ref{cor:union}. It also checks
+the code properties in the two examples. The
+\href{https://github.com/egilburg/aimath/blob/completing_codes_in_periodic_shifts-r3/completing_codes_in_periodic_shifts/verification/CLAIM_MAP.txt}{claim map and Lean supplement} give the
+corresponding declarations, scope and reproduction instructions. The auxiliary observations after
+the bordered example and the concluding remarks on regularity and
+positive entropy are given as written arguments.
+
+\begin{thebibliography}{9}
+
+\bibitem{BP}
+M.-P.~B\'eal and D.~Perrin,
+Completing codes in a sofic shift,
+\emph{Theoretical Computer Science} \textbf{410} (2009),
+4423--4431.
+\href{https://doi.org/10.1016/j.tcs.2009.07.023}{doi:10.1016/j.tcs.2009.07.023}.
+
+\bibitem{Bifix}
+J.~Berstel, C.~De Felice, D.~Perrin, C.~Reutenauer and G.~Rindone,
+Bifix codes and Sturmian words,
+\emph{Journal of Algebra} \textbf{369} (2012), 146--202.
+\href{https://arxiv.org/abs/1011.5369}{arXiv:1011.5369}.
+
+\bibitem{ER}
+A.~Ehrenfeucht and G.~Rozenberg,
+Each regular code is included in a maximal regular code,
+\emph{RAIRO Informatique Th\'eorique et Applications}
+\textbf{20} (1986), 89--96.
+\href{https://www.numdam.org/item/ITA_1986__20_1_89_0/}{Numdam}.
+
+\bibitem{Lothaire}
+M.~Lothaire,
+\emph{Combinatorics on Words},
+Cambridge University Press, 1997.
+
+\end{thebibliography}
+
+\end{document}

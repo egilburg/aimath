@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "id": "completing_codes_in_periodic_shifts",
+  "title": "Completing codes in periodic shifts",
+  "version": "r3",
+  "release_date": "2026-11-29",
+  "public_release_status": "released",
+  "public_url": "https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r3/completing_codes_in_periodic_shifts",
+  "license": "CC-BY-4.0",
+  "source_credit": {
+    "text": "Source: github.com/egilburg/aimath",
+    "url": "https://github.com/egilburg/aimath",
+    "role": null
+  },
+  "professional_mathematical_review": false,
+  "correction_route": "https://github.com/egilburg/aimath/issues",
+  "verification": {
+    "status": "passed",
+    "provenance": "verification/PROVENANCE.json",
+    "checksums": "SHA256SUMS"
+  },
+  "changes": "Public presentation and navigation. Mathematical statements, written proofs and Lean inputs are unchanged.",
+  "inventory_algorithm": "SHA-256 of each staged file except PUBLICATION.json itself",
+  "files": [
+    {
+      "path": "CORRECTIONS.txt",
+      "bytes": 357,
+      "sha256": "f0fee9136185ae079c39b193fab4a135ec034e270890df3187f6aa5e6db5bf31"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 17023,
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 1242,
+      "sha256": "8fc7b11cbb3706d961b8f906cb5ab8a7626ce8bca5ce0b8b802ca77e8e7969f0"
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 2429,
+      "sha256": "36a4d18d7cb4ee4fd57ccc8dd64620d9f220ae8d94821d6a293ab25acf2f58ee"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 555,
+      "sha256": "a3107cfb99a0e6e2d4a29dc414f5aa550e9ec081b4e89be1d95acc2479cdfb9d"
+    },
+    {
+      "path": "build_report.sh",
+      "bytes": 193,
+      "sha256": "5f5506b610bef3b12dd3a65d4e37e02e76a390b2cf27e10fb1602e21ea04e284"
+    },
+    {
+      "path": "citation.bib",
+      "bytes": 345,
+      "sha256": "20bb56e0f403dfbc8d0cc3fa045d21289a977f2c101cc30f0b04e7e91edf61a4"
+    },
+    {
+      "path": "completing_codes_in_periodic_shifts.pdf",
+      "bytes": 204524,
+      "sha256": "aa9f79d98449778bda95f6b60b05e6ad447e2be3b183ec21c085123051173c1e"
+    },
+    {
+      "path": "completing_codes_in_periodic_shifts.tex",
+      "bytes": 11377,
+      "sha256": "40b3328c9e0c2b28095900a0d8836152a033da112b854f87a6a8312bd52482e8"
+    },
+    {
+      "path": "disclosure.tex",
+      "bytes": 1167,
+      "sha256": "b58edd7d9c6e01c15b1d7e34ce37f96d337fd428c390855aba8b084d5e32f645"
+    },
+    {
+      "path": "lean/Audit.lean",
+      "bytes": 4414,
+      "sha256": "d251d3b0f634646e83d19d3aff2b2ddc8f39e4069145d93251f295c99c9e8a2b"
+    },
+    {
+      "path": "lean/PeriodicShiftCodes/Completion.lean",
+      "bytes": 14507,
+      "sha256": "b0f94316dfed9cb08c72dce4ad287b54563b41a8f7b82b99c6465b03d1870f3c"
+    },
+    {
+      "path": "lean/PeriodicShiftCodes/Defs.lean",
+      "bytes": 16778,
+      "sha256": "45e27a23ee135779e9c03795dc981f9ce37360324683c5c9d77280b11249b49f"
+    },
+    {
+      "path": "lean/PeriodicShiftCodes/Examples.lean",
+      "bytes": 20317,
+      "sha256": "91bfa2ba38d014e0bf834be40517651df4b6ee4888022bddc2db4bb59ef49c3e"
+    },
+    {
+      "path": "lean/PeriodicShiftCodes/LengthBound.lean",
+      "bytes": 41683,
+      "sha256": "90078f783ebf8b197e04b63af35b0f76655562aa7cc370c42643624ddcdb3077"
+    },
+    {
+      "path": "lean/PeriodicShiftCodes/Lyndon.lean",
+      "bytes": 16270,
+      "sha256": "b53c04c5b85622b6e211ac761f64085a6712f59875264109031b988deaff28ee"
+    },
+    {
+      "path": "lean/PeriodicShiftCodes/Overlap.lean",
+      "bytes": 40961,
+      "sha256": "1bba42b0329b25345fd7b85b7861dec7e84fba5dd18e9d9474f15c0bb3d792ee"
+    },
+    {
+      "path": "lean/PeriodicShiftCodes.lean",
+      "bytes": 1521,
+      "sha256": "989de25e61659984b7cfaab5871265592e41116b4277480ea2eaa33b769703a6"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3563,
+      "sha256": "839043a977d48ed90b9d2835f79ca27d875f282be3953292fa2c73a8b8bdc32f"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 279,
+      "sha256": "038a3afdd4ee0934360b0b8a23000c556e911d05bed55ace5ea2856b11d0a9f3"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 25,
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+    },
+    {
+      "path": "verification/BUILD_AND_AUDITS.txt",
+      "bytes": 834,
+      "sha256": "0d2e8075924a9c157417351b61a65a2b25f82f8a3fd80c2857c75a5cdc9a81f8"
+    },
+    {
+      "path": "verification/CLAIM_MAP.txt",
+      "bytes": 3245,
+      "sha256": "2435f786218fb12a42a4abd5a7644995753b3d7abc232cb2ff84daff8709a594"
+    },
+    {
+      "path": "verification/PROVENANCE.json",
+      "bytes": 1581,
+      "sha256": "c34a30f3c4e7e536444d9c6ff349f728bd8d749b4b7e91ddd8214243ee8af3f2"
+    },
+    {
+      "path": "verification/source_closure.json",
+      "bytes": 1905,
+      "sha256": "bf47da8b0965e908aaeb26eee0b3375625efa25c04ca3c609dc49f213c5d31ec"
+    },
+    {
+      "path": "verification/standalone-axioms.log",
+      "bytes": 16898,
+      "sha256": "b2d05637a3cc42cdd7a04f4d9babe5cd255bd5d6db091ba78c86ca62d0eefcbb"
+    },
+    {
+      "path": "verification/standalone-build.log",
+      "bytes": 416,
+      "sha256": "7eac961f082bea67d18295f16e1416820b495b6a10c63cd5b72a0d56359df32f"
+    }
+  ]
+}

@@ -9,6 +9,7 @@ body:
       options:
         - Sofic Markov order
         - Finite-monoid mortality
+        - Completing codes in periodic shifts
     validations:
       required: true
   - type: input

@@ -1,0 +1,60 @@
+{
+  "version": "r3",
+  "files": [
+    {
+      "path": "lean/PeriodicShiftCodes/Completion.lean",
+      "size_bytes": 14507,
+      "sha256": "b0f94316dfed9cb08c72dce4ad287b54563b41a8f7b82b99c6465b03d1870f3c"
+    },
+    {
+      "path": "lean/PeriodicShiftCodes/Defs.lean",
+      "size_bytes": 16778,
+      "sha256": "45e27a23ee135779e9c03795dc981f9ce37360324683c5c9d77280b11249b49f"
+    },
+    {
+      "path": "lean/PeriodicShiftCodes/Examples.lean",
+      "size_bytes": 20317,
+      "sha256": "91bfa2ba38d014e0bf834be40517651df4b6ee4888022bddc2db4bb59ef49c3e"
+    },
+    {
+      "path": "lean/PeriodicShiftCodes/LengthBound.lean",
+      "size_bytes": 41683,
+      "sha256": "90078f783ebf8b197e04b63af35b0f76655562aa7cc370c42643624ddcdb3077"
+    },
+    {
+      "path": "lean/PeriodicShiftCodes/Lyndon.lean",
+      "size_bytes": 16270,
+      "sha256": "b53c04c5b85622b6e211ac761f64085a6712f59875264109031b988deaff28ee"
+    },
+    {
+      "path": "lean/PeriodicShiftCodes/Overlap.lean",
+      "size_bytes": 40961,
+      "sha256": "1bba42b0329b25345fd7b85b7861dec7e84fba5dd18e9d9474f15c0bb3d792ee"
+    },
+    {
+      "path": "lean/PeriodicShiftCodes.lean",
+      "size_bytes": 1521,
+      "sha256": "989de25e61659984b7cfaab5871265592e41116b4277480ea2eaa33b769703a6"
+    },
+    {
+      "path": "lean/Audit.lean",
+      "size_bytes": 4414,
+      "sha256": "d251d3b0f634646e83d19d3aff2b2ddc8f39e4069145d93251f295c99c9e8a2b"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "size_bytes": 25,
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "size_bytes": 279,
+      "sha256": "038a3afdd4ee0934360b0b8a23000c556e911d05bed55ace5ea2856b11d0a9f3"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "size_bytes": 3563,
+      "sha256": "839043a977d48ed90b9d2835f79ca27d875f282be3953292fa2c73a8b8bdc32f"
+    }
+  ]
+}

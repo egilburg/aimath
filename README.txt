@@ -22,6 +22,12 @@ For a finite entire real matrix monoid of dimension n and minimum rank s,
 a word attains s within n*2^(n-s)-n(n+1)/2+s(s-1)/2 letters.
 At s=0 the order n*2^n improves the earlier r2 bound by a factor of order n.
 
+COMPLETING CODES IN PERIODIC SHIFTS
+Completing codes in periodic shifts
+https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r3/completing_codes_in_periodic_shifts
+Any uniquely decipherable code in a single periodic orbit can be completed
+within that orbit by adding at most one word.
+
 Each folder contains a report PDF and editable TeX, references, focused Lean
 sources, pinned dependencies, build instructions, citation/license material, and
 verification records. The reports are project artifacts, not academic manuscripts.
@@ -39,4 +45,5 @@ CURRENT EDITIONS
 Analytic prefix-frequency laws: r2.
 Mortality: 2026-09-10-r4.
 Sofic Markov order: 2026-09-10-r3.
+Completing codes in periodic shifts: r3.
 Earlier editions remain available through the release history and edition tags.

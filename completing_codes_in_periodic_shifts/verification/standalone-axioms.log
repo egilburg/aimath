@@ -1,0 +1,213 @@
+'PeriodicShiftCodes.mem_shiftFact_periodicOrbit_iff_factor_wordPower' depends on axioms: [propext, Quot.sound]
+PeriodicShiftCodes.mem_shiftFact_periodicOrbit_iff_factor_wordPower.{u_1} {A : Type u_1} {f : ℤ → A} {p : ℕ}
+  (hp : PeriodicShiftCodes.HasSeqPeriod f p) (k : ℤ) {w : List A} :
+  w ∈ PeriodicShiftCodes.ShiftFact (PeriodicShiftCodes.PeriodicOrbit f) ↔
+    ∃ m, 1 ≤ m ∧ PeriodicShiftCodes.IsFactor w (PeriodicShiftCodes.wordPower (PeriodicShiftCodes.seqBlock f k p) m)
+'PeriodicShiftCodes.Unbordered.primitive' depends on axioms: [propext, Quot.sound]
+'PeriodicShiftCodes.Unbordered.rotate_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.Primitive.rotate_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.wordPower_overlap_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.isCode_insert_wordPower_of_unbordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+PeriodicShiftCodes.Unbordered.primitive.{u_1} {A : Type u_1} {u : List A} (hu : PeriodicShiftCodes.Unbordered u) :
+  PeriodicShiftCodes.Primitive u
+PeriodicShiftCodes.Unbordered.rotate_inj.{u_1} {A : Type u_1} {u : List A} (hu : PeriodicShiftCodes.Unbordered u)
+  {i j : ℕ} (hi : i < u.length) (hj : j < u.length) (h : u.rotate i = u.rotate j) : i = j
+PeriodicShiftCodes.Primitive.rotate_inj.{u_1} {A : Type u_1} {u : List A} (hu : PeriodicShiftCodes.Primitive u)
+  {i j : ℕ} (hi : i < u.length) (hj : j < u.length) (h : u.rotate i = u.rotate j) : i = j
+PeriodicShiftCodes.wordPower_overlap_mod.{u_1} {A : Type u_1} {u w p₁ s₁ p₂ s₂ : List A} {m : ℕ}
+  (hu : PeriodicShiftCodes.Unbordered u) (hm : 1 ≤ m) (h₁ : p₁ ++ PeriodicShiftCodes.wordPower u m ++ s₁ = w)
+  (h₂ : p₂ ++ PeriodicShiftCodes.wordPower u m ++ s₂ = w) (hij : p₁.length ≤ p₂.length)
+  (hov : p₂.length < p₁.length + (PeriodicShiftCodes.wordPower u m).length) :
+  ∃ ℓ < m,
+    p₂.length - p₁.length = ℓ * u.length ∧
+      List.take (p₂.length - p₁.length + (PeriodicShiftCodes.wordPower u m).length) (List.drop p₁.length w) =
+        PeriodicShiftCodes.wordPower u (m + ℓ)
+PeriodicShiftCodes.isCode_insert_wordPower_of_unbordered.{u_1} {A : Type u_1} {X : Set (List A)} {u : List A} {m : ℕ}
+  (hX : PeriodicShiftCodes.IsCode X) (hu : PeriodicShiftCodes.Unbordered u) (hm : 1 ≤ m)
+  (hnot : PeriodicShiftCodes.wordPower u m ∉ PeriodicShiftCodes.Fact (PeriodicShiftCodes.WordMonoid X)) :
+  PeriodicShiftCodes.IsCode (insert (PeriodicShiftCodes.wordPower u m) X)
+'PeriodicShiftCodes.exists_leastPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.IsLeastPeriod.primitive_seqBlock' depends on axioms: [propext, Quot.sound]
+'PeriodicShiftCodes.IsLyndon.unbordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.exists_isLyndon_rotate_of_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.exists_unbordered_least_period_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+PeriodicShiftCodes.exists_leastPeriod.{u_1} {A : Type u_1} {f : ℤ → A} (hf : PeriodicShiftCodes.IsPeriodic f) :
+  ∃ p, PeriodicShiftCodes.IsLeastPeriod f p
+PeriodicShiftCodes.IsLeastPeriod.primitive_seqBlock.{u_1} {A : Type u_1} {f : ℤ → A} {p : ℕ}
+  (hp : PeriodicShiftCodes.IsLeastPeriod f p) (k : ℤ) : PeriodicShiftCodes.Primitive (PeriodicShiftCodes.seqBlock f k p)
+PeriodicShiftCodes.IsLyndon.unbordered.{u_1} {A : Type u_1} [LinearOrder A] {u : List A}
+  (hu : PeriodicShiftCodes.IsLyndon u) : PeriodicShiftCodes.Unbordered u
+PeriodicShiftCodes.exists_isLyndon_rotate_of_primitive.{u_1} {A : Type u_1} [LinearOrder A] {u₀ : List A}
+  (hu₀ : PeriodicShiftCodes.Primitive u₀) : ∃ k < u₀.length, PeriodicShiftCodes.IsLyndon (u₀.rotate k)
+PeriodicShiftCodes.exists_unbordered_least_period_word.{u_1} {A : Type u_1} [Fintype A] {f : ℤ → A}
+  (hf : PeriodicShiftCodes.IsPeriodic f) :
+  ∃ p k u,
+    PeriodicShiftCodes.IsLeastPeriod f p ∧
+      u = PeriodicShiftCodes.seqBlock f k p ∧ u.length = p ∧ PeriodicShiftCodes.Unbordered u
+'PeriodicShiftCodes.completeIn_insert_wordPower_of_periodWord' depends on axioms: [propext, Quot.sound]
+'PeriodicShiftCodes.theorem_1_periodic_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.theorem_1_periodic_completion_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.theorem_1_periodic_completion_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.exists_single_orbit_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.corollary_4_finite_union_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.corollary_4_finite_union_completion_ncard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PeriodicShiftCodes.completeIn_insert_wordPower_of_periodWord.{u_1} {A : Type u_1} {f : ℤ → A} {p : ℕ}
+  (hp : PeriodicShiftCodes.HasSeqPeriod f p) (k : ℤ) {X : Set (List A)} {m : ℕ} (hm : 1 ≤ m) :
+  PeriodicShiftCodes.CompleteIn (PeriodicShiftCodes.PeriodicOrbit f)
+    (insert (PeriodicShiftCodes.wordPower (PeriodicShiftCodes.seqBlock f k p) m) X)
+PeriodicShiftCodes.theorem_1_periodic_completion.{u_1} {A : Type u_1} [Fintype A] {f : ℤ → A}
+  (hf : PeriodicShiftCodes.IsPeriodic f) {X : Set (List A)}
+  (hsub : X ⊆ PeriodicShiftCodes.ShiftFact (PeriodicShiftCodes.PeriodicOrbit f) ∩ PeriodicShiftCodes.NonemptyWords A)
+  (hX : PeriodicShiftCodes.IsCode X) :
+  ∃ Y,
+    X ⊆ Y ∧
+      Y ⊆ PeriodicShiftCodes.ShiftFact (PeriodicShiftCodes.PeriodicOrbit f) ∩ PeriodicShiftCodes.NonemptyWords A ∧
+        PeriodicShiftCodes.IsCode Y ∧
+          PeriodicShiftCodes.CompleteIn (PeriodicShiftCodes.PeriodicOrbit f) Y ∧ (Y \ X).Subsingleton
+PeriodicShiftCodes.theorem_1_periodic_completion_explicit.{u_1} {A : Type u_1} [Fintype A] {f : ℤ → A}
+  (hf : PeriodicShiftCodes.IsPeriodic f) {X : Set (List A)}
+  (_hsub : X ⊆ PeriodicShiftCodes.ShiftFact (PeriodicShiftCodes.PeriodicOrbit f) ∩ PeriodicShiftCodes.NonemptyWords A)
+  (hX : PeriodicShiftCodes.IsCode X) :
+  PeriodicShiftCodes.CompleteIn (PeriodicShiftCodes.PeriodicOrbit f) X ∨
+    ∃ p k m,
+      PeriodicShiftCodes.IsLeastPeriod f p ∧
+        PeriodicShiftCodes.Unbordered (PeriodicShiftCodes.seqBlock f k p) ∧
+          1 ≤ m ∧
+            PeriodicShiftCodes.wordPower (PeriodicShiftCodes.seqBlock f k p) m ∈
+                PeriodicShiftCodes.ShiftFact (PeriodicShiftCodes.PeriodicOrbit f) ∩ PeriodicShiftCodes.NonemptyWords A ∧
+              PeriodicShiftCodes.wordPower (PeriodicShiftCodes.seqBlock f k p) m ∉
+                  PeriodicShiftCodes.Fact (PeriodicShiftCodes.WordMonoid X) ∧
+                PeriodicShiftCodes.IsCode
+                    (insert (PeriodicShiftCodes.wordPower (PeriodicShiftCodes.seqBlock f k p) m) X) ∧
+                  PeriodicShiftCodes.CompleteIn (PeriodicShiftCodes.PeriodicOrbit f)
+                    (insert (PeriodicShiftCodes.wordPower (PeriodicShiftCodes.seqBlock f k p) m) X)
+PeriodicShiftCodes.theorem_1_periodic_completion_finite.{u_1} {A : Type u_1} [Fintype A] {f : ℤ → A}
+  (hf : PeriodicShiftCodes.IsPeriodic f) {X : Set (List A)}
+  (hsub : X ⊆ PeriodicShiftCodes.ShiftFact (PeriodicShiftCodes.PeriodicOrbit f) ∩ PeriodicShiftCodes.NonemptyWords A)
+  (hX : PeriodicShiftCodes.IsCode X) (hfin : X.Finite) :
+  ∃ Y,
+    X ⊆ Y ∧
+      Y ⊆ PeriodicShiftCodes.ShiftFact (PeriodicShiftCodes.PeriodicOrbit f) ∩ PeriodicShiftCodes.NonemptyWords A ∧
+        PeriodicShiftCodes.IsCode Y ∧
+          PeriodicShiftCodes.CompleteIn (PeriodicShiftCodes.PeriodicOrbit f) Y ∧ (Y \ X).Subsingleton ∧ Y.Finite
+PeriodicShiftCodes.exists_single_orbit_extension.{u_1} {A : Type u_1} [Fintype A] {f : ℤ → A}
+  (hf : PeriodicShiftCodes.IsPeriodic f) {X : Set (List A)} (hX : PeriodicShiftCodes.IsCode X) :
+  ∃ Y,
+    X ⊆ Y ∧
+      Y \ X ⊆ PeriodicShiftCodes.ShiftFact (PeriodicShiftCodes.PeriodicOrbit f) ∩ PeriodicShiftCodes.NonemptyWords A ∧
+        PeriodicShiftCodes.IsCode Y ∧
+          PeriodicShiftCodes.CompleteIn (PeriodicShiftCodes.PeriodicOrbit f) Y ∧ (Y \ X).Subsingleton
+PeriodicShiftCodes.corollary_4_finite_union_completion.{u_1} {A : Type u_1} [Fintype A] (r : ℕ) (fs : Fin r → ℤ → A)
+  (hper : ∀ (i : Fin r), PeriodicShiftCodes.IsPeriodic (fs i)) {X : Set (List A)}
+  (hsub :
+    X ⊆
+      PeriodicShiftCodes.ShiftFact (⋃ i, PeriodicShiftCodes.PeriodicOrbit (fs i)) ∩ PeriodicShiftCodes.NonemptyWords A)
+  (hX : PeriodicShiftCodes.IsCode X) :
+  ∃ Y F,
+    Y = X ∪ ↑F ∧
+      F.card ≤ r ∧
+        X ⊆ Y ∧
+          Y ⊆
+              PeriodicShiftCodes.ShiftFact (⋃ i, PeriodicShiftCodes.PeriodicOrbit (fs i)) ∩
+                PeriodicShiftCodes.NonemptyWords A ∧
+            PeriodicShiftCodes.IsCode Y ∧ PeriodicShiftCodes.CompleteIn (⋃ i, PeriodicShiftCodes.PeriodicOrbit (fs i)) Y
+PeriodicShiftCodes.corollary_4_finite_union_completion_ncard.{u_1} {A : Type u_1} [Fintype A] (r : ℕ)
+  (fs : Fin r → ℤ → A) (hper : ∀ (i : Fin r), PeriodicShiftCodes.IsPeriodic (fs i)) {X : Set (List A)}
+  (hsub :
+    X ⊆
+      PeriodicShiftCodes.ShiftFact (⋃ i, PeriodicShiftCodes.PeriodicOrbit (fs i)) ∩ PeriodicShiftCodes.NonemptyWords A)
+  (hX : PeriodicShiftCodes.IsCode X) :
+  ∃ Y,
+    X ⊆ Y ∧
+      Y ⊆
+          PeriodicShiftCodes.ShiftFact (⋃ i, PeriodicShiftCodes.PeriodicOrbit (fs i)) ∩
+            PeriodicShiftCodes.NonemptyWords A ∧
+        PeriodicShiftCodes.IsCode Y ∧
+          PeriodicShiftCodes.CompleteIn (⋃ i, PeriodicShiftCodes.PeriodicOrbit (fs i)) Y ∧
+            (Y \ X).Finite ∧ (Y \ X).ncard ≤ r
+'PeriodicShiftCodes.leastPeriod_ge_two_of_incomplete' depends on axioms: [propext, Quot.sound]
+'PeriodicShiftCodes.phaseGraph_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.factor_wordMonoid_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.theorem_length_bound_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PeriodicShiftCodes.leastPeriod_ge_two_of_incomplete.{u_1} {A : Type u_1} {f : ℤ → A} {p : ℕ}
+  (hp : PeriodicShiftCodes.IsLeastPeriod f p) {X : Set (List A)}
+  (hsub : X ⊆ PeriodicShiftCodes.ShiftFact (PeriodicShiftCodes.PeriodicOrbit f) ∩ PeriodicShiftCodes.NonemptyWords A)
+  (hne : X.Nonempty) (hinc : ¬PeriodicShiftCodes.CompleteIn (PeriodicShiftCodes.PeriodicOrbit f) X) : 2 ≤ p
+PeriodicShiftCodes.phaseGraph_acyclic.{u_1} {A : Type u_1} {f : ℤ → A} {p : ℕ} [NeZero p]
+  (hp : PeriodicShiftCodes.HasSeqPeriod f p) {X : Set (List A)} (hX_ne : ∀ x ∈ X, x ≠ [])
+  (hinc : ¬PeriodicShiftCodes.CompleteIn (PeriodicShiftCodes.PeriodicOrbit f) X) (n : ℕ) :
+  1 ≤ n → ∀ (i : Fin p), ¬PeriodicShiftCodes.PhaseWalk f p X n i i
+PeriodicShiftCodes.factor_wordMonoid_length_le.{u_1} {A : Type u_1} {f : ℤ → A} {p : ℕ}
+  (hp : PeriodicShiftCodes.IsLeastPeriod f p) {X : Finset (List A)} (hne : X.Nonempty)
+  (hsub : ↑X ⊆ PeriodicShiftCodes.ShiftFact (PeriodicShiftCodes.PeriodicOrbit f) ∩ PeriodicShiftCodes.NonemptyWords A)
+  (hX : PeriodicShiftCodes.IsCode ↑X) (hinc : ¬PeriodicShiftCodes.CompleteIn (PeriodicShiftCodes.PeriodicOrbit f) ↑X)
+  {w : List A} (hwS : w ∈ PeriodicShiftCodes.ShiftFact (PeriodicShiftCodes.PeriodicOrbit f))
+  (hwX : w ∈ PeriodicShiftCodes.Fact (PeriodicShiftCodes.WordMonoid ↑X)) :
+  w.length ≤ PeriodicShiftCodes.maxWordLength X * (p + 1) - 2
+PeriodicShiftCodes.theorem_length_bound_completion.{u_1} {A : Type u_1} [Fintype A] {f : ℤ → A}
+  (hf : PeriodicShiftCodes.IsPeriodic f) {X : Finset (List A)} (hne : X.Nonempty)
+  (hsub : ↑X ⊆ PeriodicShiftCodes.ShiftFact (PeriodicShiftCodes.PeriodicOrbit f) ∩ PeriodicShiftCodes.NonemptyWords A)
+  (hX : PeriodicShiftCodes.IsCode ↑X) (hinc : ¬PeriodicShiftCodes.CompleteIn (PeriodicShiftCodes.PeriodicOrbit f) ↑X) :
+  ∃ p k m,
+    PeriodicShiftCodes.IsLeastPeriod f p ∧
+      2 ≤ p ∧
+        PeriodicShiftCodes.Unbordered (PeriodicShiftCodes.seqBlock f k p) ∧
+          1 ≤ m ∧
+            PeriodicShiftCodes.wordPower (PeriodicShiftCodes.seqBlock f k p) m ∈
+                PeriodicShiftCodes.ShiftFact (PeriodicShiftCodes.PeriodicOrbit f) ∩ PeriodicShiftCodes.NonemptyWords A ∧
+              PeriodicShiftCodes.wordPower (PeriodicShiftCodes.seqBlock f k p) m ∉
+                  PeriodicShiftCodes.Fact (PeriodicShiftCodes.WordMonoid ↑X) ∧
+                PeriodicShiftCodes.IsCode
+                    (insert (PeriodicShiftCodes.wordPower (PeriodicShiftCodes.seqBlock f k p) m) ↑X) ∧
+                  PeriodicShiftCodes.CompleteIn (PeriodicShiftCodes.PeriodicOrbit f)
+                      (insert (PeriodicShiftCodes.wordPower (PeriodicShiftCodes.seqBlock f k p) m) ↑X) ∧
+                    (PeriodicShiftCodes.wordPower (PeriodicShiftCodes.seqBlock f k p) m).length ≤
+                      (PeriodicShiftCodes.maxWordLength X + 1) * p + PeriodicShiftCodes.maxWordLength X - 2
+'PeriodicShiftCodes.altSeq_hasSeqPeriod' depends on axioms: [propext, Quot.sound]
+'PeriodicShiftCodes.ex2Code_subset' depends on axioms: [propext, Quot.sound]
+'PeriodicShiftCodes.example2_isCode' depends on axioms: [propext, Quot.sound]
+'PeriodicShiftCodes.example2_unbordered_in_aba' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.example2_abab_not_mem_fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.example2_not_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.example2_insert_abab_isCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.example2_insert_abab_complete' depends on axioms: [propext, Quot.sound]
+'PeriodicShiftCodes.p5Seq_hasSeqPeriod' depends on axioms: [propext, Quot.sound]
+'PeriodicShiftCodes.ex3Code_subset' depends on axioms: [propext, Quot.sound]
+'PeriodicShiftCodes.counterexample_isCode' depends on axioms: [propext]
+'PeriodicShiftCodes.counterexample_ababa_not_mem_fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicShiftCodes.counterexample_insert_ababa_not_isCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+PeriodicShiftCodes.altSeq_hasSeqPeriod : PeriodicShiftCodes.HasSeqPeriod PeriodicShiftCodes.altSeq 2
+PeriodicShiftCodes.ex2Code_subset :
+  PeriodicShiftCodes.ex2Code ⊆
+    PeriodicShiftCodes.ShiftFact (PeriodicShiftCodes.PeriodicOrbit PeriodicShiftCodes.altSeq) ∩
+      PeriodicShiftCodes.NonemptyWords PeriodicShiftCodes.AB
+PeriodicShiftCodes.example2_isCode : PeriodicShiftCodes.IsCode PeriodicShiftCodes.ex2Code
+PeriodicShiftCodes.example2_unbordered_in_aba {u : List PeriodicShiftCodes.AB}
+  (huS : u ∈ PeriodicShiftCodes.ShiftFact (PeriodicShiftCodes.PeriodicOrbit PeriodicShiftCodes.altSeq))
+  (hu : PeriodicShiftCodes.Unbordered u) :
+  PeriodicShiftCodes.IsFactor u [PeriodicShiftCodes.AB.a, PeriodicShiftCodes.AB.b, PeriodicShiftCodes.AB.a]
+PeriodicShiftCodes.example2_abab_not_mem_fact :
+  [PeriodicShiftCodes.AB.a, PeriodicShiftCodes.AB.b, PeriodicShiftCodes.AB.a, PeriodicShiftCodes.AB.b] ∉
+    PeriodicShiftCodes.Fact (PeriodicShiftCodes.WordMonoid PeriodicShiftCodes.ex2Code)
+PeriodicShiftCodes.example2_not_complete :
+  ¬PeriodicShiftCodes.CompleteIn (PeriodicShiftCodes.PeriodicOrbit PeriodicShiftCodes.altSeq) PeriodicShiftCodes.ex2Code
+PeriodicShiftCodes.example2_insert_abab_isCode :
+  PeriodicShiftCodes.IsCode
+    (insert [PeriodicShiftCodes.AB.a, PeriodicShiftCodes.AB.b, PeriodicShiftCodes.AB.a, PeriodicShiftCodes.AB.b]
+      PeriodicShiftCodes.ex2Code)
+PeriodicShiftCodes.example2_insert_abab_complete :
+  PeriodicShiftCodes.CompleteIn (PeriodicShiftCodes.PeriodicOrbit PeriodicShiftCodes.altSeq)
+    (insert [PeriodicShiftCodes.AB.a, PeriodicShiftCodes.AB.b, PeriodicShiftCodes.AB.a, PeriodicShiftCodes.AB.b]
+      PeriodicShiftCodes.ex2Code)
+PeriodicShiftCodes.p5Seq_hasSeqPeriod : PeriodicShiftCodes.HasSeqPeriod PeriodicShiftCodes.p5Seq 5
+PeriodicShiftCodes.ex3Code_subset :
+  PeriodicShiftCodes.ex3Code ⊆
+    PeriodicShiftCodes.ShiftFact (PeriodicShiftCodes.PeriodicOrbit PeriodicShiftCodes.p5Seq) ∩
+      PeriodicShiftCodes.NonemptyWords PeriodicShiftCodes.AB
+PeriodicShiftCodes.counterexample_isCode : PeriodicShiftCodes.IsCode PeriodicShiftCodes.ex3Code
+PeriodicShiftCodes.counterexample_ababa_not_mem_fact :
+  PeriodicShiftCodes.p5Word ∉ PeriodicShiftCodes.Fact (PeriodicShiftCodes.WordMonoid PeriodicShiftCodes.ex3Code)
+PeriodicShiftCodes.counterexample_insert_ababa_not_isCode :
+  ¬PeriodicShiftCodes.IsCode (insert PeriodicShiftCodes.p5Word PeriodicShiftCodes.ex3Code)

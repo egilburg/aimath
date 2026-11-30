@@ -119,3 +119,10 @@ Pending edition tags:
   mortality-r4
   sofic_markov_order-r3
 
+
+2026-11-29 — COMPLETING CODES IN PERIODIC SHIFTS, r3
+First public edition. A code in the factor language of one periodic orbit
+admits completion there with at most one new word, preserving unique
+decipherability. Includes the Lean supplement and the dated standalone
+build and axiom audit.
+Edition archive: https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r3/completing_codes_in_periodic_shifts

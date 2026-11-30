@@ -1,0 +1,21 @@
+BUILD AND VERIFICATION
+Report revision r3
+
+Run from lean/:
+
+  LAKE_ARTIFACT_CACHE=false lake --wfail build PeriodicShiftCodes
+  lake env lean Audit.lean
+
+lean/PeriodicShiftCodes.lean is the Lean entry point.
+Lean 4.33.1 and the exact public dependencies are pinned in lean/.
+The Mathlib commit is 0df444a360eaa60ab8c11dca51a86af692955474.
+
+The recorded standalone build on 29 November 2026 started with empty
+project build outputs and used compatible public dependency artifacts.
+The same proof files, configuration and audit are included with this
+report. The 35 declaration checks reported only propext,
+Classical.choice and Quot.sound.
+
+See verification/CLAIM_MAP.txt for scope, verification/source_closure.json
+for file hashes, and verification/standalone-build.log and
+verification/standalone-axioms.log for the original output.
