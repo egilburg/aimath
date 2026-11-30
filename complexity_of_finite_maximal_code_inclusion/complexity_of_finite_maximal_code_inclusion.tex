@@ -20,22 +20,25 @@
 
 \title{The Complexity of Finite Maximal Code Inclusion}
 \author{}
-\date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
-      \small Revision r2 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r2/complexity_of_finite_maximal_code_inclusion}{Archived edition}}
+\date{Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\\[0.6em]
+      \small Revision r4 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r4/complexity_of_finite_maximal_code_inclusion}{Archived edition}}
+
 \begin{document}
 \maketitle
-
 \input{disclosure}
 
 \begin{abstract}
 A finite code has a finite maximal completion over its alphabet if it is
 contained in a finite maximal code over that alphabet. We prove that deciding
 whether such a completion exists is NP-hard when the alphabet is part of the
-input, even when the given words have length at most \(30\). Over a binary
-alphabet, deciding whether a code has a finite maximal completion with no
+input, even when the given words have length at most \(30\).
+The same reduction gives positive witnesses of polynomial size
+with word length at most \(61\), and proves NP-completeness for each
+fixed output-length bound \(L\ge61\) when the alphabet can grow.
+Over a binary alphabet, deciding whether a code has a finite maximal completion with no
 increase in maximum word length is NP-complete, already when that maximum
-length is logarithmic in the size of the dictionary. Both conclusions hold
-also when the completion is required to have a positive factorization. In
+length is logarithmic in the size of the dictionary. These conclusions hold also when the completion is required to
+have a positive factorization. In
 both reductions, a satisfying instance yields a positive completion, and
 the converse uses the existence of an integer factorization of any finite
 maximal code. Thus the ordinary inclusion results are unconditional.
@@ -53,19 +56,21 @@ completions \cite{restivo}. De Felice gave algorithms and constructions
 for restricted families using factorizations of cyclic groups
 \cite{defelice-aam,defelice-ijac,defelice-jalc}.
 
-We prove complexity results for two versions of inclusion. In the first,
-the size of the alphabet can vary and the output words have arbitrary
-length. In the second the alphabet is binary and the completion must have
+We use two reduction settings. In the first, the alphabet can grow,
+and the output length can be unrestricted or subject to a fixed bound. In the second the alphabet is binary and the completion must have
 the same maximum word length as the input. The problem has a positive
 variant, in which the completion must admit the factorization proposed
 by Sch\"utzenberger, with both factors having coefficients in \(\{0,1\}\).
 
+\Needspace{8\baselineskip}
 \begin{theorem}\label{thm:unbounded}
 For variable finite alphabets, ordinary and positive finite maximal
 inclusion are NP-hard, even on codes whose words have length at most
-\(30\). In the reduction, a satisfiable input has a positive completion
-over its own alphabet, and an unsatisfiable input has no finite maximal
-completion over any finite alphabet containing it.
+\(30\). The two problems are NP-complete for each fixed output-length
+bound \(L\ge61\). The reduction gives a polynomial-size positive
+completion of length at most \(61\) on satisfiable inputs and excludes
+all finite maximal completions over any finite superalphabet on
+unsatisfiable inputs.
 \end{theorem}
 
 \Needspace{8\baselineskip}
@@ -80,8 +85,7 @@ inputs outside the specified class are rejected.
 \end{theorem}
 
 Inputs are spelled explicitly. The reductions always produce codes.
-The number \(30\) and the constant \(15\) specify instances on which the
-reductions work. The results leave open general decidability and the
+The bounds \(30\), \(61\) and \(15\) specify the quantitative scopes of the two reductions. The results leave open general decidability and the
 complexity of unrestricted binary inclusion.
 
 Pure powers of single letters are useful for both reductions. They
@@ -238,8 +242,8 @@ that fail \(\NAE(\neg x_1,x_2,x_3)\).
 \subsection{The input is a code}
 
 Use the two clauses \((p,x,\bar x),(q,x,\bar x)\) to impose
-\(\bar x=1-x\). Given a formula in not-all-equal 3-SAT with literals of
-either sign, introduce a square letter for each literal. For each formula
+\(\bar x=1-x\). Given a formula in not-all-equal 3-SAT with literals of either sign~\cite{schaefer},
+introduce a square letter for each literal. For each formula
 clause on literals \(u,v,w\), use a fresh copy of \eqref{eq:clause} with
 slots \((\bar u,v,w)\). Include \eqref{eq:pins}, the squares of the
 literal letters, and all the words of the fresh clause copies. The
@@ -298,134 +302,139 @@ six words in the initial group of
 slot of value \(0\). Appendix~\ref{app:finite} gives a direct
 coefficient calculation for the table.
 
-\begin{lemma}\label{lem:nest}
-Suppose two positive finite maximal codes on disjoint alphabets \(X,Y\)
-have factors \(P_X,Q_X\) and \(P_Y,Q_Y\). Then \(P_XP_Y,Q_YQ_X\)
-are positive factors of a finite maximal code on \(X\cup Y\) containing
-both codes.
-\end{lemma}
+We now assemble the local factors additively. Use \(P_k,Q_k\) for
+the factors from the table for gate \(k\), with \(c_k,l_{ki},r_{ki}\)
+its clock and slot markers. Write \(V_1,V_0\) for the letters of
+Boolean value \(1,0\). Form the following sets of words, with a set
+identified with its characteristic polynomial:
+\[
+\begin{aligned}
+ P_0={}&\{1\}\cup V_1\cup\bigcup_k(P_k\setminus\{1\})\\
+       &{}\cup
+       \bigcup_{k,i:\,x_{ki}\in V_1}
+       \bigl(\{x_{ki}l_{ki}c_k^j:0\le j<d_i\}
+                     \cup\{c_k^{d_i}r_{ki}\}\bigr),\\
+ Q={}&\{1\}\cup V_0\cup\bigcup_k(Q_k\setminus\{1\})\\
+       &{}\cup
+       \bigcup_{k,i:\,x_{ki}\in V_0}
+       \bigl(\{c_k^j r_{ki}x_{ki}:0\le j<d_i\}
+                     \cup\{l_{ki}c_k^{d_i}\}\bigr).
+\end{aligned}
+\]
+For any nonempty word \(u\), let \(\pi(u)\) remove its last letter,
+and define \(E=\{u\in P_0\setminus\{1\}:\pi(u)\notin P_0\}\).
+For each \(u\in E\) and each gate \(k\), add the following words
+to \(P_0\), using every eligible slot \(i\) of that gate.
+\[
+\begin{gathered}
+ u c_k^j
+ \quad\text{if the last letter of \(u\) differs from \(c_k\)
+ and \(1\le j<h_k\)},\\
+ u l_{ki} c_k^j
+ \quad\text{if \(x_{ki}\in V_0\) and \(0\le j<d_i\)}.
+\end{gathered}
+\]
+In the order of the six rows in the table, use
+\(h_k=5,10,15,5,5,1\), respectively. Call the resulting set \(P\).
+Each added word has its immediate prefix in \(P\), because the
+intermediate prefixes are included by construction.
 
-\begin{proof}
-Expanding gives the sum of \(C_X\), \(P_XC_YQ_X\), and the words
-\(p_xp_yxq_yq_x\) with \(x\in X\) and at least one of \(p_y,q_y\)
-nonempty. The latter words with two \(Y\)-blocks are uniquely identified
-by those blocks and the separating letter. For a single \(Y\)-block
-one can distinguish the three possibilities \(C_Y\), \(P_Y\setminus\{1\}\),
-\(Q_Y\setminus\{1\}\), since their supports are pairwise disjoint by
-\eqref{eq:series} and positivity. All prefixes and suffixes are then
-fixed by the positions of the blocks. The expansion and the new factors
-are characteristic. Both codes occur by taking empty flanks on the
-opposite side.
-\end{proof}
-
-Nest the disjoint clause alphabets by Lemma~\ref{lem:nest} and denote
-the resulting factors by \(P_*,Q_*\). Nest the squares of the variable
-letters in the same way, putting \(1+x\) on the side of \(x\)'s chosen
-value. This gives \(P_V,Q_V\) on the set \(V\) of variable and pin
-letters. Their words are subsequences of fixed lists of the letters
-of values \(1,0\), respectively. The variable code includes \(pq\), whose three contributions sum to \(1+1-1\).
-The word \(p^2q\) also belongs to it and
-has one contribution with central letter \(p\). We will also use
-the pairs \((P_V,1)\) and \((1,Q_V)\) on \(V\). For \((P_V,1)\),
-keep the square code on each value-\(1\) letter and use the
-one-letter code on each value-\(0\) letter. Nest in the same order
-to obtain a positive maximal code. The pair \((1,Q_V)\) follows
-by keeping the value-\(0\) squares and using one-letter codes
-for value-\(1\) letters. Nesting the original pair with the
-clause factors gives \(P_0=P_VP_*, Q_0=Q_*Q_V\) on \(A\).
-
-First insert \(x_i l_i c^{d_i}\) in slots of value \(1\), and
-\(c^{d_i}r_i x_i\) in slots of value \(0\).
-For value \(1\), let \(S_i\) be the sum of the words in \(P_V\)
-whose last variable letter is \(x_i\). For value \(0\), let
-\(T_i\) be the sum of the words in \(Q_V\) whose first variable
-letter is \(x_i\). In particular, both sums include the singleton
-\(x_i\) in their respective cases. Form
-\begin{equation}\label{eq:initialinsert}
- P_1=P_0+\sum_{i:\,x_i=1} S_i l_i[d_i]_c,\qquad
- Q_1=Q_0+\sum_{i:\,x_i=0} [d_i]_c r_i T_i .
+Set \(P^-=\{u\in P\setminus\{1\}:\pi(u)\notin P\}\) and
+\(B=(P A)\setminus P\), where \(P A\) appends one letter from \(A\)
+to a word of \(P\). The identity
+\begin{equation}\label{eq:additive-code}
+       C=1+P(A-1)Q=BQ-(Q-1)-P^-Q
 \end{equation}
-These sums range over all slots of all clauses, using the local
-\(c,l_i,r_i,d_i\) in each term. In the table, row \(101\) puts
-\(r_3\) in the right factor in a slot of value \(1\), and row \(010\)
-puts \(l_3\) in the left factor in a slot of value \(0\).
-The additions in \eqref{eq:initialinsert} use \(l_i\) only
-at value \(1\) and \(r_i\) only at value \(0\). Hence their
-markers are absent from \(P_0\) and \(Q_0\).
-
-To check positivity, consider coefficients according to those markers.
-For a word with exactly one new left marker \(l_i\), fix its prefix
-before \(l_i\). An eligible prefix is a word of \(S_i\). In that case
-\eqref{eq:initialinsert} replaces the old suffix set \(Q_0\) by
-\(c^{d_i}Q_0\) and the sets \(c^j a Q_0\) with \(j<d_i\) and \(a\)
-an ordinary central letter other than \(c\). Their initial \(c\)-runs
-separate the sets and give unique decompositions. The argument for
-one new right marker is the reverse. For a word with one of each,
-say \(l_i,r_j\), the two exterior words determine whether each
-insertion is enabled. If both are enabled, the polynomial between
-the markers is
+follows by separating the words of \(P\) with immediate prefixes
+in \(P\) from \(P^-\) and \(1\). The entries of the local table show
+that the contribution to \(E\) in rows \(101,001,010\), respectively,
+is
 \[
- [d]_c+[e]_f+[d]_c(A'-1)[e]_f
-     =[e]_f+[d]_c f^e+\sum_{a\in A'\setminus\{f\}}[d]_c a[e]_f,
+      \{c_k^{15}r_{k3}\},\quad
+      \{c_k^{15}\},\quad
+      \{c_k^{10},c_k^{20},l_{k3}c_k^5\}.
 \]
-where \(d,e\) and \(c,f\) are their shifts and core letters and
-\(A'\) excludes all the new markers. The summands are disjoint
-by the final \(f\)-run. The cases with one enabled insertion have
-one characteristic contribution. Two new markers of the same side
-or three new markers determine the central new marker by position
-in the word and have unique decompositions. With no new markers the
-old coefficients persist. This proves that
-\(C_1=1+P_1(A-1)Q_1\) is characteristic and gives the required
-variable words for the specified sides.
+The other rows contribute nothing. In particular \(P^-\subseteq E\),
+and each of its words uses the alphabet of just one gate. Each word
+of \(Q\) uses at most one gate alphabet, with at most one variable
+letter at the end. A standalone variable is also allowed.
 
-It remains to append the value-\(1\) variable to its right slot and
-prepend the value-\(0\) variable to its left slot. Let \(S\) be the
-sum of the words \(l_ic^{d_i}\) for slots of value \(0\), and \(T\)
-the sum of the words \(c^{d_i}r_i\) for slots of value \(1\). These
-words occur in the nested clause code. The terms of \(S\) are
-pairwise suffix-incomparable, and the terms of \(T\) are pairwise
-prefix-incomparable, by their fresh markers.
+\paragraph{Local certification.}
+Only two types of words need testing for the characteristic
+property of \eqref{eq:additive-code}. First, a word in the support
+of \((Q-1)+P^-Q\) uses at most two gate alphabets and at most
+one variable letter. Second, suppose \(w=b_1q_1=b_2q_2\) for distinct
+pairs in \(B\times Q\). Order the prefixes so \(b_1\) is shorter.
+Both \(b_i\) lie outside \(P\) and their immediate prefixes
+lie in \(P\). Along the prefixes of \(w\) between them the first
+return to \(P\) is a strict prefix of \(b_2\) and belongs to \(P^-\).
+Thus \(b_1\) and the start of \(q_1\) use a single gate alphabet.
+The description of \(Q\) then confines \(w\) to that gate and
+possibly one terminal variable. Outside these two types, the
+coefficient is automatically zero or one. The required dictionary
+words involve at most one gate and one slot variable, or just
+the pin and variable letters.
 
-Set \(Q_2=Q_1+Q_*S\), and write
-\(H_R=1+P_1(A-1)Q_*\). The same positivity proof used for
-\eqref{eq:initialinsert}, with \(Q_V=1\) and the right additions
-omitted, gives that \(H_R\) is a positive maximal code. It contains
-the terms of \(S\) and each value-\(0\) variable singly.
-The new code polynomial is \(C_2=C_1-S+H_RS\).
-Products \(H_RS\) are distinct by the suffix condition and
-lie outside \(H_R\) by unique decipherability. They end with core
-letters, while the terms of \(C_1-H_R\) all end with value-\(0\)
-variables. Thus the replacement is characteristic and inserts each
-required \(x_i l_ic^{d_i}\).
+Fix any word to be checked and retain its gate alphabets, all
+variables appearing in their slots, and any additional variables in
+the word. The pieces of \(P_0,E,P,Q\) supported on this retained
+alphabet equal the sets built directly from the retained gates and
+variables. For \(E\) this follows from immediate-prefix membership.
+For \(P\) a retained appended term uses both its source gate and
+its recipient gate, so both are retained. The same prefix test
+applies to \(B\) and \(P^-\), and every cut of the word stays inside
+the alphabet in question. Thus its coefficient can be checked
+in the smaller system. Adding fresh unused variable letters does
+not affect these coefficients. Up to renaming, the remaining
+data are at most two ordered gate rows, the equality pattern
+of their slots within each Boolean side, and at most one
+additional variable on each side. Appendix~\ref{app:additive}
+gives the complete finite coefficient check for these data.
+It proves that \(C\) is characteristic and contains the input.
+Its empty coefficient is zero, so \eqref{eq:series} and positivity
+give unique decipherability and maximality.
 
-For the remaining replacements use
-\[
- H=1+P_*(A-1)Q_*,\qquad H_L^0=1+P_*(A-1)Q_1,\qquad
- H_L=1+P_*(A-1)Q_2.
-\]
-The code \(H\) is the nested clause code together with
-\(P_*VQ_*\). The latter words are uniquely distinguished by their
-single variable letter. The same proof of
-\eqref{eq:initialinsert} with the left additions omitted and \(P_V=1\)
-gives that \(H_L^0\) is characteristic. Now
-\(H_L=H_L^0-S+HS\) is characteristic by the preceding argument, since
-\(H_L^0-H\) ends in value-\(0\) variables. It contains the terms
-of \(T\) and each value-\(1\) variable singly.
-Set \(P_2=P_1+TP_*\). Then \(1+P_2(A-1)Q_2=C_2-T+TH_L\).
-The products \(TH_L\) are distinct by the prefix condition
-and lie outside \(H_L\) by unique decipherability. Their initial
-letters are core letters, while \(C_2-H_L\) starts with
-value-\(1\) variables. Thus this final expansion is characteristic
-and contains the required \(c^{d_i}r_i x_i\).
-The two new factors are characteristic. All \(r_i\) are absent from
-\(P_1\) and all \(l_i\) are absent from \(Q_1\). The new terms are
-therefore disjoint from the old ones, and the prefix and suffix
-conditions distinguish the new terms on each side. Only the auxiliary words of
-\(S,T\) were removed by these last two replacements.
+\paragraph{Length and size.}
+Put \(G=2N+M\) for \(N\) variables and \(M\) formula clauses.
+The table gives \(\deg P_0\le29\), \(\deg Q\le25\), and
+\(\deg E\le20\) when \(E\) is nonempty. The appended suffixes
+have length at most \(15\), so \(\deg P\le35\).
+The maximum length of a word in \(C\) is \(\deg P+1+\deg Q\),
+since the top-degree part of \(PAQ\) cannot cancel against \(PQ\).
+Hence \(61\) is a uniform bound. It is attained by this construction
+when a row \(010\) gate supplies \(c_k^{20}\in E\) and a row \(000\)
+gate \(j\) supplies the last zero slot and \(c_j^{25}\in Q\).
+Both rows occur, for example, with a value-one variable \(x\)
+and a satisfied clause \(\NAE(x,y,z)\) of values \(1,0,0\).
 
-The result is a positive finite maximal code containing the
-whole input. Not-all-equal 3-SAT is NP-complete \cite{schaefer}, so
-the construction and the negative direction prove
+Finally, \(E\) and \(Q\) have \(O(1+N+M)\) words, and each
+element of \(E\) contributes \(O(G)\) words to \(P\).
+The alphabet has \(O(1+N+M)\) letters. Expanding
+\eqref{eq:additive-code} gives \(O((1+N+M)^4)\) codewords,
+constructible in polynomial time. The exponent four is attained
+along families with \(M=0\) by setting all \(N\) variables to value
+\(1\), so each has a row \(010\) complement gate.
+There are then \(N(N-1)\) distinct words \(c_k^{20}c_j\) in \(P\),
+where \(k,j\) range over these gates, and \(|Q|\ge N+1\).
+The exact equality \(|C|=1+(|A|-1)|P||Q|\), obtained by evaluating
+at all letters equal to \(1\), gives the matching lower bound along
+this family.
+
+\paragraph{Fixed output-length bounds.}
+For a fixed \(L\ge61\) there are polynomially many input-alphabet
+words of length at most \(L\). Guess \(C\), then check containment,
+unique decipherability and Kraft equality. In the positive problem
+also guess \(P,Q\) and expand the identity. Their degrees are at
+most \(L-1\) by the same highest-degree argument. These checks
+are polynomial in the explicitly supplied alphabet and dictionary.
+If a completion is allowed over a larger alphabet, send the extra
+letters to zero in its integer factorization. The remaining code is
+uniquely decipherable as a subset and its projected factorization
+gives Kraft equality over \(A\). The projection preserves positive
+factors and the length bound. This proves membership in NP in both
+conventions. The construction gives a bounded positive witness for
+each satisfiable formula, while the negative argument excludes all
+completions for unsatisfiable formulas. This proves
 Theorem~\ref{thm:unbounded}.
 
 \section{The binary reduction}
@@ -828,12 +837,30 @@ This proves Theorem~\ref{thm:binary}.
 
 \section{Scope of the two reductions}
 
-The two restrictions play different roles. For the variable-alphabet
-construction, the residue obstruction is unchanged by increasing the
-allowed output length. Over a binary alphabet, the longest word of the
-input fixes the sum of the degrees of the factors. The proof uses this
-constraint to exclude coefficients coming from cuts inside prefix blocks.
-Removing the length constraint leaves the ordinary and positive binary
+The variable-alphabet residue obstruction holds at every output
+length. The constant \(61\) bounds the construction here. The
+classification at smaller fixed bounds and membership in NP for
+unrestricted output are separate problems.
+
+The positive witnesses also have a binary encoding of logarithmic
+length. Put \(k=\lceil\log_2|A|\rceil\) and enlarge \(A\) by
+a fresh set \(U\) to size \(2^k\). The same factors give
+\(C'=C+PUQ\). Each new word has exactly one fresh letter,
+which determines its split. Hence \(C'\) is characteristic
+and has the same degree bound. Encoding each letter as a different
+binary block of length \(k\) preserves characteristic coefficients.
+Writing \(X=a+b\), the middle polynomial becomes
+\(X^k-1=(1+X+\cdots+X^{k-1})(X-1)\).
+The left encoded factor can absorb the first parenthesis, since cutting
+off its suffix of length less than \(k\) is unique. This yields a
+positive binary completion of maximum length at most \(61k\) on the
+satisfiable inputs.
+
+Binary completions can contain words outside the aligned blocks, so
+the construction just given supplies the YES implication. The binary
+graph reduction uses the longest input word to fix the sum of the
+degrees of the factors and exclude off-grid alternatives. Removing
+that length guard leaves the unrestricted ordinary and positive binary
 decision problems open.
 
 In both reductions, the ordinary and positive answers coincide on the
@@ -905,6 +932,58 @@ and the three auxiliary shifted markers selected by the row.
 This verifies exactly the local properties used in the construction.
 
 \Needspace{8\baselineskip}
+\section{The local coefficient calculation}
+\label{app:additive}
+
+The following finite algorithm uses the six table rows and the set
+constructions of Section~\ref{sec:unbounded}. A slot partition identifies
+exactly the variables shared by slots on the same Boolean side. To
+enumerate partitions, read the slots on each side in order and assign a
+slot to any previous class or to the first unused class. Use one variable
+per class and one fresh unused variable of each side. The fresh variables
+serve as the two pins in the dictionary check. Build \(D\) for the
+chosen gates as in \eqref{eq:clause}, together with the pins and the
+square of each variable. The resulting counts are as follows.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Gates & Row and equality profiles & Coefficients checked\\
+\midrule
+0 & 1 & 5\\
+1 & 18 & 1,043\\
+2 & 1,552 & 215,710\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For completeness here is the enumeration of the finite check for one
+profile. A word is in \(B\) exactly when it is nonempty, outside \(P\),
+and its immediate prefix lies in \(P\). The negative count \(N[w]\)
+records the coefficient of \((Q-1)+P^-Q\).
+\begin{verbatim}
+Pminus = {u in P: u is nonempty and prefix(u, len(u)-1) not in P}
+N = counts of nonempty words of Q
+for u in Pminus:
+    for q in Q:
+        N[u+q] += 1
+W = support(N) union D
+for u in Pminus:
+    for split u = b g with b in B and g nonempty:
+        for q in Q starting with g:
+            for split q = h t with len(h) > len(g):
+                if b+h in B and t in Q:
+                    add b+q to W
+for w in W:
+    c = count of splits w = b q with b in B and q in Q
+    c = c - N[w]
+    assert c in {0,1}
+    if w in D:
+        assert c == 1
+\end{verbatim}
+The collision loop is complete by taking \(u\) to be the first
+return to \(P\) between the two border prefixes of a collision.
+The assertions hold in all the listed profiles.
+
 \begin{thebibliography}{9}
 \bibitem{bpr}
 J. Berstel, D. Perrin, and C. Reutenauer.

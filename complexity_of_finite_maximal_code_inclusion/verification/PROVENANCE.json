@@ -1,26 +1,46 @@
 {
-  "edition": "r2",
+  "edition": "r4",
+  "revision": "r4",
+  "edition_date": "2026-11-29",
   "proof_review": [
     {
+      "model": "OpenAI Codex, GPT-6 family",
+      "model_precision": "Exact deployed variant unavailable",
+      "role": "Independent adversarial mathematical proof reviewer",
+      "completed_on": "2026-11-29",
+      "date_basis": "America/Vancouver, 30 November 2026 UTC",
+      "method": "Checked the signed NO direction, additive YES proof, localization and exact Appendix B calculation, and verified the binary graph proof against the reviewed prior edition.",
+      "scope": "Theorem 1 including fixed-length NP-completeness, Appendix B and the binary YES implication. The binary graph proof is carried forward exactly from the reviewed earlier version.",
+      "outcome": "Passed after quantifier, citation and binary length wording corrections. The exact coefficient test and inherited six binary suites passed.",
+      "limits": "The constant 61 is attained by this construction. The least hard fixed cap, unrestricted NP membership, unrestricted binary hardness and general decidability remain open. The block encoding of the new witness gives a binary YES implication. The logarithmically capped binary classification has its own graph reduction."
+    },
+    {
       "model": "OpenAI Codex LLM",
+      "role": "Independent adversarial reviewer of the complete written proof",
       "completed_on": "2026-11-29",
       "scope": "Ordinary and positive finite maximal inclusion are NP-hard over growing alphabets with unrestricted output, even with input-word length at most 30. Binary ordinary and positive inclusion are NP-complete with the stated logarithmic maximum output-length bound.",
-      "limits": "Unrestricted binary hardness and decidability are open. The positive variant explicitly requires characteristic factors. The ordinary reductions use the unconditional signed-factorization theorem.",
-      "outcome": "Checked the full written proof and the advertised claims."
+      "outcome": "Complete proof and advertised scope passed. See the claim map and earlier review dispositions."
     },
     {
       "model": null,
+      "role": "Supplied adversarial reader report",
       "completed_on": null,
       "recorded_on": "2026-11-29",
-      "outcome": "Findings were addressed in the reviewed text.",
-      "scope": "Written proof in the reviewed draft."
+      "outcome": "Resolved the signed padding proof, freshness, last-z case and promised logarithmic input language."
     }
   ],
   "human_expert_review": {
-    "status": "not_recorded"
+    "status": "not_recorded_for_this_edition"
   },
   "lean": {
     "status": "not_included"
+  },
+  "computational_checks": {
+    "checked_on": "2026-11-29",
+    "scope": "The new exact coefficient check covers 1,571 profiles and 216,758 coefficient tests. The order-30 control and six binary graph suites pass.",
+    "status": "passed",
+    "environment": "Python 3.12.14",
+    "instructions": "verification/BUILD_AND_AUDITS.txt"
   },
   "artifact_validation": {
     "checked_on": "2026-11-29",
@@ -29,15 +49,8 @@
       "pdfTeX 1.40.26",
       "Poppler"
     ],
-    "result": "Two isolated builds produced the same PDF. Checked headings, references, source and archive links, revision and blank author metadata.",
-    "report_sha256": "fe5e7ad0524384788ec31a77d6a30f8c235a603d8170f08a03414a925aa7cb52",
+    "result": "14 pages. Two clean builds reproduced the PDF; reference, source-link, edition-link and author-metadata checks passed.",
+    "report_sha256": "da177c524398a826ef8843c13c8252a98cb5e14e3b8a02dead0936b47432e087",
     "source_closure": "verification/source_closure.json"
-  },
-  "computational_checks": {
-    "status": "passed",
-    "checked_on": "2026-11-29",
-    "environment": "Python 3.12.14 (standard library)",
-    "scope": "The exact order-30 clause check and all six binary verification suites pass. The binary sums use the common endpoint N of the written proof.",
-    "instructions": "verification/BUILD_AND_AUDITS.txt"
   }
 }

@@ -193,3 +193,11 @@ Edition archive: https://github.com/egilburg/aimath/tree/binary_transfer_for_ord
 The Shor report includes Lean verification of the explicit order-72 and
 order-144 witnesses, with scope in its verification record. The edition
 packages document their separate written and computational checks.
+
+2026-11-29-r4 — The Complexity of Finite Maximal Code Inclusion
+
+Adds NP-completeness at every fixed output length cap of at least 61
+over variable alphabets, for ordinary and positive inclusion.
+The binary theorem retains its logarithmic length condition.
+Adversarial LLM proof review and exact finite checks are documented.
+Edition archive: https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r4/complexity_of_finite_maximal_code_inclusion

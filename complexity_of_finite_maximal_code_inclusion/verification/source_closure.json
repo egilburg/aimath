@@ -1,20 +1,20 @@
 {
-  "version": "r2",
+  "version": "r4",
   "files": [
+    {
+      "path": "complexity_of_finite_maximal_code_inclusion.tex",
+      "size_bytes": 48704,
+      "sha256": "6e47c039b3acb6ae59439a399b757a3da2a981882dc73a330bf95b8b0729333c"
+    },
+    {
+      "path": "disclosure.tex",
+      "size_bytes": 1252,
+      "sha256": "44e51e59d1f969428e5ae9b1b2780e2a50478e834c64c39c638c32657de88fa3"
+    },
     {
       "path": "build_report.sh",
       "size_bytes": 201,
       "sha256": "0b4280d6b0fbce540f8f6215b0e11821d016c4283f20e0b7555c6ac3bf772b4d"
-    },
-    {
-      "path": "complexity_of_finite_maximal_code_inclusion.tex",
-      "size_bytes": 45664,
-      "sha256": "8e7b1ab76463acdec06f98e84a8c14e1cba3ba9b68c2e366d9133a5ae9a59de1"
-    },
-    {
-      "path": "disclosure.tex",
-      "size_bytes": 1325,
-      "sha256": "b8aa11a4a28dd13e3b2b03536b97c146063ae5d31f5104fc8f02dcba661ac735"
     },
     {
       "path": "verification/check_order_thirty.py",
@@ -25,6 +25,11 @@
       "path": "verification/verify_binary_r2_bound.py",
       "size_bytes": 38125,
       "sha256": "7a88873c979e51adbe2b172ee2d7e57421b0e2e190415881b7a93de8aa0ae018"
+    },
+    {
+      "path": "verification/check_local_constant_length.py",
+      "size_bytes": 7283,
+      "sha256": "e12e8b83507aea1b50a093287b941e7fb1b14278ad631d9304888d4a6bc44f50"
     }
   ]
 }

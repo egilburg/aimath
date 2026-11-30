@@ -1,16 +1,14 @@
 The Complexity of Finite Maximal Code Inclusion
-Report revision r2
+Report revision r4
 
 Written claims
-Ordinary and positive finite maximal code inclusion are NP-hard over growing alphabets with unrestricted output length, even at bounded input-word length. Both variants are NP-complete over the binary alphabet under the stated logarithmic output-length bound.
+For a variable input alphabet, ordinary and positive finite maximal code inclusion are NP-hard with unrestricted output length even at input word length at most 30. For every fixed output word-length cap L >= 61 both variants are NP-complete. The reduction gives a polynomial-size positive witness of length at most 61. For binary codes the two variants are NP-complete under the stated logarithmic length restriction, including the version allowing no increase from the longest input word.
 
 Scope and limits
-The NP membership claim uses the binary length restriction. Unrestricted binary hardness and decidability remain open. Positive inclusion requires characteristic factors.
+The constant 61 is attained by this construction. The least hard fixed cap, unrestricted NP membership, unrestricted binary hardness and general decidability remain open. The block encoding of the new witness gives a binary YES implication. The logarithmically capped binary classification has its own graph reduction.
 
-Proof review
-Adversarial LLM review covers the written proof and advertised scope.
-See PROVENANCE.json for the review dates, model credits and verification details.
-
-Machine verification
-No Lean formalization accompanies this edition.
-See BUILD_AND_AUDITS.txt for reproducibility instructions.
+Verification
+Independent adversarial LLM review covers the written claims. The prior
+review applies to the unchanged binary graph proof. See PROVENANCE.json
+for role, dates, scope, exact computations and artifact checks.
+No Lean proof accompanies this edition.

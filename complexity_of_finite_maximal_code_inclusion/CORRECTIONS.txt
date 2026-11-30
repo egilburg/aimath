@@ -1,5 +1,5 @@
 CORRECTIONS
-Report revision r2
+Report revision r4
 
 Report mathematical, formalization, attribution or exposition issues at
 https://github.com/egilburg/aimath/issues
@@ -7,3 +7,6 @@ https://github.com/egilburg/aimath/issues
 Include the report and its version, theorem, page or declaration, and supporting
 evidence. Confirmed corrections can be identified by a dated later revision.
 Earlier editions remain accessible through edition tags.
+
+Revision r4 adds fixed-output-length NP-completeness for variable alphabets.
+Earlier public r2: https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r2/complexity_of_finite_maximal_code_inclusion

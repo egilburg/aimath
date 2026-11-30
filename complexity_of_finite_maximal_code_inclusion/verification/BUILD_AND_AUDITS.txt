@@ -1,16 +1,14 @@
 VERIFICATION AND REPRODUCIBILITY
-Report revision r2
+Report revision r4
 
-From this package's root, run:
-    sh build_report.sh
-    sha256sum -c SHA256SUMS
+Build from the package root with sh build_report.sh. It uses Latexmk, pdfTeX and the two bundled TeX files.
+Use a clean copy for each build.
 
-The report is built from its two TeX files using Latexmk and pdfTeX.
-CLAIM_MAP.txt describes the precise scope. PROVENANCE.json records
-the checks and review dates.
-
-From verification, run:
-    python3 -I -S -B check_order_thirty.py
+From the verification folder, run:
+    python3 -I -S -B -W error check_order_thirty.py
     python3 -I -S -B -W error verify_binary_r2_bound.py
+    python3 -I -S -B -W error check_local_constant_length.py
 
-The exact order-30 clause check and all six binary verification suites pass. The binary sums use the common endpoint N of the written proof.
+The new exact coefficient check covers 1,571 profiles and 216,758 coefficient tests. The order-30 control and six binary graph suites pass.
+The finite checks support the examples and Appendix B calculation.
+CLAIM_MAP.txt and PROVENANCE.json describe proof-review coverage.
