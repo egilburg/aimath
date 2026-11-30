@@ -1,0 +1,16 @@
+The Complexity of Finite Maximal Code Inclusion
+Report revision r2
+
+Written claims
+Ordinary and positive finite maximal code inclusion are NP-hard over growing alphabets with unrestricted output length, even at bounded input-word length. Both variants are NP-complete over the binary alphabet under the stated logarithmic output-length bound.
+
+Scope and limits
+The NP membership claim uses the binary length restriction. Unrestricted binary hardness and decidability remain open. Positive inclusion requires characteristic factors.
+
+Proof review
+Adversarial LLM review covers the written proof and advertised scope.
+See PROVENANCE.json for the review dates, model credits and verification details.
+
+Machine verification
+No Lean formalization accompanies this edition.
+See BUILD_AND_AUDITS.txt for reproducibility instructions.

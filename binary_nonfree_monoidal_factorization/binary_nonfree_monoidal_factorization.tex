@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={A binary ordered factorization with a nonfree factor},
+  pdfauthor={}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\series}[1]{\underline{#1}}
+\newcommand{\ab}{\{a,b\}}
+
+
+\title{A binary ordered factorization with a nonfree factor}
+\author{}
+\date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
+      \small Revision r2 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/binary_nonfree_monoidal_factorization-r2/binary_nonfree_monoidal_factorization}{Archived edition}}
+
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+\maketitle
+
+\input{disclosure}
+
+\begin{abstract}
+We construct a unique ordered factorization of the binary free monoid
+into five regular submonoids. The middle factor is nonfree, and the
+other four are free. This answers the freeness question in the
+research appendix of \emph{Codes and Automata}. Both the alphabet size
+and the number of factors are minimal. The construction works on
+any finite alphabet of size at least two with any number of factors
+at least five, all nontrivial. The proof uses a signed series to
+establish a four-letter factorization and a run-length coding to
+transfer it to two letters.
+\end{abstract}
+
+\section{The freeness question}
+
+Let \(A^*\) be the free monoid on an alphabet \(A\), with identity
+\(\eps\). An \emph{ordered factorization} \(A^*=M_1\cdots M_n\)
+into submonoids means that multiplication
+\(M_1\times\cdots\times M_n\longrightarrow A^*\) is bijective.
+The blocks occur in their fixed order and may be empty. This is
+Krob's notion of a finite \emph{factorisation mono\"idale}, with an
+empty block inserted at each omitted index~\cite[pp.~440--441]{Krob}.
+A submonoid is free exactly when every element has a unique
+expression as a product of its indecomposable nonempty elements.
+Every element is a product of indecomposables by induction on length,
+and any free basis consists exactly of them.
+
+In the classical factorization of Sch\"utzenberger, the uniquely
+ordered words come from a family of codes~\cite{Schutzenberger}.
+In the definition in \emph{Codes and Automata}, each family member
+is a code because uniqueness applies in particular to concatenations
+using that member alone~\cite[\S8.1]{BPR}. The associated submonoids
+are therefore free. Freeness is a further question for the monoidal
+notion. The second part of \emph{Finite factorizations} in
+Berstel, Perrin and Reutenauer~\cite[p.~592]{BPR} states the conjecture
+in these words.
+\begin{quote}
+If \(A^*=M_1\cdots M_n\) where \(M_1,\ldots,M_n\) are submonoids,
+then the \(M_i\) are free submonoids.
+\end{quote}
+
+The book proves freeness for a monoidal bisection and limitedness
+for each code in a trisection~\cite[Propositions 8.2.4 and 8.2.9]{BPR}.
+Viennot~\cite{Viennot} develops the classical theory in connection
+with bases of free Lie algebras.
+Krob proved freeness at both ends and at the positions immediately
+inside them~\cite[Corollaries III.6, III.8, III.10 and III.11]{Krob}.
+These positions exhaust products of at most four factors and
+leave only the middle position when there are five. Krob predicted
+the existence of nonfree monoidal factorizations for every
+\(n\ge5\)~\cite[p.~450]{Krob}.
+
+The public manuscript by Astra 6.2, supervised by Christophe Cordero, gives a direct binary factorization with the same two-letter
+and five-factor parameters~\cite{SeverinBinary}. The construction below
+uses a four-letter product and a run-length transfer. The two proofs
+produce different middle submonoids.
+
+\begin{theorem}\label{thm:main}
+There is an ordered factorization of \(\ab^*\) into five regular
+submonoids in which the middle factor is nonfree and all four others
+are free. Every ordered factorization with a nonfree factor has at
+least five factors and uses at least two letters. For every finite
+alphabet with at least two letters and every \(n\ge5\), there is
+an example with \(n\) nontrivial regular factors, exactly one of
+which is nonfree.
+\end{theorem}
+
+\section{A four-letter factorization}
+
+Put \(\Sigma=\{x,y,z,t\}\). Define \(L\) to consist of the words
+satisfying the following two boundary tests.
+\begin{itemize}
+\item A word has no prefix \(zt\). If it starts with \(y\), it starts
+      with \(yzt\).
+\item A word has no suffix \(xy\). If it ends with \(z\), it ends
+      with \(xyz\).
+\end{itemize}
+The empty word passes both tests. The left test of a nonempty
+word in \(L\) survives appending letters. A word starting with
+\(y\) already has the required prefix \(yzt\), and only the word
+\(z\) could acquire the forbidden prefix \(zt\) on extension.
+The right test excludes \(z\). Dually, the right test survives
+prepending letters because the left test excludes \(y\).
+Thus \(L\) is closed under concatenation. The tests inspect at
+most three letters at each end, so \(L\) is regular.
+
+The four-letter ordered factorization is given by
+\begin{equation}\label{eq:four}
+  \Sigma^*=(zt)^*\,y^*\,L\,z^*\,(xy)^* .
+\end{equation}
+Work in
+\(\mathbb Z\langle\!\langle\Sigma\rangle\!\rangle\), the ring
+of noncommutative formal series. For a language \(S\), let
+\(\series{S}=\sum_{w\in S} w\). Write
+\[
+  P=(1-y)(1-zt)=1-y-zt+yzt,\qquad
+  Q=(1-xy)(1-z)=1-xy-z+xyz.
+\]
+The sum of the coefficients of \(P\) over the prefixes of a word
+is its left test, valued in \(\{0,1\}\). The corresponding sum
+for \(Q\) over suffixes is its right test. A nonempty prefix from
+the support of \(P\) and a nonempty suffix from the support of
+\(Q\) cannot overlap. Such an overlap would give a common element
+of the sets of nonempty suffixes of \(y,zt,yzt\) and nonempty
+prefixes of \(xy,z,xyz\). These sets are
+\(\{y,t,zt,yzt\}\) and \(\{x,z,xy,xyz\}\), respectively.
+
+It follows that the coefficient of \(w\) in
+\(P\series{\Sigma^*}Q\) is the product of its two test values.
+Indeed every selected prefix and suffix leave a unique intervening
+word, possibly empty. Thus \(P\series{\Sigma^*}Q=\series L\).
+The geometric series for single words give
+\[
+  P^{-1}=\series{(zt)^*}\,\series{y^*},\qquad
+  Q^{-1}=\series{z^*}\,\series{(xy)^*}.
+\]
+Multiplying the identity for \(\series L\) by these inverses gives
+\eqref{eq:four} with each word counted exactly once.
+
+The words \(x,t,xyz,yzt\) belong to \(L\), while \(yz\) does not.
+The words \(x\) and \(t\) are indecomposable by length. Of the two
+cuts in \(xyz\), one gives the suffix \(yz\) and the other gives
+the prefix \(xy\), which fails the right test. Of the two cuts
+in \(yzt\), one gives the prefix \(y\) and the other gives the
+prefix \(yz\), both outside \(L\). Thus \(xyz\) and \(yzt\) are
+indecomposable as well. The equality \((xyz)t=x(yzt)\) proves that
+\(L\) is nonfree.
+
+For every \(m\ge0\), the word \(x(zt)^m\) also belongs to \(L\)
+and is indecomposable. A cut before one of the \(z\)'s leaves a
+suffix starting in \(zt\). A cut immediately after a \(z\) leaves a
+prefix ending in \(z\) without the required suffix \(xyz\).
+These cover all proper cuts, so \(L\) has infinitely many
+indecomposables and cannot be finitely generated.
+
+\section{The binary factorization}
+
+Every binary word ending in \(b\) has a unique decomposition into
+words from the prefix code \(D=\{a^j b:j\ge 0\}\). Include \(\eps\)
+in \(D^*\), and define the letter-type morphism
+\(\pi:D^*\longrightarrow\Sigma^*\) by
+\[
+ \pi(b)=y,\qquad \pi(ab)=z,\qquad \pi(a^2b)=t,\qquad
+ \pi(a^j b)=x\ \ (j\ge 3).
+\]
+Let \(M_1,\ldots,M_5\) denote the factors in \eqref{eq:four} and
+\(K_i=\pi^{-1}(M_i)\) inside \(D^*\). These inverse images are
+submonoids. Each binary word in \(D^*\) has a unique ordered
+factorization into the \(K_i\). To see this, factor its type word
+in \eqref{eq:four}. The type blocks determine exactly which runs
+of \(D\)-letters go into the consecutive binary blocks, since
+each \(D\)-letter supplies one type letter.
+
+Every binary word has a unique factorization into a word of
+\(D^*\) followed by a word of \(a^*\), by cutting after its last
+\(b\), or at the beginning if there is no \(b\). The fifth inverse
+image satisfies
+\[
+    K_5=(a^3a^*b^2)^*,\qquad K_5a^*=\{a,a^3b^2\}^* .
+\]
+In either description all \(b\)'s occur in pairs, with at least
+three consecutive \(a\)'s immediately before each pair. Any
+extra \(a\)'s are supplied by the single-letter generator. Hence \(K_5a^*\) is a submonoid.
+The unique cut after the last \(b\) recovers the original
+\(D^*a^*\) blocks from any tuple with fifth component in \(K_5a^*\).
+Uniqueness in \(D^*\) then gives the ordered factorization
+\begin{equation}\label{eq:binary}
+  \ab^*=(abaab)^*\, b^*\,\pi^{-1}(L)\,(ab)^*\,\{a,a^3b^2\}^* .
+\end{equation}
+The first, second and fourth factors are singly generated. The
+generators of the fifth end in different letters and therefore
+form a suffix code, a code whose words have unique decoding
+by reading from the right. These four factors are free and regular.
+
+To recognize the middle factor, take a DFA for \(L\) with initial
+state \(s_0\) and transition \(\delta\). Use pairs \((s,r)\) with
+\(r\in\{0,1,2,3\}\) and start at \((s_0,0)\). On \(a\), increment
+\(r\) up to the cap of three. On \(b\), move to
+\((\delta(s,\pi(a^r b)),0)\). Accept precisely when \(r=0\) and
+\(s\) is accepting for \(L\). Thus the middle factor is regular.
+
+Choose the binary representatives \(y\mapsto b\), \(z\mapsto ab\),
+\(t\mapsto a^2b\), \(x\mapsto a^3b\), and let
+\(e:\Sigma^*\longrightarrow D^*\) concatenate these representatives.
+It satisfies \(\pi e=\mathrm{id}\). Every nonempty element of
+\(K_3\) has a nonempty type word in \(L\). A decomposition into
+two nonempty \(K_3\) factors would therefore induce a decomposition
+of the type word into two nonempty factors of \(L\).
+In particular \(e(x),e(t),e(xyz),e(yzt)\) are indecomposable in
+\(K_3\), and their two products give the binary word
+\[
+   (\mathtt{aaabbab})(\mathtt{aab})
+   =\mathtt{aaabbabaab}
+   =(\mathtt{aaab})(\mathtt{babaab}).
+\]
+The left side is \(e(xyz)e(t)\) and the right side is \(e(x)e(yzt)\).
+This proves nonfreeness. The same argument transfers the
+indecomposables \(x(zt)^m\) to \(K_3\), which is therefore
+infinitely generated as well.
+
+\section{Minimality and extensions}
+
+Krob's four positional results give the five-factor lower bound.
+For the alphabet lower bound, suppose two different factors on
+the unary alphabet \(\{a\}\) contain \(a^r\) and \(a^s\),
+respectively, with \(r,s>0\). Then \(a^{rs}\) belongs to both.
+Placing it in either slot, with all other components empty, gives
+two different ordered factorizations. Thus at most one factor is
+nontrivial. Surjectivity forces that factor to equal \(\{a\}^*\).
+It is free, as are the trivial factors. The empty alphabet also has
+only trivial submonoids. This proves both lower bounds.
+
+For a larger alphabet \(A\), set \(B=\ab\), \(C=A\setminus B\)
+and \(u=\mathtt{abaab}\). The cut after the last letter of \(C\)
+gives \(A^*=(B^*C)^*B^*\) as a unique ordered product.
+Use \eqref{eq:binary} on the \(B^*\) part and combine the
+first two blocks into \((B^*C)^*u^*\). Its prefix code of generators is
+\[
+   \{u\}\ \cup\ (B^*\setminus uB^*)C .
+\]
+Indeed, before each \(C\)-letter strip the maximal initial
+power of \(u\) from the preceding binary block. The remaining word
+together with that \(C\)-letter is a single generator, and the final
+\(u^*\) block already uses \(u\) alone. A generator ending in \(C\)
+cannot be a prefix of another such generator, and its binary portion
+does not start with \(u\). This proves freeness of the new first
+factor. The generator set is regular. Cutting after the last
+\(C\)-letter in the whole word recovers the absorbed block
+uniquely, so the resulting five-factor product is again ordered.
+
+\begin{samepage}
+To increase the number of factors, start with the last factor,
+whose regular code of generators is \(X=\{a,a^3b^2\}\).
+For any such code \(X\) with at least two generators, choose \(d\in X\).
+The ordered product
+\[
+       X^*=d^*\bigl((X\setminus\{d\})d^*\bigr)^*
+\]
+is unique. In the \(X\)-word, take the initial run of \(d\)'s
+and then group each generator different from \(d\) with its following
+run of \(d\)'s. This grouping also shows that the new right-hand
+generators form a code. Both factors are nontrivial and regular,
+and the right-hand code has at least two generators, so the split
+can be repeated. This gives every \(n\ge5\) with all factors
+nontrivial and proves Krob's prediction.\par
+\end{samepage}
+
+\paragraph{Computational checks.}
+A dynamic program counted exactly one ordered tuple for each
+word over \(\Sigma\) through length \(8\) and each binary word
+through length \(16\). It also checked the ternary products with
+five, six and seven factors through length \(8\), and the four
+indecomposables in the binary identity. These are bounded checks
+of the construction. The arguments above prove the statements
+for arbitrary lengths.
+
+\begin{thebibliography}{9}
+
+\bibitem{Schutzenberger}
+M.-P.~Sch\"utzenberger.
+On a factorisation of free monoids.
+\emph{Proceedings of the American Mathematical Society},
+16(1):21--24, 1965.
+\href{https://doi.org/10.2307/2033993}{DOI}.
+
+\bibitem{BPR}
+J.~Berstel, D.~Perrin, and C.~Reutenauer.
+\emph{Codes and Automata}.
+Encyclopedia of Mathematics and its Applications, vol.~129.
+Cambridge University Press, Cambridge, 2010.
+\href{https://www.cambridge.org/9780521888318}{Publisher record}.
+
+\bibitem{Krob}
+D.~Krob.
+Codes limit\'es et factorisations finies du mono\"ide libre.
+\emph{RAIRO Informatique Th\'eorique et Applications},
+21(4):437--467, 1987.
+\href{https://www.numdam.org/item/ITA_1987__21_4_437_0/}{Numdam}.
+
+\bibitem{Viennot}
+G.~Viennot.
+\emph{Alg\`ebres de Lie libres et mono\"ides libres}.
+Lecture Notes in Mathematics, vol.~691.
+Springer, Berlin, 1978.
+\href{https://doi.org/10.1007/BFb0067950}{DOI}.
+
+\bibitem{SeverinBinary}
+Astra 6.2, supervised by C.~Cordero, \emph{A nonfree factor of the binary free monoid}, 2026.
+\href{https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/1a2dca7c2009207e3e5d6a02bcfeb1d7beb43292/proofs/nonfree-binary-factor/manuscript/nonfree_factor_of_the_binary_free_monoid.pdf}{Public manuscript}.
+
+\end{thebibliography}
+
+\end{document}

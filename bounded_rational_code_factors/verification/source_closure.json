@@ -1,0 +1,25 @@
+{
+  "version": "r2",
+  "files": [
+    {
+      "path": "bounded_rational_code_factors.tex",
+      "size_bytes": 27330,
+      "sha256": "9e22645ecbe5cca8792bf75a7f2f2ba5c7d3fe137d5787fec79d8bd9e6c97709"
+    },
+    {
+      "path": "build_report.sh",
+      "size_bytes": 187,
+      "sha256": "0ec8a783d57a06e59bdeaf49c642b7e8bc7de611345b1323bf35f1752c868919"
+    },
+    {
+      "path": "disclosure.tex",
+      "size_bytes": 1297,
+      "sha256": "1be62dd48e518331f6cd697b2016c99ead083555b2949a4d94be5e39309c5eff"
+    },
+    {
+      "path": "verification/replay_checks.py",
+      "size_bytes": 6231,
+      "sha256": "b6116f2d7ed27fe1f89c63e905486f6de005de436e97c5e7670294a92b3db81e"
+    }
+  ]
+}

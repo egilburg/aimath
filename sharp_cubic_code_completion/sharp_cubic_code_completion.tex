@@ -1,0 +1,1097 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,hyperref}
+\definecolor{linkblue}{HTML}{174273}
+\hypersetup{colorlinks=true,allcolors=linkblue,
+  pdftitle={Sharp order bounds and a complexity transition for finite maximal code completion},pdfauthor={}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ind}{\mathbf 1}
+
+\title{Sharp order bounds and a complexity transition\\
+       for finite maximal code completion}
+\author{}
+\date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
+      \small Revision r2 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/sharp_cubic_code_completion-r2/sharp_cubic_code_completion}{Archived edition}}
+
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+\maketitle
+
+\input{disclosure}
+
+\begin{abstract}
+We study a bounded-output version of the finite maximal inclusion
+problem posed in \emph{Codes and Automata}. Over an arbitrary finite
+alphabet with a distinguished letter \(a\), we decide whether a given
+finite code has a finite maximal completion on that alphabet with at
+most three occurrences of letters other than \(a\) per word. A YES
+instance has a completion whose pure word \(a^n\) has \(n\le 2H\),
+where \(H\) is the larger of one and the longest supplied run of \(a\).
+A single prescribed binary word forces equality for every \(H\). Among
+singletons with at most three markers, the only exceptions to
+cubic completion are \(a^s\beta a^s\gamma a^s\beta a^s\) with
+\(s\ge1\) and \(\beta,\gamma\ne a\). They have minimum cap four.
+For explicitly spelled inputs the decision and reconstruction are
+polynomial-time at cap two. At cap three, decision is NP-complete
+even for binary uniquely decipherable inputs consisting entirely
+of two- and three-marker words.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Finite maximal code, finite completion, factorization,
+cyclic tiling, unique decipherability.
+
+\section{Introduction and statements}
+
+A set of nonempty words is a \emph{code} if concatenations of its
+words have unique decoding into codewords. A finite code is maximal
+if it has no strict extension that is still a code over the same
+alphabet. The finite maximal inclusion question asks for a decision
+algorithm for existence of such an extension. The appendix of
+\emph{Codes and Automata} gives a four-word noncompletion example
+and asks whether all three-element codes admit a finite
+completion~\cite{BPR}. A positive answer to the three-element
+question appears in~\cite{CorThree}. Classical examples and
+constructions are given by Restivo--Salemi--Sportelli~\cite{RSS}.
+
+We study the variant in which every completion word has at most a
+specified number of letters outside one distinguished letter \(a\).
+Call those other letters \emph{markers}. The cap is on each output
+word, and the input may contain arbitrarily many words. A finite
+completion may require a larger cap, even for one supplied word.
+
+Earlier work supplies structural descriptions of low-marker finite
+maximal codes and completion procedures for specific classes. De
+Felice describes binary one-unary-factor constructions~\cite{DF89}
+and gives explicit binary cubic factor-pair forms~\cite[Proposition~3.1]{DF06}.
+Binary positivity through three markers follows from~\cite{DF93,DF13}.
+Lam gives a criterion for cap-three completion of a saturated one-marker
+rectangle with a prescribed pure order, together with examples where
+finite completion requires a larger cap~\cite[Proposition~4.1 and
+Section~5]{Lam}.
+
+De Felice's 2007 AAM abstract gives an unknown-order decision
+algorithm for one-marker inputs and factorizing completions, with
+at most two prime factors in the order, counted with
+multiplicity~\cite{DFAAM}. The 2007 IJAC abstract describes a
+sufficient family for exact one-marker realization by composition and
+substitution~\cite{DFIJAC}. De Felice later gives exact literal
+realization for one-marker layers admitting a good arrangement
+associated with a prescribed two-step divisor
+chain~\cite[Proposition~3.4]{DF16}. Proposition~61 of~\cite{DF23}
+restates part of the AAM Corollary~7.1. Its Proposition~63 gives
+a fixed-order decision for saturated one-marker layers with at most
+two prime factors in the order, by testing for good arrangements
+with a common Krasner associated pair.
+At a prescribed complete-bayonet Haj\'os order \(n\), Cordero's
+Corollary~6.3 gives a finite-completion test for
+\(\{a^n\}\cup X\) with \(X\subseteq a^*\omega a^*\) and fixed
+\(\omega\notin a^*\), when the joined input is uniquely
+decipherable~\cite{CorBay}. This condition gives the
+injectivity of outer residue pairs needed for the literal test.
+
+Here the mixed input can contain arbitrary two- and three-marker
+words and the pure order can be unknown. Section~\ref{sec:transport}
+preserves the literal run lengths while shortening the order.
+
+Let \(A=\{a\}\sqcup B\), with \(A\) finite. For a word \(w\), put
+\(\deg_B w=\#\{ \text{letters of }w\text{ in }B\}\). A code has
+\emph{cap \(d\)} if \(\deg_B w\le d\) for every token \(w\).
+For a finite input \(X\subseteq A^+\), let
+\[
+ H=\max\bigl(\{1\}\cup\{h\ge 0: a^h\text{ occurs in a word of }X\}\bigr).
+\]
+For the complexity claims the alphabet and the words are given
+explicitly, letter by letter. An input that fails unique
+decipherability has no completion.
+The \emph{pure order} \(n\) of a finite maximal code is the exponent
+of its unique pure \(a\)-word. Existence and uniqueness follow from
+the code property and the Bernoulli identity recalled below.
+
+\begin{theorem}[Order selection]\label{thm:order}
+If \(X\) admits a finite maximal completion of cap three over \(A\),
+it admits one of pure order \(n\le 2H\) over \(A\). The existence
+question is decidable and a positive answer yields an actual finite
+maximal code containing the supplied words. The polynomial
+certificate bound is given in Section~\ref{sec:delay}.
+\end{theorem}
+
+\begin{theorem}[Singleton classification]\label{thm:single}
+Among nonempty words with at most three markers, the singleton
+inputs that require more than cap three are exactly
+\[
+              a^s\beta a^s\gamma a^s\beta a^s,
+              \qquad s\ge1,\quad \beta,\gamma\in B .
+\]
+Their minimum cap is four. For every \(H\ge1\) and every \(b\in B\),
+the singleton
+\[
+                  a^H b a^{H-1} b a^H b a^{H-1}
+\]
+admits a cap-three completion, and its least pure order at this
+cap is \(2H\).
+\end{theorem}
+
+\begin{theorem}[Complexity transition]\label{thm:complexity}
+For explicitly spelled inputs and alphabet, finite maximal inclusion
+at cap two admits deterministic polynomial-time decision and
+reconstruction. At cap three the decision is NP-complete. Its
+hardness holds on the binary alphabet with a UD promise and with no
+pure or one-marker word in the input.
+\end{theorem}
+
+The cap-three proof has two parts. Unary-factor presentations have
+independent terminating rows. Balanced presentations instead
+couple a left row with each right row. In the latter case the key
+quantity is an ordering of two actual representatives in each cyclic
+residue. We preserve these inequalities when shortening the order.
+An additional polynomial bound on run lengths supplies the NP
+certificate.
+
+\section{Factorization and interval tilings}\label{sec:prelim}
+
+Identify a finite word set with its characteristic noncommutative
+polynomial and write \(\A=\sum_{x\in A}x\). The symbol \(1\)
+denotes the empty word in a word polynomial. Reutenauer's
+factorization theorem gives, for a finite maximal code, integral
+polynomials \(P,Q\) such that
+\begin{equation}\label{eq:factor}
+                    C=1+P(\A-1)Q .
+\end{equation}
+We normalize \(P[1]=Q[1]=1\) by changing both signs if necessary
+\cite{Reut,DF13}. Evaluation at a probability vector gives
+\(\sum_{w\in C}\pi(w)=1\), including vectors on the boundary of the
+simplex. The vector supported on \(a\) proves existence of \(a^n\).
+Two distinct powers of \(a\) cannot belong to a code.
+
+We will also use the following direct certification argument.
+When \(P,Q\) have nonnegative coefficients and constant coefficient
+one and the polynomial \(C\) in \eqref{eq:factor} is characteristic,
+the formal inverse identity gives
+\[
+                Q(1-C)^{-1}P=(1-\A)^{-1}.
+\]
+Each coefficient on the right is one. Taking both outer words
+empty proves unique decoding in \(C\). The coefficients also force
+\(P,Q\) to be characteristic. Evaluation at the uniform probability
+vector gives Kraft equality. By the McMillan inequality, adding a
+word would exceed mass one, so \(C\) is finite maximal
+\cite{BPR,McMillan}. In fact nonnegativity of \(C\) suffices in this
+construction, since the same identity forces each coefficient of
+\(C\) to be a bit.
+
+If \(B=\varnothing\), a finite maximal code is a singleton power of
+\(a\). Choose the supplied power if there is one, and \(a\) for an
+empty input. Two different supplied powers prevent completion.
+We henceforth take \(B\ne\varnothing\).
+
+Let \(I,J\) be the projections of \(P,Q\) onto powers of \(a\), using
+a commuting variable \(z\) for the exponent. Put
+\([n]=1+z+\cdots+z^{n-1}\). Then \(IJ=[n]\). The top marked
+degree in \eqref{eq:factor} is the sum of the two factor degrees
+plus one. The cut at the intervening marker is determined by those
+degrees, so the top product remains nonzero even for signed factors.
+Consequently through cap two one side is unary. At exact cap three
+the possibilities are a unary side or two linear marked sides.
+In the latter case call the presentation \emph{balanced}.
+
+\begin{lemma}[Balanced positivity and orientation]\label{lem:structure}
+In a normalized balanced presentation at cap three both factors
+are characteristic. One may reverse all words and exchange factors
+so that every right mixed term has its tail in \(J\).
+\end{lemma}
+\begin{proof}
+For each \(\beta\in B\), set every marker variable other than
+\(\beta\) to zero. This kills words containing those markers and
+gives the same factorization identity for
+\(C_\beta=C\cap\{a,\beta\}^+\) and the restricted integer factors.
+The restricted code is UD. Its Kraft sum is one by evaluating the
+identity at \(a=\beta=1/2\), hence it is finite maximal over
+\(\{a,\beta\}\). The largest number of occurrences of \(\beta\)
+in a codeword is between one and three, since \(a^n\) alone
+has Kraft sum less than one.
+
+De Felice states that in this regime \textquotedblleft each
+factorization for \(C\) is a positive factorization for
+\(C\)\textquotedblright~\cite[Theorem~3.1]{DF13}, recalling the
+cubic result of~\cite{DF93}. Here positive means that the two
+factors have coefficients \(0,1\) after a simultaneous sign
+choice. Their constant terms are one, so the normalized factors
+are characteristic. Each factor word has at most one marker,
+so the binary restrictions retain every coefficient in at least
+one such calculation.
+
+Write \(L_{\beta i}[k]=P[a^i\beta a^k]\) and
+\(M_{\gamma j}[k]=Q[a^k\gamma a^j]\) and use \(L_{\beta i}(z)\),
+\(M_{\gamma j}(z)\) for the associated polynomials. The output
+row at \(a^i\beta a^k\gamma a^j\), with \(k\) varying, is
+\begin{equation}\label{eq:gap}
+    I[i]M_{\gamma j}+J[j]L_{\beta i}+(z-1)L_{\beta i}M_{\gamma j}.
+\end{equation}
+This is obtained by inserting the middle letter or the term \(-1\)
+in \eqref{eq:factor}. If some nonempty left row has \(i\notin I\)
+and some nonempty right row has \(j\notin J\), the last summand
+is a nonzero polynomial of coefficient sum zero. It cannot be an
+output row. This argument applies to two arbitrary marker labels.
+Thus all left leads are in \(I\) or all right tails in \(J\).
+Reversal exchanges the two conclusions. Call the orientation
+where all right tails lie in \(J\) \emph{right-anchored}.
+\end{proof}
+
+Whenever \(I,J\) are characteristic, their integer sum tiles
+\(\{0,\ldots,n-1\}\) with unique representations. We use the
+ordinary interval factorization theorem, in its mixed-radix form
+\cite[arXiv v1, Eq.~(6.5) and Proposition~6.2]{DF23}. Start with both sides \(\{0\}\) at order
+\(1\). At a step \(m\to mk\), assign the digit
+\(\{0,m,\ldots,(k-1)m\}\) to one of the two sides by direct sum.
+Every ordinary interval factorization is so obtained, and a
+composite radix may be refined into prime radices on the same side.
+
+A cyclic complement of a tile \(I\) is a subset \(R\) of
+\(\Z/n\Z\) with \(I\oplus R=\Z/n\Z\). A \emph{lifted complement}
+has one nonnegative integer representative of each residue in \(R\).
+In a radix step where \(I\) gains the digit, a complement of \(I\)
+has one freely chosen lift modulo \(mk\) per residue of a complement
+of \(I_m\) modulo \(m\). Two lifts over the same lower residue
+would overlap the complete digit fibers, and unique coverage at
+order \(m\) follows. Conversely arbitrary single lifts work.
+If \(I=I_m\) stays fixed, multiplying \(IR=[mk]\) in the cyclic
+ring by \((1-z)J_m\) gives \((1-z^m)R=0\). The complement then has
+all high residues over each of the residues of a lower complement.
+The rules exchange with those for complements of \(J\) when the
+digit assignment is exchanged. In particular a complement of \(I\)
+and a complement of \(J\) always tile together. Induct on the
+radices: their lower projections tile, and in each step one
+complement has all high lifts and the other one lift per lower
+residue.
+
+We will use also that if \(U,W\) each represent all residues of
+\(\Z/n\Z\) exactly once by nonnegative integers, then
+\((W-U)/(z^n-1)\) is characteristic exactly when the \(W\)-representative
+is at least the \(U\)-representative in each class. In fact the
+quotient on a residue is a progression with step \(n\) from the
+lower endpoint to just before the upper endpoint, signed by the
+order in which the two endpoints appear. This applies to sumsets
+of lifted complements with unique residues.
+
+\section{Unary-factor selection in polynomial time}\label{sec:unary}
+
+Orient the unary factor on the right by reversal. Thus
+\(Q=J(a)\). Choose any word \(u\) of top marked degree in \(P\), even
+if \(P\) is unary. After a separating marker \(\beta\), each top
+coefficient of \(u\beta a^j\) is \(P[u]J[j]\).
+The case \(j=0\) forces \(P[u]=1\), and the other coefficients
+show that \(J\) is characteristic. For an initial segment
+\(u=v\beta\) ending at a marker, let \(T_u(z)=\sum_t C[ua^t]z^t\)
+and \(G_u(z)=\sum_h P[ua^h]z^h\). Taking the last marker of
+\eqref{eq:factor} gives
+\begin{equation}\label{eq:unary}
+                      T_u=J\bigl(P[v]+(z-1)G_u\bigr).
+\end{equation}
+Evaluation at one gives \(P[v]\ge0\) for every \(v\), so \(P\) is
+characteristic by the certification identity.
+
+\begin{lemma}[Unary row criterion]\label{lem:unary-row}
+An active prefix \(v\), one with \(P[v]=1\), has at each marker
+child \(u=v\beta\) an arbitrary lifted complement \(T_u\) of \(I\).
+The row \(G_u\) is determined by
+\[
+                       I T_u=[n]+(z^n-1)G_u .
+\]
+Inactive prefixes have both rows empty. Every mixed output word
+starts at a pure lead in \(I\). In an exact top word its terminal
+run is in \(J\). The choice \(T_u=J\) terminates the mixed branch.
+\end{lemma}
+\begin{proof}
+If \(P[v]=0\), the nonnegative row \(T_u\) has coefficient sum zero,
+hence vanishes along with \(G_u\). At an active prefix the formula
+follows from \eqref{eq:unary}. Reduction modulo \(z^n-1\) gives
+the complement without repeated residues. Conversely any lifted
+complement makes \(G_u=(I T_u-[n])/(z^n-1)\) characteristic by
+the residue progression rule. Thus each \(ua^t\) with \(t\in T_u\)
+is a codeword and each \(ua^h\) with \(h\in G_u\) is an active
+prefix for further markers. The pure active prefixes are
+exactly the \(a^i\) with \(i\in I\). A top word comes uniquely
+from inserting the last marker between a top term of \(P\) and
+a term of \(J\). Choosing \(T_u=J\) gives \(G_u=0\).
+\end{proof}
+
+\paragraph{Literal constraints at a fixed order.}
+Reject words exceeding the cap and require every supplied pure word
+to be \(a^n\). Check the leading exponent of each supplied mixed
+word against \(I\).
+At a tracked marker-ending prefix \(u\) collect terminal runs
+required in \(T_u\) and interior runs required in \(G_u\).
+Distinct required terminals must have distinct residues. A
+required terminal \(t\) blocks a required gap \(h\) exactly when
+\(t\le h\) and \((h-t)\bmod n\in I\). Indeed in that case the
+unique endpoint \(i+t\) in the residue progression for \(h\)
+is at most \(h\). If no blocked pair occurs, extend the pinned
+residues to a cyclic complement and place each unspecified lift
+strictly above all required gaps. This gives the remaining
+inequalities. At depth equal to the cap, the degree bound on
+\(P\) forces the terminating row \(T_u=J\), so check that
+every required terminal there is in \(J\). Use this row at
+every untracked prefix as well. Starting
+at \(I\), the constraints along each required word make the
+needed prefixes active. Consequently the procedure constructs
+finite \(P\) and a characteristic \(C\) with the required words.
+Terminal lifts are at most \(H+n\), and interior gaps from their
+progressions are at most \(H+n-1\). Pure terms, leading exponents
+and canonical choices satisfy these bounds as well.
+
+To perform the complement extension, reduce pinned residues
+recursively through the last radix. In a single-lift step distinct
+pins must project injectively and one retains their lifts after
+the recursive extension. In a full-fiber step just recur on the
+image and take all its lifts. These tests implement exactly the two
+cyclic-complement rules of Section~\ref{sec:prelim}.
+
+\paragraph{Order selection.}
+A supplied pure word fixes \(n\le H\). Otherwise keep any witness
+with \(n\le H\); for a larger order keep the first radix step
+\(m\to mk>H\) and delete subsequent digits. Literal leads,
+terminating tests and differences used for the blocked pairs are
+at most \(H\), so membership in the pure supports is unchanged.
+The projected complements still contain the required residues.
+Replace \(k\) by \(k'=\lfloor H/m\rfloor+1\). All required
+terminals are less than \(mk'\), and the ordinary pure supports
+agree through \(H\). In a single-lift step the required terminals
+have distinct lower residues in a given row, so their high lifts
+may be retained. In a full-fiber step all high lifts are
+available. Thus the constraints still pass, at order
+\(mk'\le H+m\le2H\).
+
+\paragraph{Time bound.}
+Enumerate the ordered prime radices with the two possible side
+assignments. If \(d\) is their product, then
+\[
+ \sum_{\text{colored sequences}} d^{-2}
+       =\sum_{\ell\ge0}\left(2\sum_{p\ {\rm prime}}p^{-2}\right)^\ell
+       <\infty .
+\]
+Indeed the primes other than \(2\) contribute a sum smaller than
+\(\sum_{j\ge1} (4j(j+1))^{-1}=1/4\).
+This bounds the number of sequences through product \(2H\) by
+\(O(H^2)\). They can be enumerated by trial division and extension
+of the partial sequences. For each sequence the row tests use
+polynomial time in the spelled input and alphabet. There are only
+linearly many tracked prefixes in the total spelled length. Each
+has at most \(H+n\) active gaps and the untracked rows terminate,
+so reconstruction is polynomial too. Reverse for the other
+orientation. This proves the cap-two part of
+Theorem~\ref{thm:complexity}, since at cap two normalization forces
+one side unary. For pure-only inputs on a larger alphabet, the
+complete prefix tree with the required pure leaf gives cap one.
+If the input is empty, the alphabet itself gives cap one.
+
+
+\section{Balanced rows at a fixed order}\label{sec:balanced}
+
+Use the right-anchored orientation of Lemma~\ref{lem:structure}.
+For each marker \(\beta\) and \(j\in J\) choose a right lifted
+complement \(T_{\beta j}\) of \(J\). For each marker \(\beta\) and
+lead \(i\ge0\) choose a left lifted complement \(V_{\beta i}\)
+of \(I\). The fixed entries of a left row are the representatives
+that must be included at their displayed integer values. They are
+\[
+        J\setminus J_{\beta i},\qquad
+        J_{\beta i}=\{j\in J:i\in T_{\beta j}\}.
+\]
+Membership here refers to the actual integer \(i\). Use the
+canonical row \(V_{\beta i}=J\) at all but finitely many leads.
+
+\begin{lemma}[Balanced row criterion]\label{lem:chart}
+These data define the factor rows and the one-marker output by
+\begin{align}
+ M_{\beta j}&=(JT_{\beta j}-[n])/(z^n-1), &
+ L_{\beta i}&=(IV_{\beta i}-[n])/(z^n-1),\label{eq:chart}\\
+ F_{\beta i}&=V_{\beta i}-(J\setminus J_{\beta i}).\label{eq:oneout}
+\end{align}
+The right rows vanish outside \(J\). For \(j\in J\), the
+two-marker row \(E\) with exterior labels \(\beta,\gamma\)
+and exponents \(i,j\) satisfies
+\[
+ (z^n-1)E =
+ \begin{cases}
+  T_{\gamma j}V_{\beta i}-[n],&i\in I,\\
+  T_{\gamma j}V_{\beta i}-T_{\gamma j}J,&i\notin I.
+ \end{cases}
+\]
+It vanishes for \(j\notin J\). At \(i\notin I\) the necessary and
+sufficient additional condition is
+\begin{equation}\label{eq:order}
+ t+v\ \ge\ t'+b_0
+ \quad\text{when }\
+ t\in T_{\gamma j},\ v\in V_{\beta i},\
+ t'\in T_{\gamma j},\ b_0\in J,\quad
+ t+v\equiv t'+b_0\pmod n .
+\end{equation}
+The matched pair \(t',b_0\) is unique. A three-marker coefficient
+with interior gaps \(k,d\) is \(L_{\beta i}[k]M_{\gamma j}[d]\),
+where \(\beta,\gamma\) are the outer marker labels. Every oriented
+balanced presentation comes from these data, and every such
+choice satisfying \eqref{eq:order} gives an actual completion
+code of cap at most three.
+\end{lemma}
+
+\begin{proof}
+For an actual positive presentation set
+\[
+  T_{\beta j}=I(1+(z-1)M_{\beta j}),\qquad
+  V_{\beta i}=J(1+(z-1)L_{\beta i}).
+\]
+The one-marker expansion of \eqref{eq:factor} gives
+\[
+ F_{\beta i}=\sum_{j\in J}T_{\beta j}[i]z^j+(z-1)JL_{\beta i}.
+\]
+Multiply by \(I\) and take the coefficient at \(j\in J\).
+The unique decomposition \(0+j\) in \(I+J\) gives
+\(T_{\beta j}[i]=(I F_{\beta i})[j]+L_{\beta i}[j]\ge0\).
+The identity \(JT_{\beta j}=[n]+(z^n-1)M_{\beta j}\) then
+gives a lifted complement directly by reduction modulo \(z^n-1\).
+The one-marker expansion now gives \eqref{eq:oneout}. Positivity
+of \(F_{\beta i}\) makes \(V_{\beta i}\) nonnegative, forces the
+fixed entries, and \(IV_{\beta i}=[n]+(z^n-1)L_{\beta i}\)
+gives the left complement.
+
+For the two-marker row, multiply \eqref{eq:gap} by \(z^n-1\)
+and substitute the two defining identities, using \(J[j]=1\)
+when \(j\in J\). This gives the two displayed alternatives.
+For \(i\in I\), the two complements tile each other and the
+progression rule gives characteristic coefficients. For \(i\notin I\)
+the rule gives precisely \eqref{eq:order}. In particular a literal
+\(v\in J\) satisfies it with equality. When \(j\notin J\) both
+\(J[j]\) and \(M_{\gamma j}\) vanish, giving the stated zero row.
+The unique top cut is at the middle marker. Conversely the
+progression rule gives characteristic \(L,M\) from the selected
+complements. The fixed entries make \(F\) characteristic,
+\eqref{eq:order} certifies \(E\), and the top products are bits.
+The certification identity gives unique decoding and maximality.
+\end{proof}
+
+\paragraph{A worked chart.}
+Take \(A=\{a,b\}\), \(n=3\), \(I=\{0,1,2\}\) and \(J=\{0\}\).
+Use \(T_{b0}=\{1,2,3\}\), \(V_{b2}=\{1\}\), and the canonical
+left row at every other lead. The noncanonical left row is
+allowed because \(2\in T_{b0}\). Formula~\eqref{eq:chart} gives
+\(M_{b0}=L_{b2}=1\), with other left factor rows zero.
+The two-marker gap row at \((i,j)=(2,0)\) is \(1+z\), since
+the two sumset representatives are \(\{2,3,4\}\) and
+\(\{0,1,2\}\). At \((0,0)\) the row is \(1\).
+The cubic product gives \(a^2bbb\). Thus the resulting
+code contains \(\{aabb,aabbb,bb\}\).
+The unary-right row criterion would put a terminal zero and
+a continuation gap zero at the same marker-ending prefix
+from the literals \(aabb\) and \(aabbb\).
+The reversed literals \(bb,bbbaa\) give the same conflict.
+A selector confined to unary factors misses this input.
+
+\section{Transporting literal rows to a smaller order}\label{sec:transport}
+
+De Felice shows that a proposed fixed-order reduction of the factors
+of a binary cubic code can produce negative output
+coefficients~\cite[Remark~4.1]{DF06}. In the transport
+below we track the comparisons of actual representatives from
+\eqref{eq:order} and choose the unpinned lifts to preserve them.
+
+We preserve all output coefficients on words with runs at most
+\(H\), for an old order exceeding \(H\) and with the selected
+order still exceeding \(H\). Here and below a run includes the
+initial and terminal powers of \(a\). One useful observation from
+\eqref{eq:chart} is that at \(k<n\) the coefficient of \(L\) is
+\(1-(IV)[k]\), and that of \(M\) is \(1-(JT)[k]\). Thus at such
+positions these coefficients depend only on actual entries at
+most \(k\). Together with \eqref{eq:gap} and \eqref{eq:oneout},
+this reduces literal preservation to preserving the low entries
+of the pure factors and of the relevant lifted complements.
+
+\subsection{Deleting higher digits}
+
+Let \(d\) be an earlier order in the radix chain. Replace \(I,J\)
+by their truncations to \(\{0,\ldots,d-1\}\). Project each relevant
+lifted complement modulo \(d\) and choose the least old actual
+entry in each projected class. This gives complements at the
+lower order by the radix rules. Entries below \(d\) are preserved.
+Retain right rows indexed by the new \(J\) and left rows at
+\(i<d\), and use the canonical left row at every larger \(i\).
+The fixed-entry masks at these small indices agree.
+
+For \eqref{eq:order} at a lead outside the new \(I\), the selected
+\(t,v\) are old actual entries. Match them at the old order,
+giving \(t'+b_0\le t+v\). Modulo \(d\), the chosen representative
+of \(t'\) is at most \(t'\), and \(b_0\bmod d\le b_0\) is the
+new pure representative. Their sum is the unique new match.
+Consequently all comparisons survive. With \(d>H\) the low
+coefficients observation proves literal preservation. Apply this
+step to keep just the first radix step \(m\to mk\) crossing \(H\),
+so \(m\le H<mk\).
+
+\subsection{Shortening the first large digit}
+
+Set \(k'=\lfloor H/m\rfloor+1\) and \(n'=mk'\). Then
+\(H<n'\le2H\). The pure supports at order \(n'\) agree through
+\(H\). We give the transport for each side assignment. In both
+cases we keep left rows at \(i\le H\) and use the canonical
+left row \(J'\) at larger \(i\). In a left row the new fixed
+canonical entries must be installed at their literal values.
+Unfixed representatives beyond the window can be placed above
+\(H\) and above \(\max T'+\max J'\), using the maximum over all
+right rows. Such high representatives satisfy \eqref{eq:order}
+automatically.
+
+\paragraph{The right side receives the digit.}
+Now \(I=I_m\), \(J=J_m+m\{0,\ldots,k-1\}\), and \(J'\)
+has the shortened fibers. Keep the right complements for
+\(j\in J'\) literally. Each is a single lift per member of a
+complement of \(J_m\) at order \(m\), so it is still a right
+complement. A left row \(V\) has full fibers over some lower
+complement of \(I_m\). Use these same lower residues with the
+shorter fibers. Specify all old actual \(v\le H\) and all newly
+fixed canonical entries. A newly fixed \(j\in J'\) was already
+fixed in this row, since its right complement stayed the same.
+All specified values lie below \(n'\) in the requisite fibers,
+so equality modulo \(n'\) means literal equality. Fill the
+remaining positions with high lifts.
+
+It suffices to check \eqref{eq:order} for an old \(v\le H\).
+For \(t\) in any retained right row, match \(t+v\) modulo \(m\)
+by \(t'+b_0\), \(b_0\in J_m\). The lower tiling and single lifts
+make this pair unique. In the old comparison the matching sum
+was \(t'+b_0+mh\) for some \(0\le h<k\). Therefore
+\(D=(t+v-t'-b_0)/m\) is a nonnegative integer. The matching
+sum at order \(n'\) is \(t'+b_0+m(D\bmod k')\), which is at
+most \(t+v\). The fixed entries and the selected low rows agree
+through \(H\), as required.
+
+\paragraph{The left side receives the digit.}
+Now \(J=J_m\). Let \(D\) be the union of old actual entries
+\(v\le H\) in left rows with \(i\le H\) and \(i\notin I\).
+The right rows must work for all of these left entries. For a
+fixed right row \(T\), its residue support comprises full fibers
+over a complement \(R\subseteq\{0,\ldots,m-1\}\) of \(J_m\).
+For each \(r\in R\) and \(0\le s<k\), write
+\(r+m u_{r,s}\) for the unique element of \(T\) in the class
+\(r+ms\bmod mk\). Thus \(u_{r,s}\ge0\) and
+\(u_{r,s}\equiv s\pmod k\). Its upward \(k\)-step progression
+in the index variable is part of
+\[
+ U_r=\bigcup_{s=0}^{k-1}\bigl(u_{r,s}+k\N_0\bigr).
+\]
+It is closed under addition by \(k\) and is cofinite in
+\(\N_0\). For \(r\in R\) and \(v\in D\), match \(r+v\)
+modulo \(m\) by \(r'+b_0\), \(r'\in R,b_0\in J_m\), and put
+\(w=(r+v-r'-b_0)/m\). For the source \(t=r+mu_{r,s}\),
+the old match for \(t+v\) is
+\(t'+b_0=r'+m u_{r',s'}+b_0\) with \(s'\equiv s+w\pmod k\).
+Their difference is \(m(u_{r,s}+w-u_{r',s'})\).
+The comparison holds exactly when this difference is
+nonnegative, equivalently \(u_{r,s}+w\in U_{r'}\).
+Each \(u\in U_r\) is \(u_{r,s}+qk\), so adding \(qk\)
+to the target preserves membership. This proves
+\(U_r+w\subseteq U_{r'}\), including when \(w<0\).
+
+Replace \(U_r\) by \(W_r=U_r+k'\N_0\). All these inclusions
+survive: for \(u\in U_r\) and \(q\ge0\),
+\((u+qk')+w=(u+w)+qk'\in W_{r'}\).
+Take the least index in each residue modulo \(k'\) from \(W_r\),
+and use the resulting actual entries \(r+mu\) for \(T'\).
+This is a complement with the requisite full fibers at \(n'\).
+Below index \(k'\) the sets \(W_r,U_r\) agree. In this range
+\(u<k'\le k\), so membership agrees with the old least entries
+of \(T\). In particular all entries through \(H\) are preserved.
+For a selected source index \(u\), the target index is the
+least element of \(W_{r'}\) in the class \(u+w\bmod k'\).
+Because \(u+w\in W_{r'}\), this least element is at most
+\(u+w\). The corresponding sum in the new comparison is
+therefore at most \(r+mu+v\).
+
+For example, take \(m=2\), \(k=4\), \(H=5\), \(J_m=\{0,1\}\),
+an odd right fiber \(T=\{1,5,11,15\}\), and a low left
+representative \(v=5\). Then \(r=r'=1\), \(b_0=1\), and
+\(w=2\). The index set \(U_1\) consists of the nonnegative evens
+and the odds from five onward. With \(k'=3\), its closure adds
+the index three. The new least indices are \(0,4,2\) in residue
+order modulo three, giving \(T'=\{1,5,9\}\). Both right entries
+through \(H\) survive, and the shift by two still preserves
+the closed index set.
+
+Each left row now takes one lift for each residue of its lower
+complement of \(I_m\). Keep every old actual \(v\le H\). All
+fixed entries in \(J_m\) are below \(m\le H\) and their membership
+masks are preserved. Fill the unused lower residues with high
+lifts. The verified comparisons for \(D\), the canonical fixed
+entries and the high-lift inequality cover every noncanonical
+row that needs \eqref{eq:order}.
+
+This gives the stated order selection in both orientations of
+a balanced proof. A supplied pure word fixes the retained order.
+With the unary-factor result this proves the order assertion of
+Theorem~\ref{thm:order}.
+
+\section{Polynomial witness size}\label{sec:delay}
+
+Order selection leaves some choices of high representatives
+unspecified. The order bound is sharp. For the lengths of the
+representatives we only need a sufficient polynomial bound.
+
+\begin{proposition}[Selected witness length]\label{prop:runs}
+For a feasible oriented balanced input at order \(n\), there is
+a witness at the same order with all runs at most
+\[
+                         2H+2n^2+8n+1 .
+\]
+\end{proposition}
+\begin{proof}
+Keep the residue supports of every right complement \(T\).
+In left rows with \(i\le H\) keep their residue supports, actual
+representatives through \(H\), and all fixed canonical entries.
+Above \(H\) use canonical left rows. The comparisons to maintain
+on right rows use a finite set \(D\) of retained low \(v\)'s
+from rows outside \(I\); canonical fixed entries compare with
+themselves.
+
+In one right row write its lift from residue \(r\) as \(r+ny_r\).
+For \(v\in D\), let \(r',b_0\) be the unique pair in the
+residue support of \(T\) and \(J\) with \(r+v\equiv r'+b_0\pmod n\).
+Condition \eqref{eq:order} becomes
+\[
+      y_{r'}\le y_r+w,\qquad w=(r+v-r'-b_0)/n\ge-1.
+\]
+The last inequality follows since the numerator is a multiple
+of \(n\) and exceeds \(-2n\). The old lift quotients satisfy all
+these bounds, ruling out negative cycles. From an added source
+with a zero-weight edge to every residue let \(p_r\) be shortest
+path distances. They satisfy the inequalities and lie in
+\([1-n,0]\), since a shortest path may be taken simple and
+each edge weighs at least \(-1\). Set
+\[
+        K=\lfloor H/n\rfloor+n+1,\qquad
+        y'_r=\min(y_r,K+p_r).
+\]
+The pointwise minimum of two solutions still satisfies each
+upper difference constraint. The cutoff lift exceeds \(H\)
+because \(K+p_r\ge\lfloor H/n\rfloor+2\). Thus all low entries
+are preserved. The right lifts are at most \(H+n^2+2n\).
+
+For the remaining high left representatives take the least
+lift above \(\max(H,\max T'+\max J)\), with the maximum over
+all new right rows. This gives the remaining comparisons and
+left lifts at most \(H+n^2+4n\). Fixed canonical entries still
+apply: at \(i\le H\) their masks depend on the preserved right
+entries. The factor rows are bounded in run length by
+\(H+n^2+4n\), using the progressions in \eqref{eq:chart}.
+The product can join two runs across a letter, adding at most
+one \(a\) there. The bound follows.
+\end{proof}
+
+The unary-side witness has runs at most \(H+n\). With
+\(n\le2H\), both bounds are polynomial in the spelled input.
+For cap three, if \(R\) bounds the runs, every codeword has
+length at most \(4R+3\) and the number of possible words is
+at most
+\[
+                  \sum_{j=0}^{3}|B|^j(R+1)^{j+1}.
+\]
+One may therefore enumerate all candidate sets and certify
+them by literal containment, the cap, unique decipherability by
+Sardinas--Patterson~\cite{SP}, and exact uniform Kraft equality.
+For the latter, integer weights with denominator \(|A|^{4R+3}\)
+suffice. All four tests are polynomial in the size bound
+for the guessed witness. For completeness of this test, finite
+maximal code witnesses have Kraft equality by \eqref{eq:factor}.
+For soundness use McMillan's inequality. This proves decidability
+and reconstruction in Theorem~\ref{thm:order}, and NP membership
+in Theorem~\ref{thm:complexity}.
+
+\section{Binary hardness without a supplied pure word}
+\label{sec:cubic-hardness}
+
+\begin{theorem}
+\label{thm:cubic-hardness}
+Deciding literal inclusion in a finite maximal UD code of marker degree
+at most three over the same alphabet is NP-hard on explicitly spelled
+binary UD inputs, even
+when every supplied word has either two or three occurrences of \(b\)
+and the pure order is unspecified.
+\end{theorem}
+
+We reduce graph \(3\)-colorability~\cite{GJS}. Throughout this section the alphabet
+is \(\{a,b\}\), and \(b\) is the marker. We use the binary specialization
+of Lemma~\ref{lem:chart}, omitting the marker label from its subscripts.
+We treat a set of exponents and its characteristic polynomial as the
+same object when writing, for example, \(0\in T_j\). In a right-anchored
+balanced chart at order \(n\), \(T_j\) is a lifted cyclic complement of
+\(J\) for \(j\in J\). The representative \(j\) is compulsory in \(V_i\)
+whenever \(i\notin T_j\), where both memberships refer to the actual
+integers. If \(i\notin I\) and \(j\in J\), the two-marker gap row
+\(E_{ij}\) satisfies
+\[
+       (z^n-1)E_{ij}=T_j(V_i-J).
+\]
+In particular, for \(0\le g<n\),
+\begin{equation}
+\label{eq:hardness-low-bit}
+       [z^g]E_{ij}=[z^g]T_j(J-V_i).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic-hardness}]
+Let \(G\) be a finite simple graph. Assign each vertex \(v\) a distinct
+non-dyadic tail \(j_v\ge 3\) by taking successive odd integers starting
+at \(3\). Assign each edge \(e\) a triple of consecutive integers
+\(g_e-2,g_e-1,g_e\), with these triples disjoint and strictly above all
+vertex tails and \(3\). The triples can be taken consecutively.
+Let \(R\ge3\) be the largest of these slots and \(3\), let \(L\)
+be the least power of two at least \(R\), and put \(s=L+1\).
+Write \(D=\{1,2,4,\ldots,L\}\). The input \(X_G\) consists of the
+words in the display.
+\begin{align*}
+ &bba,\qquad W_j=ab\,a^sbb\,a^j &&(j\in D),\\
+ &a^3b\,a^2b\,a^{j_v} &&(v\text{ a vertex}),\\
+ &ab\,a^{g_e}b\,a^{j_u},\qquad a^2b\,a^{g_e}b\,a^{j_v}
+     &&(e=(u,v)\text{ an edge, oriented arbitrarily}).
+\end{align*}
+The last two lines will be called the graph words. The vertex words
+have internal gap \(2\), and each edge has its own distinct internal
+gap \(g_e>3\). Since \(R=O(1+|V(G)|+|E(G)|)\) and \(L<2R\),
+the input has polynomial total length when spelled out. Its only
+three-marker words are the \(W_j\), whose number is logarithmic in
+\(R\).
+
+\smallskip
+\noindent\emph{The UD promise.}
+Consider any concatenation of words in \(X_G\). Every terminal
+\(a\)-run is positive, so no occurrence of \(bb\) can straddle a
+boundary. Each occurrence is either the two markers of \(bba\) or
+the last two markers of a \(W_j\). In the latter case the preceding
+marker is separated from the first \(b\) of the pair by exactly \(s\)
+copies of \(a\). In the former case there is no preceding marker if
+the \(bba\) is first. Otherwise the gap to that marker is the final
+run of the preceding word, hence at most \(L<s\). Thus the string
+itself identifies all \(W_j\)-triples and \(bba\)-pairs of marker
+positions. Between these groups, every remaining consecutive block
+of marker positions is paired from the left into graph words.
+
+These groups identify the word sequence from right to left. The
+run after the final marker gives the last word's terminal exponent.
+The terminal exponent determines \(j\) in a \(W_j\). In a graph
+word it determines the vertex and, together with the internal gap,
+the entire word. Indeed, the gap determines whether it is a vertex
+word or a word of a specific edge, and the two words of an edge
+have distinct terminal exponents. The word \(bba\) is fixed. Once a
+word is known, subtract its specified leading run from the gap to
+the preceding group to recover that group's terminal exponent.
+There are no pure tokens to account for any additional run
+length. This recovers every word and all boundaries. The argument
+applies to every graph, including graphs that are not
+\(3\)-colorable.
+
+\smallskip
+\noindent\emph{The factor orientation.}
+Suppose a finite maximal UD code of marker degree at most three
+contains \(X_G\), and denote its pure order by \(n\). Because \(W_1\)
+is supplied, the attained degree is three. Take a normalized integer
+factorization as in \eqref{eq:factor}. If the right factor is unary,
+Lemma~\ref{lem:unary-row} puts the lead of each mixed word in \(I\)
+and the tail of every degree-three word in \(J\). The same conclusion
+for the two exterior runs of a degree-three word holds with a
+unary left factor, by reversal. In either case the two exterior runs
+of \(W_1\) force \(1\in I\cap J\). This contradicts the direct sum
+\(I+J=\{0,\ldots,n-1\}\), since \(0\in I\cap J\) would give two
+representations of \(1\).
+
+The remaining factor split has degree one on each side, so
+Lemma~\ref{lem:structure} gives positive factors. Suppose that, in
+the given orientation, every mixed left term has its lead in
+\(I\). Reverse the code and swap the reversed factors, giving a
+right-anchored chart. In this paragraph write \(I',J',T'_j,V'_i\)
+for the resulting data. Each reversed \(W_j\) has tail one, so the
+unique cut at the middle marker gives \(1\in J'\). Hence
+\(0,1\in J'\) and \(1\notin I'\). The reversed input also contains
+\(abb\), a word with lead \(1\), gap \(0\) and tail \(0\).
+Equation~\eqref{eq:hardness-low-bit} gives its coefficient as
+\[
+          ([z^0]T'_0)\bigl(1-[z^0]V'_1\bigr).
+\]
+The coefficient is one. Consequently \(0\in T'_0\) and
+\(0\notin V'_1\). The compulsory representative rule now implies
+\(1\in T'_0\). This is impossible since \(T'_0+J'\) tiles modulo
+\(n\), and \(0+1\) and \(1+0\) would both represent residue \(1\).
+Thus left anchoring in the given orientation is impossible.
+Lemma~\ref{lem:structure} leaves right anchoring in that orientation.
+
+\smallskip
+\noindent\emph{A completion gives a coloring.}
+Right anchoring and the tails of the \(W_j\) force \(D\subseteq J\),
+so \(n>L\). If \(I\) has a smallest positive element \(m\le R\),
+interval coverage implies \(\{0,\ldots,m-1\}\subseteq J\).
+The sums of \(m\) with these elements already cover
+\(\{m,\ldots,2m-1\}\), which therefore contains no element of \(J\).
+The least power of two at least \(m\) lies in this latter interval
+and is at most \(L\). This contradicts \(D\subseteq J\), so
+\begin{equation}
+\label{eq:hardness-low-tile}
+         I\cap\{0,\ldots,R\}=\{0\},
+         \qquad \{0,\ldots,R\}\subseteq J.
+\end{equation}
+Every \(T_\ell\) for \(\ell\in J\) has at most one actual
+representative in \(\{0,\ldots,R\}\). If \(x<y\) were two,
+\(x+(y-x)\) and \(y+0\) would give the same residue in
+\(T_\ell+J\), by \eqref{eq:hardness-low-tile}.
+
+For a graph word \(a^i b a^g b a^\ell\), we have \(i\in\{1,2,3\}\)
+and \(g,\ell\le R\). Thus \(i\notin I\), \(\ell\in J\), and
+\(g<n\). Its coefficient in \eqref{eq:hardness-low-bit} can be one
+only if there is an \(x\in T_\ell\cap\{0,\ldots,g\}\).
+That \(x\) is unique, and \(g-x\notin V_i\). Since \(g-x\in J\),
+the compulsory representative rule gives \(i\in T_{g-x}\).
+In particular, the vertex word gives
+\[
+                 x_v\in T_{j_v}\cap\{0,1,2\}.
+\]
+For an edge \(e=(u,v)\), its two words give
+\(1\in T_{g_e-x_u}\) and \(2\in T_{g_e-x_v}\). If \(x_u=x_v\),
+one complement would have two representatives in the low interval,
+which has just been excluded. Hence the \(x_v\) form a proper
+\(3\)-coloring.
+
+\smallskip
+\noindent\emph{A coloring gives a completion.}
+Given a proper coloring \(x_v\in\{0,1,2\}\), choose \(n=L+2\),
+\(I=1\) and \(J=[n]=1+z+\cdots+z^{n-1}\). Specify a head \(t_j\)
+for each \(0\le j<n\). Set \(t_{j_v}=x_v\), set
+\(t_0=t_1=t_2=3\), and for each edge \(e=(u,v)\) set
+\(t_{g_e-x_u}=1\) and \(t_{g_e-x_v}=2\).
+The two slots in each edge triple differ, and the different triples
+and vertex slots are disjoint. Give any still unspecified \(j\in D\)
+head \(1\). These heads are positive on \(D\), because no vertex tail
+is dyadic and the heads already assigned there are positive.
+Set \(t_s=1\), and give every remaining unspecified column head
+zero. The slot \(s\) is larger than all the preceding slots.
+
+Use right rows \(M_j=[t_j]\), with \([0]=0\), and no right mixed
+rows at tails \(j\ge n\). Set the left coefficient \(L_1[s]=1\).
+For each graph word \(a^i b a^g b a^\ell\), set
+\(L_i[g-t_\ell]=1\). All other left mixed coefficients are zero.
+Writing \(k\) for any position at which \(L_i[k]=1\), the head
+assignments ensure \(0\le k<n\) and \(t_k=i\). In the vertex case
+\(k=2-x_v\) and \(t_k=3\). The edge cases follow from their
+designated heads, and the position \(s\) follows from its own head.
+
+Take these rows as the mixed layers of \(P,Q\) with the chosen
+pure parts. We verify directly that \(1+P(a+b-1)Q\) is
+characteristic. Its pure layer is \(a^n\). Its one-marker row at
+lead \(i\) is
+\[
+       \sum_{\substack{0\le j<n\\t_j=i}} z^j+(z^n-1)L_i(z),
+\]
+since \(1+(z-1)M_j=z^{t_j}\).
+Each term in \(L_i\) moves a distinct selected exponent \(j<n\)
+from this first sum to \(j+n\). Hence all one-marker coefficients
+are bits. For \(0\le j<n\) the two-marker row is
+\[
+             E_{ij}(z)=\mathbf 1_{\{i=0\}}[t_j]
+                        +z^{t_j}L_i(z),
+\]
+as follows from \(E_{ij}=I[i]M_j+L_i+(z-1)L_iM_j\).
+The two terms have disjoint supports. The row is zero for
+\(j\ge n\). The degree-three coefficients are separated products
+of the left and right row coefficients, and there are no higher
+layers. The empty coefficient is zero.
+
+The resulting code contains every graph word by the specified
+left coefficients. It contains \(bba\) because \(t_1=3\) makes
+the constant coefficient of \(E_{0,1}\) one. Each \(W_j\) occurs
+by the separated top product \(L_1[s]M_j[0]=1\). The
+certification argument of Section~\ref{sec:prelim} gives UD and
+maximality, completing the reduction.
+\end{proof}
+
+Together with the polynomial certificate bound, this proves
+NP-completeness on the stated binary promise and, in particular,
+on binary UD inputs with no restriction on the supplied marker
+counts. The hardness reduction also produces polynomial-size inputs
+if runs are written as binary exponents. The certificate bound
+above measures the input in letters.
+
+\section{Singletons and sharpness}\label{sec:singletons}
+
+For a single word with at most two markers, take the complete
+prefix tree with that word as a leaf. Each other leaf is a
+one-letter extension of a proper prefix, so the cap is at
+most three. If the first marker follows \(a^i\), the pure
+codeword is \(a^{i+1}\). A pure required word serves as the pure
+leaf itself. Now write a three-marker word as
+\[
+                  w=a^i\beta a^g\delta a^h\gamma a^j,
+                  \qquad \beta,\delta,\gamma\in B .
+\]
+
+\paragraph{The nonexceptional profile.}
+If \(\beta\ne\gamma\) or \((g,h)\ne(j,i)\), one orientation
+has \((\beta,g)\ne(\gamma,j)\). Use that orientation.
+At order \(n=H+1\) set, with \([0]=0\) and \([n]\) now
+evaluated at \(a\),
+\[
+          Q=[n]+[i]\beta a^g+[h+1]\gamma a^j,\qquad
+          C_0=1+(\A-1)Q .
+\]
+For each label \(\lambda\in B\) and tail \(s<n\), the
+one-marker word is \(a^t\lambda a^s\), with
+two-marker words \(\eta a^k\lambda a^s\) for \(\eta\in B\)
+and \(0\le k<t\). Here \(t=i\) at \((\beta,g)\),
+\(t=h+1\) at \((\gamma,j)\), and zero elsewhere.
+The pure word is \(a^n\). This is the direct expansion using
+\((a-1)[t]=a^t-1\). In particular \(u=a^i\beta a^g\)
+and \(v=\delta a^h\gamma a^j\) belong to \(C_0\). Replace the token
+\(u\) by \(uC_0\). If a product \(ux\), \(x\in C_0\), were
+a retained token \(y\in C_0\), its two-token parsing \((u,x)\)
+and one-token parsing \((y)\) would contradict unique decoding
+in \(C_0\). The products \(ux\) are distinct by left cancellation.
+The resulting
+characteristic polynomial is \(1+(1+u)(\A-1)Q\).
+Its cap is three, and it contains \(uv=w\).
+
+\paragraph{The exceptional profile.}
+Suppose \(\beta=\gamma\) and \((g,h)=(j,i)\).
+In the right-anchored balanced chart
+of Lemma~\ref{lem:chart}, the top cut would require
+\(j\in J\) and \(L_{\beta i}[j]M_{\beta j}[i]=1\). If
+\(i\in T_{\beta j}\), then \(JT_{\beta j}\) has the actual
+term \(z^i\) using \(0\in J\). Its progression stops before
+\(i\), so \(M_{\beta j}[i]=0\). If \(i\notin T_{\beta j}\),
+the entry \(j\) is fixed in \(V_{\beta i}\) and \(IV_{\beta i}\)
+contains \(z^j\) using \(0\in I\). Thus \(L_{\beta i}[j]=0\).
+The exceptional profile is preserved by reversal, ruling out
+both balanced orientations.
+
+In a unary-right presentation, Lemma~\ref{lem:unary-row}
+forces \(i\in I\) and the top cut forces \(j\in J\).
+In the other unary orientation use reversal. Both give
+\(n-1=\deg(IJ)\ge i+j\). If \(i=j>0\), the two pure factors
+would give two decompositions of \(i\) in the interval
+factorization, a contradiction. The complete prefix tree for
+the required word has cap at most four, so four is exact.
+For \(i=j=0\), the complete prefix tree of the three-marker
+word has cap three.
+
+If the exponents differ, reverse if necessary to take \(i>j\).
+At order \(2i\) put \(u_1=a^i\beta\),
+\(u_2=a^i\beta a^j\delta\), \(Q=J=[i]\) and
+\(P=I+(u_1+u_2)[2i]\), with \(I=1+a^i\).
+Write \(\mathcal B=\sum_{\eta\in B}\eta\).
+The output expansion is
+\[
+ a^{2i}+I\mathcal B J+(u_1+u_2)(a^{2i}-1)J
+                +(u_1+u_2)[2i]\mathcal B J .
+\]
+The subtractions \(u_1J,u_2J\) are sublayers of \(I\mathcal B J\)
+and \(u_1[2i]\mathcal B J\), respectively.
+The additions \(u_1a^{2i}J\)
+and \(u_2a^{2i}J\) have longer terminal runs than their
+retained layers. The resulting polynomial is characteristic,
+and the cubic layer \(u_2[2i]\mathcal B J\) contains \(w\).
+Taking \(i=H\) and \(j=H-1\) forces \(n\ge2H\) and attains it.
+This proves Theorem~\ref{thm:single} and the sharpness in
+Theorem~\ref{thm:order}.
+
+\begin{thebibliography}{99}
+
+\bibitem{BPR}
+J. Berstel, D. Perrin and C. Reutenauer,
+\emph{Codes and Automata}, Cambridge University Press, 2009.
+See the Appendix, Research Problems.
+\href{https://doi.org/10.1017/CBO9781139195768.017}{DOI}.
+
+\bibitem{RSS}
+A. Restivo, S. Salemi and T. Sportelli,
+Completing codes, \emph{RAIRO Inform. Th\'eor. Appl.}
+23 (1989), 135--147.
+\href{https://www.numdam.org/item/ITA_1989__23_2_135_0/}{Numdam}.
+
+\bibitem{Reut}
+C. Reutenauer, Noncommutative factorization of variable-length codes,
+\emph{J. Pure Appl. Algebra} 36 (1985), 167--186.
+\href{https://doi.org/10.1016/0022-4049(85)90069-6}{DOI}.
+
+\bibitem{DF89}
+C. De Felice, Construction of a family of finite maximal codes,
+\emph{Theoret. Comput. Sci.} 63 (1989), 157--184.
+\href{https://doi.org/10.1016/0304-3975(89)90076-5}{DOI}.
+
+\bibitem{DF93}
+C. De Felice, A partial result about the factorization conjecture for
+finite variable-length codes, \emph{Discrete Math.} 122 (1993), 137--152.
+\href{https://doi.org/10.1016/0012-365X(93)90291-Z}{DOI}.
+
+\bibitem{DF06}
+C. De Felice, On a complete set of operations for factorizing codes,
+\emph{RAIRO Theor. Inform. Appl.} 40 (2006), 29--52.
+\href{https://www.numdam.org/item/ITA_2006__40_1_29_0/}{Numdam}.
+
+\bibitem{DFAAM}
+C. De Felice, On factorizing codes: Structural properties and related
+decision problems, \emph{Adv. Appl. Math.} 39 (2007), 173--196.
+\href{https://doi.org/10.1016/j.aam.2005.12.002}{DOI}.
+
+\bibitem{DFIJAC}
+C. De Felice, Finite completions via factorizing codes,
+\emph{Internat. J. Algebra Comput.} 17 (2007), 715--760.
+\href{https://doi.org/10.1142/S0218196707003871}{DOI}.
+
+\bibitem{DF13}
+C. De Felice, A note on the factorization conjecture,
+\emph{Acta Inform.} 50 (2013), 381--402.
+\href{https://arxiv.org/html/1205.2310v2#S3}{arXiv v2, Theorem 3.1}.
+\href{https://doi.org/10.1007/s00236-013-0187-1}{DOI}.
+
+\bibitem{DF16}
+C. De Felice, Some conjectures on codes,
+2016, \href{https://arxiv.org/html/1611.04580v1#S3.SS2}{arXiv:1611.04580v1}.
+
+\bibitem{DF23}
+C. De Felice, Finite maximal codes and factorizations of cyclic groups,
+\emph{J. Autom. Lang. Comb.} 28 (2023), 287--338.
+\href{https://arxiv.org/html/2202.09675v1#S6.SS1}{arXiv v1, Eq.~(6.5)
+and Proposition~6.2}.
+\href{https://doi.org/10.25596/jalc-2023-287}{DOI}.
+
+\bibitem{CorBay}
+C. Cordero, Factorizations of cyclic groups and bayonet codes,
+2023, \href{https://arxiv.org/abs/2301.13566v1}{arXiv:2301.13566v1}.
+
+\bibitem{CorThree}
+GPT-6.2 Astra, proof supervised by C. Cordero,
+Positive finite completion of three-word codes, 2026.
+\href{https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/tree/ff2b0011245e3eec688ea3ffe1181179958cf533/proofs/three-word-completion}{Manuscript and formal proof}.
+
+\bibitem{Lam}
+N. H. Lam, Haj\'os factorizations and completion of codes,
+\emph{Theoret. Comput. Sci.} 182 (1997), 245--256.
+\href{https://doi.org/10.1016/S0304-3975(97)00032-7}{DOI}.
+
+\bibitem{McMillan}
+B. McMillan, Two inequalities implied by unique decipherability,
+\emph{IRE Trans. Information Theory} 2 (1956), 115--116.
+\href{https://doi.org/10.1109/TIT.1956.1056818}{DOI}.
+
+\bibitem{SP}
+A. A. Sardinas and G. W. Patterson, A necessary and sufficient
+condition for the unique decomposition of coded messages,
+\emph{IRE Convention Record} 1, Part 8 (1953), 104--108.
+
+\bibitem{GJS}
+M. R. Garey, D. S. Johnson and L. Stockmeyer,
+Some simplified NP-complete graph problems,
+\emph{Theoret. Comput. Sci.} 1 (1976), 237--267.
+\href{https://doi.org/10.1016/0304-3975(76)90059-1}{DOI}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,3 @@
+CC BY 4.0 covers the report and included project-created material.
+The works cited in the report retain their own rights. The TeX Live
+dependencies are fetched or installed separately under their own licenses.

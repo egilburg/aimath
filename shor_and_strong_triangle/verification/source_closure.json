@@ -1,0 +1,180 @@
+{
+  "version": "r2",
+  "files": [
+    {
+      "path": "build_report.sh",
+      "size_bytes": 182,
+      "sha256": "364dfa127b414b7533c9f047aece69a67ae45a9a6f5a506af5feb9d259e41133"
+    },
+    {
+      "path": "disclosure.tex",
+      "size_bytes": 1141,
+      "sha256": "6ce8387356b5c5995c6aa0b0c8e1f666dca8fed46ebfdfc3d11dbaac573cc8a6"
+    },
+    {
+      "path": "lean/BayonetWitnesses.lean",
+      "size_bytes": 27805,
+      "sha256": "89bfd0a284921914c69176fa24ffd4573f7c0e422e183fe050f1634248ed9726"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "size_bytes": 25,
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+    },
+    {
+      "path": "shor_and_strong_triangle.tex",
+      "size_bytes": 42250,
+      "sha256": "c1384bb51dd4377d097b2ec7d7d48343e7530389295e39cd7933eca4d1b1aebd"
+    },
+    {
+      "path": "verification/certificates/catalogue/check_72.py",
+      "size_bytes": 2860,
+      "sha256": "8adce7f4c77a3c228a75896f95901c69ad8cbacbb6fc2a2950bf7c8fc537a7da"
+    },
+    {
+      "path": "verification/certificates/catalogue/lead_catalogue.json",
+      "size_bytes": 2561,
+      "sha256": "8c0b3d27696897e66856efba4ae987aa6365b4f35ec2c0c383a58a6a497d0428"
+    },
+    {
+      "path": "verification/certificates/catalogue/primary_table.txt",
+      "size_bytes": 2681,
+      "sha256": "eb37b04dc9b953c4aa00c9c87fb10772dfce03c4f118e97ba9a7d899dadb2d22"
+    },
+    {
+      "path": "verification/certificates/catalogue/replay.py",
+      "size_bytes": 4762,
+      "sha256": "aa371f33c821a5ee717b2d870b50f09e96f21bb7b0be12dd9babf667439e6083"
+    },
+    {
+      "path": "verification/certificates/catalogue/verify_144_literal.py",
+      "size_bytes": 2224,
+      "sha256": "4c13d2c9913847acb084425d483051d576210ad9f82783318e55ac68a9f811b6"
+    },
+    {
+      "path": "verification/certificates/catalogue/witnesses.json",
+      "size_bytes": 25401,
+      "sha256": "8fec3e630b93181d7a8ba2dc2973a9ce0c38b757980d2bb27edc4d354897b459"
+    },
+    {
+      "path": "verification/certificates/catalogue/x_core_probe.py",
+      "size_bytes": 1889,
+      "sha256": "3210287ac5cc232da06e8300e554cf57a065bed4e95a22a5cbf3c61a2fb28c5b"
+    },
+    {
+      "path": "verification/certificates/small-orders/ADDITIONAL_GRAPH_CERTIFICATES.json.gz",
+      "size_bytes": 43578,
+      "sha256": "b51facdfd906b99c4037e481cfd6c628c4df1f7b1050ae37c85fe7192eaa42e4"
+    },
+    {
+      "path": "verification/certificates/small-orders/EARLY_72_CERTIFICATES.json.xz",
+      "size_bytes": 1016900,
+      "sha256": "55605c4bc312e5b5c83d661a37975314ab1303f8669e9ecc4be8b14d7f017d1e"
+    },
+    {
+      "path": "verification/certificates/small-orders/EXCESS_72_COMPACT.json.xz",
+      "size_bytes": 1548760,
+      "sha256": "280a283c5004d9c7fae73f70023338340822ea134d5e9b9cd37ac45a46698c0c"
+    },
+    {
+      "path": "verification/certificates/small-orders/ORDERS_BELOW_72.json.xz",
+      "size_bytes": 774384,
+      "sha256": "48a18f1e0cfd8b901be93b9fda9a41cf01b664cf4fe45d13a8d470fd2958f4fb"
+    },
+    {
+      "path": "verification/certificates/small-orders/TRIANGLE_CERTIFICATES.json.gz",
+      "size_bytes": 56530,
+      "sha256": "5926f4297f7237e3884f1aeed09cdf83f81344bc1c9de03d35bf98f2ee518656"
+    },
+    {
+      "path": "verification/certificates/small-orders/WITNESS_31.json",
+      "size_bytes": 570,
+      "sha256": "0ee8eea0de61fff75e12c8007966c70757ae4b4fcc6b40aeb6fa7ff6dbbbb632"
+    },
+    {
+      "path": "verification/certificates/small-orders/WITNESS_72.json",
+      "size_bytes": 2324,
+      "sha256": "5e9151602d1826d96da16f879cd25fa90d47ec7a9f4e810b8db9cb3662fa6ea6"
+    },
+    {
+      "path": "verification/certificates/small-orders/divisor_reduction.py",
+      "size_bytes": 5408,
+      "sha256": "5a5b48b7265053038ef0bb2097ac70c1bbed4349e408b77f6a2c0f34eec77c3c"
+    },
+    {
+      "path": "verification/certificates/small-orders/exact_model.py",
+      "size_bytes": 2918,
+      "sha256": "136c68ce59fac2cb9450ae2a2c1ed874c13983b44f75b2fd910b03de5d2fb0d4"
+    },
+    {
+      "path": "verification/certificates/small-orders/full36_model.py",
+      "size_bytes": 2114,
+      "sha256": "b0163a1028cbab0498fb339451c4b56022772c7b0a79ea72e033f663f1ddf9a6"
+    },
+    {
+      "path": "verification/certificates/small-orders/graphs36.py",
+      "size_bytes": 2980,
+      "sha256": "5e95a6f1334672c986c38f03f81caa8a48d66e760c45567fbd8f339c42b63390"
+    },
+    {
+      "path": "verification/certificates/small-orders/literal_check.py",
+      "size_bytes": 1301,
+      "sha256": "2e9755cc435e0bd9a01f348466d95ff4a64271e7e8c38b1f24e1ff644b85c174"
+    },
+    {
+      "path": "verification/certificates/small-orders/numeric_cert.py",
+      "size_bytes": 2379,
+      "sha256": "b72d7c93c7129a8634ab54735c5ae4e5609fc54ccf445d35441ce3b45827c670"
+    },
+    {
+      "path": "verification/certificates/small-orders/ordinary_partitions.py",
+      "size_bytes": 1546,
+      "sha256": "b4ac9e09f215b66b2c593da9d46e9331dde787f5890a9fd1108ddebe884fc4d4"
+    },
+    {
+      "path": "verification/certificates/small-orders/saturations.py",
+      "size_bytes": 1926,
+      "sha256": "5b502eec8151921a91416d1969298ce9ff018a119fa3e587e55ef571bdd7e69e"
+    },
+    {
+      "path": "verification/certificates/small-orders/verify_all36.py",
+      "size_bytes": 2839,
+      "sha256": "adfc2f278d61c693665ecacf370f9e6fc510200019e7fcc91c0c6eee1dd41223"
+    },
+    {
+      "path": "verification/certificates/small-orders/verify_early72.py",
+      "size_bytes": 3431,
+      "sha256": "98b5776d04153e10d295affb40e785df687b94a85e72c8c7257951b340b9cdce"
+    },
+    {
+      "path": "verification/certificates/small-orders/verify_excess_compact.py",
+      "size_bytes": 2699,
+      "sha256": "82dc88251ba61bba88fea7caebd1749853467f58d9ed56608f44f46976efe003"
+    },
+    {
+      "path": "verification/certificates/small-orders/verify_small_orders.py",
+      "size_bytes": 4007,
+      "sha256": "5325e00eba019b6ddf851e8567fc3eddbba3112fc289db9b08cace698b0c2c5b"
+    },
+    {
+      "path": "verification/certificates/small-orders/verify_triangle.py",
+      "size_bytes": 3653,
+      "sha256": "158fe1c404fd5bcd32427c55c0df73a72a001e59cbe40f8e81d7e2a232e0ab3a"
+    },
+    {
+      "path": "verification/certificates/sparse-cap4/dual_order2_flow.py",
+      "size_bytes": 7122,
+      "sha256": "390cb15122fef864b07da4161536c7eea18f6e545fab05737846c3cabeee086a"
+    },
+    {
+      "path": "verification/certificates/sparse-cap4/dual_order3.py",
+      "size_bytes": 5639,
+      "sha256": "becb4f1e323800665ca12089fc55918ab74b1dfb4b84f9cd0544c63b82152cdf"
+    },
+    {
+      "path": "verification/certificates/sparse-cap4/one_a_tables.py",
+      "size_bytes": 1283,
+      "sha256": "50cd2f41efcdf90d1765c419b74f54638d1b8c035cb596b470d4fd381f9c9c92"
+    }
+  ]
+}

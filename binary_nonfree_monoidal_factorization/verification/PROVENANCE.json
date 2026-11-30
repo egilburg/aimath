@@ -1,0 +1,36 @@
+{
+  "edition": "r2",
+  "proof_review": [
+    {
+      "model": "OpenAI Codex LLM",
+      "completed_on": "2026-11-29",
+      "scope": "A five-slot ordered factorization of the binary free monoid into regular submonoids has a nonfree middle and four free outer factors. Both parameters are minimal, and examples extend to every larger finite alphabet and every n≥5 with nontrivial factors.",
+      "limits": "The result answers Question 6b. Severin’s direct binary construction has the same sharp two-letter and five-factor parameters. The archive credits this parallel result and keeps priority open.",
+      "outcome": "Checked the full written proof and the advertised claims."
+    },
+    {
+      "model": null,
+      "completed_on": null,
+      "recorded_on": "2026-11-27",
+      "scope": "The earlier revised written proof. The revision preserves the same mathematical text.",
+      "outcome": "The written proof was reviewed."
+    }
+  ],
+  "human_expert_review": {
+    "status": "not_recorded"
+  },
+  "lean": {
+    "status": "not_included"
+  },
+  "artifact_validation": {
+    "checked_on": "2026-11-29",
+    "tools": [
+      "Latexmk 4.86",
+      "pdfTeX 1.40.26",
+      "Poppler"
+    ],
+    "result": "Two isolated builds produced the same PDF. Checked headings, references, source and archive links, revision and blank author metadata.",
+    "report_sha256": "f001c037707521ecb77844ae8f113c44cf34a4de88e597a1deda0775c69260b7",
+    "source_closure": "verification/source_closure.json"
+  }
+}

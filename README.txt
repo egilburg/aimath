@@ -46,4 +46,20 @@ Analytic prefix-frequency laws: r2.
 Mortality: 2026-09-10-r4.
 Sofic Markov order: 2026-09-10-r3.
 Completing codes in periodic shifts: r3.
+Bounded nondense factorizations of maximal codes (r2)
+https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r2/bounded_rational_code_factors
+Finite noncompletion of Shor’s code and sharp triangle violations for complete bayonet codes (r2)
+https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r2/shor_and_strong_triangle
+The Complexity of Finite Maximal Code Inclusion (r2)
+https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r2/complexity_of_finite_maximal_code_inclusion
+Real corank-one projection monoids (r2)
+https://github.com/egilburg/aimath/tree/real_corank_one_projection_monoids-r2/real_corank_one_projection_monoids
+Exact mortality at half rank (r2)
+https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r2/exact_half_rank_mortality
+Sharp order bounds and a complexity transition for finite maximal code completion (r2)
+https://github.com/egilburg/aimath/tree/sharp_cubic_code_completion-r2/sharp_cubic_code_completion
+A binary ordered factorization with a nonfree factor (r2)
+https://github.com/egilburg/aimath/tree/binary_nonfree_monoidal_factorization-r2/binary_nonfree_monoidal_factorization
+A binary transfer for ordered factorizations and a five-factor overlap bound (r3)
+https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r3/binary_transfer_for_ordered_factorizations
 Earlier editions remain available through the release history and edition tags.

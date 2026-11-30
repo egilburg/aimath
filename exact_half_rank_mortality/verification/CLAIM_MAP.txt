@@ -1,0 +1,16 @@
+Exact mortality at half rank
+Report revision r2
+
+Written claims
+Finite mortal matrix monoids in dimension 2r with least positive rank r have sharp worst shortest zero-word lengths ρ(r)+3 over the reals and 2ν₂(r)+5 over the complexes. Three generators attain the bounds. The real threshold also holds in dimension 2r+1 for r≥2.
+
+Scope and limits
+The results use the specified ambient dimensions, finiteness and least positive rank. The complex threshold in dimension 2r+1 is outside this report.
+
+Proof review
+Adversarial LLM review covers the written proof and advertised scope.
+See PROVENANCE.json for the review dates, model credits and verification details.
+
+Machine verification
+No Lean formalization accompanies this edition.
+See BUILD_AND_AUDITS.txt for reproducibility instructions.

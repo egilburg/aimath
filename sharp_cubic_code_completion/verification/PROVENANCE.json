@@ -1,0 +1,50 @@
+{
+  "edition": "r2",
+  "proof_review": [
+    {
+      "model": "OpenAI Codex LLM",
+      "completed_on": "2026-11-29",
+      "scope": "Over an arbitrary finite alphabet with a distinguished letter, finite maximal inclusion is decidable with output marker cap three and sharp pure-order bound 2H. The report classifies exceptional singleton codes. Explicit inputs have polynomial-time cap-two reconstruction and cap-three decision is NP-complete even for the stated binary uniquely decipherable inputs.",
+      "limits": "A capped negative can have a completion at a higher cap. The two 2007 De Felice full-text comparisons remain unresolved. The known attribution and comparison routes are retained.",
+      "outcome": "Checked the full written proof and the advertised claims."
+    },
+    {
+      "model": null,
+      "completed_on": null,
+      "recorded_on": "2026-11-27",
+      "outcome": "Findings were addressed in the reviewed text.",
+      "scope": "Written proof in the reviewed draft."
+    },
+    {
+      "model": "GPT 6.2 Astra",
+      "completed_on": null,
+      "recorded_on": "2026-11-20",
+      "scope": "Algebra and hardness proofs. Subsequent review covered the generalized singleton statement.",
+      "outcome": "Checked the indicated mathematical arguments."
+    }
+  ],
+  "human_expert_review": {
+    "status": "not_recorded"
+  },
+  "lean": {
+    "status": "not_included"
+  },
+  "artifact_validation": {
+    "checked_on": "2026-11-29",
+    "tools": [
+      "Latexmk 4.86",
+      "pdfTeX 1.40.26",
+      "Poppler"
+    ],
+    "result": "Two isolated builds produced the same PDF. Checked headings, references, source and archive links, revision and blank author metadata.",
+    "report_sha256": "7ac2dea9168190237fcb767de931a1709b47eaa4fbe6e374535cde6627a56ee7",
+    "source_closure": "verification/source_closure.json"
+  },
+  "computational_checks": {
+    "status": "passed",
+    "checked_on": "2026-11-29",
+    "environment": "Python 3.12.14 (standard library)",
+    "scope": "The finite standard-library solver replay matches the earlier output. It checks the named examples and finite controls for cubic and unary-factor reconstruction.",
+    "instructions": "verification/BUILD_AND_AUDITS.txt"
+  }
+}

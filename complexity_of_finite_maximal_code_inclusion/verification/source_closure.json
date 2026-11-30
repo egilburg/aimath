@@ -1,0 +1,30 @@
+{
+  "version": "r2",
+  "files": [
+    {
+      "path": "build_report.sh",
+      "size_bytes": 201,
+      "sha256": "0b4280d6b0fbce540f8f6215b0e11821d016c4283f20e0b7555c6ac3bf772b4d"
+    },
+    {
+      "path": "complexity_of_finite_maximal_code_inclusion.tex",
+      "size_bytes": 45664,
+      "sha256": "8e7b1ab76463acdec06f98e84a8c14e1cba3ba9b68c2e366d9133a5ae9a59de1"
+    },
+    {
+      "path": "disclosure.tex",
+      "size_bytes": 1325,
+      "sha256": "b8aa11a4a28dd13e3b2b03536b97c146063ae5d31f5104fc8f02dcba661ac735"
+    },
+    {
+      "path": "verification/check_order_thirty.py",
+      "size_bytes": 5706,
+      "sha256": "e2a32cd2dfe2a7abaccc5193de7e7fff59135c03d07b66234a4c2c86d9e0b4e3"
+    },
+    {
+      "path": "verification/verify_binary_r2_bound.py",
+      "size_bytes": 38125,
+      "sha256": "7a88873c979e51adbe2b172ee2d7e57421b0e2e190415881b7a93de8aa0ae018"
+    }
+  ]
+}

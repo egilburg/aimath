@@ -1,0 +1,16 @@
+A binary transfer for ordered factorizations and a five-factor overlap bound
+Report revision r3
+
+Written claims
+An ordered factorization over a finite alphabet with a fixed initial letter for the nonempty words in its final factor admits a binary transfer with the same number of slots. An injective morphism reflects membership in every slot. In a five-factor product, the free middle factors are exactly those with finite overlap delay, and C(4,4) suffices.
+
+Scope and limits
+The binary construction uses the stated final-factor hypothesis. Counterexample chains lift to the binary factors. The five-factor proof gives the upper bound, with the cited parallel binary example credited at the same minimum parameters.
+
+Proof review
+Adversarial LLM review covers the written proof and advertised scope.
+See PROVENANCE.json for the review dates, model credits and verification details.
+
+Machine verification
+No Lean formalization accompanies this edition.
+See BUILD_AND_AUDITS.txt for reproducibility instructions.

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "exact_half_rank_mortality",
+  "title": "Exact mortality at half rank",
+  "version": "r2",
+  "release_date": "2026-11-29",
+  "public_release_status": "released",
+  "public_url": "https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r2/exact_half_rank_mortality",
+  "license": "CC-BY-4.0",
+  "source_credit": {
+    "text": "Source: github.com/egilburg/aimath",
+    "url": "https://github.com/egilburg/aimath",
+    "role": null
+  },
+  "professional_mathematical_review": false,
+  "correction_route": "https://github.com/egilburg/aimath/issues",
+  "verification": {
+    "status": "passed",
+    "provenance": "verification/PROVENANCE.json",
+    "checksums": "SHA256SUMS"
+  },
+  "changes": "Public presentation, citation and verification navigation. Mathematical statements and proofs match the reviewed source edition.",
+  "inventory_algorithm": "SHA-256 of each staged file except PUBLICATION.json itself",
+  "files": [
+    {
+      "path": "CORRECTIONS.txt",
+      "bytes": 362,
+      "sha256": "e5289a25ae2d04721eb014ff0ff100e7e3fdeed6b4bc1d8ce7e032355099053a"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 17023,
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 1125,
+      "sha256": "9f7b2586315ad53435b81808e524e8540b558c7f12d6ca697e262c24bf3661d5"
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 1148,
+      "sha256": "2f8060570383edf355177dde9cc6757d1ef356825049918d3aabb1329b1e7466"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 210,
+      "sha256": "04f3497d70f19a2a93e426d4a95bcd59d5ba2ffc9526537bb4a660bb56c86fa2"
+    },
+    {
+      "path": "build_report.sh",
+      "bytes": 183,
+      "sha256": "94ff2fd91922ac8717aa4ff27ad2802829c5273d3efae6796f81e1059b2438db"
+    },
+    {
+      "path": "citation.bib",
+      "bytes": 288,
+      "sha256": "208d13069062375841861b760dbbdf7732b2e06bd2b93a8eccb7904d2a02c1e3"
+    },
+    {
+      "path": "disclosure.tex",
+      "bytes": 1289,
+      "sha256": "032afa9db4487c2493484aacae7107847f24a5f9fd04ff29806a93a72843e1ba"
+    },
+    {
+      "path": "exact_half_rank_mortality.pdf",
+      "bytes": 316950,
+      "sha256": "12a67501c2113741c6bb784f082e17076a0778a24172c80643c5ec0ba6369309"
+    },
+    {
+      "path": "exact_half_rank_mortality.tex",
+      "bytes": 29538,
+      "sha256": "941af02551679220f34dbfe7d23ea95339eed0a80bade01c544f11c3df61abb6"
+    },
+    {
+      "path": "verification/BUILD_AND_AUDITS.txt",
+      "bytes": 301,
+      "sha256": "86f569e37d9c149521bc2e69bc6cdbaf48ea5531864ae3e1c873f7a41ad3c470"
+    },
+    {
+      "path": "verification/CLAIM_MAP.txt",
+      "bytes": 797,
+      "sha256": "2aa10e8636c296641f26f719683d4702552f5409cf2d3738cba9770fc7ee89f5"
+    },
+    {
+      "path": "verification/PROVENANCE.json",
+      "bytes": 1682,
+      "sha256": "131ae2552714fba0564a99ade2b0f6b8b2be9458287a8f5ce54343d045a791ef"
+    },
+    {
+      "path": "verification/source_closure.json",
+      "bytes": 517,
+      "sha256": "04017a3a81afcc73e218b8e393c11926da04eb8a00a0d55f7dd40fb03b64b4f5"
+    }
+  ]
+}

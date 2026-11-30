@@ -1,0 +1,34 @@
+VERIFICATION AND REPRODUCIBILITY
+Report revision r2
+
+From this package's root, run:
+    sh build_report.sh
+    sha256sum -c SHA256SUMS
+
+The report is built from its two TeX files using Latexmk and pdfTeX.
+CLAIM_MAP.txt describes the precise scope. PROVENANCE.json records
+the checks and review dates.
+
+From verification/certificates, run:
+    python3 -B catalogue/replay.py
+    python3 -B catalogue/check_72.py
+    python3 -B catalogue/verify_144_literal.py
+    python3 -B small-orders/verify_small_orders.py
+    python3 -B small-orders/verify_early72.py
+    python3 -B small-orders/verify_excess_compact.py
+    python3 -B sparse-cap4/one_a_tables.py catalogue/primary_table.txt
+    python3 -B sparse-cap4/dual_order3.py catalogue/primary_table.txt --rank 5
+    python3 -B sparse-cap4/dual_order2_flow.py catalogue/primary_table.txt
+
+All nine commands pass. The checks cover the source catalogue and literal witnesses, finite small-order minima and excess certificates, and the sparse X2 cap-four case split.
+
+Run the standalone Lean check from the package root with Lean 4.33.1
+and its standard library. The toolchain is pinned in lean/lean-toolchain.
+
+    cd lean
+    lean BayonetWitnesses.lean
+
+The command prints axiom dependencies for the 20 audited declarations.
+The checked output is in verification/lean-axioms.txt. The claim map
+distinguishes the five formalized literal dictionaries from the
+universal bounds and computational checks.

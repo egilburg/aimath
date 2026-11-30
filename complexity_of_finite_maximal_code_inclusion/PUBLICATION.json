@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "complexity_of_finite_maximal_code_inclusion",
+  "title": "The Complexity of Finite Maximal Code Inclusion",
+  "version": "r2",
+  "release_date": "2026-11-29",
+  "public_release_status": "released",
+  "public_url": "https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r2/complexity_of_finite_maximal_code_inclusion",
+  "license": "CC-BY-4.0",
+  "source_credit": {
+    "text": "Source: github.com/egilburg/aimath",
+    "url": "https://github.com/egilburg/aimath",
+    "role": null
+  },
+  "professional_mathematical_review": false,
+  "correction_route": "https://github.com/egilburg/aimath/issues",
+  "verification": {
+    "status": "passed",
+    "provenance": "verification/PROVENANCE.json",
+    "checksums": "SHA256SUMS"
+  },
+  "changes": "Public presentation, citation and verification navigation. Mathematical statements and proofs match the reviewed source edition.",
+  "inventory_algorithm": "SHA-256 of each staged file except PUBLICATION.json itself",
+  "files": [
+    {
+      "path": "CORRECTIONS.txt",
+      "bytes": 362,
+      "sha256": "e5289a25ae2d04721eb014ff0ff100e7e3fdeed6b4bc1d8ce7e032355099053a"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 17023,
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 1188,
+      "sha256": "84eb16179c497eb5772ca8f76c91c3310e6fb7e78127acf6073b0ca3f2143097"
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 1390,
+      "sha256": "c2ecacf2ec185086eb24d1e65e58ddeadcf22ba23a1778af3799a0df98a9b84d"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 210,
+      "sha256": "04f3497d70f19a2a93e426d4a95bcd59d5ba2ffc9526537bb4a660bb56c86fa2"
+    },
+    {
+      "path": "build_report.sh",
+      "bytes": 201,
+      "sha256": "0b4280d6b0fbce540f8f6215b0e11821d016c4283f20e0b7555c6ac3bf772b4d"
+    },
+    {
+      "path": "citation.bib",
+      "bytes": 361,
+      "sha256": "7b9cfe44d4eb9e0e43cb1eb16cbad8d2343ebd42dc5ddcdd6fe141a5f9bf5f1e"
+    },
+    {
+      "path": "complexity_of_finite_maximal_code_inclusion.pdf",
+      "bytes": 355013,
+      "sha256": "fe5e7ad0524384788ec31a77d6a30f8c235a603d8170f08a03414a925aa7cb52"
+    },
+    {
+      "path": "complexity_of_finite_maximal_code_inclusion.tex",
+      "bytes": 45664,
+      "sha256": "8e7b1ab76463acdec06f98e84a8c14e1cba3ba9b68c2e366d9133a5ae9a59de1"
+    },
+    {
+      "path": "disclosure.tex",
+      "bytes": 1325,
+      "sha256": "b8aa11a4a28dd13e3b2b03536b97c146063ae5d31f5104fc8f02dcba661ac735"
+    },
+    {
+      "path": "verification/BUILD_AND_AUDITS.txt",
+      "bytes": 567,
+      "sha256": "665b4640ad37f23e00f4fe7c14f17b48aa204c16b392fa65a853b469dbf5d328"
+    },
+    {
+      "path": "verification/CLAIM_MAP.txt",
+      "bytes": 827,
+      "sha256": "9438069efed8069cec8fed0b00cc383afaab4cdb39a8faa97e778f2ed5eade45"
+    },
+    {
+      "path": "verification/PROVENANCE.json",
+      "bytes": 1829,
+      "sha256": "fa2775598a3af1a241f0db2a68db4f38bdba3a9f425ba89e57b033e132f5cdd7"
+    },
+    {
+      "path": "verification/check_order_thirty.py",
+      "bytes": 5706,
+      "sha256": "e2a32cd2dfe2a7abaccc5193de7e7fff59135c03d07b66234a4c2c86d9e0b4e3"
+    },
+    {
+      "path": "verification/source_closure.json",
+      "bytes": 888,
+      "sha256": "d1ac2910e17be020edc304338b0c9eef6be60d9ff7cbf471501cdca2bb204e10"
+    },
+    {
+      "path": "verification/verify_binary_r2_bound.py",
+      "bytes": 38125,
+      "sha256": "7a88873c979e51adbe2b172ee2d7e57421b0e2e190415881b7a93de8aa0ae018"
+    }
+  ]
+}

@@ -1,0 +1,963 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\input glyphtounicode
+\pdfgentounicode=1
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,hyperref}
+\definecolor{linkblue}{HTML}{174273}
+\hypersetup{colorlinks=true,allcolors=linkblue,
+  pdftitle={Finite noncompletion of Shor's code and sharp triangle violations for complete bayonet codes},
+  pdfauthor={}}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Zn}[1]{\mathbb Z_{#1}}
+\newcommand{\gapjoin}{\mathbin{*_g}}
+
+\title{Finite noncompletion of Shor's code\\
+       and sharp triangle violations\\ for complete bayonet codes}
+\author{}
+\date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
+      \small Revision r2 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r2/shor_and_strong_triangle}{Archived edition}}
+\begin{document}
+\maketitle
+
+\input{disclosure}
+
+\begin{abstract}
+Five words of Shor's sixteen-word bayonet code already preclude
+inclusion in any finite maximal code, even after enlarging the
+alphabet. We obtain this obstruction from the two parity slices of a
+cyclic tiling. A common-border argument extends it to differences
+witnessed in distinct rows and columns and excludes 66 specified
+codes in Cordero's catalogue, including Shor's.
+In the opposite direction, Cordero's strong triangle conjecture for
+complete bayonet codes fails at order \(72\), the least possible
+order. At that order the first violating cutoff is \(31\), with
+\(32\) short words, and the maximum excess is two, attained by a
+four-rectangle construction with \(34\) words through length \(32\).
+The construction scales to unbounded excess. Each of Cordero's
+four thirteen-word examples embeds at its exact minimum complete
+bayonet order \(144\). One of them, \(X_2\), has no binary finite
+maximal completion with at most four \(b\)'s per word at any order.
+The proofs combine exact cyclic obstructions, explicit dictionaries
+and finite certificates for the universal bounds.
+\end{abstract}
+
+\section{Introduction}
+
+A code is a set of nonempty words with unique decipherability:
+each word in the monoid it generates has a unique factorization
+into codewords. A maximal code has no proper extension that is a
+code over its alphabet. A finite maximal completion of \(X\) is a
+finite maximal code containing \(X\). The algorithmic question
+for general finite \(X\) is posed in \emph{Codes and Automata}
+\cite[Appendix, The inclusion problem, pp.~591--593]{BPR}.
+
+A bayonet word has the form \(a^i b a^j\), where \(a,b\) are
+distinct letters. Its length is \(i+j+1\). Shor exhibited a code
+of this form with sixteen words through length fifteen,
+disproving the unrestricted bayonet triangle inequality \cite{Shor}.
+Restivo, Salemi and Sportelli \cite[Section~4]{RSS} linked
+the finite-completion question for this example to cyclic tiling.
+They isolated a smaller pair of arms, and Szab\'o proved the
+conditional pure-order bound \(n\ge 9900\) for the full example
+\cite[Theorem~7]{Szabo}. We settle finite completion through a
+five-word obstruction with no prescribed pure power.
+
+For a positive integer \(n\), write \(\Zn{n}=\mathbb Z/n\mathbb Z\).
+An \(n\)-complete bayonet code, abbreviated CBC, is a table
+\(T\subseteq\Zn{n}^2\) of \(n\) entries, interpreted using
+exponents in \(\{0,\dots,n-1\}\), whose bayonet words together
+with \(a^n\) form a code. Write
+\[
+            B_T(k)=\#\{(i,j)\in T:i+j+1\le k\}.
+\]
+The strong triangle conjecture in Cordero
+\cite[Definition~1.6]{Cor24} asserts \(B_T(k)\le k\) for every
+CBC and every \(k\in\{1,\dots,n\}\). We disprove it and
+determine the first violating order. The ordinary finite-maximal
+triangle conjecture concerns bayonet words inside an actual
+finite maximal code. A CBC is a necessary one-marker layer
+for such a code after normalization. The arguments here leave
+the ordinary finite-maximal conjecture open.
+
+The same common-border method explains why the 66 catalogue
+exclusions and the four minimum-order embeddings coexist. The
+former have opposing parity witnesses and the latter admit
+complete modular tables. Thus these are different possible
+outcomes of the same necessary test for finite completion.
+
+\section{Cyclic tilings forced by a bayonet layer}\label{s:border}
+
+A sum \(L\oplus R=\Zn{n}\) means that addition maps \(L\times R\)
+bijectively to \(\Zn{n}\). We first describe the necessary tilings
+induced by a finite maximal code and the common-border property
+for CBCs.
+
+\begin{lemma}\label{l:necessary}
+If a finite maximal code over a finite alphabet containing
+\(a,b\) is given, it has a unique word \(a^n\) for some \(n>0\).
+Its literal words in \(a^*ba^*\) give \(n\) distinct residue
+pairs modulo \(n\), and these pairs form an \(n\)-CBC.
+\end{lemma}
+
+\begin{proof}
+A maximal code is factor complete. Indeed, if a word \(u\)
+were missing from the factors of its monoid, take the unbordered
+word \(z=b^{|u|+1}aua\). In two factorizations using the original
+code and \(z\), all \(z\)-tokens must occur in both at the same
+positions. Distinct occurrences of \(z\) cannot overlap and
+an occurrence inside a segment in the original monoid would
+contain the missing \(u\). Unique decipherability holds on each
+intervening segment. Thus \(z\) could be adjoined.
+By finiteness, a sufficiently long \(a\)-run in a parsed word
+contains a whole pure codeword. Two pure powers would commute,
+giving an ambiguity.
+
+Let \(N\) bound the codeword lengths and let \(s\) count the
+literal one-\(b\) words. Put \(t\) central copies of \(b\)
+between two extra copies of \(b\), separated by \(a\)-runs longer
+than \(2N\). Factor completeness places the whole word in a
+parsed word. Each central \(b\) lies in a codeword entirely
+inside this corridor and containing exactly one \(b\). The gaps
+between central codewords contain only \(a^n\)-tokens. Thus the
+central tuple of \(t\) literal one-\(b\) codewords determines the
+\(t-1\) internal gap residues. Every residue list occurs by
+choosing long gap lengths with those residues, so
+\(s^t\ge n^{t-1}\) for all \(t\).
+
+Two tuples of one-\(b\) codewords with the same exterior and
+internal residues yield two parses of a single literal word if
+they differ. Choose sufficiently large common exterior and
+gap representatives and pad by \(a^n\). There are at most
+\(n^{t+1}\) residue lists for \(t\) codewords, so \(s^t\le
+n^{t+1}\), and \(s=n\). For \(t=1\) the same padding proves
+residue injectivity. An ambiguity among normalized bayonet
+words would likewise yield two tuples with the same residue
+data, and hence an ambiguity among the original words. If
+the tuples agree, the unary padding is uniquely determined.
+\end{proof}
+
+For tables \(T,U\) define the join \(T\gapjoin U\) by pairing
+\((i,j)\in T\), \((i',j')\in U\) with \(j+i'=g\) and
+retaining \((i,j')\), with all arithmetic in \(\Zn{n}\).
+
+\begin{lemma}[Common borders, cf.\ \cite{Cor24}]\label{l:border}
+The closure of an \(n\)-CBC under all gap joins is a family
+of \(n\)-CBCs. There are \(P,Q\subseteq\Zn{n}\), each
+containing zero, such that for every table \(T\) in that
+family, the rectangles
+\[
+                  (i+P)\times(j+Q),\qquad (i,j)\in T,
+\]
+partition \(\Zn{n}^2\). For any tables \(T,U\) in the family
+and coordinates \(c,e\), the visible tails and leads
+\[
+ R_c(T)=\{j:(i,j)\in T,\ c-i\in P\},\qquad
+ L_e(U)=\{i:(i,j)\in U,\ e-j\in Q\}
+\]
+satisfy \(R_c(T)\oplus L_e(U)=\Zn{n}\). Their cardinalities
+are \(|P|\) and \(|Q|\), respectively.
+\end{lemma}
+
+\begin{proof}
+Each join of copies of one CBC has unique representations
+with the specified gaps and exterior pair, by padding with
+\(a^n\) as in Lemma~\ref{l:necessary}. A sequence of tuples
+from a derived table can be flattened into original tuples,
+so the derived table is a code together with \(a^n\). The
+residue-list bound gives at most \(n\) entries. Across all
+\(n\) gaps, a join of two full tables has \(n^2\) tuples,
+and therefore each product is full.
+
+Choose a closure table \(Y\) with minimum leading support \(Q\).
+Every join beginning with \(Y\) must retain all of \(Q\),
+by inclusion and minimality. If \(P_i\) is the tail row of
+\(Y\) at \(i\in Q\), the joins \(Y*_gY\) imply
+\(P_i+Q=\Zn{n}\). Summing row sizes gives \(|P_i||Q|=n\)
+for every row. Fix one row \(P\). The joins \(Y*_c T*_eY\)
+retain this row's lead, so each \((c,e)\) belongs to a
+rectangle \((i+P)\times(j+Q)\) of \(T\). The total sizes
+give a partition. Independent translations of \(P,Q\)
+preserve the partition and let us include zero in each.
+A vertical or horizontal line through a partition shows
+that the visible tails or leads are distinct and have the
+stated sizes. For each \(g\), use the rectangle of
+\(T*_gU\) covering \((c,e)\). Its unique join representation
+gives exactly one pair in \(R_c(T)\times L_e(U)\) adding
+to \(g\).
+\end{proof}
+
+\section{An all-order parity obstruction}\label{s:parity}
+
+The following \(p=2\) reduction is the specialization of the
+common-complement results of Li et al.\ \cite[Theorem~3.3]{Li}
+and Prajapati \cite[Lemmas~4--5]{Prajapati}. The following proof
+of the parity case includes the uniform choice of the shifted
+side and supplies the entire prime-slice input used here.
+
+\begin{lemma}\label{l:parity}
+Suppose \(U\oplus V=\Zn{n}\) with \(n=2^{q+1}r\), \(r\)
+odd. Use CRT coordinates \(\Zn{r}\times\Zn{2^{q+1}}\).
+Split each factor by parity in the second coordinate and
+halve that coordinate within each slice, giving
+\(U_0,U_1,V_0,V_1\) in \(G=\Zn{r}\times\Zn{2^q}\).
+After possibly interchanging \(U,V\), either \(V_j\) tiles
+\(G\) with the disjoint union of the \(U_i\) shifted
+independently in the second coordinate. In the original
+tiling, \(V\) is the unique factor with equally many even
+and odd elements.
+\end{lemma}
+
+\begin{proof}
+Let \(t\) denote the unit shift in the second coordinate
+of \(G\), and \(J\) its all-ones mask. In the integer group
+algebra the masks satisfy
+\[
+       U_0V_0+tU_1V_1=J,\qquad U_0V_1+U_1V_0=J .
+\]
+All \(F_{ij}=U_iV_j\) are Boolean. At a character with
+values \(\xi,\theta\) on the two generators, where
+\(\theta\ne1\), the right sides vanish. If all individual
+mask values are nonzero, division gives
+\((U_0/U_1)^2=\theta\) at this character. A square root of
+\(\theta\) would enlarge the cyclotomic order of
+\(\mathbb Q(\xi,\theta)\) from \(d\) to \(2d\) with
+\(\varphi(2d)=2\varphi(d)\), because \(\xi\) has odd order
+and \(\theta\) has nontrivial two-power order. This is
+impossible. If one value is zero, the equations make all
+four products vanish. Fourier inversion makes each
+\(F_{ij}\) invariant under \(t\).
+
+We can therefore drop \(t\) in the first equation. At
+every coordinate the two diagonal sums in the Boolean
+matrix \((F_{ij})\) are one, so its ones fill a row or a
+column. These types are constant on the second coordinate.
+On \(\Zn{r}\), write the resulting masks
+\(f_{ij}=X_i+Y_j\), where \(X_i\) marks row \(i\) and
+\(Y_j\) marks column \(j\). The four classes partition
+\(\Zn{r}\). The convolution identity
+\(F_{00}F_{11}=F_{01}F_{10}\) descends over the integers
+since convolution of two periodic lifts multiplies the
+lift of the downstairs product by \(2^q\).
+Expanding then reducing modulo two gives \(XY=0\), where
+\(X=X_0+X_1,\ Y=Y_0+Y_1\). Thus
+\(X^2=XJ_r=|X|J_r\) modulo two. By Frobenius,
+\(X^2\) is the indicator of the double of \(X\).
+Doubling permutes the odd group, so \(X\) is empty or
+all of \(\Zn{r}\).
+
+Interchange \(U,V\) if necessary to obtain the row case.
+Then \(U_iV_j=X_i\) as masks lifted to \(G\), so
+\((t^{h_0}U_0+t^{h_1}U_1)V_j=J\) for all \(h_0,h_1\).
+The \(V_j\) are nonempty, and the equality forces the
+shifted sum to be Boolean. The two \(V_j\) have equal
+size, giving parity balance for \(V\).
+To see uniqueness, the cyclotomic factors
+\(\Phi_{2^h}\), \(1\le h\le q+1\), divide the product
+of the two tiling masks viewed as integer polynomials,
+and each occurs in at least one of the masks. If \(a,b\)
+count these factors in the respective masks, then
+\(2^a\mid |U|\), \(2^b\mid |V|\), since
+\(\Phi_{2^h}(1)=2\). Since \(|U||V|=n\), each is
+assigned exactly once. In particular \(\Phi_2\) divides
+exactly one mask, precisely the balanced one.
+\end{proof}
+
+We use two facts about dilations. Multiplying one tile by a
+unit preserves a cyclic tiling: at each nontrivial root of
+unity where its mask vanishes, it also vanishes at the
+conjugate given by the unit, and the trivial character
+still gives the group order. Thus two tiles cannot contain
+nonzero differences in the same gcd class. More generally,
+Sands' multiplier lemma permits dilation of a tile by a
+multiplier coprime to its cardinality
+\cite[Section~7]{Cor24}. We use this second fact later
+for exact order bounds.
+
+Suppose one factor in an even-order tiling has an odd
+difference \(\delta\) and the other has a nonzero
+same-parity difference \(\epsilon\) whose odd part equals
+the odd part of \(\delta\). If the first factor were
+shiftable in Lemma~\ref{l:parity}, the first pair would
+attain an arbitrary second-coordinate difference after
+halving and shifting. Its first-coordinate difference is
+\(\delta\bmod r\). The second pair stays in a single fixed
+slice and has first-coordinate difference \(\epsilon\bmod r\).
+These differences have the same gcd with \(r\), so a unit
+on the odd coordinate and a relative shift make the two
+differences coincide. The fixed pair is still distinct after
+halving, so this contradicts directness. Hence the tile with
+the odd difference is the balanced one. At an odd order
+the same two nonzero differences already contradict unit
+dilation.
+
+\begin{theorem}[Opposing parity witnesses]\label{t:criterion}
+In a set of bayonet words, let \(D_L\) consist of the nonzero
+absolute differences of leading exponents within columns,
+and \(D_R\) those of trailing exponents within rows.
+Suppose there are \(\delta_L,\epsilon_L\in D_L\) and
+\(\delta_R,\epsilon_R\in D_R\) with \(\delta_L,\delta_R\)
+odd, \(\epsilon_L,\epsilon_R\) even, and equal odd parts
+in \((\delta_L,\epsilon_R)\) and \((\delta_R,\epsilon_L)\).
+There is no finite maximal completion over any finite
+alphabet containing \(a,b\). There is also no CBC containing
+the given literal words.
+\end{theorem}
+
+\begin{proof}
+For a finite maximal completion use Lemma~\ref{l:necessary}.
+All differences in the hypotheses survive reduction
+modulo \(n\), since a collision within a row or column
+would give two parses with \(a^n\). In a CBC the given
+exponents are already normalized. Apply the border lemma
+to the resulting table \(T\). Because \(P,Q\) contain zero,
+the original rows and columns are contained in the visible
+tails and leads. These tile across every opposite pairing.
+At odd order the first witness suffices. At even order,
+if any visible lead set is parity balanced, every visible
+tail set is unbalanced, and consequently every visible
+lead set is balanced. The same argument holds starting
+from a balanced tail set. The two witness pairs impose
+opposite orientations, a contradiction even when the
+four differences are in different rows and columns.
+\end{proof}
+
+\begin{corollary}\label{c:shor}
+The five words \(b,a^3b,a^8b,ba,ba^7\) form a code with no
+finite maximal completion, even on an enlarged finite
+alphabet. In particular Shor's code has no finite maximal
+completion.
+\end{corollary}
+
+\begin{proof}
+These five words have leading differences \(3,5,8\) and
+trailing differences \(1,6,7\). The spectra are disjoint,
+so every internal \(a\)-gap in a parsed word determines
+its two arm exponents uniquely. The first lead and last
+tail are visible. This proves unique decipherability.
+The opposing witnesses are \(3\) versus \(6\) and \(1\)
+versus \(8\). Apply Theorem~\ref{t:criterion}.
+\end{proof}
+
+The same proof replaces \(8\) by \(2^h\) for any \(h\ge3\).
+The five-word examples have word-by-word commutative
+equivalents that are prefix codes, namely
+\(\{a^i b:i\in\{0,1,3,7,2^h\}\}\).
+For the catalogue in \cite[Section~1.1 and Remark~3]{Cor19},
+the direct difference test succeeds on each of the 38
+\(Y\)-codes, the 25 \(Z\)-codes and the three displayed
+examples (5a)--(5c). The certificate in each case uses
+an odd lead difference and twice that difference in a
+row, and an odd tail difference and eight times that
+difference in a column. The literal tables and witness
+pairs are included in the computational evidence. This
+proves exclusion of those 66 displayed inputs, with
+Shor counted as \(Y_1\).
+
+
+\section{The sharp order for a triangle violation}\label{s:triangle}
+
+\begin{theorem}\label{t:triangle}
+Every \(n\)-CBC with \(n\le71\) satisfies \(B_T(k)\le k\).
+For \(n=72\) the first possible violating cutoff is \(31\),
+where the maximum count is \(32\). The maximum of \(B_T(k)-k\)
+at order \(72\) is two, first attained at \(k=32\). At order
+\(72d\), for every \(d\ge1\), there is a table with at least
+\(34d\) words through length \(32d\).
+\end{theorem}
+
+\subsection{An explicit four-rectangle witness}
+
+For a table of normalized pairs draw an edge
+\(i-i'\longrightarrow j'-j\) modulo \(n\) for each ordered
+pair of distinct cells \((i,j),(i',j')\). In two parses of
+the same literal, matching successive \(b\)'s equates
+the outgoing phase from one comparison to the incoming
+phase of the next. The initial and terminal phases are
+zero. Identical comparisons have both phases zero and can
+be deleted. Conversely any nonempty path from zero to
+zero gives an ambiguity by choosing sufficiently large
+gap and exterior representatives and padding by \(a^n\).
+The code test is therefore absence of such a path
+\cite[Section~3]{Cor19}.
+
+Use the following sets of residues modulo \(72\):
+\[
+ \begin{aligned}
+ A_0&=\{0,2,4,6\},& L&=A_0+24\{0,1,2\},\\
+ R&=\{0,8,16\}+\{0,9\},& S&=R-8,\\
+ D_0&=-1+3\{0,1,2\}+18\{0,1,2,3\},& E&=\{8,9\}.
+ \end{aligned}
+\]
+Take the four disjoint blocks
+\[
+ A_0\times(R\setminus E),\quad
+ (L\setminus A_0)\times(S\setminus E),\quad
+ D_0\times\{8\},\quad (D_0-1)\times\{9\}.
+\]
+They contain \(16,32,12,12\) pairs, respectively, of which
+\(16,8,5,5\) have \(i+j+1\le32\) in least representatives.
+The nonzero difference gcds in \(R,S\) are \(\{1,8,9\}\).
+Those in each of \(L,D_0,D_0-1\) avoid these gcds.
+An edge with incoming phase zero or gcd in \(\{1,8,9\}\)
+between two ordinary columns therefore has equal leads,
+and its two tails are in that row's template \(R\) or \(S\).
+Such an edge within one special column is impossible.
+Between an ordinary and a special column, both tails
+belong to the ordinary row's template, as both templates
+contain \(8,9\). The difference of the two special columns
+is one. In every case that can occur, the outgoing phase
+is nonzero with gcd in \(\{1,8,9\}\). This proves the code
+condition.
+
+At order \(72d\) replace every \((i,j)\) by
+\((di+s,dj)\) for \(0\le s<d\). The table has \(72d\)
+cells. Every phase reachable from zero is divisible by
+\(d\). Hence each comparison uses equal low digits in
+the leading coordinates, so a path divided by \(d\)
+would give one in the original table. Each old word
+through length \(32\) supplies \(d\) words through
+length \(32d\).
+
+\subsection{Reduction of all smaller orders to divisor graphs}
+
+Let \(p=|P|\), \(q=|Q|\) for the border in
+Lemma~\ref{l:border}, so \(pq=n\). We use the common-border
+multiplier theorem of Cordero \cite[Theorem~7.2]{Cor24}:
+the stable family can be extended with the same border
+under trailing dilations coprime to \(p\) and leading
+dilations coprime to \(q\). Iterating the enlargements
+terminates because the universe of tables is finite.
+The border theorem and this multiplier theorem suffice
+for the calculation.
+
+Let \(D\) be the set of gcds with \(n\) of all nonzero
+differences of visible tail sets in the enlarged family.
+All actual differences in these classes occur, by unit
+dilation. In the Cayley graph \(G_D\) on \(\Zn{n}\)
+with these edge classes, each visible tail set is a
+\(p\)-clique and each visible lead set is an independent
+\(q\)-set. A clique and an independent set meet in at most
+one vertex after any translation of the clique. Counting
+over all translations gives \(\omega(G_D)\alpha(G_D)\le n\),
+so the sizes \(p,q\) are maximum.
+
+For any distinct cells in a single table with equal leads
+or a lead difference of class \(D\), prepend entries of
+a table providing two visible tails that cancel that
+difference. For equal leads, use one such entry twice.
+Joining at the common gap produces two distinct entries
+with tails in one visible tail set, by uniqueness of the
+join and the border partition. Thus their tail difference
+lies in a nonzero class of \(D\). This is the exclusion
+rule for pairs of cells.
+
+For each \(n\), enumerate subsets \(D\) of its proper
+divisors, and test both orientations up to transposition.
+For each such graph the necessary tests are
+\begin{enumerate}
+\item \(pq=n\) for the two maximum sizes, and each class in
+      \(D\) occurs in some \(p\)-clique.
+\item Every multiplier coprime to \(p\) preserves the
+      nonzero tail edge classes.
+\item A \(q\)-clique exists in the graph of lead differences
+      whose multiples by all multipliers coprime to \(q\)
+      remain nonzero and outside \(D\).
+\end{enumerate}
+The first condition follows from the definitions and the
+translation count. The last two follow from the multiplier
+closure. These are necessary tests, so retaining an
+unrealizable graph is harmless. For the remaining checks, retain one
+representative of each complementary pair for which at least one
+orientation passes the tests. Transposing the table and replacing
+the divisor classes by their complement sends the pair-exclusion
+rule to its contrapositive, with zero differences handled by the
+equal-coordinate case. It also interchanges the two rectangle
+factors and preserves every short-word count. Thus the representative
+may be checked even when only its complement passes the tests.
+
+Each rectangle \(U\times V\) for a \(p\)-clique \(U\) and
+a \(q\)-independent set \(V\) can contain at most one cell,
+by the exclusion rule. Since \(U\oplus V=\Zn{n}\), the
+rectangles \((U+v)\times(V+u)\) for \(u\in U,v\in V\)
+partition the residue board. Each is hit once in a full
+table. In particular the first rectangle is hit once when
+\(0\in U,V\), and translation gives the statement for
+all such rectangles. If \(U\oplus V=\{0,\dots,n-1\}\)
+also holds as an ordinary interval sum, these rectangles
+need no modular wrap. Their minimum word lengths are
+\(u+v+1\), which run through \(1,\dots,n\). This proves
+the triangle bound in every graph with such a partition.
+
+For a remaining graph use signed integer weights on these
+rectangle equalities. A linear combination with total
+weight \(W\) and cell coefficients at least \(s>0\) on
+short cells and at least zero elsewhere gives the upper
+bound \(\lfloor W/s\rfloor\) on the number of short
+cells. To test an alleged count at least \(h\), subtract
+\(s\) from the coefficients of short cells. The resulting
+nonnegative surplus must sum to at most \(W-sh\) over
+the chosen cells. Delete cells exceeding this budget on
+their own. The remaining Boolean model enforces rectangle
+coverage, pair exclusion and cardinality at least \(h\)
+on the short cells. An integer certificate can bound
+\(B_T(k)\) directly or a reverse unit propagation
+certificate can refute this Boolean model. In the latter
+case each added clause is checked by unit propagation
+under its negation, ending with the empty clause.
+
+\subsection{Exact checks and the cutoff 31}
+
+The replay covers all \(n\le71\). There are 90 residual
+graphs after ordinary interval partitions, including
+four at order \(36\). The only thresholds left after
+the weighted bounds there are \(26,28\) at order \(36\)
+and \(42,45\) at order \(60\). All four Boolean models
+are refuted by checked derivations. At order \(72\) there
+are 357 ordinary cases and 76 residual graphs. For
+\(k\le30\) the weighted proof leaves six Boolean cases,
+also refuted. At \(k=31\) the weighted bound rounds to at
+most 32 in every residual graph. A certificate table
+containing 32 words through length 31 is given below.
+A separate exact weighted check covers every cutoff at
+order \(72\), bounding \(B_T(k)-k\) strictly below three.
+Together with the explicit four rectangles this proves
+Theorem~\ref{t:triangle}. All calculations use integer
+arithmetic, finite graph enumeration and checked Boolean
+proofs.
+
+The second order-\(72\) witness is specified by its row
+index followed by its tails. Unlisted rows are empty.
+Its literal decipherability follows from the phase test
+above, and summing the short cells gives \(32\).
+\[
+\begin{array}{r@{\ \colon\ }l@{\qquad}r@{\ \colon\ }l@{\qquad}r@{\ \colon\ }l}
+0&0,9,16,17,25&1&8&2&0,16,25\\
+3&9&4&0,8,16,25&6&0,16,17,25\\
+10&17&12&17&15&9\\
+16&8&18&9&19&8\\
+21&9&22&8&24&0,1,17,64\\
+26&0,1,64&28&0,1,64&30&0,16,17,25\\
+33&9&34&8,17&36&9,17\\
+37&8&39&9&40&8\\
+48&0,1,17,64&50&0,1,64&51&9\\
+52&1,10,18,26&54&0,9,17,40,49&55&8\\
+57&9&58&8,17&60&17\\
+69&9&70&8&\multicolumn{2}{c}{}\\[-2pt]
+\end{array}
+\]
+
+By Lemma~\ref{l:necessary}, reducing the one-\(b\) words
+of a finite maximal code modulo its pure order \(n\)
+preserves distinctness and weakly decreases lengths.
+It follows that \(n\ge72\) for any counterexample to the
+ordinary finite-maximal triangle bound. Whether the displayed order-\(72\) witnesses have finite
+maximal completions remains open.
+
+\section{Exact order of four catalogue codes}\label{s:144}
+
+\begin{theorem}\label{t:144}
+Each of Cordero's four thirteen-word codes
+\(X_1,\ldots,X_4\) embeds literally in a \(144\)-CBC.
+For each this is the least embedding order. The respective
+thirteen words are exactly the short section through
+length twelve of the completed table.
+\end{theorem}
+
+\begin{proof}
+Use the following representatives in \(\Zn{144}\):
+\[
+\begin{aligned}
+ A_1&=\{0,4,5,9,32,36,41,68,85,112,117,121\},\\
+ B_1&=\{0,1,5,32,36,37,64,68,81,100,113,117\},\\
+ C_1&=\{0,2,8,10,48,50,56,58,96,98,104,106\},\\
+ D_1&=\{0,3,6,24,54,57,72,75,78,96,126,129\}.
+\end{aligned}
+\]
+Writing \(E_1=\{8,10\}\), take the union
+\[
+ ((A_1\setminus\{5\})\times(C_1\setminus E_1))
+ \ \cup\ ((B_1\setminus\{5\})\times E_1)
+ \ \cup\ (\{5\}\times D_1).
+\]
+For \(X_2\) add one to the tails in row zero.
+For \(X_3\) and \(X_4\) add one and two, respectively,
+to the leads in column zero of the base table.
+The blocks have sizes 110, 22 and 12 and the short
+sections agree with the catalogue \cite[Section~1.1]{Cor19}.
+
+The nonzero difference gcds in each of \(A_1,B_1\)
+are in \(I=\{1,4,9,16,36\}\). Those in each of
+\(C_1,D_1\) are in \(J=\{2,3,6,8,18,24,48,72\}\).
+For the base and row-zero tables, any edge from zero
+in the phase graph has outgoing gcd in \(J\). On a
+subsequent edge with incoming gcd in \(J\), the leads
+must be in opposite strict differences of \(A_1,B_1\).
+This excludes the modified row zero and row five.
+The tails are then in the distinct parts \(C_1\setminus
+E_1\) and \(E_1\) and keep the phase nonzero with gcd in
+\(J\). For the column-zero variants reverse the graph.
+The first reverse edge has outgoing gcd in \(I\).
+If the next reverse edge has incoming gcd in \(I\),
+its tails must be in opposite strict differences of
+\(C_1,D_1\), avoiding column zero. Their distinct leads
+are five and an element of \(A_1\) or \(B_1\) other than
+five, so the outgoing gcd stays in \(I\). In both
+directions the path cannot return to zero.
+
+For the lower bound, all four literal seeds give lead
+differences 1 and 4 and tail differences 2, 3 and 8.
+The common border lets us compare any two such opposite
+differences, with fixed cardinalities on each side.
+The multiplier 2 applied to lead difference 1 and tail
+difference 2 forces both sizes even, as the opposing
+differences 2 and 4 would collide. Unit dilation of
+differences 1 and 3 forces \(3\mid n\).
+Therefore \(12\mid n\), and \(n\ge24\) because the
+input has 13 distinct pairs. Gap sums for the literal
+input are at most 21, so the joins below have no extra
+literal gap identifications in this range of orders.
+
+The following slices contain translates of the indicated
+sets. A gap entry denotes a join of two copies of the
+same seed at that gap. The named row or column is in the
+joined table, and entries with a dash use the literal
+single-\(b\) seed.
+\[
+\begin{array}{c|c|c|c}
+ &\text{leads } \{0,4,5,9\}
+ &\text{tails } \{0,2,8,10\}
+ &\text{tails } \{0,3,6\}\\ \hline
+X_1& -,\,\text{column }0& -,\,\text{row }0& -,\,\text{row }5\\
+X_2& 5,\,\text{column }0& -,\,\text{row }0& -,\,\text{row }5\\
+X_3& -,\,\text{column }0& 4,\,\text{row }5& -,\,\text{row }5\\
+X_4& -,\,\text{column }0& 8,\,\text{row }0& 8,\,\text{row }5
+\end{array}
+\]
+Each follows by forming the indicated joins and listing
+the row or column. Every difference survives reduction in
+an embedding, by the unique join representation and
+normalization. Comparing differences 4 versus 8 and
+9 versus 3 by unit dilation forces \(8\mid n\) and
+\(9\mid n\). Further, dilation of lead difference 1 by
+3 and tail difference 3 by 3 forces both sizes divisible
+by 3, by the opposite differences 3 and 9. Thus \(72\mid
+n\), with only \(n=72\) left to test below \(144\).
+
+At 72 the visible lead set containing a translate of
+\(\{0,4,5,9\}\) must avoid differences of gcd
+\(2,3,6,8\) against the tail witnesses. Translate to
+include those four points. Testing each possible point
+against the anchors leaves
+\(\{0,4,5,9,28,29,52,53\}\). Both factor sizes are
+multiples of six. At most eight leads are available, so the
+lead set has size six.
+For the six lexicographically ordered pairs of extra
+points from \(28,29,52,53\), the four mandatory
+translates by \(0,2,8,10\) leave, respectively, residues
+\(24,24,32,28,24,24\) uncovered. For each named residue
+\(h\), every translate by \(h-\ell\) for a lead
+\(\ell\) meets one of the four required translates.
+This is checked by addition modulo 72. The missing
+residue cannot be filled by any disjoint translate,
+so there is no tiling. This proves the exact lower
+bound.
+\end{proof}
+
+\section{The sparse \texorpdfstring{\(X_2\)}{X2} input at binary marker cap four}
+
+The catalogue's \(X_2\) is the seed for which we carry out the
+literal marker-order census and signed-factor elimination below.
+The other three seeds share the modular result of Theorem~\ref{t:144}.
+
+\begin{theorem}\label{t:cap}
+There is no binary finite maximal code containing \(X_2\)
+with at most four occurrences of \(b\) in each codeword,
+at any pure \(a\)-order.
+\end{theorem}
+
+\begin{proof}
+A finite maximal completion has unique pure words \(a^n\)
+and \(b^m\), by Lemma~\ref{l:necessary} in both orientations.
+The same lemma gives exactly \(m\) words of the form
+\(b^i a b^j\). Residue injectivity forces \(n\ge13\) for the thirteen
+seed words, so their exponents, all below 12, are already
+normalized. Therefore \(n\ge144\) by Theorem~\ref{t:144}.
+The word \(b\) is impossible because \(X_2\) supplies
+the competing parses \((b)(a^5b)=(ba)(a^4b)\).
+
+Reutenauer's theorem gives integral polynomials \(P,Q\)
+with \(C-1=P(a+b-1)Q\) \cite[Theorem~1]{Reut85}.
+The positive-factor cases of marker cap at most three
+and cap four with \(b^4\in C\) are given by De Felice
+and Zhang--Gu \cite[Theorem~3.1 and p.~6]{DF13},
+\cite{ZG}. Positive factors imply the short-word bound.
+Indeed, commute the letters to \(x,y\), and use
+\(P_i,Q_i\) for coefficients of \(y^i\). The pure
+identity gives \(P_0Q_0=[n]_x=1+x+\cdots+x^{n-1}\).
+The coefficient of \(y\) in \(C\) is
+\[
+         [n]_x+(x-1)(P_1Q_0+P_0Q_1).
+\]
+Its first \(k\) coefficients sum to at most \(\min(k,n)\)
+because the expression in parentheses is nonnegative.
+The 13 words through length 12 contradict this. Thus
+the cap is attained and \(m\in\{2,3\}\).
+
+Enumerate the \(m\) literal one-\(a\) pairs among the
+14 pairs \(1\le i+j\le4\), retaining \((1,0)\) and
+requiring the seed, the layer and \(b^m\) to be uniquely
+decipherable. The full list of survivors is
+\[
+ \begin{array}{c|l}
+ 2&\{(1,0),(2,1)\},\quad\{(1,0),(2,2)\}\\
+ 3&\{(1,0),(2,j),(3,1)\},\quad j=0,1,2 .
+ \end{array}
+\]
+The enumeration uses the literal Sardinas--Patterson
+test, so imposes no assumption on the higher layers.
+
+If \(d,e\) are the \(b\)-degrees of \(P,Q\), then
+\(d+e+1=4\) because the top cut at the \((d+1)\)-st
+\(b\) is unique. Its characteristic coefficients force
+both top layers to be characteristic up to a common
+sign. If \(d=0\) then \(P\) is already nonnegative in
+that sign. In each positive \(b\)-degree, summing
+coefficients over the first pure \(a\)-run cancels the
+terms with middle \(a-1\) and gives \(P(1)\) times the
+corresponding coefficient array of \(Q\). Thus \(Q\)
+is also nonnegative. Reversal does the same for \(e=0\).
+The remaining splits are \((d,e)=(1,2),(2,1)\).
+
+For \(m=3\), the irreducible pure product
+\(P(0,b)Q(0,b)=1+b+b^2\) lies in the degree-two
+factor. The top codeword \(b^3ab\) forces the split
+\((2,1)\), since its other top cut would put pure \(b\)
+in the degree-one factor. Likewise \(b^2ab^2\) would
+put pure \(b\) in the degree-one factor, excluding
+\(j=2\). Now \(P(0,b)=1+b+b^2,\ Q(0,b)=1\) in the
+top-positive gauge. The terms of the identity beginning
+with \(b^3\) are precisely \(b^3Q\): terms from an \(a\)
+in \(P\) start with at most two \(b\)'s, and the pure
+part multiplied by \(b-1\) is \(b^3-1\).
+Thus \(Q\) is the characteristic left quotient of
+\(C\) by \(b^3\). Its nonempty words cannot themselves
+belong to \(C\), since \(w\in Q\cap C\) would give
+competing parses \((b^3w)=(b^3)(w)\).
+In the one-\(a\) identity, summing
+over the final \(b\)-run gives \(Q^{[1]}(s,1)=1\),
+where \(s\) records the initial run. The top cut has
+already placed \(ab\) in \(Q\), so \(Q^{[1]}=ab\).
+Substitution gives \(P^{[1]}=a+j b^2a\) for \(j=0,1\).
+Here superscripts in brackets count the \(a\)'s.
+
+At each further \(a\)-rank \(r\), write \(F_r\) for the
+known terms from earlier layers. Then
+\[
+  C^{[r]}=P^{[r]}(b-1)+(b^3-1)Q^{[r]}+F_r .
+\]
+The words starting with \(b^3\) determine \(Q^{[r]}\)
+from characteristic assignments to that part of
+\(C^{[r]}\). The \(P^{[r]}\) terms act by first
+differences on the final run with fixed prefix through
+the last \(a\). Enumerate the characteristic entries on
+each row with its prescribed sum, solve first differences
+and enforce the degree and sign conditions and literal
+decipherability on the accumulated code. The two
+initial branches have \(8,8,192,0\) and \(16,12,320,0\)
+survivors at ranks 2 through 5, respectively.
+
+For \(m=2\), the branch containing \(b^2ab^2\) puts
+pure \(b\) in the degree-one factor by the top cut.
+If this factor is \(Q\), its pure series \(1+b\)
+would force \(1+t\) to divide the one-\(a\) tail
+marginal \(1+t^2\), which is impossible. If it is
+\(P\), set \(P^{[0]}=1+b,\ Q^{[0]}=1\). The
+one-\(a\) identity gives the unique solution
+\(P^{[1]}=a+ab,\ Q^{[1]}=ab^2\) under the left
+degree bound. In two run variables \(s,t\) the
+difference between two left solutions must be a
+multiple of \(s^2-1\), which proves uniqueness.
+A top product then forces \(ab^2ab^2\), contradicting
+decipherability by
+\[
+ (a^5ba^3)(ab^2ab^2)=(a^5b)(a^4b)(ba)(b^2).
+\]
+
+The other \(m=2\) branch has one-\(a\) series
+\(s+s^2t\) in the two runs. Normalize the constant
+coefficients of \(P^{[0]},Q^{[0]}\) to one.
+For the pure split \(1+b,1\), direct substitution and
+division in the two commuting run variables give all
+one-\(a\) solutions
+\[
+     P^{[1]}=1+(s^2-1)D,\qquad
+     Q^{[1]}=t-(t-1)D .
+\]
+The degree bounds force \(D\) constant for split
+\((2,1)\) and zero for split \((1,2)\).
+In the first case the top coefficients \(D,1-D\)
+force \(D=0,1\) in the common positive top sign.
+For the pure split \(1,1+b\), the solutions are
+\[
+   P^{[1]}=(s-1)D,\qquad
+   Q^{[1]}=1+t+st-(t^2-1)D .
+\]
+The \(st\) term precludes split \((2,1)\).
+For split \((1,2)\), it fixes the sign, and the
+degree bounds and top coefficients \(D,-D\) force
+\(D=0\). The surviving rank-one choices and their
+first empty ranks are
+\[
+ \begin{array}{c|c|c|c|r}
+ \text{branch}&(P^{[0]},Q^{[0]})&(d,e)&(P^{[1]},Q^{[1]})
+       &\text{first empty rank}\\ \hline
+ \mathrm{A}&(1+b,1)&(2,1)&(a,ab)&5\\
+ \mathrm{B}&(1+b,1)&(2,1)&(b^2a,a)&2\\
+ \mathrm{C}&(1+b,1)&(1,2)&(a,ab)&9\\
+ \mathrm{D}&(1,1+b)&(1,2)&(0,a+ab+bab)&5
+ \end{array}
+\]
+The labels are the branch names in \texttt{dual\_order2\_flow.py}.
+For this calculation at rank \(r\), fix the internal
+\(b\)-runs and group coefficient positions by their two
+exterior runs. The next \(P\) and \(Q\) layers act by
+signed differences along the last and first run,
+respectively, with steps given by
+\((b-1)Q^{[0]}\) and \(P^{[0]}(b-1)\).
+Each connected component conserves the sum of its
+known contributions. Enumerate characteristic output
+entries with this sum, then solve the integer edge
+equations by leaf elimination. The components are
+trees or have one cycle with a top-degree edge.
+In the latter case try both characteristic edge
+coefficients before eliminating leaves. Enforce the
+top-layer bounds, the necessary nonnegative
+penultimate-layer alternative \cite[Theorem~3.3]{DF13}
+and decipherability of the forced words, including top
+products. This exact branch check yields the displayed
+empty ranks. Since all tested ranks are below \(144\),
+no tested step assumes a particular pure \(a\)-order.
+The check also leaves the one-\(b\) layer free outside
+the seed. All possibilities for a capped completion
+are exhausted.
+\end{proof}
+
+\section{Source comparison and verification}
+
+Shor's original counterexample concerns arbitrary bayonet
+codes. The later published introduction of Zhang and Shum
+\cite{ZS17} describes its finite completion as open.
+An unpublished 2008 manuscript by the same authors claims
+noncompletion \cite[Theorem~3.7 and Remark~3.4]{ZS08}.
+On p.~12 the proof substitutes \(r\) for the measure of
+\(\bigcup_{i=1}^r Y_i\) by counting the \(Y_i\) separately.
+With \(u=a^n\), Proposition~3.1 places \(X\setminus\{u\}\)
+in every \(Y_i\). These words have positive mass, so for
+\(r>1\) the union has strictly smaller mass than the sum.
+The parity proof in Section~\ref{s:parity} uses the tiling
+argument given there. Cordero's earlier examples of
+non-Haj\'os structure address a different property from
+the short-word bound. His author versions document the
+exact strong conjecture tested here \cite{Cor19,Cor24}.
+
+The \href{https://github.com/egilburg/aimath/blob/shor_and_strong_triangle-r2/shor_and_strong_triangle/verification/BUILD_AND_AUDITS.txt}{verification guide}
+links to the finite certificates and standalone replay commands. The catalogue commands check the 66 cases, the
+order-\(72\) exclusions for the four
+\(X_i\), and the four \(144\)-CBCs. The small-order
+scripts check the graph census, interval partitions,
+weighted bounds and Boolean traces.
+The binary cap-four scripts check the literal census
+and the exact rank eliminations. Lean 4.33.1 (Std only)
+checks the literal decipherability and short-word counts of the
+compact order-\(72\) witness and all four order-\(144\)
+tables. Least order, the universal cutoff bounds, the
+parity argument and the cap-four calculation have the
+separate proofs and checks described above.
+
+\begin{thebibliography}{99}
+\bibitem{BPR}
+J. Berstel, D. Perrin and C. Reutenauer.
+\emph{Codes and Automata}. Cambridge University Press, 2009.
+\href{https://doi.org/10.1017/CBO9781139195768.017}{Research problems appendix}.
+
+\bibitem{Cor19}
+C. Cordero.
+A note with computer exploration on the triangle conjecture.
+\emph{LATA 2019}, LNCS \textbf{11417}, 409--420.
+\href{https://doi.org/10.1007/978-3-030-13435-8_30}{DOI}.
+\href{https://www.normalesup.org/~cordero/Publications/A_Note_with_Computer_Exploration_on_the_Triangle_Conjecture.pdf}{Author version}.
+
+\bibitem{Cor24}
+C. Cordero.
+Factorizations of cyclic groups and bayonet codes.
+\emph{Journal of Automata, Languages and Combinatorics}
+\textbf{29} (2024), 11--39.
+\href{https://doi.org/10.25596/jalc-2024-011}{DOI}.
+\href{https://arxiv.org/abs/2301.13566v1}{arXiv:2301.13566v1}.
+
+\bibitem{DF13}
+C. De Felice. A note on the factorization conjecture.
+\emph{Acta Informatica} \textbf{50} (2013), 381--402.
+\href{https://doi.org/10.1007/s00236-013-0187-1}{DOI}.
+\href{https://arxiv.org/abs/1205.2310v2}{Author version}.
+
+\bibitem{Li}
+C. Li, J. Wu, W. Hu, C. Wang, E. Wang and F. Zhu.
+Reduction of integer tiles via CRT and base-\(p\) digits.
+\href{https://arxiv.org/abs/2609.14026v1}{arXiv:2609.14026v1}, 2026.
+
+\bibitem{Prajapati}
+J. Prajapati.
+Coven--Meyerowitz \(T_2\) necessity through coprime stripe collapse.
+\href{https://arxiv.org/abs/2609.22280v1}{arXiv:2609.22280v1}, 2026.
+
+\bibitem{Reut85}
+C. Reutenauer.
+Noncommutative factorization of variable-length codes.
+\emph{Journal of Pure and Applied Algebra} \textbf{36} (1985),
+167--186.
+\href{https://doi.org/10.1016/0022-4049(85)90069-6}{DOI}.
+
+\bibitem{RSS}
+A. Restivo, S. Salemi and T. Sportelli. Completing codes.
+\emph{RAIRO Informatique Th\'eorique et Applications}
+\textbf{23} (1989), 135--147.
+\href{https://www.numdam.org/item/ITA_1989__23_2_135_0/}{Full text}.
+
+\bibitem{Shor}
+P. W. Shor. A counterexample to the triangle conjecture.
+\emph{Journal of Combinatorial Theory, Series A} \textbf{38}
+(1985), 110--112.
+\href{https://doi.org/10.1016/0097-3165(85)90032-9}{DOI}.
+
+\bibitem{Szabo}
+S. Szab\'o. Completing codes and the R\'edei property of groups.
+\emph{Theoretical Computer Science} \textbf{359} (2006), 449--454.
+\href{https://doi.org/10.1016/j.tcs.2006.02.002}{DOI}.
+
+\bibitem{ZG}
+L. Zhang and C. K. Gu.
+Two classes of factorizing codes --- \((p,p)\)-codes and \((4,4)\)-codes.
+\emph{Words, Languages and Combinatorics II}, World Scientific,
+1994, 477--483.
+
+\bibitem{ZS08}
+L. Zhang and K.-P. Shum.
+Finitely completable codes and triangle conjecture.
+Unpublished manuscript, 8 September 2008, pp.~11--14.
+\href{https://www.researchgate.net/publication/362208555_Finitely_Maximal_Codes_and_Triangle_Conjecture}{Author-posted full text}.
+
+\bibitem{ZS17}
+L. Zhang and K.-P. Shum.
+Finite maximal codes and triangle conjecture.
+\emph{Discrete Mathematics} \textbf{340} (2017), 541--549.
+\href{https://doi.org/10.1016/j.disc.2016.10.008}{DOI}.
+\end{thebibliography}
+\end{document}

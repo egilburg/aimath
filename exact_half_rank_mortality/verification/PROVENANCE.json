@@ -1,0 +1,43 @@
+{
+  "edition": "r2",
+  "proof_review": [
+    {
+      "model": "OpenAI Codex LLM",
+      "completed_on": "2026-11-29",
+      "scope": "A finite mortal matrix monoid with dimension 2r and least positive rank r has exact worst shortest zero-word length ρ(r)+3 over the reals and 2ν₂(r)+5 over the complexes. Three generators suffice for attainment. The real threshold is also exact in dimension 2r+1 for r≥2.",
+      "limits": "The statement uses the finite monoid and least-positive-rank promises with the exact ambient dimensions. Complex first excess has a separate research route.",
+      "outcome": "Checked the full written proof and the advertised claims."
+    },
+    {
+      "model": null,
+      "completed_on": null,
+      "recorded_on": "2026-11-27",
+      "outcome": "Findings were addressed in the reviewed text.",
+      "scope": "Written proof in the reviewed draft."
+    },
+    {
+      "model": "GPT 6.2 Astra",
+      "completed_on": null,
+      "recorded_on": "2026-11-26",
+      "scope": "Half-rank and first-defect source proofs.",
+      "outcome": "Checked the indicated mathematical arguments."
+    }
+  ],
+  "human_expert_review": {
+    "status": "not_recorded"
+  },
+  "lean": {
+    "status": "not_included"
+  },
+  "artifact_validation": {
+    "checked_on": "2026-11-29",
+    "tools": [
+      "Latexmk 4.86",
+      "pdfTeX 1.40.26",
+      "Poppler"
+    ],
+    "result": "Two isolated builds produced the same PDF. Checked headings, references, source and archive links, revision and blank author metadata.",
+    "report_sha256": "12a67501c2113741c6bb784f082e17076a0778a24172c80643c5ec0ba6369309",
+    "source_closure": "verification/source_closure.json"
+  }
+}

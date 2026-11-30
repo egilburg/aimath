@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "binary_transfer_for_ordered_factorizations",
+  "title": "A binary transfer for ordered factorizations and a five-factor overlap bound",
+  "version": "r3",
+  "release_date": "2026-11-29",
+  "public_release_status": "released",
+  "public_url": "https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r3/binary_transfer_for_ordered_factorizations",
+  "license": "CC-BY-4.0",
+  "source_credit": {
+    "text": "Source: github.com/egilburg/aimath",
+    "url": "https://github.com/egilburg/aimath",
+    "role": null
+  },
+  "professional_mathematical_review": false,
+  "correction_route": "https://github.com/egilburg/aimath/issues",
+  "verification": {
+    "status": "passed",
+    "provenance": "verification/PROVENANCE.json",
+    "checksums": "SHA256SUMS"
+  },
+  "changes": "Public presentation, citation and verification navigation. Mathematical statements and proofs match the reviewed source edition.",
+  "inventory_algorithm": "SHA-256 of each staged file except PUBLICATION.json itself",
+  "files": [
+    {
+      "path": "CORRECTIONS.txt",
+      "bytes": 362,
+      "sha256": "d2f01cc58bf7118841554b829e86f52073a1c05188f91ef45284a9537f6f035d"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 17023,
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 1302,
+      "sha256": "00b293fc153fbb6df3ec458a5532e3cec542864a3c6c2cb0979c3588ecea3862"
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 1182,
+      "sha256": "4f5caa43f7d604359083dc3be592b1afa2288d3e748724e9fe2f860be1d9c176"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 210,
+      "sha256": "04f3497d70f19a2a93e426d4a95bcd59d5ba2ffc9526537bb4a660bb56c86fa2"
+    },
+    {
+      "path": "binary_transfer_for_ordered_factorizations.pdf",
+      "bytes": 245228,
+      "sha256": "d2a20570c366353ebb403ee6579fd9b9fb8aaf0b6ea3c3e9d58b4f1a5ca32217"
+    },
+    {
+      "path": "binary_transfer_for_ordered_factorizations.tex",
+      "bytes": 17499,
+      "sha256": "0a600c6af4929b21335ca53c38f02380ab59421969df9f8bd042798c75335ec6"
+    },
+    {
+      "path": "build_report.sh",
+      "bytes": 200,
+      "sha256": "7a005aaaa2f4856da1b3990909265520952542229acf60888d2f37ed14fa2792"
+    },
+    {
+      "path": "citation.bib",
+      "bytes": 387,
+      "sha256": "90ff64c07937224b247745912526aaa8d5b513d3f6a3096ceee8ba40b2874ee0"
+    },
+    {
+      "path": "disclosure.tex",
+      "bytes": 1323,
+      "sha256": "323e3df6e9bd9c518f0d269251dc8f15d498a1b5599eeaed8a7b003e4a0b30cf"
+    },
+    {
+      "path": "verification/BUILD_AND_AUDITS.txt",
+      "bytes": 301,
+      "sha256": "baf4e5e25975cbf54e79c2b5618f8520d5ea29916015f54e0eb9df4374b7e012"
+    },
+    {
+      "path": "verification/CLAIM_MAP.txt",
+      "bytes": 1013,
+      "sha256": "224c4e33b2041df5061385a70ca4032e0afa49f0ffb665c6066668ed338a4c6b"
+    },
+    {
+      "path": "verification/PROVENANCE.json",
+      "bytes": 2142,
+      "sha256": "6874679be6dc0bdeddbe636f237c796b6003063219aa363b830462c94989e030"
+    },
+    {
+      "path": "verification/source_closure.json",
+      "bytes": 534,
+      "sha256": "7956e3f18162b31e5fc28d648cd1b1bc51776c63e11d4317193a1a6d81f4dc6b"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "edition": "r3",
+  "proof_review": [
+    {
+      "model": "OpenAI Codex LLM",
+      "completed_on": "2026-11-29",
+      "scope": "Preceding written transfer proof, signed example and five-factor delay proof.",
+      "limits": "The binary transfer requires the specified final-factor hypothesis and preserves delay failures in unmerged factors. The positive bound is for the five-factor middle. Krob already gave the overlap condition and its implication to freeness. The cited public binary counterexample has the same minimum parameters. Broader novelty and priority remain open.",
+      "outcome": "Checked the full written proof and the advertised claims."
+    },
+    {
+      "model": "OpenAI Codex LLM",
+      "completed_on": "2026-11-29",
+      "scope": "A common-initial-letter condition on the final factor permits binary transfer with the same number of slots. It preserves and reflects freeness, regularity and membership under an injective monoid morphism in every slot. Overlap counterexamples transfer from the original to the binary factorization. The binary example and the five-factor C(4,4) characterization are unchanged.",
+      "limits": "The common-initial-letter hypothesis is needed for the stated construction. The delay implication runs from the binary factor to the original factor. The five-factor theorem proves the upper bound. The separate lower-bound certificate for sharpness remains in the research record.",
+      "outcome": "Checked the all-slot membership identity and direction of delay transfer, including empty words and zero delays."
+    }
+  ],
+  "human_expert_review": {
+    "status": "not_recorded"
+  },
+  "lean": {
+    "status": "not_included"
+  },
+  "artifact_validation": {
+    "checked_on": "2026-11-29",
+    "tools": [
+      "Latexmk 4.86",
+      "pdfTeX 1.40.26",
+      "Poppler"
+    ],
+    "result": "Two isolated builds produced the same PDF. Checked headings, references, source and archive links, revision and blank author metadata.",
+    "report_sha256": "d2a20570c366353ebb403ee6579fd9b9fb8aaf0b6ea3c3e9d58b4f1a5ca32217",
+    "source_closure": "verification/source_closure.json"
+  }
+}

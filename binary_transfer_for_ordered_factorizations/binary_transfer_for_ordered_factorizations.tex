@@ -1,0 +1,384 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={A binary transfer for ordered factorizations and a five-factor overlap bound},
+  pdfauthor={}]{hyperref}
+
+\renewcommand{\familydefault}{\sfdefault}
+\newtheorem{theorem}{Theorem}
+\newcommand{\series}[1]{\underline{#1}}
+
+\title{A binary transfer for ordered factorizations\\
+       and a five-factor overlap bound}
+\author{}
+\date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
+      \small Revision r3 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r3/binary_transfer_for_ordered_factorizations}{Archived edition}}
+\begin{document}
+\maketitle
+\input{disclosure}
+
+\begin{abstract}
+An ordered factorization writes every word uniquely as a product of one
+word from each of a fixed sequence of submonoids. We prove that an
+ordered factorization over a finite alphabet can be transferred to a
+binary alphabet with the same number of factors if all nonempty words
+in the last factor start with the same letter. Each new factor is free
+exactly when its original is free, and the same holds for regularity.
+A four-letter example gives a binary factorization into five regular
+submonoids with a nonfree middle. Over any alphabet, in an ordered
+factorization into five submonoids with a free middle, a chain of eight
+adjacent products in the middle forces its central word into the middle.
+Together with the converse from stability, this characterizes freeness
+of the middle by finite overlap delay.
+\end{abstract}
+
+\section{Ordered products and two freeness tests}
+
+An \emph{ordered factorization} \(A^*=M_1\cdots M_n\) means that
+the \(M_i\) are submonoids and multiplication
+\(M_1\times\cdots\times M_n\to A^*\) is a bijection. Empty
+components are permitted. This definition does not require free
+factors. In the classical code factorizations obtained from
+Sch\"utzenberger's framework~\cite{Schutzenberger}, the component
+submonoids are free. The two versions are distinguished in the
+open problems of Berstel, Perrin and Reutenauer~\cite[p.~592]{BPR}.
+
+For any submonoid \(M\subseteq A^*\), its indecomposables are the
+nonempty words that do not split into two nonempty words of \(M\).
+They generate \(M\) by induction on word length. If \(M\) is free,
+its basis is precisely this set. We will also use the criterion
+that \(M\) is free if and only if
+\begin{equation}\label{eq:stable}
+  p,pu,uq,q\in M\quad\Longrightarrow\quad u\in M .
+\end{equation}
+For a free \(M\), compare the basis factorizations of
+\((pu)q=p(uq)\). The cuts after \(p\) and \(pu\) are both
+basis cuts of the same word, so the word between them is in
+\(M\). Conversely, if there were two distinct factorizations into
+indecomposables, cancel their common initial indecomposable factors. The
+first remaining factors would be distinct, with one a proper
+prefix \(p\) of the other, \(pu\). The tails on the two
+sides have the forms \(uq\) and \(q\). Then \eqref{eq:stable}
+gives a proper decomposition of \(pu\), a contradiction.
+This is the usual stability criterion.
+
+Krob proved freeness of the first and last factors and of the
+positions immediately inside them~\cite[Corollaries III.6, III.8,
+III.10 and III.11]{Krob}. Five slots are therefore the first case
+where a nonfree factor can occur. The public construction
+by Astra 6.2, supervised by Christophe Cordero, attains this
+threshold on two letters with four cyclic outer
+factors~\cite{SeverinBinary}. We use a separate signed-series
+example to illustrate a general transfer. We then study the
+overlap condition when the middle of a five-factor product is free.
+
+\section{Binary transfer}
+
+\begin{theorem}\label{thm:transfer}
+Let \(\Sigma\) be a finite alphabet containing a letter \(x\),
+and let \(\Sigma^*=M_1\cdots M_n\) be an ordered factorization
+with \(n\geq 1\). Suppose every nonempty word in \(M_n\) begins
+with \(x\). There is an ordered factorization
+\(\{a,b\}^*=N_1\cdots N_n\). For each \(i\),
+the factor \(N_i\) is free if and only if \(M_i\) is free,
+and regular if and only if \(M_i\) is regular.
+There is an injective monoid morphism
+\(e:\Sigma^*\to\{a,b\}^*\) such that
+\(e^{-1}(N_i)=M_i\) for every \(1\leq i\leq n\).
+\end{theorem}
+
+\begin{proof}
+Use the prefix code \(D=\{a^j b:j\geq 0\}\) and set
+\(d=|\Sigma|-1\). Assign exponents \(0,\dots,d-1\)
+bijectively to \(\Sigma\setminus\{x\}\) and all exponents
+\(j\geq d\) to \(x\). The resulting morphism
+\(\pi:D^*\to\Sigma^*\) sends a word to its sequence of types.
+Write \(K_i=\pi^{-1}(M_i)\), with inverse image inside \(D^*\).
+The ordered tuple of a type word determines which consecutive
+\(D\)-letters form each factor. Thus \(D^*=K_1\cdots K_n\)
+uniquely.
+
+A binary word splits uniquely just after its last \(b\), into
+a word of \(D^*\) and a word of \(a^*\). If there is no \(b\),
+the first part is empty. Define \(H=K_n a^*\). For
+\(u,v\in K_n\) and \(j,k\geq0\), if \(v\ne\varepsilon\),
+the first type of \(v\) is \(x\). Increasing its initial
+\(a\)-run by \(j\) keeps that type, so
+\[
+  (ua^j)(va^k)=u(a^jv)a^k\in H .
+\]
+If \(v=\varepsilon\) the same inclusion follows by adding the
+exponents. Thus \(H\) is a submonoid. The two unique cuts
+already described give the ordered product
+\(\{a,b\}^*=K_1\cdots K_{n-1}H\).
+
+Set \(N_i=K_i\) for \(i<n\) and \(N_n=H\).
+Define \(e\) on letters by choosing the unique representative
+of each type other than \(x\) and choosing \(a^db\) for \(x\).
+Extend \(e\) by concatenation. The identity \(\pi e=\mathrm{id}\)
+gives injectivity and \(e^{-1}(K_i)=M_i\). Since \(e(\Sigma^*)\)
+lies in \(D^*\) and \(H\cap D^*=K_n\), we also have
+\(e^{-1}(H)=M_n\). In an unmerged factor, freeness of
+\(M_i\) gives a basis of \(K_i\) consisting of all lifts of
+the original basis. They decode uniquely by parsing into
+\(D\)-letters and then parsing their types. Conversely, any
+indecomposable of \(M_i\) maps under \(e\) to an
+indecomposable of \(K_i\), since a split into nonempty words
+of \(K_i\) would yield a proper split of the type word.
+An ambiguity among the old indecomposables would therefore
+give one in \(K_i\).
+
+For the merged factor \(H\), suppose first that \(M_n\) is
+free. Use as generators the letter \(a\) and all lifts of
+basis words of \(M_n\) whose first \(a\)-run has length
+exactly \(d\). To decode a word of \(H\), remove its trailing
+\(a\)'s. Parse the remaining types into their unique basis
+words and take the corresponding blocks of \(D\)-letters.
+At the beginning of each block, its initial run has length
+\(d+j\) for some \(j\geq0\). The first \(j\) letters are
+individual \(a\) generators and the rest of the block is a
+normalized lift. The trailing \(a\)'s are individual
+generators as well. Any expression in these generators recovers
+this parsing, so the expressions are unique.
+
+Conversely, let \(w\) be indecomposable in \(M_n\).
+If \(e(w)=UV\) with \(U,V\) nonempty in \(H\), then \(V\)
+ends in \(b\) and its first run has length at least \(d\).
+If \(U\) ended in \(a\), the run containing this boundary
+in \(e(w)\) would have length greater than \(d\), which
+the chosen section excludes. Hence the cut lies between
+\(D\)-letters untouched by trailing \(a\)'s. Both pieces are
+in \(K_n\), and applying \(\pi\) splits \(w\), a
+contradiction. Therefore \(e\) also preserves
+indecomposables in the merged factor. A nonunique decomposition
+among indecomposables in \(M_n\) would make \(H\) nonfree.
+
+For regularity, a finite automaton for \(M_i\) can read the
+binary representation by counting each run of \(a\)'s up
+to \(d\) and applying the transition for its type at each
+\(b\). Require the input to end at a code-letter boundary
+to recognize \(K_i\); this boundary can be tracked by a
+separate state bit, including when \(d=0\). Concatenation with
+\(a^*\) preserves regularity for \(H\). Conversely, a regular
+lift has regular inverse image under \(e\), which recovers
+the corresponding original factor.
+\end{proof}
+
+\section{A four-letter factorization}
+
+Put \(\Sigma=\{x,y,z,t\}\). Define \(L\) to consist of the words
+satisfying the following two boundary tests.
+\begin{itemize}
+\item A word has no prefix \(zt\). If it starts with \(y\), it starts
+      with \(yzt\).
+\item A word has no suffix \(xy\). If it ends with \(z\), it ends
+      with \(xyz\).
+\end{itemize}
+The empty word passes both tests. The left test of a nonempty
+word in \(L\) survives appending letters. A word starting with
+\(y\) already has the required prefix \(yzt\), and only the word
+\(z\) could acquire the forbidden prefix \(zt\) on extension.
+The right test excludes \(z\). Dually, the right test survives
+prepending letters because the left test excludes \(y\).
+Thus \(L\) is closed under concatenation. The tests inspect at
+most three letters at each end, so \(L\) is regular.
+
+The four-letter ordered factorization is given by
+\begin{equation}\label{eq:four}
+  \Sigma^*=(zt)^*\,y^*\,L\,z^*\,(xy)^* .
+\end{equation}
+Work in
+\(\mathbb Z\langle\!\langle\Sigma\rangle\!\rangle\), the ring
+of noncommutative formal series. For a language \(S\), let
+\(\series{S}=\sum_{w\in S} w\). Write
+\[
+  P=(1-y)(1-zt)=1-y-zt+yzt,\qquad
+  Q=(1-xy)(1-z)=1-xy-z+xyz.
+\]
+The sum of the coefficients of \(P\) over the prefixes of a word
+is its left test, valued in \(\{0,1\}\). The corresponding sum
+for \(Q\) over suffixes is its right test. A nonempty prefix from
+the support of \(P\) and a nonempty suffix from the support of
+\(Q\) cannot overlap. Such an overlap would give a common element
+of the sets of nonempty suffixes of \(y,zt,yzt\) and nonempty
+prefixes of \(xy,z,xyz\). These sets are
+\(\{y,t,zt,yzt\}\) and \(\{x,z,xy,xyz\}\), respectively.
+
+It follows that the coefficient of \(w\) in
+\(P\series{\Sigma^*}Q\) is the product of its two test values.
+Indeed every selected prefix and suffix leave a unique intervening
+word, possibly empty. Thus \(P\series{\Sigma^*}Q=\series L\).
+The geometric series for single words give
+\[
+  P^{-1}=\series{(zt)^*}\,\series{y^*},\qquad
+  Q^{-1}=\series{z^*}\,\series{(xy)^*}.
+\]
+Multiplying the identity for \(\series L\) by these inverses gives
+\eqref{eq:four} with each word counted exactly once.
+
+The words \(x,t,xyz,yzt\) belong to \(L\), while \(yz\) does not.
+The words \(x\) and \(t\) are indecomposable by length. Of the two
+cuts in \(xyz\), one gives the suffix \(yz\) and the other gives
+the prefix \(xy\), which fails the right test. Of the two cuts
+in \(yzt\), one gives the prefix \(y\) and the other gives the
+prefix \(yz\), both outside \(L\). Thus \(xyz\) and \(yzt\) are
+indecomposable as well. The equality \((xyz)t=x(yzt)\) proves that
+\(L\) is nonfree.
+
+For every \(m\ge0\), the word \(x(zt)^m\) also belongs to \(L\)
+and is indecomposable. A cut before one of the \(z\)'s leaves a
+suffix starting in \(zt\). A cut immediately after a \(z\) leaves a
+prefix ending in \(z\) without the required suffix \(xyz\).
+These cover all proper cuts, so \(L\) has infinitely many
+indecomposables and cannot be finitely generated.
+
+
+\paragraph{The binary instance.}
+Apply Theorem~\ref{thm:transfer} to \eqref{eq:four} with
+exponents \(0,1,2\) for \(y,z,t\), respectively, and
+exponents \(j\geq3\) for \(x\). Thus \(e\) sends \(y,z,t,x\)
+to \(b,ab,a^2b,a^3b\), respectively. The last factor \((xy)^*\)
+has common initial letter \(x\). The binary product is
+\[
+  \{a,b\}^*=(abaab)^*\,b^*\,\pi^{-1}(L)\,(ab)^*
+                            \,\{a,a^3b^2\}^* .
+\]
+For the last expression, each \(b\)-pair is preceded by
+at least three \(a\)'s and the excess and trailing
+\(a\)'s are supplied by the one-letter generator. Freeness
+and regularity follow from the theorem. The middle is
+nonfree, and the infinite family of indecomposables of
+\(L\) lifts to an infinite family in the binary middle.
+
+The alphabet size is minimal: in a unary alphabet two nontrivial
+factors would share a positive common power, which could be placed
+in either slot. The only possible nontrivial factor is then
+the entire unary free monoid. Krob's positional theorem gives
+minimality of five factors. The previously cited direct binary
+construction achieves the same two minimum parameters. The
+transfer theorem applies to arbitrary ordered products satisfying
+its last-factor hypothesis.
+
+\section{Overlap delay in the five-factor middle}
+
+For \(p,q\geq0\), write \(C(p,q)\) for the condition on a
+submonoid \(M\) that every chain of words \(u_0,\ldots,u_{p+q}\)
+with \(u_{j-1}u_j\in M\) for all \(1\leq j\leq p+q\)
+satisfies \(u_p\in M\). The vertices can be empty.
+Krob defines this overlap condition for arbitrary submonoids
+and observes that it implies freeness~\cite[p.~439]{Krob}.
+A code \(X\) is limited when \(X^*\) satisfies \(C(p,q)\)
+for some pair.
+
+\begin{theorem}\label{thm:delay}
+Let \(A^*=M_1M_2M_3M_4M_5\) be an ordered factorization
+over any alphabet. The following conditions are equivalent:
+\begin{enumerate}
+\item \(M_3\) is free.
+\item \(M_3\) satisfies \(C(4,4)\).
+\item \(M_3\) satisfies \(C(p,q)\) for some finite pair.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put \(U=M_1M_2M_3M_4\) and \(V=M_2M_3M_4M_5\).
+We use Krob's closure lemma~\cite[Lemma~III.4]{Krob}:
+\(U\) is suffix-closed and \(V\) is prefix-closed.
+To see this, if \(xy\in U\),
+write \(y=rz\) with \(r\in U,z\in M_5\) and
+\(xr=r'z'\) with \(r'\in U,z'\in M_5\).
+Then \(xy=r'(z'z)\) and the last component must be empty.
+Thus \(y=r\in U\). Reversing words and the order of
+the factors proves prefix closure of \(V\). Uniqueness
+of the tuple gives \(U\cap V=M_2M_3M_4\).
+
+Consider a vertex \(W\) with two chain edges on each side,
+all adjacent products in \(M_3\). Its incoming and outgoing
+products show \(W\in U\cap V\), so write
+\(W=\ell m r\) with \(\ell\in M_2,m\in M_3,r\in M_4\).
+If \(\ell\) is empty, let \(x,y\) be the two preceding
+vertices. Then \(x(ym)=(xy)m\in M_3\), so \(ym\in U\).
+In the tuple for \(yW=(ym)r\), the component \(r\)
+can be absorbed in slot four of the tuple for \(ym\).
+Since \(yW\in M_3\), uniqueness forces \(r\) to be empty.
+Reversing proves that if \(r\) is empty, so is \(\ell\).
+Thus when \(W\notin M_3\), both \(\ell\) and \(r\)
+are nonempty.
+
+For such a \(W\), a prefix \(P\in M_3\) has
+\(|P|<|\ell|\). Otherwise \(P=\ell t\) with \(t\) a
+prefix of \(mr\in V\). Then \(t\in V\), and absorbing
+\(\ell\) into slot two of its tuple contradicts \(P\in M_3\).
+The reversed argument gives \(|S|<|r|\) for a suffix
+\(S\in M_3\). Therefore a vertex at depth two with
+an \(M_3\) prefix and suffix whose lengths sum to
+at least its length must be in \(M_3\).
+
+Now take a chain \(u_0,\ldots,u_8\). Replace the three
+consecutive vertices \(u_2,u_3,u_4\) by their product.
+Its two new incident edge words are each products of two
+old edge words, hence lie in \(M_3\). The new vertex still
+has two edges on each side, and \(u_2u_3\) and
+\(u_3u_4\) are a prefix and suffix whose lengths sum
+to at least its length. Consequently \(u_2u_3u_4\in M_3\).
+Starting again with the original chain, compress
+\(u_4,u_5,u_6\) the same way to obtain \(u_4u_5u_6\in M_3\).
+Taking \(p'=u_2u_3\) and \(q'=u_5u_6\) gives
+\(p',p'u_4,u_4q',q'\in M_3\). Criterion~\eqref{eq:stable}
+proves \(u_4\in M_3\) if \(M_3\) is free. This proves
+the second condition from the first.
+
+The second condition implies the third. For the converse,
+if \(p',p'u,uq',q'\in M_3\), the three vertices
+\(p',u,q'\) form a chain. Extend it by empty vertices
+on each side as far as needed, and truncate a side when
+the prescribed delay on that side is zero. Any finite
+\(C(p,q)\) then puts \(u\) in \(M_3\).
+Criterion~\eqref{eq:stable} gives freeness.
+\end{proof}
+
+In particular the binary nonfree middle above fails every
+finite overlap bound. In that example one can see the failure
+directly with vertices \(e(x),e(yz),e(t)\) and empty padding.
+Theorem~\ref{thm:delay} makes the middle-factor part of the
+limitedness question unconditional at five slots whenever
+the middle comes from a code. For every slot, including the last,
+applying \(e\) to a counterexample chain for \(C(p,q)\) in \(M_i\)
+gives a counterexample in \(N_i\). The morphism takes each adjacent
+product into \(N_i\), and \(e^{-1}(N_i)=M_i\) keeps the central
+word outside \(N_i\). Thus \(C(p,q)\) for \(N_i\) implies
+\(C(p,q)\) for \(M_i\).
+
+\begin{thebibliography}{9}
+
+\bibitem{Schutzenberger}
+M.-P.~Sch\"utzenberger.
+On a factorisation of free monoids.
+\emph{Proceedings of the American Mathematical Society},
+16(1):21--24, 1965.
+\href{https://doi.org/10.2307/2033993}{DOI}.
+
+\bibitem{BPR}
+J.~Berstel, D.~Perrin, and C.~Reutenauer.
+\emph{Codes and Automata}.
+Encyclopedia of Mathematics and its Applications, vol.~129.
+Cambridge University Press, Cambridge, 2010.
+\href{https://www.cambridge.org/9780521888318}{Publisher record}.
+
+\bibitem{Krob}
+D.~Krob.
+Codes limit\'es et factorisations finies du mono\"ide libre.
+\emph{RAIRO Informatique Th\'eorique et Applications},
+21(4):437--467, 1987.
+\href{https://www.numdam.org/item/ITA_1987__21_4_437_0/}{Numdam}.
+
+\bibitem{SeverinBinary}
+Astra 6.2, supervised by C.~Cordero, \emph{A nonfree factor of the binary free monoid}, 2026.
+\href{https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/1a2dca7c2009207e3e5d6a02bcfeb1d7beb43292/proofs/nonfree-binary-factor/manuscript/nonfree_factor_of_the_binary_free_monoid.pdf}{Public manuscript}.
+
+\end{thebibliography}
+
+\end{document}

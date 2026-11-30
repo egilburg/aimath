@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "bounded_rational_code_factors",
+  "title": "Bounded nondense factorizations of maximal codes",
+  "version": "r2",
+  "release_date": "2026-11-29",
+  "public_release_status": "released",
+  "public_url": "https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r2/bounded_rational_code_factors",
+  "license": "CC-BY-4.0",
+  "source_credit": {
+    "text": "Source: github.com/egilburg/aimath",
+    "url": "https://github.com/egilburg/aimath",
+    "role": null
+  },
+  "professional_mathematical_review": false,
+  "correction_route": "https://github.com/egilburg/aimath/issues",
+  "verification": {
+    "status": "passed",
+    "provenance": "verification/PROVENANCE.json",
+    "checksums": "SHA256SUMS"
+  },
+  "changes": "Public presentation, citation and verification navigation. Mathematical statements and proofs match the reviewed source edition.",
+  "inventory_algorithm": "SHA-256 of each staged file except PUBLICATION.json itself",
+  "files": [
+    {
+      "path": "CORRECTIONS.txt",
+      "bytes": 362,
+      "sha256": "e5289a25ae2d04721eb014ff0ff100e7e3fdeed6b4bc1d8ce7e032355099053a"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 17023,
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 1129,
+      "sha256": "6d8fb3778deb5a9646cce0c68686102b3a4b6523a1f10f2f3c0bf92d2019053b"
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 1252,
+      "sha256": "6c1bb3c056c4ae953233e49a4aa860b5ff01817d0c21bbccbd6012ea5d00527c"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 210,
+      "sha256": "04f3497d70f19a2a93e426d4a95bcd59d5ba2ffc9526537bb4a660bb56c86fa2"
+    },
+    {
+      "path": "bounded_rational_code_factors.pdf",
+      "bytes": 320396,
+      "sha256": "021118da92a49b0a8c2aa31256c3a75a674a9579b759ba006fffb1638135557e"
+    },
+    {
+      "path": "bounded_rational_code_factors.tex",
+      "bytes": 27330,
+      "sha256": "9e22645ecbe5cca8792bf75a7f2f2ba5c7d3fe137d5787fec79d8bd9e6c97709"
+    },
+    {
+      "path": "build_report.sh",
+      "bytes": 187,
+      "sha256": "0ec8a783d57a06e59bdeaf49c642b7e8bc7de611345b1323bf35f1752c868919"
+    },
+    {
+      "path": "citation.bib",
+      "bytes": 320,
+      "sha256": "4d749d11e8b7364325eaa02b942c9fa07048c126be03595924b52e75e24eed96"
+    },
+    {
+      "path": "disclosure.tex",
+      "bytes": 1297,
+      "sha256": "1be62dd48e518331f6cd697b2016c99ead083555b2949a4d94be5e39309c5eff"
+    },
+    {
+      "path": "verification/BUILD_AND_AUDITS.txt",
+      "bytes": 482,
+      "sha256": "1c1ece08daf3a95d493876954b0799b11a791eda706b0024c2cc873d75e90c88"
+    },
+    {
+      "path": "verification/CLAIM_MAP.txt",
+      "bytes": 822,
+      "sha256": "ff1eee9ce9128e5322e5156290744f21681616f6da787f5cc7c280287b1698e6"
+    },
+    {
+      "path": "verification/PROVENANCE.json",
+      "bytes": 2070,
+      "sha256": "0c206a5444e81267b8201636ad81b472cb33d90ae4d837296de1d2875df8fb9d"
+    },
+    {
+      "path": "verification/replay_checks.py",
+      "bytes": 6231,
+      "sha256": "b6116f2d7ed27fe1f89c63e905486f6de005de436e97c5e7670294a92b3db81e"
+    },
+    {
+      "path": "verification/source_closure.json",
+      "bytes": 690,
+      "sha256": "38186e93d7b12467d4ad6ef28d991adbcd0ac5f09436f3ee419715a00446b1b8"
+    }
+  ]
+}

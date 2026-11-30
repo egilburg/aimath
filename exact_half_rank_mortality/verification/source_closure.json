@@ -1,0 +1,20 @@
+{
+  "version": "r2",
+  "files": [
+    {
+      "path": "build_report.sh",
+      "size_bytes": 183,
+      "sha256": "94ff2fd91922ac8717aa4ff27ad2802829c5273d3efae6796f81e1059b2438db"
+    },
+    {
+      "path": "disclosure.tex",
+      "size_bytes": 1289,
+      "sha256": "032afa9db4487c2493484aacae7107847f24a5f9fd04ff29806a93a72843e1ba"
+    },
+    {
+      "path": "exact_half_rank_mortality.tex",
+      "size_bytes": 29538,
+      "sha256": "941af02551679220f34dbfe7d23ea95339eed0a80bade01c544f11c3df61abb6"
+    }
+  ]
+}

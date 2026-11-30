@@ -1,0 +1,16 @@
+Finite noncompletion of Shor’s code and sharp triangle violations for complete bayonet codes
+Report revision r2
+
+Written claims
+Five specified words of Shor’s code exclude finite maximal completion at every pure order, including after alphabet extension. A common-border test excludes 66 specified catalogue examples. For complete bayonet codes, the first strong triangle violation is at order 72, and four small seeds first occur at order 144. The report also excludes binary completion of sparse X2 through marker cap four.
+
+Scope and limits
+The order-72 result is for complete bayonet codes. The corresponding triangle question for finite maximal codes and unrestricted completion of the four seeds are outside the conclusions. Lean covers the literal witnesses at orders 72 and 144.
+
+Proof review
+Adversarial LLM review covers the written proof and advertised scope.
+See PROVENANCE.json for the review dates, model credits and verification details.
+
+Machine verification
+Lean checks literal unique decipherability and short-word counts for the compact order-72 witness and four order-144 dictionaries. The universal least-order, parity, cutoff and cap-four results use the written proof and the separate certificates.
+See BUILD_AND_AUDITS.txt for reproducibility instructions.

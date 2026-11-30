@@ -1,0 +1,964 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\input glyphtounicode
+\pdfgentounicode=1
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{needspace,xcolor,hyperref}
+\definecolor{linkblue}{HTML}{174273}
+\hypersetup{colorlinks=true,allcolors=linkblue,
+  pdftitle={The Complexity of Finite Maximal Code Inclusion},pdfauthor={}}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NAE}{\operatorname{NAE}}
+
+\title{The Complexity of Finite Maximal Code Inclusion}
+\author{}
+\date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
+      \small Revision r2 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r2/complexity_of_finite_maximal_code_inclusion}{Archived edition}}
+\begin{document}
+\maketitle
+
+\input{disclosure}
+
+\begin{abstract}
+A finite code has a finite maximal completion over its alphabet if it is
+contained in a finite maximal code over that alphabet. We prove that deciding
+whether such a completion exists is NP-hard when the alphabet is part of the
+input, even when the given words have length at most \(30\). Over a binary
+alphabet, deciding whether a code has a finite maximal completion with no
+increase in maximum word length is NP-complete, already when that maximum
+length is logarithmic in the size of the dictionary. Both conclusions hold
+also when the completion is required to have a positive factorization. In
+both reductions, a satisfying instance yields a positive completion, and
+the converse uses the existence of an integer factorization of any finite
+maximal code. Thus the ordinary inclusion results are unconditional.
+\end{abstract}
+
+\section{Introduction}
+
+A finite set \(D\) of nonempty words over an alphabet \(A\) is a
+\emph{code} if each word of \(D^*\) has a unique factorization into elements
+of \(D\). A code is \emph{maximal over \(A\)} if it is contained in no
+strictly larger code over \(A\). The finite inclusion problem asks whether
+a given finite code is contained in a finite maximal code over the same
+alphabet \cite{bpr}. Restivo exhibited finite codes without finite maximal
+completions \cite{restivo}. De Felice gave algorithms and constructions
+for restricted families using factorizations of cyclic groups
+\cite{defelice-aam,defelice-ijac,defelice-jalc}.
+
+We prove complexity results for two versions of inclusion. In the first,
+the size of the alphabet can vary and the output words have arbitrary
+length. In the second the alphabet is binary and the completion must have
+the same maximum word length as the input. The problem has a positive
+variant, in which the completion must admit the factorization proposed
+by Sch\"utzenberger, with both factors having coefficients in \(\{0,1\}\).
+
+\begin{theorem}\label{thm:unbounded}
+For variable finite alphabets, ordinary and positive finite maximal
+inclusion are NP-hard, even on codes whose words have length at most
+\(30\). In the reduction, a satisfiable input has a positive completion
+over its own alphabet, and an unsatisfiable input has no finite maximal
+completion over any finite alphabet containing it.
+\end{theorem}
+
+\Needspace{8\baselineskip}
+\begin{theorem}\label{thm:binary}
+For nonempty binary codes \(D\) with
+\(\max_{w\in D}|w|\le 15\log_2|D|\), ordinary and positive finite maximal
+inclusion with maximum output length at most \(\max_{w\in D}|w|\)
+are NP-complete. The same classification holds when a separate
+positive integer bound \(L\le 15\log_2|D|\) is supplied and every
+completion word must have length at most \(L\). In both cases,
+inputs outside the specified class are rejected.
+\end{theorem}
+
+Inputs are spelled explicitly. The reductions always produce codes.
+The number \(30\) and the constant \(15\) specify instances on which the
+reductions work. The results leave open general decidability and the
+complexity of unrestricted binary inclusion.
+
+Pure powers of single letters are useful for both reductions. They
+force restrictions on the possible factorizations, even when the factors
+have negative coefficients. In the first reduction the two ways of
+splitting \(1+x\) encode a Boolean value. A core of order \(30\) then tests
+a three-variable relation. In the binary reduction the longest required
+words force the degrees of the two factors. The resulting coefficient
+identities extract a proper coloring.
+
+\section{Integer factorizations and residue classes}
+
+Write \(A\) also for the sum of the letters of \(A\) in the free
+associative algebra \(\ZZ\langle A\rangle\). Identify a finite language
+with the sum of its words. Write \(F[w]\) for the coefficient of \(w\)
+in \(F\), and \(1\) for the empty word. A polynomial is
+\emph{characteristic} if all its coefficients belong to \(\{0,1\}\).
+
+If \(C\) is a finite maximal code, Reutenauer's theorem supplies
+integer polynomials \(P,Q\) such that
+\begin{equation}\label{eq:factor}
+                  C-1=P(A-1)Q .
+\end{equation}
+The constant coefficients of \(P,Q\) are equal to \(1\) or both equal
+to \(-1\). We normalize them to \(1\). Inverting the identity in
+the algebra of formal series gives
+\begin{equation}\label{eq:series}
+                      QC^*P=A^*.
+\end{equation}
+Here \(C^*=(1-C)^{-1}\) counts factorizations. If, conversely,
+\(P,Q,C\) are characteristic, \(P[1]=Q[1]=1\) and \eqref{eq:factor}
+holds, then \(C\) is a finite maximal code. Indeed, the constant
+coefficient of \(C\) is zero, and \eqref{eq:series} gives
+\(C^*[w]\le 1\) because all terms on its left are nonnegative.
+Substituting \(1/|A|\) for every letter gives Kraft equality, which
+for a finite code is equivalent to maximality \cite{reutenauer,bpr}.
+
+Projection to a subalphabet \(B\subseteq A\) sets all other letters
+to zero. Equation \eqref{eq:factor} implies Kraft equality over \(B\)
+under substitution \(b\mapsto 1/|B|\) for \(b\in B\). The projected code
+is a subset of \(C\), so it is uniquely decipherable. Thus projection
+preserves finite maximality and, when present, positivity.
+
+Let \(u^{n}\in C\). It is the only pure \(u\)-word in \(C\), since two
+distinct powers give different factorizations of a common power.
+Write \(P_u,Q_u\) for the projections of the factors to \(\ZZ[u]\).
+With \([n]_u=1+u+\cdots+u^{n-1}\), projection gives
+\[
+                   P_uQ_u=[n]_u=\prod_{\substack{d\mid n\\d>1}}\Phi_d(u).
+\]
+The irreducible factors on the right are distinct, and their constant
+terms are \(1\). Thus each \(\Phi_d\) belongs to exactly one of the two
+factors. In particular, a required square \(x^2\) gives two choices.
+Call them \(1\) if \(P_x=1+x\) and \(0\) if \(Q_x=1+x\).
+
+\begin{lemma}\label{lem:fiber}
+Suppose a finite maximal code contains \(u^n,v^m\), where \(u,v\)
+are distinct letters. For a third letter \(h\), record the residues
+\((i\bmod n,j\bmod m)\) of all codewords \(u^i h v^j\). No residue
+pair occurs twice. If \(F\) is the characteristic polynomial of
+these pairs in commuting variables \(u,v\), then
+\[
+ Q_u(u)F(u,v)P_v(v)\equiv [n]_u[m]_v\pmod{u^n-1,v^m-1}.
+\]
+For the same assertion with no \(h\), record the mixed words \(u^iv^j\)
+with \(i,j>0\) and also the pair \((0,0)\).
+\end{lemma}
+
+\begin{proof}
+Two words of the same residue pair can be padded by the two pure
+powers to obtain equal words with different factorizations. In the
+marker-free case a mixed word of residue \((0,0)\) is also excluded
+for this reason. Let \(M=\max_{w\in C}|w|\) and take the coefficient
+of \(u^Ih v^J\) in \eqref{eq:series} with \(I>\deg Q+M\) and
+\(J>\deg P+M\). The finite supports of \(Q,P\) allow only pure
+outer prefixes and suffixes. The middle factors in \(C^*\) consist
+of pure \(u\)-powers, a single word containing \(h\), and pure
+\(v\)-powers. After subtracting the two outer lengths there is
+room for every representative of a matching residue pair, since
+both remaining runs exceed \(M\). Membership thus depends only
+on that pair. The equation follows by taking all residues of \(I,J\). Without \(h\) the middle has
+either one mixed word or only pure powers. The latter case contributes
+the pair \((0,0)\).
+\end{proof}
+
+The four required words
+\begin{equation}\label{eq:pins}
+                        p^2,\quad q^2,\quad pq,\quad p^2q
+\end{equation}
+force \(p=1\), \(q=0\). In the marker-free equation of
+Lemma~\ref{lem:fiber}, \(F(1,1)\) is at least \(3\) by the pairs
+\((0,0),(1,1),(0,1)\). Since \(Q_p(1)F(1,1)P_q(1)=4\) and
+\(Q_p(1),P_q(1)\) are each \(1\) or \(2\), both are \(1\).
+
+\section{The unbounded reduction}\label{sec:unbounded}
+
+\subsection{A clause of order thirty}
+
+Include the pin words \eqref{eq:pins}, and let \(x_1,x_2,x_3\)
+be letters whose squares are required. For this clause take nine
+letters \(c,s,t,l_1,l_2,l_3,r_1,r_2,r_3\) distinct from each other
+and fresh relative to the pins, the slot letters, and every other
+clause. Put \((d_1,d_2,d_3)=(5,10,15)\). The required clause words are
+\begin{equation}\label{eq:clause}
+ c^{30},\ s,\ c^2s,\ t,\ c^3t,\ c^6t,\qquad
+ l_i,\ x_i l_i c^{d_i},\ r_i,\ c^{d_i}r_i x_i
+ \quad(1\le i\le3).
+\end{equation}
+The letters \(x_i\) may be repeated. We show that every completion
+forces \(\NAE(\neg x_1,x_2,x_3)\), where \(\NAE\) means that its
+three arguments are not all equal.
+
+Fix a split \(P_cQ_c=[30]_c\). For a divisor \(T\) of \([30]_c\),
+a set \(E\subseteq\{0,\ldots,29\}\), and \(h\in\{1,2\}\), let
+\(\mathcal B(T,E,h)\) mean that there is a polynomial \(S\) of degree
+less than \(30\) such that
+\begin{equation}\label{eq:bounded}
+           T\mid S,\qquad S(1)=T(1),\qquad
+    {\bf1}_{i\in E}\le S[c^i]\le h\quad (0\le i<30).
+\end{equation}
+In the residue equation, \(Q_cS\equiv[30]_c\bmod(c^{30}-1)\)
+is equivalent to \((c-1)P_c\mid S-P_c\) by cancelling \(Q_c\)
+in \(\mathbb Z[c]\). If \(S=P_cR\) with \(R\in\mathbb Z[c]\), then
+\(S(1)=P_c(1)\) forces \(R(1)=1\) because \(P_c(1)\ne0\).
+This is exactly \((c-1)\mid R-1\). Thus the congruence is equivalent
+to the two conditions in \eqref{eq:bounded} for \(T=P_c\).
+The reverse equation with \(P_c\) in place of \(Q_c\) uses \(T=Q_c\).
+
+Use the right-hand letter \(q\) and \(P_q=1\) in the slice of
+Lemma~\ref{lem:fiber} with right residue zero. The markers \(s,t\)
+impose respectively \(\mathcal B(P_c,\{0,2\},1)\) and
+\(\mathcal B(P_c,\{0,3,6\},1)\). For slot \(i\), consider the two
+slices at the residues of \(x_i\) in each marker equation. If
+\(x_i=1\), multiplication by \(P_{x_i}=1+x_i\) adds the two
+slices of the right-marker equation, while \(Q_{x_i}=1\) keeps
+the slices of the left-marker equation separate. Their required
+supports give
+\[
+      \mathcal B(P_c,\{0,d_i\},2),\qquad
+      \mathcal B(Q_c,\{0\},1),\qquad
+      \mathcal B(Q_c,\{d_i\},1).
+\]
+If \(x_i=0\), interchange \(P_c\) and \(Q_c\) in these three
+conditions. This derivation uses the residues of actual finite codewords
+and allows arbitrary finite factors with integer coefficients.
+
+There are seven cyclotomic factors, indexed by \(2,3,5,6,10,15,30\).
+The two marker tests for \(s,t\) leave \(38\) of the \(128\) splits.
+For the rows \(100\) and \(011\), the slot tests successively leave
+\(9,4,0\) and \(4,1,0\) splits, respectively. The exact calculation
+is specified in Appendix~\ref{app:finite}. These are the two inputs
+that fail \(\NAE(\neg x_1,x_2,x_3)\).
+
+\subsection{The input is a code}
+
+Use the two clauses \((p,x,\bar x),(q,x,\bar x)\) to impose
+\(\bar x=1-x\). Given a formula in not-all-equal 3-SAT with literals of
+either sign, introduce a square letter for each literal. For each formula
+clause on literals \(u,v,w\), use a fresh copy of \eqref{eq:clause} with
+slots \((\bar u,v,w)\). Include \eqref{eq:pins}, the squares of the
+literal letters, and all the words of the fresh clause copies. The
+result has \(20N+9M+2\) letters and \(38N+18M+4\) words for \(N\)
+variables and \(M\) clauses. Its words have length at most \(30\).
+The construction has polynomial size and time.
+
+Here is the Sardinas--Patterson check \cite{sp}. The only proper
+prefix pair in the input is \(p^2\prec p^2q\). In the resulting
+suffix process, \(q\) reads \(q^2\) back to \(q\), or reads a left-slot
+word with \(x_i=q\) to \(l_i c^{d_i}\), and then to \(c^{d_i}\).
+The pure core word pairs \(c^{d_i}\) with \(c^{30-d_i}\).
+Of these complementary exponents, only \(15\) is itself a slot exponent,
+and then it is the same slot. At \(c^{d_i}\), a right-slot word with
+the same shift leaves \(r_iq\) and so returns to \(q\). A larger shift
+leaves \(c^{d_j-d_i}r_j x_j\), which has its marker strictly earlier
+than any word starting with that marker's prescribed power of \(c\).
+The only longer \(s,t\) word reachable from \(c^{d_i}\) has \(d_i=5\)
+and leaves \(ct\). It too has its marker at an unmatched position.
+All these unmatched suffixes terminate. No nonempty reachable suffix
+is itself a required word, so the input is a code.
+
+If a finite maximal completion existed, every required square would
+give a value, and the two pins and clause tests would give a satisfying
+assignment. This proves the negative direction even over a larger
+alphabet.
+
+\subsection{Positive completions for satisfying assignments}
+
+We give the construction for all the clauses at once, since a letter
+for one Boolean variable can occur in many clauses. First, select
+the two factors for each nine-letter alphabet alone. In the following
+table, a split is specified by the divisors \(d\) with \(\Phi_d\mid P_c\).
+Start with the two pure factors \(P_c,Q_c\). Add the term in the third
+column to \(Q_c\) and the term in the fourth column to \(P_c\).
+\begin{center}
+\begin{tabular}{clll}
+\toprule
+Slot values & Divisors in \(P_c\) & Added to the right & Added to the left\\
+\midrule
+\(000\) & \(5\) & \(ct\) & \(0\)\\
+\(101\) & \(2,5,10\) & \(c^5r_3\) & \(0\)\\
+\(110\) & \(3,5,15\) & \(0\) & \(0\)\\
+\(001\) & \(2,5,6,10,30\) & \(ct\) & \(0\)\\
+\(010\) & \(3,5,6,15,30\) & \(ct\) & \(l_3(c^5+\cdots+c^9)\)\\
+\(111\) & \(2,3,5,6,10,15,30\) & \(0\) & \(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row the factors are characteristic and their expansion
+\(1+P_c^{\rm loc}(A_c-1)Q_c^{\rm loc}\) is characteristic, where
+\(A_c\) is the nine-letter alphabet. It contains the
+six words in the initial group of
+\eqref{eq:clause}, and each standalone slot marker. It also contains
+\(c^{d_i}r_i\) in a slot of value \(1\), and \(l_i c^{d_i}\) in a
+slot of value \(0\). Appendix~\ref{app:finite} gives a direct
+coefficient calculation for the table.
+
+\begin{lemma}\label{lem:nest}
+Suppose two positive finite maximal codes on disjoint alphabets \(X,Y\)
+have factors \(P_X,Q_X\) and \(P_Y,Q_Y\). Then \(P_XP_Y,Q_YQ_X\)
+are positive factors of a finite maximal code on \(X\cup Y\) containing
+both codes.
+\end{lemma}
+
+\begin{proof}
+Expanding gives the sum of \(C_X\), \(P_XC_YQ_X\), and the words
+\(p_xp_yxq_yq_x\) with \(x\in X\) and at least one of \(p_y,q_y\)
+nonempty. The latter words with two \(Y\)-blocks are uniquely identified
+by those blocks and the separating letter. For a single \(Y\)-block
+one can distinguish the three possibilities \(C_Y\), \(P_Y\setminus\{1\}\),
+\(Q_Y\setminus\{1\}\), since their supports are pairwise disjoint by
+\eqref{eq:series} and positivity. All prefixes and suffixes are then
+fixed by the positions of the blocks. The expansion and the new factors
+are characteristic. Both codes occur by taking empty flanks on the
+opposite side.
+\end{proof}
+
+Nest the disjoint clause alphabets by Lemma~\ref{lem:nest} and denote
+the resulting factors by \(P_*,Q_*\). Nest the squares of the variable
+letters in the same way, putting \(1+x\) on the side of \(x\)'s chosen
+value. This gives \(P_V,Q_V\) on the set \(V\) of variable and pin
+letters. Their words are subsequences of fixed lists of the letters
+of values \(1,0\), respectively. The variable code includes \(pq\), whose three contributions sum to \(1+1-1\).
+The word \(p^2q\) also belongs to it and
+has one contribution with central letter \(p\). We will also use
+the pairs \((P_V,1)\) and \((1,Q_V)\) on \(V\). For \((P_V,1)\),
+keep the square code on each value-\(1\) letter and use the
+one-letter code on each value-\(0\) letter. Nest in the same order
+to obtain a positive maximal code. The pair \((1,Q_V)\) follows
+by keeping the value-\(0\) squares and using one-letter codes
+for value-\(1\) letters. Nesting the original pair with the
+clause factors gives \(P_0=P_VP_*, Q_0=Q_*Q_V\) on \(A\).
+
+First insert \(x_i l_i c^{d_i}\) in slots of value \(1\), and
+\(c^{d_i}r_i x_i\) in slots of value \(0\).
+For value \(1\), let \(S_i\) be the sum of the words in \(P_V\)
+whose last variable letter is \(x_i\). For value \(0\), let
+\(T_i\) be the sum of the words in \(Q_V\) whose first variable
+letter is \(x_i\). In particular, both sums include the singleton
+\(x_i\) in their respective cases. Form
+\begin{equation}\label{eq:initialinsert}
+ P_1=P_0+\sum_{i:\,x_i=1} S_i l_i[d_i]_c,\qquad
+ Q_1=Q_0+\sum_{i:\,x_i=0} [d_i]_c r_i T_i .
+\end{equation}
+These sums range over all slots of all clauses, using the local
+\(c,l_i,r_i,d_i\) in each term. In the table, row \(101\) puts
+\(r_3\) in the right factor in a slot of value \(1\), and row \(010\)
+puts \(l_3\) in the left factor in a slot of value \(0\).
+The additions in \eqref{eq:initialinsert} use \(l_i\) only
+at value \(1\) and \(r_i\) only at value \(0\). Hence their
+markers are absent from \(P_0\) and \(Q_0\).
+
+To check positivity, consider coefficients according to those markers.
+For a word with exactly one new left marker \(l_i\), fix its prefix
+before \(l_i\). An eligible prefix is a word of \(S_i\). In that case
+\eqref{eq:initialinsert} replaces the old suffix set \(Q_0\) by
+\(c^{d_i}Q_0\) and the sets \(c^j a Q_0\) with \(j<d_i\) and \(a\)
+an ordinary central letter other than \(c\). Their initial \(c\)-runs
+separate the sets and give unique decompositions. The argument for
+one new right marker is the reverse. For a word with one of each,
+say \(l_i,r_j\), the two exterior words determine whether each
+insertion is enabled. If both are enabled, the polynomial between
+the markers is
+\[
+ [d]_c+[e]_f+[d]_c(A'-1)[e]_f
+     =[e]_f+[d]_c f^e+\sum_{a\in A'\setminus\{f\}}[d]_c a[e]_f,
+\]
+where \(d,e\) and \(c,f\) are their shifts and core letters and
+\(A'\) excludes all the new markers. The summands are disjoint
+by the final \(f\)-run. The cases with one enabled insertion have
+one characteristic contribution. Two new markers of the same side
+or three new markers determine the central new marker by position
+in the word and have unique decompositions. With no new markers the
+old coefficients persist. This proves that
+\(C_1=1+P_1(A-1)Q_1\) is characteristic and gives the required
+variable words for the specified sides.
+
+It remains to append the value-\(1\) variable to its right slot and
+prepend the value-\(0\) variable to its left slot. Let \(S\) be the
+sum of the words \(l_ic^{d_i}\) for slots of value \(0\), and \(T\)
+the sum of the words \(c^{d_i}r_i\) for slots of value \(1\). These
+words occur in the nested clause code. The terms of \(S\) are
+pairwise suffix-incomparable, and the terms of \(T\) are pairwise
+prefix-incomparable, by their fresh markers.
+
+Set \(Q_2=Q_1+Q_*S\), and write
+\(H_R=1+P_1(A-1)Q_*\). The same positivity proof used for
+\eqref{eq:initialinsert}, with \(Q_V=1\) and the right additions
+omitted, gives that \(H_R\) is a positive maximal code. It contains
+the terms of \(S\) and each value-\(0\) variable singly.
+The new code polynomial is \(C_2=C_1-S+H_RS\).
+Products \(H_RS\) are distinct by the suffix condition and
+lie outside \(H_R\) by unique decipherability. They end with core
+letters, while the terms of \(C_1-H_R\) all end with value-\(0\)
+variables. Thus the replacement is characteristic and inserts each
+required \(x_i l_ic^{d_i}\).
+
+For the remaining replacements use
+\[
+ H=1+P_*(A-1)Q_*,\qquad H_L^0=1+P_*(A-1)Q_1,\qquad
+ H_L=1+P_*(A-1)Q_2.
+\]
+The code \(H\) is the nested clause code together with
+\(P_*VQ_*\). The latter words are uniquely distinguished by their
+single variable letter. The same proof of
+\eqref{eq:initialinsert} with the left additions omitted and \(P_V=1\)
+gives that \(H_L^0\) is characteristic. Now
+\(H_L=H_L^0-S+HS\) is characteristic by the preceding argument, since
+\(H_L^0-H\) ends in value-\(0\) variables. It contains the terms
+of \(T\) and each value-\(1\) variable singly.
+Set \(P_2=P_1+TP_*\). Then \(1+P_2(A-1)Q_2=C_2-T+TH_L\).
+The products \(TH_L\) are distinct by the prefix condition
+and lie outside \(H_L\) by unique decipherability. Their initial
+letters are core letters, while \(C_2-H_L\) starts with
+value-\(1\) variables. Thus this final expansion is characteristic
+and contains the required \(c^{d_i}r_i x_i\).
+The two new factors are characteristic. All \(r_i\) are absent from
+\(P_1\) and all \(l_i\) are absent from \(Q_1\). The new terms are
+therefore disjoint from the old ones, and the prefix and suffix
+conditions distinguish the new terms on each side. Only the auxiliary words of
+\(S,T\) were removed by these last two replacements.
+
+The result is a positive finite maximal code containing the
+whole input. Not-all-equal 3-SAT is NP-complete \cite{schaefer}, so
+the construction and the negative direction prove
+Theorem~\ref{thm:unbounded}.
+
+\section{The binary reduction}
+
+We reduce 3-colorability of finite simple graphs \cite{gj}. We use two descriptions of
+the same words. The binary letters are \(a,b\). The letters of an
+auxiliary alphabet \(\Sigma\) are the blocks
+\[
+            X=\{a\}\cup b\{a,b\}^{k-1},
+            \qquad z=ba^{k-1}\in X .
+\]
+Because \(X\) is a finite maximal prefix code, a word spelled in
+these blocks has a unique parsing into blocks. On \(\Sigma\), the
+symbols \(a,z\) may each be used as a single letter. In all
+word lengths and all counts of \(b\)'s we use the binary spelling.
+
+Let the simple graph have \(n\) vertices and \(m\) edges. Choose the least
+\(r\ge4\) with \(\binom{2r-2}{r-2}\ge n+m\), put \(k=2r\), and choose
+a prime \(p\) with \(3k\le p<6k\). We may find one by trial division
+using Bertrand's postulate. Use distinct blocks \(d_v\) for vertices
+and \(e_{uv}\) for edges from among the \(k\)-bit blocks with first
+and last letter \(b\) and exactly \(r\) occurrences of \(b\).
+This pool has the specified binomial size and excludes \(z\).
+
+Let \(E_X\) be the sum of the proper prefixes of the blocks in \(X\),
+including the empty word. The binary prefix tree gives
+\(X-1=E_X(a+b-1)\). Put \(h=a^p z\), and define a base language
+\[
+              G=1+(1+h)(X-1)[p]_a(1+z).
+\]
+For clarity, on the block alphabet put
+\[
+ B_0=a^p(1+z)+(X-a)[p]_a(1+z)-z .
+\]
+Then \(G=B_0+hB_0-h\). The support of \(B_0\) consists of
+\(a^p,h\) and \(x a^j,x a^j z\) for \(x\in X\setminus\{a\}\),
+\(0\le j<p\), with the single word \(z\) omitted. The word \(h\)
+has no proper extension in \(B_0\). Thus \(G\) is characteristic
+with positive binary factors \((1+h)E_X,[p]_a(1+z)\).
+In particular \(G\) is a finite maximal code.
+
+Make the input \(D\) by deleting from \(G\) all words in
+\[
+   (1+h)d_v,\qquad (1+h)e_{uv}a^j\quad(0\le j\le 2),
+\]
+for every vertex \(v\) and edge \(uv\), and adding the words
+\begin{equation}\label{eq:graphwords}
+ V_v=hza^{p-3}d_v,\qquad
+ U_{uv}=a^{p-3}e_{uv}a^p d_u,\qquad
+ W_{uv}=a^{p-2}e_{uv}a^p d_v .
+\end{equation}
+Orient each edge arbitrarily to assign the two endpoint roles. All
+deletions are distinct base words and all added words are outside
+\(G\). The largest length in \(D\) is
+\begin{equation}\label{eq:length}
+             L=2p+3k-1 .
+\end{equation}
+For example \(h x a^{p-1}z\) belongs to \(D\) and has length
+\(L\) for every \(x\in X\setminus\{a\}\).
+The exact cardinality is \(4p\,2^{k-1}+1-n-4m\). Indeed
+\(|B_0|=2p\,2^{k-1}+1\), and \(G\) removes one word from the two
+copies. The deletions and additions change its size by \(-n-4m\).
+
+The central binomial estimate and minimality of \(r\) give
+\(2^k=O((n+m+1)\sqrt{\log(n+m+2)})\). This makes the dictionary
+constructible in polynomial time. Also \(n+4m\le 2^k\), by the
+size of the block pool, so \(|D|>2^k\). Since \(L<15k\),
+the desired promise holds.
+
+\subsection{Unique decipherability of the input}
+
+Work on \(\Sigma\), using the unique block parsing. In a shortest
+ambiguous word the two factorizations have no common internal
+boundary and have different first factors. At least one factor
+is among \eqref{eq:graphwords}, since the retained base words
+are a subset of the code \(G\).
+
+Suppose one factor is \(U_{uv}\) or \(W_{uv}\). Its occurrence of
+\(e_{uv}\) is followed by \(a^p d_x\) for the corresponding endpoint.
+The other parsing cannot cover this occurrence by a base word
+ending in \(z\): such a word places \(z\) after fewer than \(p\)
+copies of \(a\). The only other retained base words containing this
+edge letter are \(e_{uv}a^j,h e_{uv}a^j\) with \(3\le j<p\).
+After such a word the next factor must start in \(a\).
+Every such factor starts either with at least \(p\) copies of \(a\)
+or with \(a^{p-3}\) or \(a^{p-2}\) followed by an edge letter.
+Thus the run after \(e_{uv}\) is either too long, or has the
+wrong letter after exactly \(p\) copies. The other parsing must
+use one of the two edge words for \(uv\). The endpoint letter
+specifies which one, forcing the boundaries to agree.
+Hence neither parsing can contain an edge word.
+
+Some factor must therefore be \(V_v\).
+The other parsing either uses the same \(V_v\), forcing
+common boundaries, or starts a word at its final letter \(d_v\).
+That word is \(d_va^j\) with \(1\le j<p\), or \(d_v a^jz\) with
+\(0\le j<p\). If an \(a\)-run follows \(d_v\), the first parsing
+requires its length to be a multiple of \(p\), since all remaining
+\(a\)-initial words start with \(a^p\) and either end there or have
+\(z\) next. The second parsing requires a nonzero residue modulo \(p\).
+Otherwise, the next letter must be \(z\), and the second
+parsing starts with \(d_vz\). Subsequent \(z\)'s in the consecutive
+run are consumed in pairs \(zz\), except that its final \(z\) can
+start a word \(za^j\) or \(za^jz\) with \(1\le j<p\).
+The two parsings have opposite parity in the run, so exactly
+one uses such a final \(z\). The length of the following \(a\)-run
+is then a nonzero residue in that parsing and zero modulo \(p\)
+in the other. If the run of \(z\)'s ends the word or is followed
+immediately by a block \(x\in X\setminus\{a,z\}\), the parsing
+with the unpaired \(z\) would need a word starting at that \(z\)
+and ending there or continuing with \(x\). No such word belongs
+to \(D\).
+These contradictions prove unique decipherability.
+
+\subsection{A positive completion from a coloring}
+
+Let \(\chi(v)\in\{0,1,2\}\) be a proper coloring. Set
+\(s_v=p-\chi(v)\) and, for \(uv\), set
+\[
+             f_{uv}=a^{p-3}e_{uv}a^{\chi(u)},\qquad
+             g_{uv}=a^{p-2}e_{uv}a^{\chi(v)}.
+\]
+Use the binary factors \(P=(1+h+\sum_{uv}(f_{uv}+g_{uv}))E_X\) and
+\[
+ Q=[p]_a(1+z)+\sum_v[s_v]_a d_v
+       +\sum_{uv}\bigl([p-3]_a e_{uv}a^{\chi(u)}
+                      +[p-2]_a e_{uv}a^{\chi(v)}\bigr).
+\]
+They are characteristic. In the left factor the completed prefix blocks
+and the final proper prefix are uniquely determined by parsing.
+The right factor has distinct vertex destinations and two distinct
+tails for each edge because the endpoint colors differ.
+
+To check the code polynomial, first form \(B=1+(X-1)Q\) on the
+block alphabet. A new term \([t]_a y\) in \(Q\), where \(y\) is a
+vertex letter or an edge letter followed by its color power, makes
+the change
+\[
+                     -y+a^t y+(X-a)[t]_a y
+\]
+to \(B_0\). The deleted base words \(y\) are distinct. Each new word
+ends in its designated vertex letter or edge letter followed by
+its designated color power. The words \(a^t y\) are distinct and
+have a positive initial \(a\)-run. The words \(x a^j y\) have
+a non-\(a\) initial block and are distinct by their initial block,
+run length, and tail \(y\). These two families are disjoint from the
+retained part of \(B_0\). Thus \(B\) is characteristic.
+
+The words \(h,f_{uv},g_{uv}\) belong to \(B\). They are pairwise
+prefix-incomparable and no word of \(B\) properly extends them.
+This follows from their initial \(a\)-runs and next block, and
+from the displayed description of the words with a positive
+initial \(a\)-run. Replacing each of these \(y\) in \(B\) by
+\(yB\) yields a characteristic polynomial, precisely \(1+P(a+b-1)Q\).
+The retained base words still occur. The vertex word \(V_v\)
+is obtained from \(h\) followed by \(za^{p-3}d_v\) in \(B\).
+The edge words occur as \(f_{uv}a^{s_u}d_u\) and
+\(g_{uv}a^{s_v}d_v\). Indeed \(p-3<s_v\) and
+\(s_v+\chi(v)=p\). Finally
+\(\deg P\le p+2k-1\), \(\deg Q\le p+k-1\), so the completion
+has length at most \(L\).
+
+\subsection{Fixing the low-degree coefficients of signed factors}
+
+Suppose conversely that \(C\) is a finite maximal binary code of
+length at most \(L\) containing \(D\), with normalized integer factors
+\(P,Q\). Use subscripts for the number of \(b\)'s, and superscript
+\({}^\circ\) for the base factors \(P^\circ=(1+h)E_X\),
+\(Q^\circ=[p]_a(1+z)\). The top-degree part of \(P(a+b-1)Q\)
+has degree \(\deg P+1+\deg Q\): at this length a word has a unique
+split at the two factor degrees. Since \(D\) includes words of length
+\(L\), the degree sum is \(L-1\).
+
+Projection to \(a\) yields \(P_0Q_0=[p]_a\). Since \(p\) is prime,
+one factor is \(1\) and the other \([p]_a\). Taking \(a=1,b=y\)
+in the factorization shows that \(C\) has exactly \(p\) words
+with one \(b\). All \(p\) words of \(G_1\) are retained in \(D\),
+so \(C_1=G_1\). Write the coefficient of \(a^i b a^j\) in this
+slice as the coefficient of \(x^i y^j\) in a commuting polynomial.
+Then
+\begin{equation}\label{eq:sliceone}
+    C_1(x,y)=y^k[p-1]_y+x^p y^{p+k-1}
+          =P_0(x)Q_0(y)+P_0(x)(x-1)Q_1(x,y)
+                            +P_1(x,y)(y-1)Q_0(y).
+\end{equation}
+If \(P_0=[p]_a\) and \(Q_0=1\), putting \(y=1\) makes
+\(C_1(x,1)\) divisible by \([p]_x\), while the first expression
+reduces to \(p\) modulo \([p]_x\). Thus \(P_0=1,Q_0=[p]_a\).
+Subtracting the base identity in \eqref{eq:sliceone} gives
+\begin{equation}\label{eq:gaugeone}
+     P_1=P^\circ_1+(1-x)H,\qquad Q_1=Q^\circ_1+(y^p-1)H
+\end{equation}
+for an integer polynomial \(H\), where
+\(P^\circ_1=[k-1]_y+x^py^{k-1}\) and
+\(Q^\circ_1=[p]_x y^{k-1}\). This uses the coprimality of
+\(x-1,y^p-1\).
+
+Consider the required longest word \(hza^{p-1}z\). At its unique
+top-degree split, the \(P\)-prefix cannot have length strictly between
+\(0\) and \(p\), because \(P_0=1\). If \(\deg P=0\), then
+\(P=1\), which contradicts \(P_1(1,y)=[k]_y\) in
+\eqref{eq:gaugeone}. Consequently \(\deg P\ge p\).
+Any nonzero \(H\) contributes a top-degree monomial to
+\(y^pH\) that cannot cancel with \(H\) or \(Q^\circ_1\). It
+contributes a word of length \(\deg H+p+1\) to \(Q\). Since
+\(\deg Q\le p+3k-2\), this gives \(\deg H\le3k-3\).
+In particular \(x^p y^{k-1}\) survives in \(P_1\), so
+\(\deg P\ge p+k\), and now \(\deg H\le2k-3\).
+Thus \(x^{p-1}y^{k-1}\) survives in \(Q_1\), and
+\(\deg Q=p+k-1+t\) for \(0\le t\le k-1\).
+If \(t>0\), the top-degree split of \(hza^{p-1}z\) requires
+the suffix \(a^{p+t-1}z\) in \(Q\). By \eqref{eq:gaugeone}
+this would require \(x\)-degree at least \(p\) in \(H\).
+Therefore
+\begin{equation}\label{eq:degrees}
+                \deg P=p+2k-1,\qquad \deg Q=p+k-1.
+\end{equation}
+
+\begin{lemma}\label{lem:lock}
+For \(1\le j<r\), one has \(P_j=P^\circ_j\), \(Q_j=Q^\circ_j\).
+\end{lemma}
+
+\begin{proof}
+Induct on \(j\), starting from the already fixed pure slices.
+When all lower slices of the factors agree, evaluation at \(a=1,b=y\)
+shows that the total coefficient of \(C_j\) equals that of \(G_j\).
+Indeed the coefficient of \(y^j\) in \(P(1,y)yQ(1,y)\) uses
+only lower slices. All \(G_j\) lies in \(D\) for \(j<r\).
+Since \(C\) is characteristic, \(C_j=G_j\).
+
+Let \(\Delta\) denote difference from the base. For each core \(u\)
+from the first to the last \(b\) in a \(j\)-slice word, write its
+outer powers as \(x^i y^t\) for \(a^i u a^t\), permitting \(u=b\).
+The equality of the \(j\)-slices gives
+\[
+   \Delta P_j^{(u)}=(1-x)K_u,\qquad
+   \Delta Q_j^{(u)}=(y^p-1)K_u .
+\]
+Here the left and right terms in the difference equation are
+\(\Delta P_j(a^p-1)\) and \((a-1)\Delta Q_j\),
+since all lower slices agree. By \eqref{eq:degrees},
+\(|u|+\deg K_u\le k-1\) for every nonzero \(K_u\).
+Indeed, a top monomial of \(y^pK_u\) cannot cancel with
+\(-K_u\). It cannot cancel with a base term either, since \(Q^\circ\)
+has no words in \(j\ge2\), and in \(j=1\) its final \(a\)-run is
+\(k-1<p\).
+
+Suppose \(K_u\ne0\) and choose \(t\) such that
+\(f(x)=(1-x)[y^t]K_u\ne0\).
+Look at the core \(u'=u a^{p+t}b\) of the next slice.
+Among the cross terms involving \(\Delta P_j,\Delta Q_j\),
+only \(\Delta P_j(a-1)Q^\circ_1=\Delta P_j(a^p-1)z\)
+can have that core. To see this, the interior and initial runs
+of the differences have length at most \(k-1\), and the final run
+of \(\Delta P_j\) also has length at most \(k-1\).
+Thus \(\Delta P_j b Q_0\) and \(b\Delta Q_j\) give only
+short interior runs. The junction in \(P^\circ_1(a-1)\Delta Q_j\)
+has length at most \(2k-1<p\), as does the junction in the
+extra term \(\Delta P_1(a-1)\Delta Q_1\) when \(j=1\).
+The long final run from \(y^p K_u\) in \(\Delta Q_j\) is
+an outer run in these terms. It cannot supply the specified
+inner run of \(u'\).
+
+On the chosen core the difference is therefore
+\[
+ \Delta C_{j+1}^{(u')}=
+ f(x)y^{k-1}+\Delta P_{j+1}^{(u')}(y^p-1)
+                   +(x-1)\Delta Q_{j+1}^{(u')}.
+\]
+Let \(g(x)=[y^{k-1}]\Delta P_{j+1}^{(u')}\).
+Since \(|u'|\ge p+2\), the degree bounds give
+\(\deg_y\Delta Q_{j+1}^{(u')}< k-1\) and
+\(\deg_y\Delta P_{j+1}^{(u')}<p\).
+The displayed coefficients at \(y^{k-1},y^{p+k-1}\)
+are thus \(f-g,g\), respectively.
+
+The word \(u a^{p+t}z\) belongs to \(D\cap G\). Indeed
+\(u a^{k-|u|}\) is a block of \(X\) and the subsequent number of
+\(a\)'s before \(z\) is \(p+t-k+|u|\in[1,p-1]\).
+It survives the deletions since it starts with \(b\)
+and ends in a separate \(z\)-block. Therefore \(f(0)=g(0)\).
+Adding \(a^i\) at its start, \(1\le i\le k-1\), yields a word
+outside \(G\) because a mixed \(a\)-initial word of \(G\) starts
+with \(h\). The words \(a^i u'a^{p+k-1}\) are also outside \(G\).
+They have at least two occurrences of \(b\), and a word of \(G\)
+with at least two has a final \(a\)-run of length at most \(p+k-2\).
+Indeed, in \(B_0\) and \(hB_0\) only \(ha^p\) has a longer run,
+and it has a single \(b\).
+Hence the relevant coefficients of \(f-g\) for \(i>0\) and
+of \(g\) for \(i\ge0\) are nonnegative. Since \(\deg f\le k-1\),
+all coefficients of \(f\) are nonnegative. But \(f(1)=0\),
+contrary to \(f\ne0\). This eliminates every \(K_u\), proving
+the induction.
+\end{proof}
+
+\subsection{Recovering a proper coloring}
+
+For a block \(x\in X\setminus\{a\}\), the required word
+\(h x a^{p-1}z\) has length \(L\). Its top-degree split gives
+\(P[h x^-]=1\), where \(x^-\) deletes its final bit, because
+\(Q[a^{p-1}z]=1\) by Lemma~\ref{lem:lock}.
+For a vertex let \(q_s=Q[a^s d_v]\), with \(q_p=0\) by degree.
+The word \(V_v=h z a^{p-3}d_v\) has length \(L-2\).
+By \eqref{eq:degrees} the possible \(P\)-prefix lengths are
+\(p+2k-3,p+2k-2,p+2k-1\). These are prefixes in the canonical
+two-\(b\) slice and have coefficient \(1\).
+The middle positive and negative terms telescope to give
+\[
+                         1=C[V_v]=q_{p-3}.
+\]
+Any proper nonempty suffix of \(d_v\) has at most \(r-1\)
+occurrences of \(b\), at least one, and length below \(k\).
+It has zero coefficient in \(Q\) by Lemma~\ref{lem:lock}.
+Using this fact, the \(P\)-prefixes before \(d_v\), and the degree
+limits in the words \(h a^s d_v\), gives
+\[
+ C[h d_v]=1-q_0,\qquad C[h a^s d_v]=q_{s-1}-q_s
+                              \quad(1\le s\le p).
+\]
+In the first identity the extra \(1\) is the top-prefix coefficient
+\(P[h d_v^-]\). The extra cut is too long for \(s>0\).
+It follows that the \(q_s\) form a nonincreasing sequence of zeros
+and ones, equal to \(1\) through \(p-3\) and zero at \(p\).
+Define the color \(\chi(v)\in\{0,1,2\}\) by the identity
+\(q_{p-1-j}-q_{p-j}={\bf1}_{j=\chi(v)}\).
+
+For an edge with block \(e=e_{uv}\), the two required edge words
+yield
+\begin{equation}\label{eq:edgecoeff}
+               P[a^{p-3}e a^{\chi(u)}]
+             = P[a^{p-2}e a^{\chi(v)}]=1 .
+\end{equation}
+For example for \(U_{uv}\) the degree bounds make the \(P\)-prefix
+contain \(a^{p-3}e\), and keep it within the following \(a\)-run.
+The contribution at prefix \(a^{p-3}ea^j\) is \(P[a^{p-3}ea^j]\)
+times \(q_{p-1-j}-q_{p-j}\) for vertex \(u\).
+The difference is zero for \(j\ge3\) within the allowed prefix range
+\(j\le k+2\). The same calculation with initial exponent \(p-2\)
+uses \(j\le k+1\) and vertex \(v\).
+
+For clarity, the coefficient bound that distinguishes the two colors
+is derived next. Fix \(j\in\{0,1,2\}\) and put \(N=p+k-1-j\).
+With \(Y_i=a^i e a^j\) and \(Z_i=a^i e a^{p+j}z\), one has
+\begin{align}
+ \sum_{i=0}^{N}C[Y_i]&=1-\sum_{i=0}^{N}P[Y_i],\label{eq:Y}\\
+ C[Z_i]&=P[Y_i]\qquad(0\le i\le N).\label{eq:Z}
+\end{align}
+For \eqref{eq:Y}, the empty left prefix contributes
+\(-Q[Y_i]+Q[Y_{i-1}]\), where the second term is zero at \(i=0\).
+The middle \(b\) at \(i=0\) leaves an \(r-1\) slice and contributes
+zero. The telescoping sum is \(-Q[Y_N]=0\), since
+\(|Y_N|=p+2k-1>\deg Q\).
+A nonempty prefix cut inside \(e\) contributes only when \(i=0\)
+and the middle letter consumes the final bit of \(e\).
+At that cut the canonical prefix \(e^-\) and the pure suffix
+\(a^j\) give one. At the earlier cuts a suffix of \(b\)-degree one
+has lost at least \(r-1\ge3\) bits of \(e\), so even with
+\(a^j\) appended its length is below \(k\). All other nonzero
+\(b\)-degrees of those suffixes are in \(2,\ldots,r-1\).
+Thus they contribute zero by Lemma~\ref{lem:lock}.
+There is no prefix headed by \(h\), since \(e\ne z\).
+Cuts after \(e\) leave a pure \(a\)-suffix. Using
+\((a-1)[p]_a=a^p-1\), their net contribution is \(-P[Y_i]\).
+
+For \eqref{eq:Z}, all cuts before or inside \(e\) leave a suffix
+too long for \(Q\). After \(e\), while the suffix still contains
+the last \(b\), the \(Q\)-slice is \([p]_a z\). Its neighboring
+coefficients cancel except at the jump giving \(P[Y_i]\).
+The terminal contribution \(-P[a^i e a^{p+j}]\) from suffix \(z\)
+cancels with the middle \(b\) followed by the pure suffix \(a^{k-1}\).
+Cuts after that \(b\) cancel in the same pure slice. The cut at the
+end has \(P\)-prefix length at least \(p+2k\) and gives zero.
+This proves the two identities.
+
+The families \(Y_i,Z_i\) are disjoint and their coefficients in
+\(C\) sum to \(1\) by \eqref{eq:Y}--\eqref{eq:Z}.
+If \(\chi(u)=\chi(v)=j\), then \eqref{eq:edgecoeff} and
+\eqref{eq:Z} give two coefficients equal to \(1\), at
+\(i=p-3,p-2\). All coefficients are nonnegative. This
+contradiction proves that the extracted coloring is proper.
+
+\subsection{The upper complexity bound}
+
+First check that \(D\) is a nonempty binary code using
+Sardinas--Patterson and that \(1\le L\le15\log_2|D|\).
+The upper inequality can be tested by comparing \(L\) with
+the bit length of the integer \(|D|^{15}\) minus one, so this
+test is polynomial even for a binary encoding of \(L\).
+The same test applies with \(L=\max_{w\in D}|w|\).
+For inputs passing these checks there are polynomially many
+binary words of length at most \(L\).
+A certificate for ordinary inclusion lists a candidate completion.
+Containment, unique decipherability by Sardinas--Patterson, and the
+binary Kraft sum can all be checked in polynomial time. For positive
+inclusion also list \(P,Q\) as sets of words. The top-degree
+argument bounds both their degrees by \(L-1\), so expanding and
+checking the factorization takes polynomial time. The graph reduction
+has \(L=\max_{w\in D}|w|\), and proves hardness under both formulations.
+This proves Theorem~\ref{thm:binary}.
+
+\section{Scope of the two reductions}
+
+The two restrictions play different roles. For the variable-alphabet
+construction, the residue obstruction is unchanged by increasing the
+allowed output length. Over a binary alphabet, the longest word of the
+input fixes the sum of the degrees of the factors. The proof uses this
+constraint to exclude coefficients coming from cuts inside prefix blocks.
+Removing the length constraint leaves the ordinary and positive binary
+decision problems open.
+
+In both reductions, the ordinary and positive answers coincide on the
+constructed dictionaries. Whether the two answers always coincide,
+and whether every finite maximal code itself has a positive factorization,
+are separate questions.
+
+\appendix
+\section{The finite calculation for the order-thirty clause}
+\label{app:finite}
+
+Here are the complete bounds and recursions for the calculation used in
+Section~\ref{sec:unbounded}. They involve only integer operations. Generate
+\(\Phi_d\) for the divisors of \(30\), in increasing order, by
+dividing \(c^d-1\) by its already generated proper-divisor factors.
+Number the splits by a bit mask in the order \(2,3,5,6,10,15,30\),
+with the least significant bit corresponding to \(2\). A bit set
+to one places the factor in \(P_c\).
+
+To decide \(\mathcal B(T,E,h)\), write \(S=TH\), where
+\(H\in\ZZ[c]\) has degree at most \(29-\deg T\).
+Read the \(30\) coefficients \(S_i\) in increasing order, branching
+over the interval in \eqref{eq:bounded}. Since the constant term of \(T\) is \(1\), set
+\[
+                   H_i=S_i-\sum_{j\ge1}T[c^j]H_{i-j}.
+\]
+Coefficients of \(H\) with negative index or index above its degree
+bound are zero. At each forced zero position require the right-hand
+side of the recurrence to be zero. At the end require
+\(\sum_i S_i=T(1)\), where \(T(1)\) denotes evaluation at \(c=1\). For a shorter search, if \(\Phi_\ell\mid T\) for
+\(\ell\in\{2,3,5\}\), require mass \(T(1)/\ell\) in each
+residue class modulo \(\ell\). Indeed reduction modulo
+\(c^\ell-1\) gives the \(\ell\) residue sums, and divisibility
+by \(1+c+\cdots+c^{\ell-1}\) makes them equal. One may reject
+a branch when its remaining allowed coefficients cannot fill a
+required mass. Without such a factor one uses only the total mass.
+These bounds change neither the enumerated solutions nor the answer.
+
+Applying the two guard tests gives the masks
+\[
+\begin{gathered}
+4,5,6,7,12,13,14,15,21,22,23,29,31,37,38,39,46,47,53,54,\\
+55,63,69,70,71,77,78,79,85,87,93,95,102,103,110,111,119,127 .
+\end{gathered}
+\]
+On these masks, apply the three tests of each slot in order.
+The counts, including the guard count, are
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Slot values & Guards & Slot 1 & Slot 2 & Slot 3\\
+\midrule
+\(100\) & \(38\) & \(9\) & \(4\) & \(0\)\\
+\(011\) & \(38\) & \(4\) & \(1\) & \(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The six positive rows can be checked by a separate coefficient
+expansion on the nine-letter alphabet. For each row of the
+table in Section~\ref{sec:unbounded}, construct the two pure factors and add
+the indicated monomials. Start an integer counter for words
+with one at the empty word. For each pair of factor words
+\(u,v\), subtract one at \(uv\) and add one at \(uav\) for
+each of the nine letters \(a\). In each row every final value is
+zero or one. The words of coefficient one include
+\(c^{30},s,c^2s,t,c^3t,c^6t\), all six slot markers,
+and the three auxiliary shifted markers selected by the row.
+This verifies exactly the local properties used in the construction.
+
+\Needspace{8\baselineskip}
+\begin{thebibliography}{9}
+\bibitem{bpr}
+J. Berstel, D. Perrin, and C. Reutenauer.
+\emph{Codes and Automata}. Cambridge University Press, 2010.
+Research problems appendix.
+\href{https://doi.org/10.1017/CBO9781139195768.017}{\nolinkurl{10.1017/CBO9781139195768.017}}.
+
+\bibitem{defelice-aam}
+C. De Felice.
+On factorizing codes: Structural properties and related decision problems.
+\emph{Advances in Applied Mathematics} 39 (2007), 173--196.
+\href{https://doi.org/10.1016/j.aam.2005.12.002}{\nolinkurl{10.1016/j.aam.2005.12.002}}.
+
+\bibitem{defelice-ijac}
+C. De Felice.
+Finite completions via factorizing codes.
+\emph{International Journal of Algebra and Computation} 17 (2007), 715--760.
+\href{https://doi.org/10.1142/S0218196707003871}{\nolinkurl{10.1142/S0218196707003871}}.
+
+\bibitem{defelice-jalc}
+C. De Felice.
+Finite maximal codes and factorizations of cyclic groups.
+\emph{Journal of Automata, Languages and Combinatorics} 28 (2023), 287--338.
+\href{https://doi.org/10.25596/jalc-2023-287}{\nolinkurl{10.25596/jalc-2023-287}}.
+
+\bibitem{gj}
+M. R. Garey and D. S. Johnson.
+\emph{Computers and Intractability: A Guide to the Theory of
+NP-Completeness}. W. H. Freeman, 1979. Problem GT4.
+
+\bibitem{restivo}
+A. Restivo.
+On codes having no finite completions.
+\emph{Discrete Mathematics} 17 (1977), 309--316.
+\href{https://doi.org/10.1016/0012-365X(77)90164-9}{\nolinkurl{10.1016/0012-365X(77)90164-9}}.
+
+\bibitem{reutenauer}
+C. Reutenauer.
+Noncommutative factorization of variable-length codes.
+\emph{Journal of Pure and Applied Algebra} 36 (1985), 167--186.
+\href{https://doi.org/10.1016/0022-4049(85)90069-6}{\nolinkurl{10.1016/0022-4049(85)90069-6}}.
+
+\bibitem{sp}
+A. A. Sardinas and G. W. Patterson.
+A necessary and sufficient condition for the unique decomposition
+of coded messages. \emph{IRE International Convention Record} 8 (1953),
+104--108.
+
+\bibitem{schaefer}
+T. J. Schaefer.
+The complexity of satisfiability problems.
+\emph{Proceedings of the Tenth Annual ACM Symposium on Theory of Computing}
+(1978), 216--226.
+\href{https://doi.org/10.1145/800133.804350}{\nolinkurl{10.1145/800133.804350}}.
+\end{thebibliography}
+
+\end{document}

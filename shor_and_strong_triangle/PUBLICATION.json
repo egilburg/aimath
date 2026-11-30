@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "id": "shor_and_strong_triangle",
+  "title": "Finite noncompletion of Shor’s code and sharp triangle violations for complete bayonet codes",
+  "version": "r2",
+  "release_date": "2026-11-29",
+  "public_release_status": "released",
+  "public_url": "https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r2/shor_and_strong_triangle",
+  "license": "CC-BY-4.0",
+  "source_credit": {
+    "text": "Source: github.com/egilburg/aimath",
+    "url": "https://github.com/egilburg/aimath",
+    "role": null
+  },
+  "professional_mathematical_review": false,
+  "correction_route": "https://github.com/egilburg/aimath/issues",
+  "verification": {
+    "status": "passed",
+    "provenance": "verification/PROVENANCE.json",
+    "checksums": "SHA256SUMS"
+  },
+  "changes": "Public presentation and verification navigation. Mathematical statements, written proofs, certificate inputs and Lean sources match the reviewed source edition.",
+  "inventory_algorithm": "SHA-256 of each staged file except PUBLICATION.json itself",
+  "files": [
+    {
+      "path": "CORRECTIONS.txt",
+      "bytes": 362,
+      "sha256": "e5289a25ae2d04721eb014ff0ff100e7e3fdeed6b4bc1d8ce7e032355099053a"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 17023,
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 1380,
+      "sha256": "377cd0e01924a4b5eee5e74e9cb53243c72b6eeeda66f880fa7c73e93b7a9742"
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 5126,
+      "sha256": "7f886a6638e59a76f7bbeb227d6781bd0f2fa029a214141e49b2f972174dd4e1"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 540,
+      "sha256": "5b6621d076249db7c7e3159b109adc21cd500880f8c0e23dcd6d43d0a48b3fd4"
+    },
+    {
+      "path": "build_report.sh",
+      "bytes": 182,
+      "sha256": "364dfa127b414b7533c9f047aece69a67ae45a9a6f5a506af5feb9d259e41133"
+    },
+    {
+      "path": "citation.bib",
+      "bytes": 349,
+      "sha256": "1b34aa8a7c43e70c32cae107f51639c61bcb2e0c0807eec184587ec7914e7c3d"
+    },
+    {
+      "path": "disclosure.tex",
+      "bytes": 1141,
+      "sha256": "6ce8387356b5c5995c6aa0b0c8e1f666dca8fed46ebfdfc3d11dbaac573cc8a6"
+    },
+    {
+      "path": "lean/BayonetWitnesses.lean",
+      "bytes": 27805,
+      "sha256": "89bfd0a284921914c69176fa24ffd4573f7c0e422e183fe050f1634248ed9726"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 25,
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+    },
+    {
+      "path": "shor_and_strong_triangle.pdf",
+      "bytes": 354254,
+      "sha256": "e2b8d40e46c0d55a0e375089100a2151b4841e87387024cf74e0552a3039e908"
+    },
+    {
+      "path": "shor_and_strong_triangle.tex",
+      "bytes": 42250,
+      "sha256": "c1384bb51dd4377d097b2ec7d7d48343e7530389295e39cd7933eca4d1b1aebd"
+    },
+    {
+      "path": "verification/BUILD_AND_AUDITS.txt",
+      "bytes": 1445,
+      "sha256": "879dd19bf1b51a73799dbb3960da6df5cc77ca8f3e31eb54f914c45d1b016010"
+    },
+    {
+      "path": "verification/CLAIM_MAP.txt",
+      "bytes": 1285,
+      "sha256": "c96f9abe321a5f4087a032d41fc7178296c6c3d5e91cb8e9add389b072bdde76"
+    },
+    {
+      "path": "verification/PROVENANCE.json",
+      "bytes": 3030,
+      "sha256": "9a8fc6bedcfcbdaee4246087ce7a75115b70ca6dc68b29af35c933e84b77a9cf"
+    },
+    {
+      "path": "verification/certificates/catalogue/check_72.py",
+      "bytes": 2860,
+      "sha256": "8adce7f4c77a3c228a75896f95901c69ad8cbacbb6fc2a2950bf7c8fc537a7da"
+    },
+    {
+      "path": "verification/certificates/catalogue/lead_catalogue.json",
+      "bytes": 2561,
+      "sha256": "8c0b3d27696897e66856efba4ae987aa6365b4f35ec2c0c383a58a6a497d0428"
+    },
+    {
+      "path": "verification/certificates/catalogue/primary_table.txt",
+      "bytes": 2681,
+      "sha256": "eb37b04dc9b953c4aa00c9c87fb10772dfce03c4f118e97ba9a7d899dadb2d22"
+    },
+    {
+      "path": "verification/certificates/catalogue/replay.py",
+      "bytes": 4762,
+      "sha256": "aa371f33c821a5ee717b2d870b50f09e96f21bb7b0be12dd9babf667439e6083"
+    },
+    {
+      "path": "verification/certificates/catalogue/verify_144_literal.py",
+      "bytes": 2224,
+      "sha256": "4c13d2c9913847acb084425d483051d576210ad9f82783318e55ac68a9f811b6"
+    },
+    {
+      "path": "verification/certificates/catalogue/witnesses.json",
+      "bytes": 25401,
+      "sha256": "8fec3e630b93181d7a8ba2dc2973a9ce0c38b757980d2bb27edc4d354897b459"
+    },
+    {
+      "path": "verification/certificates/catalogue/x_core_probe.py",
+      "bytes": 1889,
+      "sha256": "3210287ac5cc232da06e8300e554cf57a065bed4e95a22a5cbf3c61a2fb28c5b"
+    },
+    {
+      "path": "verification/certificates/small-orders/ADDITIONAL_GRAPH_CERTIFICATES.json.gz",
+      "bytes": 43578,
+      "sha256": "b51facdfd906b99c4037e481cfd6c628c4df1f7b1050ae37c85fe7192eaa42e4"
+    },
+    {
+      "path": "verification/certificates/small-orders/EARLY_72_CERTIFICATES.json.xz",
+      "bytes": 1016900,
+      "sha256": "55605c4bc312e5b5c83d661a37975314ab1303f8669e9ecc4be8b14d7f017d1e"
+    },
+    {
+      "path": "verification/certificates/small-orders/EXCESS_72_COMPACT.json.xz",
+      "bytes": 1548760,
+      "sha256": "280a283c5004d9c7fae73f70023338340822ea134d5e9b9cd37ac45a46698c0c"
+    },
+    {
+      "path": "verification/certificates/small-orders/ORDERS_BELOW_72.json.xz",
+      "bytes": 774384,
+      "sha256": "48a18f1e0cfd8b901be93b9fda9a41cf01b664cf4fe45d13a8d470fd2958f4fb"
+    },
+    {
+      "path": "verification/certificates/small-orders/TRIANGLE_CERTIFICATES.json.gz",
+      "bytes": 56530,
+      "sha256": "5926f4297f7237e3884f1aeed09cdf83f81344bc1c9de03d35bf98f2ee518656"
+    },
+    {
+      "path": "verification/certificates/small-orders/WITNESS_31.json",
+      "bytes": 570,
+      "sha256": "0ee8eea0de61fff75e12c8007966c70757ae4b4fcc6b40aeb6fa7ff6dbbbb632"
+    },
+    {
+      "path": "verification/certificates/small-orders/WITNESS_72.json",
+      "bytes": 2324,
+      "sha256": "5e9151602d1826d96da16f879cd25fa90d47ec7a9f4e810b8db9cb3662fa6ea6"
+    },
+    {
+      "path": "verification/certificates/small-orders/divisor_reduction.py",
+      "bytes": 5408,
+      "sha256": "5a5b48b7265053038ef0bb2097ac70c1bbed4349e408b77f6a2c0f34eec77c3c"
+    },
+    {
+      "path": "verification/certificates/small-orders/exact_model.py",
+      "bytes": 2918,
+      "sha256": "136c68ce59fac2cb9450ae2a2c1ed874c13983b44f75b2fd910b03de5d2fb0d4"
+    },
+    {
+      "path": "verification/certificates/small-orders/full36_model.py",
+      "bytes": 2114,
+      "sha256": "b0163a1028cbab0498fb339451c4b56022772c7b0a79ea72e033f663f1ddf9a6"
+    },
+    {
+      "path": "verification/certificates/small-orders/graphs36.py",
+      "bytes": 2980,
+      "sha256": "5e95a6f1334672c986c38f03f81caa8a48d66e760c45567fbd8f339c42b63390"
+    },
+    {
+      "path": "verification/certificates/small-orders/literal_check.py",
+      "bytes": 1301,
+      "sha256": "2e9755cc435e0bd9a01f348466d95ff4a64271e7e8c38b1f24e1ff644b85c174"
+    },
+    {
+      "path": "verification/certificates/small-orders/numeric_cert.py",
+      "bytes": 2379,
+      "sha256": "b72d7c93c7129a8634ab54735c5ae4e5609fc54ccf445d35441ce3b45827c670"
+    },
+    {
+      "path": "verification/certificates/small-orders/ordinary_partitions.py",
+      "bytes": 1546,
+      "sha256": "b4ac9e09f215b66b2c593da9d46e9331dde787f5890a9fd1108ddebe884fc4d4"
+    },
+    {
+      "path": "verification/certificates/small-orders/saturations.py",
+      "bytes": 1926,
+      "sha256": "5b502eec8151921a91416d1969298ce9ff018a119fa3e587e55ef571bdd7e69e"
+    },
+    {
+      "path": "verification/certificates/small-orders/verify_all36.py",
+      "bytes": 2839,
+      "sha256": "adfc2f278d61c693665ecacf370f9e6fc510200019e7fcc91c0c6eee1dd41223"
+    },
+    {
+      "path": "verification/certificates/small-orders/verify_early72.py",
+      "bytes": 3431,
+      "sha256": "98b5776d04153e10d295affb40e785df687b94a85e72c8c7257951b340b9cdce"
+    },
+    {
+      "path": "verification/certificates/small-orders/verify_excess_compact.py",
+      "bytes": 2699,
+      "sha256": "82dc88251ba61bba88fea7caebd1749853467f58d9ed56608f44f46976efe003"
+    },
+    {
+      "path": "verification/certificates/small-orders/verify_small_orders.py",
+      "bytes": 4007,
+      "sha256": "5325e00eba019b6ddf851e8567fc3eddbba3112fc289db9b08cace698b0c2c5b"
+    },
+    {
+      "path": "verification/certificates/small-orders/verify_triangle.py",
+      "bytes": 3653,
+      "sha256": "158fe1c404fd5bcd32427c55c0df73a72a001e59cbe40f8e81d7e2a232e0ab3a"
+    },
+    {
+      "path": "verification/certificates/sparse-cap4/dual_order2_flow.py",
+      "bytes": 7122,
+      "sha256": "390cb15122fef864b07da4161536c7eea18f6e545fab05737846c3cabeee086a"
+    },
+    {
+      "path": "verification/certificates/sparse-cap4/dual_order3.py",
+      "bytes": 5639,
+      "sha256": "becb4f1e323800665ca12089fc55918ab74b1dfb4b84f9cd0544c63b82152cdf"
+    },
+    {
+      "path": "verification/certificates/sparse-cap4/one_a_tables.py",
+      "bytes": 1283,
+      "sha256": "50cd2f41efcdf90d1765c419b74f54638d1b8c035cb596b470d4fd381f9c9c92"
+    },
+    {
+      "path": "verification/lean-axioms.txt",
+      "bytes": 1322,
+      "sha256": "43007d6747fc49b034461d31aebdb7f3bf2a76fde899e0ed9772f26d62caf2ff"
+    },
+    {
+      "path": "verification/source_closure.json",
+      "bytes": 6746,
+      "sha256": "9a338113ff970092d1e0dcd986fefc1767ff0a75d2b04edcf3962eece6503821"
+    }
+  ]
+}

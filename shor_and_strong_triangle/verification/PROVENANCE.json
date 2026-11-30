@@ -1,0 +1,62 @@
+{
+  "edition": "r2",
+  "proof_review": [
+    {
+      "model": "OpenAI Codex LLM",
+      "completed_on": "2026-11-29",
+      "scope": "Five words of Shor’s code prevent finite maximal completion at all orders and under alphabet extension. A parity criterion excludes 66 named catalogue examples. The complete-bayonet triangle bound first fails at order 72, with exact cutoff and excess bounds. Four named seeds first embed at order 144. Sparse X2 has no binary finite maximal completion through b-cap four.",
+      "limits": "The triangle refutation applies to complete bayonet codes. The triangle conjecture for actual finite maximal codes and ordinary completion of the four seeds remain separate. Lean coverage is limited to the explicit witnesses.",
+      "outcome": "Checked the full written proof and the advertised claims."
+    },
+    {
+      "model": null,
+      "completed_on": null,
+      "recorded_on": "2026-11-28",
+      "outcome": "Findings were addressed in the reviewed text.",
+      "scope": "Written proof in the reviewed draft."
+    },
+    {
+      "model": "GPT 6.2 Astra",
+      "completed_on": null,
+      "recorded_on": "2026-11-27",
+      "scope": "Source arguments of the Shor noncompletion proof.",
+      "outcome": "Checked the indicated mathematical arguments."
+    }
+  ],
+  "human_expert_review": {
+    "status": "not_recorded"
+  },
+  "lean": {
+    "status": "passed",
+    "checked_on": "2026-11-29",
+    "toolchain": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6), Std",
+    "checked_declarations": 20,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "scope": "Lean checks literal unique decipherability and short-word counts for the compact order-72 witness and four order-144 dictionaries. The universal least-order, parity, cutoff and cap-four results use the written proof and the separate certificates.",
+    "entrypoint": "lean/BayonetWitnesses.lean",
+    "command": "cd lean && lean BayonetWitnesses.lean",
+    "audit": "verification/lean-axioms.txt",
+    "checked_input_binding": "The entrypoint and compiler pin match the earlier verified files byte for byte. The standalone compilation and the axiom audit were replayed."
+  },
+  "artifact_validation": {
+    "checked_on": "2026-11-29",
+    "tools": [
+      "Latexmk 4.86",
+      "pdfTeX 1.40.26",
+      "Poppler"
+    ],
+    "result": "Two isolated builds produced the same PDF. Checked headings, references, source and archive links, revision and blank author metadata.",
+    "report_sha256": "e2b8d40e46c0d55a0e375089100a2151b4841e87387024cf74e0552a3039e908",
+    "source_closure": "verification/source_closure.json"
+  },
+  "computational_checks": {
+    "status": "passed",
+    "checked_on": "2026-11-29",
+    "environment": "Python 3.12.14 (standard library)",
+    "scope": "All nine commands pass. The checks cover the source catalogue and literal witnesses, finite small-order minima and excess certificates, and the sparse X2 cap-four case split.",
+    "instructions": "verification/BUILD_AND_AUDITS.txt"
+  }
+}

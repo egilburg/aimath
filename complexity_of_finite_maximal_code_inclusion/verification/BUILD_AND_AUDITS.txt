@@ -1,0 +1,16 @@
+VERIFICATION AND REPRODUCIBILITY
+Report revision r2
+
+From this package's root, run:
+    sh build_report.sh
+    sha256sum -c SHA256SUMS
+
+The report is built from its two TeX files using Latexmk and pdfTeX.
+CLAIM_MAP.txt describes the precise scope. PROVENANCE.json records
+the checks and review dates.
+
+From verification, run:
+    python3 -I -S -B check_order_thirty.py
+    python3 -I -S -B -W error verify_binary_r2_bound.py
+
+The exact order-30 clause check and all six binary verification suites pass. The binary sums use the common endpoint N of the written proof.

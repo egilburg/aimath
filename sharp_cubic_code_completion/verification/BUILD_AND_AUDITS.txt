@@ -1,0 +1,15 @@
+VERIFICATION AND REPRODUCIBILITY
+Report revision r2
+
+From this package's root, run:
+    sh build_report.sh
+    sha256sum -c SHA256SUMS
+
+The report is built from its two TeX files using Latexmk and pdfTeX.
+CLAIM_MAP.txt describes the precise scope. PROVENANCE.json records
+the checks and review dates.
+
+From verification, run:
+    python3 -I -S -B cubic_replay.py
+
+The finite standard-library solver replay matches the earlier output. It checks the named examples and finite controls for cubic and unary-factor reconstruction.

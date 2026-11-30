@@ -1,0 +1,20 @@
+{
+  "version": "r3",
+  "files": [
+    {
+      "path": "binary_transfer_for_ordered_factorizations.tex",
+      "size_bytes": 17499,
+      "sha256": "0a600c6af4929b21335ca53c38f02380ab59421969df9f8bd042798c75335ec6"
+    },
+    {
+      "path": "build_report.sh",
+      "size_bytes": 200,
+      "sha256": "7a005aaaa2f4856da1b3990909265520952542229acf60888d2f37ed14fa2792"
+    },
+    {
+      "path": "disclosure.tex",
+      "size_bytes": 1323,
+      "sha256": "323e3df6e9bd9c518f0d269251dc8f15d498a1b5599eeaed8a7b003e4a0b30cf"
+    }
+  ]
+}

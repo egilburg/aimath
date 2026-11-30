@@ -1,0 +1,20 @@
+{
+  "version": "r2",
+  "files": [
+    {
+      "path": "build_report.sh",
+      "size_bytes": 192,
+      "sha256": "d0be1abc4647938c51784966307a350fa650eba32546c1cf195b7f608e556657"
+    },
+    {
+      "path": "disclosure.tex",
+      "size_bytes": 1307,
+      "sha256": "a1ff06992c08fea85e280c130db77d2e49d057c003012877937448734731ec93"
+    },
+    {
+      "path": "real_corank_one_projection_monoids.tex",
+      "size_bytes": 29045,
+      "sha256": "0460b913ce508bf1fb8d84462d5a18303bdac6680f1fa8bd8600f4dd976a2d3c"
+    }
+  ]
+}

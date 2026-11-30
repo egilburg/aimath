@@ -1,0 +1,25 @@
+{
+  "version": "r2",
+  "files": [
+    {
+      "path": "build_report.sh",
+      "size_bytes": 185,
+      "sha256": "67150af0b221f72b4ee2a94d0981ffe93064096566a7d20e7bfc0209381decfe"
+    },
+    {
+      "path": "disclosure.tex",
+      "size_bytes": 1293,
+      "sha256": "16fc1a830608f39de3fb71940b0784b985b4691d13dddd5eae737edca10247d3"
+    },
+    {
+      "path": "sharp_cubic_code_completion.tex",
+      "size_bytes": 51790,
+      "sha256": "2c5c4dfcf7b87cb2991c9dfea611086fda06f1efb64774f30c1e2142e2eaf16d"
+    },
+    {
+      "path": "verification/cubic_replay.py",
+      "size_bytes": 28556,
+      "sha256": "176050aa3df0478ff21ee496bf1ba91e98a01fae97645bb1a05aa342f9c5cfd9"
+    }
+  ]
+}
