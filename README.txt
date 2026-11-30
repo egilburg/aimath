@@ -1,6 +1,6 @@
 https://github.com/egilburg/aimath
 
-AI-generated mathematical reports with reproducible Lean proofs.
+AI-generated mathematical reports. Some reports include reproducible Lean verification.
 
 ANALYTIC PREFIX FREQUENCY LAWS
 Analytic laws for recognizable prefix frequencies
@@ -28,13 +28,16 @@ https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r3/c
 Any uniquely decipherable code in a single periodic orbit can be completed
 within that orbit by adding at most one word.
 
-Each folder contains a report PDF and editable TeX, references, focused Lean
-sources, pinned dependencies, build instructions, citation/license material, and
-verification records. The reports are project artifacts, not academic manuscripts.
-Each begins with its Document status and AI disclosure section; established work
-is credited in the report and bibliography. Formal verification applies to the
-encoded propositions and assumptions described by each report and its verification
-material, not automatically to prose, literature coverage, novelty, or significance.
+Each folder contains a report PDF and editable TeX, references, build
+instructions, citation and license material, and verification records.
+Reports with Lean verification also include focused Lean sources and
+pinned dependencies.
+
+The reports are project artifacts for mathematical inspection and
+reproduction. Each begins with a Document status and AI disclosure section
+and credits established work in the report and bibliography. Where included,
+Lean verification covers the encoded propositions and assumptions listed in
+the report's verification material.
 
 CC-BY-4.0 applies only to rights that can be granted; full text is in LICENSE.txt.
 Third-party notices and license exceptions are preserved in each package.
