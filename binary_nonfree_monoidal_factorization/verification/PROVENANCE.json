@@ -1,5 +1,6 @@
 {
-  "edition": "r2",
+  "edition": "r4",
+  "revision": "r4",
   "proof_review": [
     {
       "model": "OpenAI Codex LLM",
@@ -19,18 +20,37 @@
   "human_expert_review": {
     "status": "not_recorded"
   },
+  "written_proof": {
+    "source_edition": "r2",
+    "edition_check": "The mathematical statements, arguments, examples and references match public r2.",
+    "named_review_credit": [
+      "GPT 6.2 Astra",
+      "Gemini Neon"
+    ],
+    "named_review_credit_source": "User's cross-system report of the mathematical review."
+  },
   "lean": {
-    "status": "not_included"
+    "status": "passed",
+    "checked_on": "2026-12-01",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "build": "LAKE_ARTIFACT_CACHE=false lake build BinaryNonfreeFactorization",
+    "audit": "lake env lean -DwarningAsError=true Audit.lean",
+    "statement_signatures_checked": 80,
+    "declarations_checked": 80,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "scope": "All clauses of Theorem 1, the displayed four-letter and binary products, and the infinite generation of their two nonfree middle factors.",
+    "claim_map": "verification/CLAIM_MAP.txt"
   },
   "artifact_validation": {
-    "checked_on": "2026-11-29",
-    "tools": [
-      "Latexmk 4.86",
-      "pdfTeX 1.40.26",
-      "Poppler"
-    ],
-    "result": "Two isolated builds produced the same PDF. Checked headings, references, source and archive links, revision and blank author metadata.",
-    "report_sha256": "f001c037707521ecb77844ae8f113c44cf34a4de88e597a1deda0775c69260b7",
+    "checked_on": "2026-12-01",
+    "report_sha256": "fe2490a777bb936db2b65c77412415aa79baec6a7df67f0a7cf1e041c5c2e1cf",
+    "pages": 4,
+    "result": "Two byte-identical renders per edition. Checked disclosure, PDF title block, citations, references, links and blank author metadata.",
     "source_closure": "verification/source_closure.json"
   }
 }

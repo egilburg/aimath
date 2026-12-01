@@ -1,5 +1,9 @@
 {
-  "edition": "r2",
+  "edition": "r4",
+  "revision": "r4",
+  "human_expert_review": {
+    "status": "not_recorded"
+  },
   "proof_review": [
     {
       "model": "OpenAI Codex LLM",
@@ -23,28 +27,43 @@
       "outcome": "Checked the indicated mathematical arguments."
     }
   ],
-  "human_expert_review": {
-    "status": "not_recorded"
+  "written_proof": {
+    "source_edition": "r2",
+    "correspondence": "A Lean supplement verifies the numbered results and the endpoint truncation tradeoff. Section 5 uses one plus the shortlex binary mask as the tag exponent, matching Lean. The theorem statements and full written proofs are retained.",
+    "named_review_credit": [
+      "GPT 6.2 Astra",
+      "Gemini Neon"
+    ],
+    "named_review_credit_source": "User's cross-system report of the mathematical review."
   },
   "lean": {
-    "status": "not_included"
+    "status": "passed",
+    "checked_on": "2026-12-01",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "build": "LAKE_ARTIFACT_CACHE=false lake build BoundedCodeFactors",
+    "audit": "lake env lean -DwarningAsError=true Audit.lean",
+    "statement_signatures_checked": 69,
+    "declarations_checked": 64,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "scope": "Theorems 1 and 2, Lemma 3, Proposition 4, and the endpoint truncation tradeoff. Appendix A's separate rotation construction and the example in Section 3.2 have written arguments.",
+    "claim_map": "verification/CLAIM_MAP.txt"
   },
   "artifact_validation": {
-    "checked_on": "2026-11-29",
-    "tools": [
-      "Latexmk 4.86",
-      "pdfTeX 1.40.26",
-      "Poppler"
-    ],
-    "result": "Two isolated builds produced the same PDF. Checked headings, references, source and archive links, revision and blank author metadata.",
-    "report_sha256": "021118da92a49b0a8c2aa31256c3a75a674a9579b759ba006fffb1638135557e",
+    "checked_on": "2026-12-01",
+    "report_sha256": "dd6fc49582c9318a96952aec4582d25e7456ab45d5d03e657a6c839cd57238e8",
+    "pages": 7,
+    "result": "Two byte-identical renders with the r4 replay link. Checked identical manuscript text, revision, canonical disclosure, PDF metadata, and the revised hyperlink.",
     "source_closure": "verification/source_closure.json"
   },
   "computational_checks": {
     "status": "passed",
-    "checked_on": "2026-11-29",
-    "environment": "Python 3.12.14 (standard library)",
-    "scope": "Finite samples of literal cuts, endpoint tags and Fibonacci arc covers. The output matches the earlier exact replay.",
+    "checked_on": "2026-12-01",
+    "scope": "126 literal cut lists, 466 endpoint tag tests and 312 exact Fibonacci cover samples.",
     "instructions": "verification/BUILD_AND_AUDITS.txt"
   }
 }

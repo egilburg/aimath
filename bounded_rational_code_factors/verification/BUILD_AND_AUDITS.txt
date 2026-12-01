@@ -1,15 +1,24 @@
-VERIFICATION AND REPRODUCIBILITY
-Report revision r2
+Verification and reproducibility
+Report revision r4
 
-From this package's root, run:
-    sh build_report.sh
-    sha256sum -c SHA256SUMS
+Build the PDF at the package root with sh build_report.sh using Latexmk
+and pdfTeX. With elan and internet access to the pinned dependencies,
+run these commands from lean/:
 
-The report is built from its two TeX files using Latexmk and pdfTeX.
-CLAIM_MAP.txt describes the precise scope. PROVENANCE.json records
-the checks and review dates.
+    LAKE_ARTIFACT_CACHE=false lake build BoundedCodeFactors
+    lake env lean -DwarningAsError=true Audit.lean
 
-From verification, run:
-    python3 -I -S -B replay_checks.py
+Lean 4.33.1; Mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474.
+The successful audit checks 69 statement signatures and the transitive
+axioms of 64 declarations. The recorded axioms are propext,
+Classical.choice and Quot.sound.
 
-Finite samples of literal cuts, endpoint tags and Fibonacci arc covers. The output matches the earlier exact replay.
+Series.lean and Mass.lean set up formal series, rationality and uniform
+mass. RegularCase.lean and Converse.lean give the positive results.
+Counterexample.lean constructs the endpoint code and its truncations.
+PolyTime.lean implements and verifies its decision algorithm.
+WordBasis.lean and WordMorphism.lean provide elementary word, code,
+regular language and morphism lemmas used by the report's proofs.
+See CLAIM_MAP.txt for the correspondence to the manuscript.
+
+From the package root, run python3 -I -S -B verification/replay_checks.py for independent finite samples of literal cuts, endpoint tags and Fibonacci arc covers.

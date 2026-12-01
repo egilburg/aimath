@@ -1,36 +1,42 @@
 {
-  "edition": "r3",
-  "proof_review": [
-    {
-      "model": "OpenAI Codex LLM",
-      "completed_on": "2026-11-29",
-      "scope": "Preceding written transfer proof, signed example and five-factor delay proof.",
-      "limits": "The binary transfer requires the specified final-factor hypothesis and preserves delay failures in unmerged factors. The positive bound is for the five-factor middle. Krob already gave the overlap condition and its implication to freeness. The cited public binary counterexample has the same minimum parameters. Broader novelty and priority remain open.",
-      "outcome": "Checked the full written proof and the advertised claims."
-    },
-    {
-      "model": "OpenAI Codex LLM",
-      "completed_on": "2026-11-29",
-      "scope": "A common-initial-letter condition on the final factor permits binary transfer with the same number of slots. It preserves and reflects freeness, regularity and membership under an injective monoid morphism in every slot. Overlap counterexamples transfer from the original to the binary factorization. The binary example and the five-factor C(4,4) characterization are unchanged.",
-      "limits": "The common-initial-letter hypothesis is needed for the stated construction. The delay implication runs from the binary factor to the original factor. The five-factor theorem proves the upper bound. The separate lower-bound certificate for sharpness remains in the research record.",
-      "outcome": "Checked the all-slot membership identity and direction of delay transfer, including empty words and zero delays."
-    }
-  ],
+  "edition": "r5",
   "human_expert_review": {
     "status": "not_recorded"
   },
+  "written_proof": {
+    "source_edition": "r3",
+    "scope": "Both numbered theorems, examples and bibliography.",
+    "review_dates": [
+      "2026-11-29"
+    ],
+    "reviewer_as_recorded": "OpenAI Codex LLM",
+    "edition_check": "Written mathematics carried forward without changes.",
+    "named_review_credit": [
+      "GPT 6.2 Astra",
+      "Gemini Neon"
+    ],
+    "named_review_credit_source": "User's cross-system report of the mathematical review."
+  },
   "lean": {
-    "status": "not_included"
+    "status": "passed",
+    "checked_on": "2026-12-01",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "build": "LAKE_ARTIFACT_CACHE=false lake build BinaryTransfer",
+    "audit": "lake env lean -DwarningAsError=true Audit.lean",
+    "declarations_checked": 60,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "claim_map": "verification/CLAIM_MAP.txt",
+    "scope": "Every clause of both numbered theorems and the explicit examples."
   },
   "artifact_validation": {
-    "checked_on": "2026-11-29",
-    "tools": [
-      "Latexmk 4.86",
-      "pdfTeX 1.40.26",
-      "Poppler"
-    ],
-    "result": "Two isolated builds produced the same PDF. Checked headings, references, source and archive links, revision and blank author metadata.",
-    "report_sha256": "d2a20570c366353ebb403ee6579fd9b9fb8aaf0b6ea3c3e9d58b4f1a5ca32217",
+    "checked_on": "2026-12-01",
+    "result": "Two isolated PDF builds match. Checked five pages, disclosure, references, link annotations and empty author metadata.",
+    "report_sha256": "7fb47e88d8c56ecd02b981dbda9f7a4fd28d25b53c83929ba740bc60cd6d04e9",
     "source_closure": "verification/source_closure.json"
   }
 }

@@ -1,20 +1,70 @@
 {
-  "version": "r2",
+  "version": "r4",
   "files": [
     {
       "path": "build_report.sh",
       "size_bytes": 183,
-      "sha256": "94ff2fd91922ac8717aa4ff27ad2802829c5273d3efae6796f81e1059b2438db"
+      "sha256": "f64df69e4efc2956a0d30e69ca805ae3749956ea8e7a538412c8609b1042c48d"
     },
     {
       "path": "disclosure.tex",
-      "size_bytes": 1289,
-      "sha256": "032afa9db4487c2493484aacae7107847f24a5f9fd04ff29806a93a72843e1ba"
+      "size_bytes": 1116,
+      "sha256": "9ba1458ef023b30b0975c98d991cf0a656c8967b1b3afe70e858e539b171f8b0"
     },
     {
       "path": "exact_half_rank_mortality.tex",
-      "size_bytes": 29538,
-      "sha256": "941af02551679220f34dbfe7d23ea95339eed0a80bade01c544f11c3df61abb6"
+      "size_bytes": 30044,
+      "sha256": "023755482bc06ab982a404d2aa3711572e036854061e99b8f7c45d833632d597"
+    },
+    {
+      "path": "lean/Audit.lean",
+      "size_bytes": 13117,
+      "sha256": "58a122713f531795a9350ace3afaed88a95a89ee88ff109ebe98e6703e7a4add"
+    },
+    {
+      "path": "lean/ExactHalfRankMortality/Attainment.lean",
+      "size_bytes": 382913,
+      "sha256": "0698983d251d3edaada378a84101b23a257d3a81481a6dedbd273683f61f73ce"
+    },
+    {
+      "path": "lean/ExactHalfRankMortality/HurwitzRadon.lean",
+      "size_bytes": 140233,
+      "sha256": "d03e05bddf2d351d6e28bb55f93b98e666ab4690abb7073f08799d9ab7e9d85b"
+    },
+    {
+      "path": "lean/ExactHalfRankMortality/Profiles.lean",
+      "size_bytes": 123882,
+      "sha256": "aba6f7cf9da481d9c83aa13d39c0f32b85366eeda74f79c266038d9eb2634321"
+    },
+    {
+      "path": "lean/ExactHalfRankMortality/Sharpness.lean",
+      "size_bytes": 153220,
+      "sha256": "881053a6759326858abbc3e19353ad7cb8ba31dc747e1c13f4f2499b41ae06ce"
+    },
+    {
+      "path": "lean/ExactHalfRankMortality/UpperBounds.lean",
+      "size_bytes": 144418,
+      "sha256": "5c33e5b8d14c6ff6bcaec4de77c6ef1759a7c7220465cbc8c696b0ad2248bee6"
+    },
+    {
+      "path": "lean/ExactHalfRankMortality.lean",
+      "size_bytes": 2103,
+      "sha256": "6d260a0c84cc63ef252e426343509b85a2a87f37eb3a3a65850f33d3e59daa19"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "size_bytes": 3567,
+      "sha256": "148b8067063ecde5f1a3ceaf64d060403845452e7cc0a94eb4a5aaa4f71e5fdf"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "size_bytes": 291,
+      "sha256": "a625543f3fce7809466db709fa76434caa4b6738974d98c5aeb3cc3e25f13d5b"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "size_bytes": 25,
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
     }
   ]
 }

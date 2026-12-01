@@ -1,20 +1,85 @@
 {
-  "version": "r3",
+  "version": "r5",
   "files": [
     {
       "path": "binary_transfer_for_ordered_factorizations.tex",
-      "size_bytes": 17499,
-      "sha256": "0a600c6af4929b21335ca53c38f02380ab59421969df9f8bd042798c75335ec6"
+      "size_bytes": 18059,
+      "sha256": "0a8e1710e090bebf7d22cf63279a4ed20623c629e9ef3b6db73040eb272489cf"
     },
     {
       "path": "build_report.sh",
       "size_bytes": 200,
-      "sha256": "7a005aaaa2f4856da1b3990909265520952542229acf60888d2f37ed14fa2792"
+      "sha256": "97f0f757d23beccac7dce232831eddbaea9197471af038c71a4d0401d87a9c12"
     },
     {
       "path": "disclosure.tex",
-      "size_bytes": 1323,
-      "sha256": "323e3df6e9bd9c518f0d269251dc8f15d498a1b5599eeaed8a7b003e4a0b30cf"
+      "size_bytes": 1116,
+      "sha256": "9ba1458ef023b30b0975c98d991cf0a656c8967b1b3afe70e858e539b171f8b0"
+    },
+    {
+      "path": "lean/Audit.lean",
+      "size_bytes": 7224,
+      "sha256": "96b86479f492d24740a9587e43f690167c86014327bed1e0712345fbf5f33889"
+    },
+    {
+      "path": "lean/BinaryTransfer/FiveFactorOverlap.lean",
+      "size_bytes": 25750,
+      "sha256": "b6894c679389d36004c39d8a69a933b73cbe58fe0ecd363324771de04826dec0"
+    },
+    {
+      "path": "lean/BinaryTransfer/Foundation/AlphabetLowerBound.lean",
+      "size_bytes": 6451,
+      "sha256": "419142ff062852253adc6451432dc4c34da7b738ee0930e5d1da5084ced899d7"
+    },
+    {
+      "path": "lean/BinaryTransfer/Foundation/Binary.lean",
+      "size_bytes": 49541,
+      "sha256": "d8e37d6b70485a98e26edb3accd3a0de6fd8d91da27f1edfbce6579c67d3330e"
+    },
+    {
+      "path": "lean/BinaryTransfer/Foundation/Defs.lean",
+      "size_bytes": 39313,
+      "sha256": "e006ca25e8eddd9ffb9886d9f9266339428c5c945967f99dd1a0a40f0ba4a92b"
+    },
+    {
+      "path": "lean/BinaryTransfer/Foundation/FourLetter.lean",
+      "size_bytes": 45845,
+      "sha256": "38e18f9798896088ab3ac7c02e7edbe78758285d35774aa3fac245c37c78a303"
+    },
+    {
+      "path": "lean/BinaryTransfer/Instance.lean",
+      "size_bytes": 8670,
+      "sha256": "d401e80b7a283301a37ce350e5193dae5b94b021b559b1c6b5c006870e48b531"
+    },
+    {
+      "path": "lean/BinaryTransfer/Stability.lean",
+      "size_bytes": 12312,
+      "sha256": "8bcc4f2bf43083e8a3c7aff3efa663ee360839797a6b9be5af063347e15176e6"
+    },
+    {
+      "path": "lean/BinaryTransfer/Transfer.lean",
+      "size_bytes": 42428,
+      "sha256": "7650bbc897873c05c0ce875c5eb4cb3437ce13cbde7f25779fe32ac355604e76"
+    },
+    {
+      "path": "lean/BinaryTransfer.lean",
+      "size_bytes": 1376,
+      "sha256": "4901ba386dc059289bc8ad3efd02f516c6757cdf4e4f29c39f04f217481cca1f"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "size_bytes": 3559,
+      "sha256": "a6146ac4b7da6399934ed7af45e49aa533959b9f0964038d86cbc451b2a383c9"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "size_bytes": 267,
+      "sha256": "faba4f52934b84fad8a92b73c6f2e2bfc8f3dc53bfef80dcdaa967a1955f437e"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "size_bytes": 25,
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
     }
   ]
 }

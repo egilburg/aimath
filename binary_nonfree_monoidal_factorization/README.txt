@@ -1,19 +1,18 @@
-A BINARY ORDERED FACTORIZATION WITH A NONFREE FACTOR
-Revision r2 (public-format edition)
+A binary ordered factorization with a nonfree factor
+Revision r4 · 1 December 2026
 Source: github.com/egilburg/aimath
-Edition archive: https://github.com/egilburg/aimath/tree/binary_nonfree_monoidal_factorization-r2/binary_nonfree_monoidal_factorization
+Edition archive: https://github.com/egilburg/aimath/tree/binary_nonfree_monoidal_factorization-r4/binary_nonfree_monoidal_factorization
 
-An ordered factorization of the binary free monoid into five regular submonoids has a nonfree middle factor and four free outer factors. Both thresholds are minimal. The construction extends to every larger finite alphabet and every n≥5 with nontrivial factors.
+A binary free monoid has an ordered product of five regular submonoids
+with one nonfree factor. Two letters and five factors are minimal.
+The construction extends to all larger finite alphabets and all larger
+factor counts, with every factor nontrivial.
 
-Read binary_nonfree_monoidal_factorization.pdf. Build the report with sh build_report.sh
-using Latexmk, pdfTeX and the ordinary TeX Live article packages.
-The references are in the main TeX file. The bibliography entry with
-the exact edition and archive locator is in citation.bib.
+Read binary_nonfree_monoidal_factorization.pdf or rebuild it with sh build_report.sh.
+The report gives the full written arguments and cites the published
+inputs. The Lean supplement verifies Theorem 1 in full.
+See verification/CLAIM_MAP.txt and verification/BUILD_AND_AUDITS.txt.
+The canonical AI disclosure records the mathematical review credit.
+No human expert review is recorded.
 
-Adversarial LLM review covers the written proof. No Lean proof accompanies
-this edition.
-The scope and instructions are in verification/CLAIM_MAP.txt and
-verification/BUILD_AND_AUDITS.txt. No human expert review is recorded.
-
-See CORRECTIONS.txt for reporting an issue and THIRD_PARTY_NOTICES.txt
-for dependency and third-party notices. The full license is LICENSE.txt.
+See LICENSE.txt and THIRD_PARTY_NOTICES.txt.

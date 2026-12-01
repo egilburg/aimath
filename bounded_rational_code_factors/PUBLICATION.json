@@ -1,31 +1,30 @@
 {
+  "title": "Bounded nondense factorizations of maximal codes",
+  "version": "r4",
+  "edition_date": "2026-12-01",
+  "license": "CC-BY-4.0",
   "schema_version": 1,
   "id": "bounded_rational_code_factors",
-  "title": "Bounded nondense factorizations of maximal codes",
-  "version": "r2",
-  "release_date": "2026-11-29",
   "public_release_status": "released",
-  "public_url": "https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r2/bounded_rational_code_factors",
-  "license": "CC-BY-4.0",
   "source_credit": {
     "text": "Source: github.com/egilburg/aimath",
     "url": "https://github.com/egilburg/aimath",
     "role": null
   },
-  "professional_mathematical_review": false,
   "correction_route": "https://github.com/egilburg/aimath/issues",
+  "professional_mathematical_review": false,
   "verification": {
     "status": "passed",
     "provenance": "verification/PROVENANCE.json",
     "checksums": "SHA256SUMS"
   },
-  "changes": "Public presentation, citation and verification navigation. Mathematical statements and proofs match the reviewed source edition.",
-  "inventory_algorithm": "SHA-256 of each staged file except PUBLICATION.json itself",
+  "inventory_algorithm": "SHA-256 of each package file except PUBLICATION.json itself",
+  "changes": "A Lean supplement verifies the numbered results and the endpoint truncation tradeoff. Section 5 uses one plus the shortlex binary mask as the tag exponent, matching Lean. The theorem statements and full written proofs are retained.",
   "files": [
     {
       "path": "CORRECTIONS.txt",
-      "bytes": 362,
-      "sha256": "e5289a25ae2d04721eb014ff0ff100e7e3fdeed6b4bc1d8ce7e032355099053a"
+      "bytes": 612,
+      "sha256": "8e09738dfdf4531839d62fe8a92453ec474af71fa6ab068f8519356fdcefce31"
     },
     {
       "path": "LICENSE.txt",
@@ -34,58 +33,118 @@
     },
     {
       "path": "README.txt",
-      "bytes": 1129,
-      "sha256": "6d8fb3778deb5a9646cce0c68686102b3a4b6523a1f10f2f3c0bf92d2019053b"
-    },
-    {
-      "path": "SHA256SUMS",
-      "bytes": 1252,
-      "sha256": "6c1bb3c056c4ae953233e49a4aa860b5ff01817d0c21bbccbd6012ea5d00527c"
+      "bytes": 1022,
+      "sha256": "d62bde646eab794dacb94e913f03902bc4d707d2d489ad82328d883e58518205"
     },
     {
       "path": "THIRD_PARTY_NOTICES.txt",
-      "bytes": 210,
-      "sha256": "04f3497d70f19a2a93e426d4a95bcd59d5ba2ffc9526537bb4a660bb56c86fa2"
+      "bytes": 298,
+      "sha256": "c49d48f14d2080c97cc64e13b08cfe372e7717f8a96beca07987d9407c8a9fe9"
     },
     {
       "path": "bounded_rational_code_factors.pdf",
-      "bytes": 320396,
-      "sha256": "021118da92a49b0a8c2aa31256c3a75a674a9579b759ba006fffb1638135557e"
+      "bytes": 321109,
+      "sha256": "dd6fc49582c9318a96952aec4582d25e7456ab45d5d03e657a6c839cd57238e8"
     },
     {
       "path": "bounded_rational_code_factors.tex",
-      "bytes": 27330,
-      "sha256": "9e22645ecbe5cca8792bf75a7f2f2ba5c7d3fe137d5787fec79d8bd9e6c97709"
+      "bytes": 27974,
+      "sha256": "da79e336a839bd2b3608547bab8829920da9dbe47649a70dd315499f31e1b8cb"
     },
     {
       "path": "build_report.sh",
       "bytes": 187,
-      "sha256": "0ec8a783d57a06e59bdeaf49c642b7e8bc7de611345b1323bf35f1752c868919"
+      "sha256": "d2ab0fa7ff9f24918a8a5f700be912d3ad4de38b68bb40dad0ef6a841e27a1f7"
     },
     {
       "path": "citation.bib",
-      "bytes": 320,
-      "sha256": "4d749d11e8b7364325eaa02b942c9fa07048c126be03595924b52e75e24eed96"
+      "bytes": 319,
+      "sha256": "fe53858e6026b7a4c014559a6d1b6d01a3cde2856aa1bc5f0252084343fd7e0f"
     },
     {
       "path": "disclosure.tex",
-      "bytes": 1297,
-      "sha256": "1be62dd48e518331f6cd697b2016c99ead083555b2949a4d94be5e39309c5eff"
+      "bytes": 1116,
+      "sha256": "9ba1458ef023b30b0975c98d991cf0a656c8967b1b3afe70e858e539b171f8b0"
+    },
+    {
+      "path": "lean/Audit.lean",
+      "bytes": 8235,
+      "sha256": "9346872228acf30581bd06f125e3ebe67305a8e548d1bfc89fa97029c851fa9e"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/Converse.lean",
+      "bytes": 56712,
+      "sha256": "3521eb75b137e8cdf4c3dbede751b9e681ca9b37f38979afcffb95458c123872"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/Counterexample.lean",
+      "bytes": 276388,
+      "sha256": "ec1453846ea4e955cc12cd63544a0754fd621f29da0853d876e0810cba8493c7"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/Mass.lean",
+      "bytes": 69002,
+      "sha256": "62fb642ff0d83b64526f54910b182ab4e808b536112addf72d1708004b806f0d"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/PolyTime.lean",
+      "bytes": 624593,
+      "sha256": "06e521a833c4b00155e91e2aecac9a941984d5787dd9325a6410e5ba9b7cc112"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/RegularCase.lean",
+      "bytes": 70405,
+      "sha256": "bc7520813b4e7fef6342c76f762354274c3b26e7da674e5af5a76f1961e2ed11"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/Series.lean",
+      "bytes": 60672,
+      "sha256": "adece9ad111dcee45ada0f15f1be1403413e4509dd014a223cc7b06f1e3b0724"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/WordBasis.lean",
+      "bytes": 36507,
+      "sha256": "fcde030e252e9e44666364fc1c0087bf6f4e64f9bb51ffcfcd204c899039d2e8"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/WordMorphism.lean",
+      "bytes": 1841,
+      "sha256": "276de17785fcef4b6d220ed86404e1ab1d61e68db5f96d55c370a771b59ea795"
+    },
+    {
+      "path": "lean/BoundedCodeFactors.lean",
+      "bytes": 2109,
+      "sha256": "4068ace919e40015bf5c843ca0d62e9975c4ada7c4ae1bde968aadfcfbeae78d"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3563,
+      "sha256": "d61feceeffabc5831222f9d89d15c7f0532a5d4ff8c3363ea60b190ed495f9fc"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 279,
+      "sha256": "b7e515475e2538a3989d04fc1c930cadbac2daf0df8ae7ea7ad02772780fc9b9"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 25,
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
     },
     {
       "path": "verification/BUILD_AND_AUDITS.txt",
-      "bytes": 482,
-      "sha256": "1c1ece08daf3a95d493876954b0799b11a791eda706b0024c2cc873d75e90c88"
+      "bytes": 1205,
+      "sha256": "70394ec3860cf200753eb3783b18476b12be2e7f95a3bc10b962dcf19392a139"
     },
     {
       "path": "verification/CLAIM_MAP.txt",
-      "bytes": 822,
-      "sha256": "ff1eee9ce9128e5322e5156290744f21681616f6da787f5cc7c280287b1698e6"
+      "bytes": 1971,
+      "sha256": "b7fc01c5ec4f435fe928786bf8571d5b00649ed93d32cdbbceb94a0fe2570ea2"
     },
     {
       "path": "verification/PROVENANCE.json",
-      "bytes": 2070,
-      "sha256": "0c206a5444e81267b8201636ad81b472cb33d90ae4d837296de1d2875df8fb9d"
+      "bytes": 3113,
+      "sha256": "d2ebc70750e0b53423250b808c37f9052d347450f56c0705b629f503ef9dfde3"
     },
     {
       "path": "verification/replay_checks.py",
@@ -94,8 +153,15 @@
     },
     {
       "path": "verification/source_closure.json",
-      "bytes": 690,
-      "sha256": "38186e93d7b12467d4ad6ef28d991adbcd0ac5f09436f3ee419715a00446b1b8"
+      "bytes": 2674,
+      "sha256": "d7de9bdf61950f255a2355ad364ca304e727cd2024e0aebd8effeb3be0a79a42"
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 2530,
+      "sha256": "dd0df124496229dee9277a895f21e0cc6c90ee25d200fe74c788ddce3f9629a5"
     }
-  ]
+  ],
+  "release_date": "2026-12-01",
+  "public_url": "https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r4/bounded_rational_code_factors"
 }

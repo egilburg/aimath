@@ -221,3 +221,25 @@ deciphering delay, with two gaps sufficient under two-sided finite delay.
 The written proofs passed independent adversarial review. The Lean
 certificate covers the explicit height-five example.
 Edition archive: https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r4/neraud_selmi_periodic_uncompletable_words
+
+2026-12-01 — Lean verification editions
+
+These editions include independently buildable Lean projects, exact claim
+maps, and instructions for reproducing the audits. The manuscripts give
+the written proofs.
+
+A binary ordered factorization with a nonfree factor, r4
+Lean checks all of Theorem 1, including the five-factor minimum without a regularity assumption.
+https://github.com/egilburg/aimath/tree/binary_nonfree_monoidal_factorization-r4/binary_nonfree_monoidal_factorization
+
+A binary transfer for ordered factorizations and a five-factor overlap bound, r5
+Lean checks both numbered theorems, including the binary transfer and the C(4,4) criterion.
+https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r5/binary_transfer_for_ordered_factorizations
+
+Bounded nondense factorizations of maximal codes, r4
+Lean checks both numbered theorems, Lemma 3, Proposition 4 and the endpoint truncation bound.
+https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r4/bounded_rational_code_factors
+
+Exact mortality at half rank, r4
+Lean checks both threshold theorems, Lemmas 3–5, the classical dimension bounds and the boundary witnesses.
+https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r4/exact_half_rank_mortality

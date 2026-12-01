@@ -1,10 +1,23 @@
-VERIFICATION AND REPRODUCIBILITY
-Report revision r3
+Verification and reproducibility
+Report revision r5
 
-From this package's root, run:
-    sh build_report.sh
-    sha256sum -c SHA256SUMS
+Build the PDF from the package root with `sh build_report.sh`.
+The mathematical text and bibliography are carried forward from public r3.
 
-The report is built from its two TeX files using Latexmk and pdfTeX.
-CLAIM_MAP.txt describes the precise scope. PROVENANCE.json records
-the checks and review dates.
+From lean/, with elan and the pinned public dependencies available:
+
+    LAKE_ARTIFACT_CACHE=false lake build BinaryTransfer
+    lake env lean -DwarningAsError=true Audit.lean
+
+The Lake manifest pins Mathlib to 0df444a360eaa60ab8c11dca51a86af692955474.
+The source and standalone statements agree under the package namespace
+mapping. The standalone audit checks 60 declarations, using only
+propext, Classical.choice and Quot.sound. The build reports linter and
+deprecation warnings in reused support code. The audit passes with
+warnings treated as errors.
+
+Stability.lean defines the overlap condition and proves the stability
+criterion. Transfer.lean proves Theorem 1. FiveFactorOverlap.lean proves
+Theorem 2. Instance.lean checks applications and the overlap pullback.
+The Foundation modules support these results and the explicit examples.
+See CLAIM_MAP.txt for exact scope and PROVENANCE.json for the receipt.

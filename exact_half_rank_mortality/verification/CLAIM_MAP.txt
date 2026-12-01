@@ -1,16 +1,52 @@
 Exact mortality at half rank
-Report revision r2
+Report revision r4
 
-Written claims
-Finite mortal matrix monoids in dimension 2r with least positive rank r have sharp worst shortest zero-word lengths ρ(r)+3 over the reals and 2ν₂(r)+5 over the complexes. Three generators attain the bounds. The real threshold also holds in dimension 2r+1 for r≥2.
+Theorem 1
+ExactHalfRankMortality.theorem_1_real and theorem_1_complex.
+For r > 0 and ambient dimension 2r, both the universal upper bound
+and equality are formalized. The hypotheses give a finite generated
+monoid containing zero with least positive rank exactly r. The
+attaining sets have at most three supplied matrices and are
+irreducible over their stated field. The real bound is rho(r) + 3.
+The complex bound is 2 nu_2(r) + 5.
 
-Scope and limits
-The results use the specified ambient dimensions, finiteness and least positive rank. The complex threshold in dimension 2r+1 is outside this report.
+Theorem 2
+ExactHalfRankMortality.theorem_2_real_2r_add_1.
+For d = 2r + 1 and r >= 2 over the reals, both the universal bound
+and attainment at rho(r) + 3 with at most three letters are checked.
 
-Proof review
-Adversarial LLM review covers the written proof and advertised scope.
-See PROVENANCE.json for the review dates, model credits and verification details.
+Lemma 3
+lemma_3_rank_r_corner_with_group gives the rank-r idempotent,
+finite subgroup of nonzero restrictions, active zero contact and
+zero-detection property. Its charts give coordinates on the image
+of the idempotent.
 
-Machine verification
-No Lean formalization accompanies this edition.
-See BUILD_AND_AUDITS.txt for reproducibility instructions.
+Lemma 4
+lemma_4_matched_profiles gives the short-word alternative or the
+zero-diagonal table with all off-diagonal contacts in the finite
+group. MatchedProfileTable.realized_contacts supplies the actual
+monoid rows and columns. MatchedProfileTable.block_rank_le gives
+the ordinary block-table rank bound d. The shortest length is
+at most the table size plus one.
+
+Lemma 5 and its classical inputs
+lemma_5_isometry_diff_bound_real and lemma_5_isometry_diff_bound_complex
+give the isometry-family limits. real_hurwitzRadon_upper,
+real_hurwitzRadon_exists, complex_clifford_upper and complex_clifford_exists
+prove both dimension bounds and attainment for the anticommuting families.
+
+Examples and interpretation
+The real 2-by-2 rank-one example, both excess-dimension witness
+families at odd rank, and the necessity of three generators at
+complex rank one are checked in Sharpness.lean. These examples
+establish the stated witnesses and the two-letter upper bound in
+complex dimension two. The paper does not give a universal maximum
+for complex dimension 2r + 1.
+evalMatWord_eq_reverse_prod identifies application-order lists with
+ordinary products of reversed lists. Reversal preserves lengths and
+the supplied alphabet.
+
+Lean target: ExactHalfRankMortality
+Audit entrypoint: lean/Audit.lean
+
+For build and audit commands, see BUILD_AND_AUDITS.txt.

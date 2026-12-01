@@ -16,12 +16,13 @@
 \title{A binary ordered factorization with a nonfree factor}
 \author{}
 \date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
-      \small Revision r2 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/binary_nonfree_monoidal_factorization-r2/binary_nonfree_monoidal_factorization}{Archived edition}}
+      \small Revision r4 \quad 1 December 2026 \quad \href{https://github.com/egilburg/aimath/tree/binary_nonfree_monoidal_factorization-r4/binary_nonfree_monoidal_factorization}{Archived edition}}
 
 \renewcommand{\familydefault}{\sfdefault}
 \begin{document}
 \maketitle
 
+\newcommand{\ReportLeanVerified}{}
 \input{disclosure}
 
 \begin{abstract}
@@ -270,14 +271,10 @@ can be repeated. This gives every \(n\ge5\) with all factors
 nontrivial and proves Krob's prediction.\par
 \end{samepage}
 
-\paragraph{Computational checks.}
-A dynamic program counted exactly one ordered tuple for each
-word over \(\Sigma\) through length \(8\) and each binary word
-through length \(16\). It also checked the ternary products with
-five, six and seven factors through length \(8\), and the four
-indecomposables in the binary identity. These are bounded checks
-of the construction. The arguments above prove the statements
-for arbitrary lengths.
+\paragraph{Verification.}
+Lean checks Theorem~\ref{thm:main} in full, including the five-factor
+lower bound without regularity. The \href{https://github.com/egilburg/aimath/blob/binary_nonfree_monoidal_factorization-r4/binary_nonfree_monoidal_factorization/verification/CLAIM_MAP.txt}{claim map} gives the
+checked statements and reproduction instructions.
 
 \begin{thebibliography}{9}
 

@@ -1,10 +1,26 @@
-VERIFICATION AND REPRODUCIBILITY
-Report revision r2
+Verification and reproducibility
+Report revision r4
 
-From this package's root, run:
-    sh build_report.sh
-    sha256sum -c SHA256SUMS
+Build the PDF from the package root with sh build_report.sh using
+Latexmk and pdfTeX. From lean/, with elan and the pinned dependencies:
 
-The report is built from its two TeX files using Latexmk and pdfTeX.
-CLAIM_MAP.txt describes the precise scope. PROVENANCE.json records
-the checks and review dates.
+    LAKE_ARTIFACT_CACHE=false lake build BinaryNonfreeFactorization
+    lake env lean -DwarningAsError=true Audit.lean
+
+Lean 4.33.1 and Mathlib at 0df444a360eaa60ab8c11dca51a86af692955474.
+The audit checks 80 statement signatures and the transitive axioms of
+the same 80 declarations. It reports only propext, Classical.choice
+and Quot.sound.
+
+Defs.lean sets up words, codes, freeness and ordered factorization.
+FourLetter.lean and Binary.lean verify the two displayed products.
+Extensions.lean proves the minima and the general extension, and
+packages Theorem 1. CLAIM_MAP.txt identifies the declarations.
+
+Earlier finite replay reported in public r2
+A dynamic program counted exactly one ordered tuple for every word over
+the four-letter alphabet through length 8 and over the binary alphabet
+through length 16. It checked the ternary products with five, six and
+seven factors through length 8, and the four indecomposables of the
+binary nonfreeness identity. The manuscript's proofs establish the
+results for arbitrary lengths.

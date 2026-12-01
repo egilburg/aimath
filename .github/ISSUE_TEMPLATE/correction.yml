@@ -2,14 +2,11 @@ name: Correction report
 description: Report a mathematical, proof, attribution or exposition issue.
 title: "[Correction] "
 body:
-  - type: dropdown
+  - type: input
     id: paper
     attributes:
       label: Publication
-      options:
-        - Sofic Markov order
-        - Finite-monoid mortality
-        - Completing codes in periodic shifts
+      description: Enter the report title or its edition tag.
     validations:
       required: true
   - type: input

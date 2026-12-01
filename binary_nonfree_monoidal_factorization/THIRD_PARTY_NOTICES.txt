@@ -1,3 +1,5 @@
 CC BY 4.0 covers the report and included project-created material.
-The works cited in the report retain their own rights. The TeX Live
-dependencies are fetched or installed separately under their own licenses.
+The works cited in the report retain their own rights. TeX Live, Lean 4,
+Mathlib and the dependencies pinned in lean/lake-manifest.json are
+installed separately and carry their own notices and licenses.
+Lean 4 and Mathlib use Apache 2.0.

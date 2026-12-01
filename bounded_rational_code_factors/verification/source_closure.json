@@ -1,25 +1,85 @@
 {
-  "version": "r2",
+  "version": "r4",
   "files": [
     {
       "path": "bounded_rational_code_factors.tex",
-      "size_bytes": 27330,
-      "sha256": "9e22645ecbe5cca8792bf75a7f2f2ba5c7d3fe137d5787fec79d8bd9e6c97709"
+      "bytes": 27974,
+      "sha256": "da79e336a839bd2b3608547bab8829920da9dbe47649a70dd315499f31e1b8cb"
     },
     {
       "path": "build_report.sh",
-      "size_bytes": 187,
-      "sha256": "0ec8a783d57a06e59bdeaf49c642b7e8bc7de611345b1323bf35f1752c868919"
+      "bytes": 187,
+      "sha256": "d2ab0fa7ff9f24918a8a5f700be912d3ad4de38b68bb40dad0ef6a841e27a1f7"
     },
     {
       "path": "disclosure.tex",
-      "size_bytes": 1297,
-      "sha256": "1be62dd48e518331f6cd697b2016c99ead083555b2949a4d94be5e39309c5eff"
+      "bytes": 1116,
+      "sha256": "9ba1458ef023b30b0975c98d991cf0a656c8967b1b3afe70e858e539b171f8b0"
     },
     {
-      "path": "verification/replay_checks.py",
-      "size_bytes": 6231,
-      "sha256": "b6116f2d7ed27fe1f89c63e905486f6de005de436e97c5e7670294a92b3db81e"
+      "path": "lean/Audit.lean",
+      "bytes": 8235,
+      "sha256": "9346872228acf30581bd06f125e3ebe67305a8e548d1bfc89fa97029c851fa9e"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/Converse.lean",
+      "bytes": 56712,
+      "sha256": "3521eb75b137e8cdf4c3dbede751b9e681ca9b37f38979afcffb95458c123872"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/Counterexample.lean",
+      "bytes": 276388,
+      "sha256": "ec1453846ea4e955cc12cd63544a0754fd621f29da0853d876e0810cba8493c7"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/Mass.lean",
+      "bytes": 69002,
+      "sha256": "62fb642ff0d83b64526f54910b182ab4e808b536112addf72d1708004b806f0d"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/PolyTime.lean",
+      "bytes": 624593,
+      "sha256": "06e521a833c4b00155e91e2aecac9a941984d5787dd9325a6410e5ba9b7cc112"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/RegularCase.lean",
+      "bytes": 70405,
+      "sha256": "bc7520813b4e7fef6342c76f762354274c3b26e7da674e5af5a76f1961e2ed11"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/Series.lean",
+      "bytes": 60672,
+      "sha256": "adece9ad111dcee45ada0f15f1be1403413e4509dd014a223cc7b06f1e3b0724"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/WordBasis.lean",
+      "bytes": 36507,
+      "sha256": "fcde030e252e9e44666364fc1c0087bf6f4e64f9bb51ffcfcd204c899039d2e8"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/WordMorphism.lean",
+      "bytes": 1841,
+      "sha256": "276de17785fcef4b6d220ed86404e1ab1d61e68db5f96d55c370a771b59ea795"
+    },
+    {
+      "path": "lean/BoundedCodeFactors.lean",
+      "bytes": 2109,
+      "sha256": "4068ace919e40015bf5c843ca0d62e9975c4ada7c4ae1bde968aadfcfbeae78d"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3563,
+      "sha256": "d61feceeffabc5831222f9d89d15c7f0532a5d4ff8c3363ea60b190ed495f9fc"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 279,
+      "sha256": "b7e515475e2538a3989d04fc1c930cadbac2daf0df8ae7ea7ad02772780fc9b9"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 25,
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
     }
   ]
 }

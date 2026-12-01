@@ -1,5 +1,5 @@
 CORRECTIONS
-Report revision r2
+Report revision r4
 
 Report mathematical, formalization, attribution or exposition issues at
 https://github.com/egilburg/aimath/issues

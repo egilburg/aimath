@@ -1,5 +1,5 @@
 CORRECTIONS
-Report revision r2
+Report revision r4
 
 Report mathematical, formalization, attribution or exposition issues at
 https://github.com/egilburg/aimath/issues
@@ -7,3 +7,6 @@ https://github.com/egilburg/aimath/issues
 Include the report and its version, theorem, page or declaration, and supporting
 evidence. Confirmed corrections can be identified by a dated later revision.
 Earlier editions remain accessible through edition tags.
+
+Revision changes
+A Lean supplement verifies the numbered results and the endpoint truncation tradeoff. Section 5 uses one plus the shortlex binary mask as the tag exponent, matching Lean. The theorem statements and full written proofs are retained.

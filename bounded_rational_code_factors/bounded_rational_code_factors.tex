@@ -22,10 +22,12 @@
 \title{Bounded nondense factorizations of maximal codes}
 \author{}
 \date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
-      \small Revision r2 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r2/bounded_rational_code_factors}{Archived edition}}
+      \small Revision r4 \quad 1 December 2026 \quad \href{https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r4/bounded_rational_code_factors}{Archived edition}}
+
 \begin{document}
 \maketitle
 
+\newcommand{\ReportLeanVerified}{}
 \input{disclosure}
 
 \begin{abstract}
@@ -425,8 +427,9 @@ least one, this proves the scale-invariant tradeoff
 \]
 Each fixed truncation admits factors by Theorem~\ref{t:regular}.
 
-To make membership effective, use the binary mask of each finite
-test set in shortlex order as its tag exponent. A literal tag of
+To make membership effective, number the words in shortlex order
+from zero and use one plus the binary mask of each finite test set
+as its tag exponent. A literal tag of
 length at most \(n\) represents indices at most \(\log_2 n\).
 Checking the comparison tests on those words and testing \(JI\)
 by literal cuts in each gap are polynomial in the input length.
@@ -543,9 +546,17 @@ The unary code is also polynomial-time decidable. The color of
 which can be tested by integer arithmetic. Again the singleton
 tags give nonregularity.
 
-The companion script \href{https://github.com/egilburg/aimath/blob/bounded_rational_code_factors-r2/bounded_rational_code_factors/verification/replay_checks.py}{\texttt{replay\_checks.py}} checks finite
+The companion script \href{https://github.com/egilburg/aimath/blob/bounded_rational_code_factors-r4/bounded_rational_code_factors/verification/replay_checks.py}{\texttt{replay\_checks.py}} checks finite
 samples of the literal cuts, endpoint tags and Fibonacci arc
 covers. The arguments above give the universal assertions.
+
+\paragraph{Lean verification.}
+The accompanying Lean development checks both numbered theorems,
+Lemma~\ref{l:thin} and Proposition~\ref{p:converse}. It verifies
+polynomial-time membership on literal binary input and the truncation
+tradeoff for the endpoint example. Appendix A gives the written proof
+of the rotation construction and its truncation bound. Reproduction
+instructions and checked statements appear in the \href{https://github.com/egilburg/aimath/blob/bounded_rational_code_factors-r4/bounded_rational_code_factors/verification/CLAIM_MAP.txt}{claim map}.
 
 \begin{thebibliography}{9}
 \bibitem{BDFPRR}

@@ -15,9 +15,11 @@
        and a five-factor overlap bound}
 \author{}
 \date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
-      \small Revision r3 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r3/binary_transfer_for_ordered_factorizations}{Archived edition}}
+      \small Revision r5 \quad 1 December 2026 \quad \href{https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r5/binary_transfer_for_ordered_factorizations}{Archived edition}}
+
 \begin{document}
 \maketitle
+\newcommand{\ReportLeanVerified}{}
 \input{disclosure}
 
 \begin{abstract}
@@ -351,6 +353,13 @@ gives a counterexample in \(N_i\). The morphism takes each adjacent
 product into \(N_i\), and \(e^{-1}(N_i)=M_i\) keeps the central
 word outside \(N_i\). Thus \(C(p,q)\) for \(N_i\) implies
 \(C(p,q)\) for \(M_i\).
+
+\section{Lean verification}
+The accompanying Lean project checks all clauses of
+Theorems~\ref{thm:transfer} and~\ref{thm:delay}, including membership in each
+slot under the embedding and the equivalence with \(C(4,4)\). It also checks
+the explicit four-letter and binary examples. The \href{https://github.com/egilburg/aimath/blob/binary_transfer_for_ordered_factorizations-r5/binary_transfer_for_ordered_factorizations/verification/CLAIM_MAP.txt}{claim map}
+identifies the declarations and gives reproduction instructions.
 
 \begin{thebibliography}{9}
 

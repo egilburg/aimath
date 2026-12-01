@@ -1,10 +1,22 @@
-VERIFICATION AND REPRODUCIBILITY
-Report revision r2
+Verification and reproducibility
+Report revision r4
 
-From this package's root, run:
-    sh build_report.sh
-    sha256sum -c SHA256SUMS
+Build the PDF from the package root with sh build_report.sh.
+Build and audit the Lean project from lean/ with elan and the
+pinned public dependencies available:
 
-The report is built from its two TeX files using Latexmk and pdfTeX.
-CLAIM_MAP.txt describes the precise scope. PROVENANCE.json records
-the checks and review dates.
+    LAKE_ARTIFACT_CACHE=false lake build ExactHalfRankMortality
+    lake env lean -DwarningAsError=true Audit.lean
+
+Toolchain: Lean 4.33.1.
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474.
+The scoped project sources import only these modules and Mathlib.
+The 106 transitive-axiom checks report subsets of propext,
+Classical.choice and Quot.sound. The report's proof statements and
+arguments are carried forward from public revision r2.
+
+HurwitzRadon.lean proves the classical dimension formulas and
+Lemma 5. Profiles.lean defines mortality and the rank floor and
+proves Lemmas 3 and 4. UpperBounds.lean and Attainment.lean prove
+the threshold results. Sharpness.lean checks the boundary cases.
+CLAIM_MAP.txt records the correspondence.

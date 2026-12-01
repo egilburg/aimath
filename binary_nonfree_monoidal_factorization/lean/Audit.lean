@@ -1,0 +1,181 @@
+import BinaryNonfreeFactorization
+
+/-!
+# Verification Audit for `BinaryNonfreeFactorization`
+
+Checks types (`#check`) and axiom dependencies (`#print axioms`) for all key public
+definitions/theorems across `Defs`, `FourLetter` (`Sigma4.*`), `Binary` (`AB.*`),
+and `Extensions` (including `Theorem 1`).
+-/
+
+-- === 1. Foundations (`Defs.lean`) ===
+#check BinaryNonfreeFactorization.IsPrefixCode.isCode
+#check BinaryNonfreeFactorization.IsSuffixCode.isCode
+#check BinaryNonfreeFactorization.isCode_singleton
+#check BinaryNonfreeFactorization.IsCode.indecomposable_wordMonoid_eq
+#check BinaryNonfreeFactorization.IsCode.isFreeSubmonoid_wordMonoid
+#check BinaryNonfreeFactorization.isFreeSubmonoid_iff_exists_code
+#check BinaryNonfreeFactorization.isFreeSubmonoid_empty
+#check BinaryNonfreeFactorization.isFreeSubmonoid_univ
+#check BinaryNonfreeFactorization.isFreeSubmonoid_singleton
+#check BinaryNonfreeFactorization.isFreeSubmonoid_map
+#check BinaryNonfreeFactorization.not_isFreeSubmonoid_of_two_factorizations
+#check BinaryNonfreeFactorization.not_isFinitelyGenerated_of_infinite_indecomposables
+#check BinaryNonfreeFactorization.orderedFactorization_iff_bijective
+#check BinaryNonfreeFactorization.OrderedFactorization.split_last
+#check BinaryNonfreeFactorization.wordMonoid_split_code_left
+#check BinaryNonfreeFactorization.isRegular_mul
+#check BinaryNonfreeFactorization.isRegular_kstar
+#check BinaryNonfreeFactorization.isRegular_wordMonoid
+#check BinaryNonfreeFactorization.isRegular_image_map
+#check BinaryNonfreeFactorization.isRegular_preimage_map
+
+#print axioms BinaryNonfreeFactorization.IsPrefixCode.isCode
+#print axioms BinaryNonfreeFactorization.IsSuffixCode.isCode
+#print axioms BinaryNonfreeFactorization.isCode_singleton
+#print axioms BinaryNonfreeFactorization.IsCode.indecomposable_wordMonoid_eq
+#print axioms BinaryNonfreeFactorization.IsCode.isFreeSubmonoid_wordMonoid
+#print axioms BinaryNonfreeFactorization.isFreeSubmonoid_iff_exists_code
+#print axioms BinaryNonfreeFactorization.isFreeSubmonoid_empty
+#print axioms BinaryNonfreeFactorization.isFreeSubmonoid_univ
+#print axioms BinaryNonfreeFactorization.isFreeSubmonoid_singleton
+#print axioms BinaryNonfreeFactorization.isFreeSubmonoid_map
+#print axioms BinaryNonfreeFactorization.not_isFreeSubmonoid_of_two_factorizations
+#print axioms BinaryNonfreeFactorization.not_isFinitelyGenerated_of_infinite_indecomposables
+#print axioms BinaryNonfreeFactorization.orderedFactorization_iff_bijective
+#print axioms BinaryNonfreeFactorization.OrderedFactorization.split_last
+#print axioms BinaryNonfreeFactorization.wordMonoid_split_code_left
+#print axioms BinaryNonfreeFactorization.isRegular_mul
+#print axioms BinaryNonfreeFactorization.isRegular_kstar
+#print axioms BinaryNonfreeFactorization.isRegular_wordMonoid
+#print axioms BinaryNonfreeFactorization.isRegular_image_map
+#print axioms BinaryNonfreeFactorization.isRegular_preimage_map
+
+-- === 2. Four-letter factorization (`FourLetter.lean`, `Sigma4.*`) ===
+#check BinaryNonfreeFactorization.Sigma4.L4_isWordSubmonoid
+#check BinaryNonfreeFactorization.Sigma4.L4_nontrivial
+#check BinaryNonfreeFactorization.Sigma4.L4_isRegular
+#check BinaryNonfreeFactorization.Sigma4.orderedFactorization_fourLetter
+#check BinaryNonfreeFactorization.Sigma4.x_indecomposable_L4
+#check BinaryNonfreeFactorization.Sigma4.t_indecomposable_L4
+#check BinaryNonfreeFactorization.Sigma4.xyz_indecomposable_L4
+#check BinaryNonfreeFactorization.Sigma4.yzt_indecomposable_L4
+#check BinaryNonfreeFactorization.Sigma4.L4_not_isFreeSubmonoid
+#check BinaryNonfreeFactorization.Sigma4.x_zt_pow_indecomposable_L4
+#check BinaryNonfreeFactorization.Sigma4.L4_infinite_indecomposables
+#check BinaryNonfreeFactorization.Sigma4.L4_not_isFinitelyGenerated
+
+#print axioms BinaryNonfreeFactorization.Sigma4.L4_isWordSubmonoid
+#print axioms BinaryNonfreeFactorization.Sigma4.L4_nontrivial
+#print axioms BinaryNonfreeFactorization.Sigma4.L4_isRegular
+#print axioms BinaryNonfreeFactorization.Sigma4.orderedFactorization_fourLetter
+#print axioms BinaryNonfreeFactorization.Sigma4.x_indecomposable_L4
+#print axioms BinaryNonfreeFactorization.Sigma4.t_indecomposable_L4
+#print axioms BinaryNonfreeFactorization.Sigma4.xyz_indecomposable_L4
+#print axioms BinaryNonfreeFactorization.Sigma4.yzt_indecomposable_L4
+#print axioms BinaryNonfreeFactorization.Sigma4.L4_not_isFreeSubmonoid
+#print axioms BinaryNonfreeFactorization.Sigma4.x_zt_pow_indecomposable_L4
+#print axioms BinaryNonfreeFactorization.Sigma4.L4_infinite_indecomposables
+#print axioms BinaryNonfreeFactorization.Sigma4.L4_not_isFinitelyGenerated
+
+-- === 3. Binary factorization (`Binary.lean`, `AB.*`) ===
+#check BinaryNonfreeFactorization.AB.DCode_isPrefixCode
+#check BinaryNonfreeFactorization.AB.DCode_isCode
+#check BinaryNonfreeFactorization.AB.exists_unique_split_DStar_aStar
+#check BinaryNonfreeFactorization.AB.pi_repWord
+#check BinaryNonfreeFactorization.AB.K1_eq_preimage
+#check BinaryNonfreeFactorization.AB.K2_eq_preimage
+#check BinaryNonfreeFactorization.AB.K3_eq_preimage
+#check BinaryNonfreeFactorization.AB.K4_eq_preimage
+#check BinaryNonfreeFactorization.AB.K5D_eq
+#check BinaryNonfreeFactorization.AB.K5_split_unique
+#check BinaryNonfreeFactorization.AB.orderedFactorization_binary
+#check BinaryNonfreeFactorization.AB.K1_nontrivial
+#check BinaryNonfreeFactorization.AB.K2_nontrivial
+#check BinaryNonfreeFactorization.AB.K3_nontrivial
+#check BinaryNonfreeFactorization.AB.K4_nontrivial
+#check BinaryNonfreeFactorization.AB.K5_nontrivial
+#check BinaryNonfreeFactorization.AB.K1_isFree
+#check BinaryNonfreeFactorization.AB.K2_isFree
+#check BinaryNonfreeFactorization.AB.K4_isFree
+#check BinaryNonfreeFactorization.AB.K5_gens_isSuffixCode
+#check BinaryNonfreeFactorization.AB.K5_isFree
+#check BinaryNonfreeFactorization.AB.K1_isRegular
+#check BinaryNonfreeFactorization.AB.K2_isRegular
+#check BinaryNonfreeFactorization.AB.K3_isRegular
+#check BinaryNonfreeFactorization.AB.K4_isRegular
+#check BinaryNonfreeFactorization.AB.K5_isRegular
+#check BinaryNonfreeFactorization.AB.repWord_indecomposable_K3
+#check BinaryNonfreeFactorization.AB.K3_not_isFreeSubmonoid
+#check BinaryNonfreeFactorization.AB.K3_infinite_indecomposables
+#check BinaryNonfreeFactorization.AB.K3_not_isFinitelyGenerated
+
+#print axioms BinaryNonfreeFactorization.AB.DCode_isPrefixCode
+#print axioms BinaryNonfreeFactorization.AB.DCode_isCode
+#print axioms BinaryNonfreeFactorization.AB.exists_unique_split_DStar_aStar
+#print axioms BinaryNonfreeFactorization.AB.pi_repWord
+#print axioms BinaryNonfreeFactorization.AB.K1_eq_preimage
+#print axioms BinaryNonfreeFactorization.AB.K2_eq_preimage
+#print axioms BinaryNonfreeFactorization.AB.K3_eq_preimage
+#print axioms BinaryNonfreeFactorization.AB.K4_eq_preimage
+#print axioms BinaryNonfreeFactorization.AB.K5D_eq
+#print axioms BinaryNonfreeFactorization.AB.K5_split_unique
+#print axioms BinaryNonfreeFactorization.AB.orderedFactorization_binary
+#print axioms BinaryNonfreeFactorization.AB.K1_nontrivial
+#print axioms BinaryNonfreeFactorization.AB.K2_nontrivial
+#print axioms BinaryNonfreeFactorization.AB.K3_nontrivial
+#print axioms BinaryNonfreeFactorization.AB.K4_nontrivial
+#print axioms BinaryNonfreeFactorization.AB.K5_nontrivial
+#print axioms BinaryNonfreeFactorization.AB.K1_isFree
+#print axioms BinaryNonfreeFactorization.AB.K2_isFree
+#print axioms BinaryNonfreeFactorization.AB.K4_isFree
+#print axioms BinaryNonfreeFactorization.AB.K5_gens_isSuffixCode
+#print axioms BinaryNonfreeFactorization.AB.K5_isFree
+#print axioms BinaryNonfreeFactorization.AB.K1_isRegular
+#print axioms BinaryNonfreeFactorization.AB.K2_isRegular
+#print axioms BinaryNonfreeFactorization.AB.K3_isRegular
+#print axioms BinaryNonfreeFactorization.AB.K4_isRegular
+#print axioms BinaryNonfreeFactorization.AB.K5_isRegular
+#print axioms BinaryNonfreeFactorization.AB.repWord_indecomposable_K3
+#print axioms BinaryNonfreeFactorization.AB.K3_not_isFreeSubmonoid
+#print axioms BinaryNonfreeFactorization.AB.K3_infinite_indecomposables
+#print axioms BinaryNonfreeFactorization.AB.K3_not_isFinitelyGenerated
+
+-- === 4. Minimality, extensions, and Theorem 1 (`Extensions.lean`) ===
+#check BinaryNonfreeFactorization.orderedFactorization_all_free_of_subsingleton
+#check BinaryNonfreeFactorization.extPrefixCode_isPrefixCode
+#check BinaryNonfreeFactorization.extPrefixCode_isRegular
+#check BinaryNonfreeFactorization.extFactor5_orderedFactorization
+#check BinaryNonfreeFactorization.exists_five_factor_nonfree_of_two_le_card
+#check BinaryNonfreeFactorization.split_regular_code_of_two_elements
+#check BinaryNonfreeFactorization.exists_add_five_factor_nonfree_of_two_le_card
+#check BinaryNonfreeFactorization.exists_n_factor_nonfree_of_two_le_card
+#check BinaryNonfreeFactorization.OrderedFactorization.reverse
+#check BinaryNonfreeFactorization.orderedFactorization_isFree_of_lt_two
+#check BinaryNonfreeFactorization.orderedFactorization_isFree_of_last_two
+#check BinaryNonfreeFactorization.orderedFactorization_all_free_of_le_four
+#check BinaryNonfreeFactorization.theorem_1_binary_five_factor
+#check BinaryNonfreeFactorization.theorem_1_alphabet_minimality
+#check BinaryNonfreeFactorization.theorem_1_factor_count_minimality
+#check BinaryNonfreeFactorization.theorem_1_five_factors_necessary
+#check BinaryNonfreeFactorization.theorem_1_general_extension
+#check BinaryNonfreeFactorization.theorem_1_complete
+
+#print axioms BinaryNonfreeFactorization.orderedFactorization_all_free_of_subsingleton
+#print axioms BinaryNonfreeFactorization.extPrefixCode_isPrefixCode
+#print axioms BinaryNonfreeFactorization.extPrefixCode_isRegular
+#print axioms BinaryNonfreeFactorization.extFactor5_orderedFactorization
+#print axioms BinaryNonfreeFactorization.exists_five_factor_nonfree_of_two_le_card
+#print axioms BinaryNonfreeFactorization.split_regular_code_of_two_elements
+#print axioms BinaryNonfreeFactorization.exists_add_five_factor_nonfree_of_two_le_card
+#print axioms BinaryNonfreeFactorization.exists_n_factor_nonfree_of_two_le_card
+#print axioms BinaryNonfreeFactorization.OrderedFactorization.reverse
+#print axioms BinaryNonfreeFactorization.orderedFactorization_isFree_of_lt_two
+#print axioms BinaryNonfreeFactorization.orderedFactorization_isFree_of_last_two
+#print axioms BinaryNonfreeFactorization.orderedFactorization_all_free_of_le_four
+#print axioms BinaryNonfreeFactorization.theorem_1_binary_five_factor
+#print axioms BinaryNonfreeFactorization.theorem_1_alphabet_minimality
+#print axioms BinaryNonfreeFactorization.theorem_1_factor_count_minimality
+#print axioms BinaryNonfreeFactorization.theorem_1_five_factors_necessary
+#print axioms BinaryNonfreeFactorization.theorem_1_general_extension
+#print axioms BinaryNonfreeFactorization.theorem_1_complete

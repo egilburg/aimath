@@ -20,10 +20,12 @@
 \title{Exact mortality at half rank}
 \author{}
 \date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
-      \small Revision r2 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r2/exact_half_rank_mortality}{Archived edition}}
+      \small Revision r4 \quad 1 December 2026 \quad \href{https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r4/exact_half_rank_mortality}{Archived edition}}
+
 \begin{document}
 \maketitle
 
+\newcommand{\ReportLeanVerified}{}
 \input{disclosure}
 
 \begin{abstract}
@@ -569,6 +571,13 @@ can be zero. The ratio thus has order at most three, so \(j\le2\)
 and a zero word costs at most four. A zero letter is already
 shorter. The complex extremum five at \(r=1\) therefore requires
 three supplied matrices.
+
+\paragraph{Lean verification.}
+The accompanying Lean development checks both threshold theorems,
+including the attaining actions, the corner and profile lemmas, and
+the boundary examples. It also proves the Hurwitz--Radon and complex
+Clifford bounds used here. The \href{https://github.com/egilburg/aimath/blob/exact_half_rank_mortality-r4/exact_half_rank_mortality/verification/CLAIM_MAP.txt}{claim map} identifies the
+declarations and gives reproduction instructions.
 
 \begin{thebibliography}{99}
 \bibitem{Rystsov}

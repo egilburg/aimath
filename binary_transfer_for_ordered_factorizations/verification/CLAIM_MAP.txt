@@ -1,16 +1,46 @@
 A binary transfer for ordered factorizations and a five-factor overlap bound
-Report revision r3
+Report revision r5
 
-Written claims
-An ordered factorization over a finite alphabet with a fixed initial letter for the nonempty words in its final factor admits a binary transfer with the same number of slots. An injective morphism reflects membership in every slot. In a five-factor product, the free middle factors are exactly those with finite overlap delay, and C(4,4) suffices.
+Theorem 1
+BinaryTransfer.theorem_1_binary_transfer
+For any finite alphabet with a specified letter x and an ordered
+factorization of positive arity n, assume every nonempty word in the
+last slot starts with x. The conclusion has the same arity over the
+two-letter type AB. The map takes the empty word to the empty word,
+preserves concatenation, is injective and pulls back each binary
+factor to the original one. Freeness and regularity are equivalent
+slot by slot. The statement includes the unary source alphabet.
 
-Scope and limits
-The binary construction uses the stated final-factor hypothesis. Counterexample chains lift to the binary factors. The five-factor proof gives the upper bound, with the cited parallel binary example credited at the same minimum parameters.
+Theorem 2
+BinaryTransfer.theorem_2_five_factor_overlap_equiv
+For any alphabet, slot 2 of Fin 5 is the paper's middle slot. It is
+free iff it satisfies C(4,4), and iff it satisfies C(p,q) for some
+finite pair. OverlapCond uses p + q + 1 vertices and p + q adjacent
+products, permits empty vertices and tests the vertex at index p.
 
-Proof review
-Adversarial LLM review covers the written proof and advertised scope.
-See PROVENANCE.json for the review dates, model credits and verification details.
+Definitions and supporting results
+OrderedFactorization includes submonoid closure and existence and
+uniqueness of a tuple for every word. IsFreeSubmonoid uses the code of
+indecomposable words. Language.IsRegular is Mathlib's regular-language
+predicate. Stability, the set-product closure arguments and overlap
+pullback preserve the written definitions.
 
-Machine verification
-No Lean formalization accompanies this edition.
-See BUILD_AND_AUDITS.txt for reproducibility instructions.
+Examples
+BinaryTransfer.Foundation.Sigma4.orderedFactorization_fourLetter
+and BinaryTransfer.Foundation.AB.orderedFactorization_binary check
+the displayed products. The proof of the four-letter product in Lean
+uses existence and uniqueness of cuts. The audit also checks regularity
+of the five binary factors, freeness of the outer four, nonfreeness
+and infinite generation of the middle, the unary case, and the direct
+overlap counterexample.
+
+Coverage
+All clauses of both numbered theorems are included. Krob's five-factor
+lower bound is cited background outside those theorems. C(4,4) is the
+upper bound proved in this report. Neither novelty nor external review
+status follows from the formal verification.
+
+Proof entrypoint: lean/BinaryTransfer.lean
+Check statements and axioms: lean/Audit.lean
+
+For build and audit commands, see BUILD_AND_AUDITS.txt.

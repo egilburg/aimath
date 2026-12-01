@@ -1,16 +1,42 @@
 Bounded nondense factorizations of maximal codes
-Report revision r2
+Report revision r4
 
-Written claims
-The unrestricted version of Reutenauer’s bounded nondense factorization question has binary counterexamples over the complex numbers. For every regular maximal code, both factors can be integral, rational, coefficient-bounded and nondense.
+All declaration names below are in the BoundedCodeFactors namespace.
 
-Scope and limits
-The factorization permits signed coefficients. The negative examples are nonregular. The finite replay samples the constructions and the written proof gives the universal statements.
+Theorem 1 (Counterexample.lean and PolyTime.lean)
+theorem_1_complete gives all clauses for endpointBinaryCode. It is an
+infinite nonregular thin maximal binary code with no factorization
+by bounded complex formal series with thin supports. decEndpointBinary_iff
+identifies its language on literal binary input. endpointTM2Poly proves
+a 4096 (n+1)^6 step bound for the finite machine on an n-letter input.
+The tag exponent in Section 5 agrees with cliqueIndex, using one plus the
+shortlex binary mask, indexed from zero.
 
-Proof review
-Adversarial LLM review covers the written proof and advertised scope.
-See PROVENANCE.json for the review dates, model credits and verification details.
+Theorem 2 (RegularCase.lean)
+theorem_2_exists gives the integral rational bounded thin factors for a
+regular maximal code over a finite nonempty alphabet.
+theorem_2_regular_maximal_code_factorization gives P characteristic and
+1-d <= Q[w] <= 1 for any recognizing d-state PartialDFA. PartialDFA.ofDFA
+includes total deterministic automata with the same states and language.
 
-Machine verification
-No Lean formalization accompanies this edition.
-See BUILD_AND_AUDITS.txt for reproducibility instructions.
+Lemma 3 (Mass.lean)
+hasFiniteMass_of_isThin proves finite uniform Bernoulli mass for thin
+languages. isThin_of_isRegular_hasFiniteMass proves the regular converse.
+
+Proposition 4 (Converse.lean)
+proposition_4_converse shows that the nonnegative integral series is
+the characteristic series of a thin maximal code if it has the stated
+factorization by bounded thin integral factors. Rational factors imply
+regularity.
+
+Endpoint truncations (Counterexample.lean)
+truncation_tradeoff gives regular maximal codes truncBinaryCode N
+and a uniform positive lower bound on the product of the two coefficient
+norm bounds and the two omission lengths plus one, divided by N+1.
+
+The separate rotation construction and its truncation bound in Appendix A
+and the example in Section 3.2 have written arguments in the report.
+
+Lean entrypoint: lean/BoundedCodeFactors.lean
+Statement and axiom audit: lean/Audit.lean
+Reproduction: BUILD_AND_AUDITS.txt

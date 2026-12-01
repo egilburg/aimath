@@ -1,5 +1,5 @@
 CORRECTIONS
-Report revision r2
+Report revision r4
 
 Report mathematical, formalization, attribution or exposition issues at
 https://github.com/egilburg/aimath/issues
@@ -7,3 +7,6 @@ https://github.com/egilburg/aimath/issues
 Include the report and its version, theorem, page or declaration, and supporting
 evidence. Confirmed corrections can be identified by a dated later revision.
 Earlier editions remain accessible through edition tags.
+
+Revision changes
+Adds the Lean supplement and its claim map. The proof verifies the binary and five-factor minima, including the five-factor lower bound without regularity. The mathematical statements and written arguments match public r2. The verification guide records the finite replay details from r2.

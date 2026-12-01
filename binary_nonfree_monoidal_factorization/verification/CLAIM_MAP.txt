@@ -1,16 +1,30 @@
 A binary ordered factorization with a nonfree factor
-Report revision r2
+Report revision r4
 
-Written claims
-An ordered factorization of the binary free monoid into five regular submonoids has a nonfree middle factor and four free outer factors. Both thresholds are minimal. The construction extends to every larger finite alphabet and every n≥5 with nontrivial factors.
+Theorem 1 (Extensions.lean)
+BinaryNonfreeFactorization.theorem_1_complete includes all four claims.
 
-Scope and limits
-The report concerns arbitrary ordered submonoid factors. A cited independent construction attains the same binary and five-factor thresholds.
+1. theorem_1_binary_five_factor supplies AB.factor2, the explicit binary
+   product in equation (2). All five factors are regular and nontrivial.
+   The middle factor is nonfree, and the other four are free.
+2. theorem_1_five_factors_necessary proves that a nonfree factor in any
+   ordered submonoid factorization requires at least five factors. It
+   uses stability at the first two positions and reversal for the last
+   two. It imposes no regularity hypothesis.
+3. theorem_1_alphabet_minimality proves the two-letter lower bound.
+   Every factor is free for an empty or unary alphabet.
+4. theorem_1_general_extension gives n regular nontrivial factors with
+   exactly one nonfree factor for any finite alphabet of size at least
+   two and any n at least five.
 
-Proof review
-Adversarial LLM review covers the written proof and advertised scope.
-See PROVENANCE.json for the review dates, model credits and verification details.
+Supporting arguments
+orderedFactorization_iff_bijective gives the manuscript's multiplication
+map formulation. isFreeSubmonoid_iff_exists_code gives the connection
+between freeness and generation by a code.
+Sigma4.orderedFactorization_fourLetter proves equation (1).
+AB.orderedFactorization_binary proves equation (2). The two middle
+factors are checked for nonfreeness and infinite generation.
 
-Machine verification
-No Lean formalization accompanies this edition.
-See BUILD_AND_AUDITS.txt for reproducibility instructions.
+Reproduction instructions: BUILD_AND_AUDITS.txt
+Lean entrypoint: lean/BinaryNonfreeFactorization.lean
+Statement and axiom audit: lean/Audit.lean
