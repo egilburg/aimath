@@ -21,7 +21,7 @@
 \title{A counterexample to the N\'eraud--Selmi conjecture\\
        on periodic uncompletable words}
 \author{}
-\date{Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\\[0.45em] Revision r2 \(\cdot\) 30 November 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r2/neraud_selmi_periodic_uncompletable_words}{Archived edition}}
+\date{\textnormal{Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}}\\[0.45em] Revision r4 \(\cdot\) 1 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r4/neraud_selmi_periodic_uncompletable_words}{Archived edition}}
 
 \begin{document}
 \maketitle
@@ -43,7 +43,14 @@ length six succeeds. The shortest missing fifth power of this form
 has length \(55\), and the shortest missing factor has length \(20\).
 A boundary-cycle argument and a finite check of \(23\) root patterns
 show that height five is minimal for a delay-zero counterexample
-over every alphabet with at least two letters.
+over every alphabet with at least two letters. For every height
+\(k\ge88\) we construct a binary prefix code and root with least
+separator length \(10k/9+O(1)\), given by an exact formula.
+This gives a lower bound ruling out every uniform repair \(k+C\),
+even with free choice of the root. A varying-gap construction
+for finite-delay codes uses \(O(\log k)\) distinct gaps of
+length at most \(2k-1\) for each prescribed admissible root.
+Two suffice when the delay is finite in both directions.
 \end{abstract}
 
 \section{The conjecture and the example}
@@ -82,6 +89,13 @@ result. For a prefix code this gives \(d=0\) and
 failure of separators of lengths one and two, with a successful
 separator of length three. The next example rules out every
 separator through the conjectured bound \(k\).
+
+The earlier edition gave the counterexample and its minimum
+height at delay zero. Section~\ref{sec:lift} extends the
+obstruction to arbitrary additive allowances, using an
+explicit infinite binary family. Section~\ref{sec:palette}
+gives a bound on how many gap strings must be available when
+the gaps are allowed to vary.
 
 \begin{theorem}\label{thm:counterexample}
 Let \(A=\{0,1\}\), \(t=00101\), \(D=01A^2\cup101A\), and
@@ -309,17 +323,310 @@ of length \((e+1)k\). The minimum heights for these longer-root
 instances and for codes of positive least delay are separate
 questions.
 
+\section{A linear excess for one repeated separator}\label{sec:lift}
+
+For a prefix code \(Z\) of height \(k\) and
+\(T\in A^k\setminus\Pref(Z^*)\), define
+\[
+  \sigma_Z(T)=\min\{|s|:s\in A^*,\ (Ts)^k\notin\Fact(Z^*)\}.
+\]
+This minimum exists whenever \(Z\) is incomplete, since a missing
+factor itself can be used as \(s\).
+
+\begin{theorem}\label{thm:lift}
+For each integer \(k\ge88\), write \(k=8L+j\), \(0\le j<8\), and set
+\(\delta=\lceil(L-1)/9\rceil\) and \(M=L-\delta\).
+There is an explicit binary prefix code \(Z_k\) of height \(k\)
+with a rooted failure \(T_k\) of length \(k\) satisfying
+\[
+             \sigma_{Z_k}(T_k)=10M+1-j=\frac{10}{9}k+O(1).
+\]
+There is also an incomplete binary prefix code of height \(k\)
+whose only rooted failure of length \(k\) is \(T_k\), with
+\(\sigma(T_k)\ge10M+1-j\).
+Consequently every proposed uniform repeated-separator bound
+\(k+C\), with \(C\) constant, fails even when the root may be chosen.
+\end{theorem}
+
+\paragraph{A height-eight seed.}
+Let \(t=00001011\). Define \(X\) by taking every binary word of
+length six except for the 21 words in the following set \(E\),
+and all binary extensions of those 21 words to length eight
+except for \(t\):
+\[
+\begin{gathered}
+000001,\ 000010,\ 000100,\ 000110,\ 000111,\ 001000,\ 001010,\\
+001011,\ 001100,\ 001110,\ 010101,\ 010110,\ 010111,\ 011001,\\
+011011,\ 011101,\ 011111,\ 100001,\ 101001,\ 110001,\ 111001.
+\end{gathered}
+\]
+At each position in a periodic stream the eight-letter window
+determines an outgoing step of six or eight, according to
+whether its first six letters are outside or inside \(E\).
+The only undefined step has window \(t\). Hence every period
+whose stream avoids \(t\) has a cycle. The word \(t\) is unbordered,
+so any period containing it has length at least eight. A period
+of length eight through eighteen whose stream contains \(t\)
+can be rotated to \(ts\) with \(|s|\le10\). The exhaustive
+check in Appendix~\ref{app:lift} verifies that all \(2047\) such
+choices of \(s\) give a cycle. Thus every nonempty period of
+length at most eighteen has a cycle in the seed. The same
+appendix gives seven explicit acyclic periods of length nineteen.
+
+\paragraph{Encoding by a binary prefix code.}
+For the chosen \(L\ge11\), use a complete binary prefix code \(Y\).
+The next \(Y\)-token is determined from its first \(\delta+2\)
+letters as follows. If the first \(11\) starts at an offset
+\(b\in[0,\delta]\), take a token of length \(M+b\). Otherwise take
+a token of length \(M\). Include every binary word of the
+length prescribed by its initial \(\delta+2\) letters.
+Here \(M\ge\delta+2\), so this rule determines a token from
+every infinite binary input and is prefix-free. Project each
+\(Y\)-token to its first bit, except that one starting with \(11\)
+projects to zero. For \(x\in\{0,1\}\), the tokens
+\[
+       B(x)=x0^{\delta-1}11\,0^{M-2},
+       \qquad C(x)=x0^{M-1}
+\]
+have lengths \(L\) and \(M\), respectively, and both project to
+\(x\). Let \(Z\) consist of strings of \(Y\)-tokens whose
+projections are single \(X\)-tokens. This is a prefix code of
+height \(8L\), by prefix-freeness of both codes and the existence
+of length-eight \(X\)-tokens with all their bits encoded by \(B\).
+Put \(T=B(t_0)\cdots B(t_7)\), with \(t_i\) the bits of \(t\).
+A \(Y\)-parse from its start projects to the seed hole \(t\).
+Since the longest \(X\)-token has length eight, this rules out
+every extension that would give \(T\) a prefix reading in \(Z^*\).
+
+\paragraph{Alignment and the lower bound.}
+In any \(Y\)-parse crossing the start of a copy of \(T\), the
+first cut in that copy has offset \(a\in[0,M-1]\). If the
+crossing token started \(\ell\ge1\) letters earlier, any marker
+that lengthens it must start before \(T\). The first marker
+starting within \(T\) would have offset \(\ell+\delta>\delta\)
+in that token. Its length is \(M+b\) for \(b<\ell\), or
+the default \(M\), giving the claimed bound on its landing
+offset. A cut at the start of \(T\) has offset zero.
+
+Within a block \(B(t_i)\), a cut of offset \(a\le\delta\)
+sees the prescribed \(11\) at distance \(\delta-a\) and
+steps \(L-a\) to the next block start. A cut of offset
+\(a>\delta\) in a nonfinal block sees no marker within its
+decision window and steps \(M\), landing at offset \(a-\delta\)
+in the next block. Block ends and starts give no extra markers
+because \(\delta\ge2\) and each block ends in zeros.
+After \(i\) such steps the offset is \(\max(0,a-i\delta)\).
+As \(M-1\le8\delta\), the final block is entered at offset at
+most \(\delta\), and its length decision stays within that block.
+Thus eight steps from the first cut always land at the end of \(T\).
+
+For a gap \(s\) of length \(q\), start decoding \(Y\) just
+after \(T\) in the periodic stream \((Ts)^\infty\).
+The parse reaches the first cut of the next \(T\) after at
+most \(\lceil q/M\rceil\) tokens, as each token has length at
+least \(M\). Eight more tokens reach its end. This repeats
+and projects to a period of at most \(8+\lceil q/M\rceil\)
+letters. If \(q\le10M\), this period has length at most eighteen.
+A seed cycle groups those \(Y\)-tokens into \(Z\)-tokens,
+giving a cycle in the original stream. Conversely, any \(Z\)-cycle
+would induce a periodic \(Y\)-parse. The alignment forces a
+cut at every end of \(T\), so the fixed \(Y\)-parse from there
+would project to a seed cycle. It follows that a gap producing
+an acyclic seed period is successful, and no gap of length at
+most \(10M\) succeeds.
+
+\paragraph{An exact gap and every intermediate height.}
+With \(a_i=\max(0,M-1-i\delta)\), let \(v_i\) be the bit read
+by starting a \(Y\)-token at offset \(a_i\) in \(B(t_i)\).
+It is one if \(a_i=\delta+1\) or if \(a_i=0\) and \(t_i=1\),
+and zero otherwise. In particular the marker's first bit
+projects to zero. The eight-bit word \(v=v_0\cdots v_7\)
+is one of the tails in Table~\ref{tab:tails}.
+For \(L\ge83\), \(\delta\ge10\) and
+\(7\delta+2\le M-1\le8\delta\). The first seven offsets
+exceed \(\delta+1\) and the last lies in \([2,\delta]\),
+so \(v=00000000\) in this range. The appendix checks the
+offset formula for \(11\le L\le82\).
+
+Choose the corresponding eleven-bit prefix \(u\) from the table.
+The gap \(S=C(u_0)\cdots C(u_9)u_{10}\) has length \(10M+1\)
+and starts with \(10^{M-1}\). The final bit of \(S\) starts
+a length-\(M\) token crossing into the following \(T\), since
+\(T\) begins with zero and its first marker is beyond the
+decision window of that token. The first cut in \(T\) is
+then at \(M-1\), so the projected period beginning immediately
+after the preceding \(T\) is \(uv\). It is acyclic.
+
+For \(j=0\) take \(Z_k=Z\), \(T_k=T\).
+For \(1\le j\le7\) add \(T0^j\) as a single token and
+prescribe \(T_k=T1\,0^{j-1}\). This preserves prefix-freeness
+and makes the height \(8L+j\). A reading of \(T_k\) can start
+with neither an old token nor the added one. Every gap of
+length \(q\) with \(q+j\le10M\) already has a cycle in \(Z\)
+by treating the \(j\) extra root letters as part of the gap.
+On the other hand \(S=1\,0^{j-1}S'\) yields the period
+\(T_k S'=TS\). The only \(11\)'s in the stream \((TS)^\infty\)
+are the eight markers in each \(T\). Their cyclic spacings
+are seven copies of \(L\) and one of \(L+|S|\).
+An occurrence of \(T\) requires eight markers at seven consecutive
+spacings \(L\), so it starts at the indicated copy of \(T\).
+It is followed by one, and \(T0^j\) cannot appear. Therefore
+the added token preserves acyclicity. Lemma~\ref{lem:finitepower}
+converts these cycle statements to the claimed exact minimum.
+
+\paragraph{A unique root.}
+Add every binary word of length \(k\), other than \(T_k\), having
+no token prefix in \(Z_k\). The code is still prefix-free and
+\(T_k\) still has no prefix reading. Any other input of length
+\(k\) can first be read greedily until its residual has no token
+prefix. If the residual has length \(k\), it is itself a token
+by construction. A shorter nonempty residual has a length-\(k\)
+extension different from \(T_k\). That extension is a token or
+has a token prefix that strictly extends the residual, making
+the residual readable. The empty residual is already readable.
+The only rooted failure of length \(k\) is therefore \(T_k\).
+
+To check incompleteness, from each state of the prefix reader
+one can finish the current codeword and then read the failure
+\(T_k\) from the root. This supplies an input killing that state.
+Appending such inputs for successive surviving states of the
+image of the whole state set strictly decreases the image size,
+so some input kills every state. It is a missing factor.
+The added tokens retain all the short-gap cycles proved above.
+This gives the lower bound for the enlarged code and completes
+the proof of Theorem~\ref{thm:lift}. The lower bound for its
+prescribed \(k\)-fold witnesses is
+\(\frac{19}{9}k^2-O(k)\).
+
+\section{A small set of varying gaps for finite delay}\label{sec:palette}
+
+\begin{theorem}\label{thm:palette}
+Let \(X\) be a nonempty finite code of height \(k\) and finite
+least deciphering delay \(d\).
+For each \(t\in X^d A^+\setminus\Pref(X^*)\), there is a
+missing factor of the form \(t s_0 t s_1 t\cdots s_q t\)
+with all gaps of length at most \(2k-1\) and
+\(O(\log(k+1))\) distinct gaps. If the reversal of \(X\) also
+has finite deciphering delay, at most two distinct gaps suffice.
+\end{theorem}
+
+\begin{proof}
+If a letter \(a\) has no pure codeword, \(a^{2k-1}\) is
+missing. A run in a concatenation can then use only partial
+endpoint codewords, each contributing at most \(k-1\) letters.
+Use \(a^{2k-1}\) as the single gap. Otherwise fix a letter \(a\)
+with a pure codeword \(a^r\). Unique decipherability forces that
+pure codeword to be unique.
+
+Use a decoder consisting of a root and a separate directed
+path from root to root spelling each codeword, with disjoint
+interior states. On the \(a^r\) cycle identify states by their
+phase in \(\mathbb Z/r\mathbb Z\), starting at phase zero at the
+root. Put \(b=k-1\). A cut with \(b\) letters \(a\) on both
+sides is on the pure cycle in every occurrence. Indeed, any
+codeword strictly crossing it lies within those letters.
+
+Consider \(U=a^b t a^b\) between pure states. It gives a
+partial function \(f\) on the phases. Two paths from one pure
+state to pure endpoints can both be continued by the same
+infinite string of \(a\)'s. A path starting inside \(a^r\)
+must first follow its forced suffix. From a boundary, two
+distinct infinite factorizations with first distinct tokens
+\(x,x'\) would give a finite prefix of the second in
+\(xX^d A^*\cap x'X^*\), contrary to delay \(d\).
+This gives uniqueness of the paths, including the case of an
+initial forced segment.
+
+The phase \(i\) with \(i+b=0\bmod r\) is outside the domain
+of \(f\). Its initial \(a^b\) can be read along the pure cycle
+ending at the root. Every complete pure token in that segment
+is forced because the specified input goes on to the \(d\)
+whole tokens at the start of \(t\). More precisely, at a first
+different choice of token within \(a^b\), the pure choice is
+followed in the input by at least \(d\) whole prescribed tokens.
+Continuing the competing path from its pure endpoint by
+\(a^\infty\) produces a prefix contradicting the delay condition.
+The initial partial pure token, if any, is forced by the
+starting state. Hence any path in question would reach the
+root before \(t\), contradicting \(t\notin\Pref(X^*)\).
+
+For shifts \(j\in\{0,\ldots,r-1\}\) write \(F_j(i)=f(i)+j\bmod r\)
+on the domain of \(f\). Initially let \(B\) be the nonempty set
+of phases outside that domain. Given a set \(B\) of phases
+with paths to a hole, enlarge it by \(F_j^{-1}(B)\).
+If \(u=r-|B|\), the expected number left outside the new set
+for a uniformly chosen shift is \(u^2/r\).
+Each of the \(u\) states is in the domain of \(f\), and its image
+is uniform on the \(r\) phases. This uses the cyclic-shift
+averaging identity in its form for phase sets
+\cite[Lemma~2.5]{CC}. Choose a shift attaining at
+most this expectation. After \(m\) steps the outside fraction
+is at most \((1-1/r)^{2^m}\), so
+\[
+     m=\max\{1,\lceil\log_2(r(1+\ln r))\rceil\}
+\]
+steps suffice. Every phase then has a path of at most \(m\)
+moves to a hole using the selected shifts. If all phases were
+initially holes, use shift zero. Appending one more move at a
+hole kills that phase. Concatenating these killing sequences,
+one for a state in the current image at a time, yields an
+everywhere undefined composition with at most \(r(m+1)\)
+moves and at most \(m\) distinct shifts.
+
+To realize a composition with shift indices \(j_1,\ldots,j_q\),
+start with long gaps \(a^{2b+j_i}\) and choose any selected
+\(j_0\) for the first gap. Take a cut after \(b+j_i\) letters in
+each gap. Between two successive cuts an occurrence would read
+\(a^b t a^{b+j_i}\), where \(j_i\) is the shift of the latter
+gap. The cut just after the initial block \(U\) is itself pure
+because it has at least \(b\) letters \(a\) on both sides.
+The remaining \(a^{j_i}\) between pure states follows the pure
+cycle, so the induced transition is \(F_{j_i}\). The composition
+rules out every occurrence. Now shorten each gap by a multiple
+of \(r\) to its congruent length in \([b,b+r-1]\).
+Any reading of the shortened word has a codeword boundary
+inside or at an end of each shortened gap. A run of length
+\(k-1\) cannot be strictly interior to a codeword of length at
+most \(k\). Inserting pure codewords at these boundaries would
+give an occurrence of the long-gap word. Hence the shortened
+word is also missing, with at most \(m\) distinct gaps of
+length at most \(2k-2\).
+
+If the reversed code has finite delay, \(f\) is injective by
+applying the same pure-endpoint uniqueness argument to reversed
+paths. For \(r\ge2\), choose shifts zero and one and let \(S\)
+be the set of all phases that cannot reach a hole with these
+shifts. If \(S\) is nonempty, then \(S\) lies in the domain
+and \(f(S),f(S)+1\subseteq S\).
+Injectivity makes both inclusions equalities. This forces \(S\)
+to be the entire cycle, as translation by one generates it.
+The existence of a hole gives a contradiction. The same
+construction from killing sequences now uses two gaps,
+and for \(r=1\) one gap suffices.
+\end{proof}
+
+For prescribed admissible roots of length between \(k\) and
+\((d+1)k\), the proof of N\'eraud and Selmi's Theorem~3.4 gives
+up to \(k-1\) successive gaps, with a stated gap-length bound
+of \(k\) \cite[\S3.2]{NS}. Theorem~\ref{thm:palette} bounds the
+number of distinct gaps, with larger allowances for their
+lengths and number of occurrences. Chandelkar and Chadha
+use cyclic shifts around a selected deficient word to bound the
+ordinary missing-factor length \cite[\S2.5]{CC}. Here the root
+is prescribed and repeated, and the growth argument selects a
+small reusable set of gaps. Whether one repeated gap of length
+\(O(k)\) always suffices is open even for binary prefix codes.
+
+
 \section{Comparison with length bounds}
 
-N\'eraud and Selmi's variable-separator theorem permits a
-witness \(t u_1 t\cdots u_r t\) with different gaps
-\(u_i\) of length at most \(k\) \cite[Theorem~3.4]{NS}.
-In the prefix case it gives a witness of length at most
-\(2k^2-k\) \cite[Remark~3.6]{NS}. The conjecture in \S5.2
-prescribes a single repeated separator and a trailing copy of it.
-For our code the shortest missing factor has length \(20\), while
-the shortest missing word of the prescribed form \((ts)^5\)
-has length \(55\).
+For the height-five example the shortest missing factor has
+length \(20\), and the shortest missing word of the prescribed
+form \((ts)^5\) has length \(55\). For the unique-root family in
+Theorem~\ref{thm:lift}, every missing word of the original
+\(k\)-fold form has length at least \(\frac{19}{9}k^2-O(k)\).
+The prefix bound \(2k^2-k\) of N\'eraud and Selmi allows
+varying gaps \cite[Remark~3.6]{NS}.
 
 For arbitrary finite sets, Fici, Pribavkina and Sakarovitch
 computed examples exceeding Restivo's numerical \(2k^2\) bound
@@ -337,6 +644,17 @@ answers the polynomial-bound question of Carpi and D'Alessandro
 \cite[\S5, question~6]{CD}. These results allow an arbitrary
 missing factor. The example in Theorem~\ref{thm:counterexample}
 measures the cost of prescribing the periodic form.
+
+\section{Verification scope}
+The included Lean certificate covers the explicit binary
+example in Theorem~\ref{thm:counterexample}, including every
+short gap and every exponent. The minimum-height proof uses
+the finite reduction and the executable check in
+Appendix~\ref{app:finite}. The all-height lift and the
+varying-gap theorem have written proofs. Appendix~\ref{app:lift}
+gives the finite calculations used by the lift. The accompanying
+\href{https://github.com/egilburg/aimath/blob/neraud_selmi_periodic_uncompletable_words-r4/neraud_selmi_periodic_uncompletable_words/verification/CLAIM_MAP.txt}{verification guide} lists the checked declarations and replay
+commands.
 
 \appendix
 \section{Two finite checks}\label{app:finite}
@@ -497,6 +815,52 @@ for h, expected in enumerate((1, 2, 5, 15), 1):
     assert count == expected
     print("Height", h, "root patterns:", count)
 \end{Verbatim}
+
+\section{Finite checks for the binary lift}\label{app:lift}
+
+The following table gives the acyclic seed period \(uv\) for
+each projected tail \(v\) in the upper-bound proof.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{cc}
+\toprule
+Tail \(v\) & Prefix \(u\) \\
+\midrule
+\texttt{00000000} & \texttt{10000001011} \\
+\texttt{00000001} & \texttt{10000010110} \\
+\texttt{00000010} & \texttt{10000001011} \\
+\texttt{00000011} & \texttt{10000001011} \\
+\texttt{00000101} & \texttt{10000000010} \\
+\texttt{00001011} & \texttt{10000000100} \\
+\texttt{00010011} & \texttt{10000101100} \\
+\bottomrule
+\end{tabular}
+\caption{Eleven-bit prefixes for the seven possible eight-bit tails.}
+\label{tab:tails}
+\end{table}
+
+At a cut of the seed, the cyclic window fixes its successor
+or determines that it is undefined. For a functional graph on
+\(n\) vertices, a path of \(n\) steps exists if and only if
+there is a cycle. The listing checks the \(2047\) short seed
+gaps, the tail list through \(L=82\), and the acyclicity of
+each listed period. It assumes the alphabet \texttt{01}.
+
+\VerbatimInput[fontsize=\small]{verification/check_lift.py}
+
+\paragraph{The onset for this construction.}
+If the same encoding is attempted at \(k=87\), then
+\(L=10\), \(\delta=1\), \(M=9\) and \(j=7\).
+The proposed root is already prefix-readable by \(Z\). In
+fact its first six \(Y\)-tokens have lengths \(10,10,10,10,9,9\)
+and project to \(000000\), a seed token. The remaining 29
+letters span at most four \(Y\)-tokens after completing the
+last partial one. Every binary word of length at most four
+can extend to a seed token, and both bits have \(Y\)-token
+preimages. This completes the proposed root to a \(Z\)
+concatenation. Thus \(88\) is the least cutoff for this
+construction to work at every subsequent height.
 
 \begin{thebibliography}{9}
 \bibitem{NS}

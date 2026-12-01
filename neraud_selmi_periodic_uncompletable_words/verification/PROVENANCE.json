@@ -1,7 +1,7 @@
 {
-  "edition": "r2",
-  "revision": "r2",
-  "edition_date": "2026-11-30",
+  "edition": "r4",
+  "revision": "r4",
+  "edition_date": "2026-12-01",
   "proof_review": [
     {
       "model": "OpenAI Codex LLM",
@@ -12,7 +12,22 @@
       "method": "Reviewed the argument and finite-search reduction, ran a separate literal prefix reader, and independently encoded the 23 root cases. Checked the 2001 source and the cited shortest-factor bounds.",
       "outcome": "No outstanding mathematical issue found. The 23 Boolean systems were UNSAT in an independent Z3 5.4.1 check. The manuscript appendix replay is supplied separately.",
       "limits": "LLM review, with no recorded human expert review. Bounded prior-art comparison does not establish priority.",
-      "target": "The unchanged mathematical content of the accompanying report, checked against the reviewed text."
+      "disposition": "Retained review of the original height-five arguments in the earlier edition."
+    },
+    {
+      "model": "OpenAI Codex, GPT-6 family",
+      "model_detail": "A GPT 6.2 Astra model selection was requested for the review agent. The reviewer could not verify the exact backend variant.",
+      "role": "Independent adversarial reviewer of the complete written proof",
+      "completed_on": "2026-12-01",
+      "scope": "Retained height-five example and all-alphabet delay-zero minimum height. New all-height binary lift and saturation, the construction-specific 88 cutoff, and the distinct-gap theorem including the reversal case.",
+      "method": "Read the complete report and attempted counterexamples. Used independent literal bit and flower decoders, finite partial-map controls, and the supplied executable replays. Inspected the original Néraud–Selmi and Chandelkar–Chadha sections.",
+      "outcome": "Pass after clarifying the forward-closed set in the reversal argument and the cited Néraud–Selmi bounds. No outstanding defect was found in the advertised proof scope. Independent controls checked 648 exact lift witnesses, 192 short-gap controls, the height-87 parse, 5063 phase maps, 452 admissible readable roots, and the height-five periods.",
+      "limits": "Bounded comparisons and tests complement the written proof. The reviewer did not assign a novelty score or claim publication priority. No human expert review is recorded.",
+      "target": {
+        "file": "neraud_selmi_periodic_uncompletable_words.tex",
+        "sha256": "624851e268cc0029c449435258fb0a51d3ce0883543825c4186ac5c745f4151a",
+        "correspondence": "Proof text identical to the independently reviewed edition. The title block and verification link are rendered in public format."
+      }
     }
   ],
   "human_expert_review": {
@@ -24,7 +39,7 @@
     "toolchain_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
     "command": "cd lean && lean PeriodicLiteralCertificate.lean",
     "environment": "Linux x86_64; Lean release binary; only Std imported",
-    "checked_on": "2026-11-30",
+    "checked_on": "2026-12-01",
     "source": "lean/PeriodicLiteralCertificate.lean",
     "source_sha256": "d32c769bc054ef3a13d312cef36d59dd11bd0eb03b43e075c373d8caf6cd2100",
     "declarations": [
@@ -39,25 +54,35 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "coverage": "Concrete dictionary, prefix-freeness, height five, designated root failure, all short separators and all exponents, and the missing fifth power with separator 000001.",
-    "limits": "Minimum height over arbitrary alphabets, the least periodic length, and the minimum ordinary missing factor are outside this Lean module."
+    "coverage": "The explicit height-five literal binary example. This includes prefix-freeness, height, the designated rooted failure, every short gap at all positive exponents, and the displayed missing fifth power.",
+    "limits": "The all-alphabet minimum height, least excluded period, minimum ordinary missing-factor length, all-height lift and distinct-gap theorems use the written and computational arguments stated in the report.",
+    "previous_checked_on": "2026-11-30"
   },
-  "computational_checks": {
-    "checked_on": "2026-11-30",
-    "command": "python3 -I -S -B verification/check_finite_claims.py",
-    "tool": "CPython 3.12.14",
-    "result": "Shortest ordinary missing factor length 20. Root patterns through height four: 1, 2, 5, 15. All 23 have a short successful separator.",
-    "scope": "Standard-library executable copy of the report appendix."
-  },
+  "computational_checks": [
+    {
+      "tool": "CPython 3.12.14",
+      "checked_on": "2026-12-01",
+      "command": "python3 -I -S -B verification/check_finite_claims.py",
+      "result": "Shortest ordinary factor length 20, and all 23 shorter root patterns passed."
+    },
+    {
+      "tool": "CPython 3.12.14",
+      "checked_on": "2026-12-01",
+      "command": "python3 -I -S -B verification/check_lift.py",
+      "result": "All 2047 short gaps survive, and each of seven exact seed witnesses is acyclic."
+    }
+  ],
   "artifact_validation": {
-    "checked_on": "2026-11-30",
+    "checked_on": "2026-12-01",
     "command": "sh build_report.sh",
-    "outcome": "7 pages. Two isolated builds agreed byte for byte. Edition, layout, references, links and blank author metadata checked.",
-    "version_check": "Verified the compact Revision rN title in source and PDF alongside citation, manifests and provenance for this package format.",
-    "pdf_sha256": "0756bdd50f6d1285386156f24844c751a720757ffc8c576fdbeec281090e5689",
+    "environment": "Debian Linux x86_64, Latexmk 4.86, pdfTeX 1.40.26",
+    "outcome": "13 pages. Two clean builds produced identical PDF bytes. Version, layout, references, link annotations and blank author metadata checked.",
+    "version_check": "Checked compact Revision rN against source, PDF, citation and package metadata.",
+    "pdf_sha256": "39f7a86b42adf32319cc4eff362240dd861e560b1c3a65c952840be8571dad22",
     "source_sha256": {
-      "neraud_selmi_periodic_uncompletable_words.tex": "70268613f3360dc51286c8ec15a0a6ae4f87d73ca7fef203fdc290082b15a81c",
-      "disclosure.tex": "d5dbb958ff3eb85bac4d0fa747d9599d6d6f80c6d5a6b5d08d0768e8f689e679"
+      "neraud_selmi_periodic_uncompletable_words.tex": "624851e268cc0029c449435258fb0a51d3ce0883543825c4186ac5c745f4151a",
+      "disclosure.tex": "a7d6205b6350485299137293eac205bb425370fe91b5af1abf7457be94d5b723",
+      "verification/check_lift.py": "806ea69ed816bc0ae68916a5da5259129ad1c4b1cd4d4ee6cb6897580b53842e"
     }
   }
 }

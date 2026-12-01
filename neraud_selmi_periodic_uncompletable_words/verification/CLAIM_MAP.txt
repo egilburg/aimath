@@ -1,29 +1,38 @@
-VERIFICATION SCOPE
-Revision r2
+CLAIM COVERAGE
+Revision r4
 
-Theorem 1, the explicit height-five binary example
-  CodeDegree.Periodic.dictionary_prefix_free checks prefix-freeness.
-  CodeDegree.Periodic.height_five checks maximum length five.
-  CodeDegree.Periodic.t_root_uncompletable checks that 00101 cannot
-  start a word of the generated monoid. Uniqueness of that excluded
-  length-five root follows from the written proof and was replayed
-  independently.
-  CodeDegree.Periodic.all_powers_factor checks every binary separator
-  of length at most five, including the empty one, at every exponent.
-  CodeDegree.Periodic.excluded_power_missing checks the fifth power
-  with separator 000001. Together these give minimum separator six.
+Theorem 1 (binary counterexample at height five).
+Lean 4.33.1 checks the written dictionary in lean/PeriodicLiteralCertificate.lean.
+The audited declarations are CodeDegree.Periodic.dictionary_prefix_free,
+CodeDegree.Periodic.height_five, CodeDegree.Periodic.t_root_uncompletable,
+CodeDegree.Periodic.all_powers_factor and CodeDegree.Periodic.excluded_power_missing.
+These establish prefix-freeness, height five, the designated rooted failure,
+survival of every gap of length at most five at every positive exponent,
+and a missing fifth power for the exhibited length-six gap. The report
+proves uniqueness of the length-five root. The period minimum of 11 and
+the fifth-power minimum of 55 use the written boundary-graph argument.
+The ordinary factor minimum of 20 uses the finite Python replay.
 
-Lemmas 2–3 and Corollary 4
-  The general cycle criterion, finite-power equivalence and least
-  excluded periodic length eleven use the written proof and review.
-  The Lean module checks the concrete missing fifth power at period
-  eleven. Minimality of that period uses the written argument.
+Theorem 5 and Corollary 6 (minimum height).
+A written reduction to root patterns and the finite check of 23 patterns
+give delay-zero minimality over every alphabet with at least two letters.
+The executable reproduction is check_finite_claims.py. This scope uses
+roots of length k at delay zero. The Lean module has no corresponding
+all-alphabet minimality theorem.
 
-Theorem 5, Corollary 6 and Appendix A
-  The 23 normalized root cases and minimum ordinary missing factor
-  length twenty are checked by the Python appendix replay.
-  The passage to every finite alphabet with at least two letters is
-  a written argument reviewed independently.
+Theorem 7 (one repeated gap).
+The written proof gives the exact sparse binary family for each k >= 88.
+Appendix B and check_lift.py reproduce the seed and seven upper-witness cases.
+The unique-root enlargement uses the lower bound alone. The 88 onset is for
+the given construction. The universal minimum cutoff and a uniform linear
+upper bound for one repeated gap are outside these claims.
 
-No human expert review is recorded. The checked endpoints and
-environment are in PROVENANCE.json.
+Theorem 8 (varying gaps).
+The written proof gives a logarithmic bound on the number of distinct gaps
+for each prescribed admissible root of any finite-delay code, with length
+at most 2k-1 per gap. It gives at most two distinct gaps when the reversed
+code has finite delay. Both this result and the all-height lift have
+written proofs and independent adversarial review.
+
+PROVENANCE.json records checks and limitations. No human expert review
+is recorded for this edition.

@@ -1,5 +1,5 @@
 CORRECTIONS
-Revision r2
+Revision r4
 
 Report issues at https://github.com/egilburg/aimath/issues
 Include the edition, page or theorem, and evidence or a minimal

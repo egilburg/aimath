@@ -1,15 +1,20 @@
 VERIFICATION AND REPRODUCIBILITY
-Revision r2
+Revision r4
 
-From the package root, run:
+From an isolated copy of the package, run
     sh build_report.sh
     python3 -I -S -B verification/check_finite_claims.py
+    python3 -I -S -B verification/check_lift.py
     (cd lean && lean PeriodicLiteralCertificate.lean)
 
-The report builds from its two TeX files using Latexmk and pdfTeX with
-the standard TeX Live article packages and Latin Modern. Lean requires
-the toolchain pinned in lean/lean-toolchain and imports only Std.
-The Lean command checks the proofs and prints the transitive axioms
-for the five audited declarations. The expected audit is in
-lean-axioms.txt. The Python replay takes the standard library only.
-CLAIM_MAP.txt gives the respective scopes.
+The report builds with Latexmk and pdfTeX, the standard TeX Live article
+packages and Latin Modern. Its two TeX files and verification/check_lift.py
+are the report inputs. Both calculations use only the Python standard library.
+The first checks the 23 root patterns and the ordinary missing-factor minimum
+for the height-five example. The second checks the 2047 short seed gaps and
+all seven acyclic seed witnesses for the binary lift.
+
+The Lean source imports only Std from the pinned lean/lean-toolchain.
+The command compiles the literal height-five certificate and prints the
+five transitive-axiom lines in lean-axioms.txt. See CLAIM_MAP.txt for
+the distinct mathematical scopes and PROVENANCE.json for dated checks.

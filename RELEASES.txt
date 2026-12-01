@@ -210,3 +210,14 @@ separator succeeds. Height five is minimal at delay zero on finite
 alphabets of at least two letters. The Lean certificate checks the
 explicit binary counterexample; separate finite checks support minimality.
 Edition archive: https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r2/neraud_selmi_periodic_uncompletable_words
+
+2026-12-01-r4 — A counterexample to the Néraud–Selmi conjecture on periodic uncompletable words
+
+This edition retains the height-five minimal counterexample and adds
+the exact binary construction from height 88 onward. The unique-root
+construction rules out each uniform repeated-gap bound k+C. The report
+also proves the logarithmic bound on distinct varying gaps for finite
+deciphering delay, with two gaps sufficient under two-sided finite delay.
+The written proofs passed independent adversarial review. The Lean
+certificate covers the explicit height-five example.
+Edition archive: https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r4/neraud_selmi_periodic_uncompletable_words
