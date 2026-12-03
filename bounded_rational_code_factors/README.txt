@@ -1,13 +1,15 @@
 Bounded nondense factorizations of maximal codes
-Revision r4 · 1 December 2026
+Revision r6 · 3 December 2026
 Source: github.com/egilburg/aimath
-Edition archive: https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r4/bounded_rational_code_factors
+Edition archive: https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r6/bounded_rational_code_factors
 
 A thin maximal binary code disproves the unrestricted bounded nondense
 factorization assertion even over the complex numbers. Every regular
 maximal code admits integral rational factors with bounded coefficients
 and nondense supports. The report gives both written arguments and a
 separate rotation construction.
+
+Sections 4 and 5 give the expanded proof of Theorem 1.
 
 Read bounded_rational_code_factors.pdf or rebuild it with sh build_report.sh.
 The Lean supplement verifies the numbered results and the endpoint

@@ -1,6 +1,6 @@
 {
-  "edition": "r4",
-  "revision": "r4",
+  "edition": "r6",
+  "revision": "r6",
   "human_expert_review": {
     "status": "not_recorded"
   },
@@ -25,11 +25,17 @@
       "recorded_on": "2026-11-27",
       "scope": "Regular signed-factor construction only.",
       "outcome": "Checked the indicated mathematical arguments."
+    },
+    {
+      "model": "GPT 6.2 Astra",
+      "completed_on": "2026-12-03",
+      "scope": "Rewritten Sections 4 and 5, including binary decoding, the forced codeword boundary, the two kinds of cuts, the averaging bounds, and decidability.",
+      "outcome": "Independently checked the argument and the rewritten exposition. The final clarity edits were checked against the code definition and the existing Lean statements."
     }
   ],
   "written_proof": {
-    "source_edition": "r2",
-    "correspondence": "A Lean supplement verifies the numbered results and the endpoint truncation tradeoff. Section 5 uses one plus the shortlex binary mask as the tag exponent, matching Lean. The theorem statements and full written proofs are retained.",
+    "source_edition": "r4",
+    "correspondence": "Expanded the written proof of Theorem 1 in Sections 4 and 5, including the binary decoding, the codeword boundary, and the coefficient estimates. The formal statements and proof sources match public r4.",
     "named_review_credit": [
       "GPT 6.2 Astra",
       "Gemini Neon"
@@ -51,18 +57,19 @@
       "propext"
     ],
     "scope": "Theorems 1 and 2, Lemma 3, Proposition 4, and the endpoint truncation tradeoff. Appendix A's separate rotation construction and the example in Section 3.2 have written arguments.",
-    "claim_map": "verification/CLAIM_MAP.txt"
+    "claim_map": "verification/CLAIM_MAP.txt",
+    "carry_forward": "The 1 December 2026 build and audit are reused. The Lean source, imports, executable axiom audit, toolchain and dependency pins are byte-identical to public r4."
   },
   "artifact_validation": {
-    "checked_on": "2026-12-01",
-    "report_sha256": "dd6fc49582c9318a96952aec4582d25e7456ab45d5d03e657a6c839cd57238e8",
-    "pages": 7,
-    "result": "Two byte-identical renders with the r4 replay link. Checked identical manuscript text, revision, canonical disclosure, PDF metadata, and the revised hyperlink.",
+    "checked_on": "2026-12-03",
+    "report_sha256": "8ce9a0720de0d3118b38c6f343684116c5522e5b6a71fd5ba89b74d92df5bf0d",
+    "pages": 9,
+    "result": "Two byte-identical clean PDF renders. Checked rendered disclosure, headings, version, edition and verification links, mathematical notation and blank PDF author metadata.",
     "source_closure": "verification/source_closure.json"
   },
   "computational_checks": {
     "status": "passed",
-    "checked_on": "2026-12-01",
+    "checked_on": "2026-12-03",
     "scope": "126 literal cut lists, 466 endpoint tag tests and 312 exact Fibonacci cover samples.",
     "instructions": "verification/BUILD_AND_AUDITS.txt"
   }

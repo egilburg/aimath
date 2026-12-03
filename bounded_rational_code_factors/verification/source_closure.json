@@ -1,20 +1,25 @@
 {
-  "version": "r4",
+  "version": "r6",
   "files": [
     {
       "path": "bounded_rational_code_factors.tex",
-      "bytes": 27974,
-      "sha256": "da79e336a839bd2b3608547bab8829920da9dbe47649a70dd315499f31e1b8cb"
+      "bytes": 35823,
+      "sha256": "69d7cf49299a03fbc4803d1f5d5874e5abab0e5ba63e82a5808392fc32f2c65d"
     },
     {
       "path": "build_report.sh",
       "bytes": 187,
-      "sha256": "d2ab0fa7ff9f24918a8a5f700be912d3ad4de38b68bb40dad0ef6a841e27a1f7"
+      "sha256": "c1e7407661b246b7be60c2849f5993e95defcb81a36b9c9047c8b18b81ed0f5c"
     },
     {
       "path": "disclosure.tex",
       "bytes": 1116,
       "sha256": "9ba1458ef023b30b0975c98d991cf0a656c8967b1b3afe70e858e539b171f8b0"
+    },
+    {
+      "path": "verification/replay_checks.py",
+      "bytes": 6231,
+      "sha256": "b6116f2d7ed27fe1f89c63e905486f6de005de436e97c5e7670294a92b3db81e"
     },
     {
       "path": "lean/Audit.lean",

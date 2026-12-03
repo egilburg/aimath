@@ -251,3 +251,10 @@ appendix certificates, including the height-87 witness and the exact
 onset of 88 for the binary construction. The report includes the written
 proofs and the claim map gives the reproduction routes.
 Edition archive: https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r5/neraud_selmi_periodic_uncompletable_words
+
+2026-12-03-r6 — Bounded nondense factorizations of maximal codes
+
+Sections 4 and 5 explain the binary encoding, the forced codeword boundary
+and the coefficient contradiction in the proof of Theorem 1. The report
+reuses the Lean supplement verified on 1 December 2026.
+Edition archive: https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r6/bounded_rational_code_factors

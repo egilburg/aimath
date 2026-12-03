@@ -1,7 +1,7 @@
 {
   "title": "Bounded nondense factorizations of maximal codes",
-  "version": "r4",
-  "edition_date": "2026-12-01",
+  "version": "r6",
+  "edition_date": "2026-12-03",
   "license": "CC-BY-4.0",
   "schema_version": 1,
   "id": "bounded_rational_code_factors",
@@ -19,12 +19,12 @@
     "checksums": "SHA256SUMS"
   },
   "inventory_algorithm": "SHA-256 of each package file except PUBLICATION.json itself",
-  "changes": "A Lean supplement verifies the numbered results and the endpoint truncation tradeoff. Section 5 uses one plus the shortlex binary mask as the tag exponent, matching Lean. The theorem statements and full written proofs are retained.",
+  "changes": "Expanded the written proof of Theorem 1 in Sections 4 and 5, including the binary decoding, the codeword boundary, and the coefficient estimates. The formal statements and proof sources match public r4.",
   "files": [
     {
       "path": "CORRECTIONS.txt",
-      "bytes": 612,
-      "sha256": "8e09738dfdf4531839d62fe8a92453ec474af71fa6ab068f8519356fdcefce31"
+      "bytes": 739,
+      "sha256": "91ef5799e21eff7608507527580fade6fd9bd2c9bb170a3ac81855da55ea537c"
     },
     {
       "path": "LICENSE.txt",
@@ -33,8 +33,13 @@
     },
     {
       "path": "README.txt",
-      "bytes": 1022,
-      "sha256": "d62bde646eab794dacb94e913f03902bc4d707d2d489ad82328d883e58518205"
+      "bytes": 1078,
+      "sha256": "a7e3d5e33f042b0e3d844f7507b9782e0c442558b47541d9d669e9ca9c892883"
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 2530,
+      "sha256": "29ce0d8ea5d1241d951dbb4ebf128d5081c8050766a696debd726a156c229077"
     },
     {
       "path": "THIRD_PARTY_NOTICES.txt",
@@ -43,23 +48,23 @@
     },
     {
       "path": "bounded_rational_code_factors.pdf",
-      "bytes": 321109,
-      "sha256": "dd6fc49582c9318a96952aec4582d25e7456ab45d5d03e657a6c839cd57238e8"
+      "bytes": 337568,
+      "sha256": "8ce9a0720de0d3118b38c6f343684116c5522e5b6a71fd5ba89b74d92df5bf0d"
     },
     {
       "path": "bounded_rational_code_factors.tex",
-      "bytes": 27974,
-      "sha256": "da79e336a839bd2b3608547bab8829920da9dbe47649a70dd315499f31e1b8cb"
+      "bytes": 35823,
+      "sha256": "69d7cf49299a03fbc4803d1f5d5874e5abab0e5ba63e82a5808392fc32f2c65d"
     },
     {
       "path": "build_report.sh",
       "bytes": 187,
-      "sha256": "d2ab0fa7ff9f24918a8a5f700be912d3ad4de38b68bb40dad0ef6a841e27a1f7"
+      "sha256": "c1e7407661b246b7be60c2849f5993e95defcb81a36b9c9047c8b18b81ed0f5c"
     },
     {
       "path": "citation.bib",
       "bytes": 319,
-      "sha256": "fe53858e6026b7a4c014559a6d1b6d01a3cde2856aa1bc5f0252084343fd7e0f"
+      "sha256": "c878152399346673ee169ae79bfdbb0b2f2942c0ec69ac2c60a97a71f7c1bfe3"
     },
     {
       "path": "disclosure.tex",
@@ -134,17 +139,17 @@
     {
       "path": "verification/BUILD_AND_AUDITS.txt",
       "bytes": 1205,
-      "sha256": "70394ec3860cf200753eb3783b18476b12be2e7f95a3bc10b962dcf19392a139"
+      "sha256": "afa8fb1c18a39cf7679ac6aa6d6f63453da40f4223473993d75228c0489ff71f"
     },
     {
       "path": "verification/CLAIM_MAP.txt",
-      "bytes": 1971,
-      "sha256": "b7fc01c5ec4f435fe928786bf8571d5b00649ed93d32cdbbceb94a0fe2570ea2"
+      "bytes": 2102,
+      "sha256": "2de478c8436b40e25055a2555cc6124df0f00d89e9049a721635531f6b61c5a7"
     },
     {
       "path": "verification/PROVENANCE.json",
-      "bytes": 3113,
-      "sha256": "d2ebc70750e0b53423250b808c37f9052d347450f56c0705b629f503ef9dfde3"
+      "bytes": 3710,
+      "sha256": "6e8950d36370a9fe0a30e5bf1f58ce94c129fde37624188b95de55746c1e349e"
     },
     {
       "path": "verification/replay_checks.py",
@@ -153,15 +158,10 @@
     },
     {
       "path": "verification/source_closure.json",
-      "bytes": 2674,
-      "sha256": "d7de9bdf61950f255a2355ad364ca304e727cd2024e0aebd8effeb3be0a79a42"
-    },
-    {
-      "path": "SHA256SUMS",
-      "bytes": 2530,
-      "sha256": "dd0df124496229dee9277a895f21e0cc6c90ee25d200fe74c788ddce3f9629a5"
+      "bytes": 2838,
+      "sha256": "3d66e85dc81d46560dd889912503b7b7e503c4498050fcce9e0286dde5e4512e"
     }
   ],
-  "release_date": "2026-12-01",
-  "public_url": "https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r4/bounded_rational_code_factors"
+  "release_date": "2026-12-03",
+  "public_url": "https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r6/bounded_rational_code_factors"
 }

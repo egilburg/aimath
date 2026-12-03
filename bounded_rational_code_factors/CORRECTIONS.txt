@@ -1,5 +1,5 @@
 CORRECTIONS
-Report revision r4
+Report revision r6
 
 Report mathematical, formalization, attribution or exposition issues at
 https://github.com/egilburg/aimath/issues
@@ -9,4 +9,7 @@ evidence. Confirmed corrections can be identified by a dated later revision.
 Earlier editions remain accessible through edition tags.
 
 Revision changes
-A Lean supplement verifies the numbered results and the endpoint truncation tradeoff. Section 5 uses one plus the shortlex binary mask as the tag exponent, matching Lean. The theorem statements and full written proofs are retained.
+Theorem 1 now points to its proof in Sections 4 and 5. Those sections explain the binary code, the forced boundary between codewords, and the coefficient estimates. The theorem statements and Lean supplement are the same as in public r4.
+
+Previous edition
+https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r4/bounded_rational_code_factors

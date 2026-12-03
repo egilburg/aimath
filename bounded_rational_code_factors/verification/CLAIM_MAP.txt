@@ -1,7 +1,9 @@
 Bounded nondense factorizations of maximal codes
-Report revision r4
+Report revision r6
 
 All declaration names below are in the BoundedCodeFactors namespace.
+Sections 4 and 5 give the written proof of Theorem 1. The Lean
+supplement and its 1 December 2026 verification carry over from r4.
 
 Theorem 1 (Counterexample.lean and PolyTime.lean)
 theorem_1_complete gives all clauses for endpointBinaryCode. It is an

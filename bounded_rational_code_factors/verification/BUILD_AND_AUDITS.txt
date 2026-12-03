@@ -1,5 +1,5 @@
 Verification and reproducibility
-Report revision r4
+Report revision r6
 
 Build the PDF at the package root with sh build_report.sh using Latexmk
 and pdfTeX. With elan and internet access to the pinned dependencies,
