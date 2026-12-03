@@ -1,5 +1,13 @@
 import Std
 
+/-!
+# Literal Certificate for the Height-Five Binary Counterexample
+
+Adapted from `PeriodicLiteralCertificate.lean` in `egilburg/aimath`
+(`neraud_selmi_periodic_uncompletable_words-r2`), preserving the exact `CodeDegree.Periodic`
+declarations and kernel-checked `decide` proofs for Theorem 1's explicit counterexample.
+-/
+
 /- A kernel-checked literal certificate for the height-five example.
 Every permitted separator survives every positive exponent. A longer power is missing. -/
 
@@ -411,11 +419,5 @@ theorem excluded_power_missing : ¬ factor excludedPower := by
     have hdead : run state excludedPower = none :=
       iterate_exclusion hbound 5 (by omega)
     simp [hp, hdead, Option.bind] at hc
-
-#print axioms all_powers_factor
-#print axioms t_root_uncompletable
-#print axioms dictionary_prefix_free
-#print axioms height_five
-#print axioms excluded_power_missing
 
 end CodeDegree.Periodic

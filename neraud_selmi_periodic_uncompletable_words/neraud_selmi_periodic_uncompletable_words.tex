@@ -21,7 +21,7 @@
 \title{A counterexample to the N\'eraud--Selmi conjecture\\
        on periodic uncompletable words}
 \author{}
-\date{\textnormal{Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}}\\[0.45em] Revision r4 \(\cdot\) 1 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r4/neraud_selmi_periodic_uncompletable_words}{Archived edition}}
+\date{\textnormal{Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}}\\[0.45em] Revision r5 \(\cdot\) 3 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r5/neraud_selmi_periodic_uncompletable_words}{Archived edition}}
 
 \begin{document}
 \maketitle
@@ -646,15 +646,14 @@ missing factor. The example in Theorem~\ref{thm:counterexample}
 measures the cost of prescribing the periodic form.
 
 \section{Verification scope}
-The included Lean certificate covers the explicit binary
-example in Theorem~\ref{thm:counterexample}, including every
-short gap and every exponent. The minimum-height proof uses
-the finite reduction and the executable check in
-Appendix~\ref{app:finite}. The all-height lift and the
-varying-gap theorem have written proofs. Appendix~\ref{app:lift}
-gives the finite calculations used by the lift. The accompanying
-\href{https://github.com/egilburg/aimath/blob/neraud_selmi_periodic_uncompletable_words-r4/neraud_selmi_periodic_uncompletable_words/verification/CLAIM_MAP.txt}{verification guide} lists the checked declarations and replay
-commands.
+The accompanying Lean development checks the numbered statements,
+from the boundary-cycle lemmas and the minimum-height theorem
+through the exact binary lift and both varying-gap bounds.
+It checks the finite certificates in the appendices, including
+the minimum ordinary missing-factor length, the \(23\) root patterns,
+the seed gaps and tail cases, and the height-\(87\) endpoint of the
+lift. The \href{https://github.com/egilburg/aimath/blob/neraud_selmi_periodic_uncompletable_words-r5/neraud_selmi_periodic_uncompletable_words/verification/CLAIM_MAP.txt}{claim map} identifies the checked declarations and
+points to the reproduction commands.
 
 \appendix
 \section{Two finite checks}\label{app:finite}

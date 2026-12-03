@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "neraud_selmi_periodic_uncompletable_words",
   "title": "A counterexample to the Néraud–Selmi conjecture on periodic uncompletable words",
-  "version": "r4",
-  "edition_date": "2026-12-01",
-  "release_date": "2026-12-01",
+  "version": "r5",
+  "edition_date": "2026-12-03",
+  "release_date": "2026-12-03",
   "public_release_status": "released",
-  "public_url": "https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r4/neraud_selmi_periodic_uncompletable_words",
+  "public_url": "https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r5/neraud_selmi_periodic_uncompletable_words",
   "license": "CC-BY-4.0",
   "source_credit": {
     "text": "Source: github.com/egilburg/aimath",
@@ -21,13 +21,13 @@
     "claim_map": "verification/CLAIM_MAP.txt",
     "checksums": "SHA256SUMS"
   },
-  "changes": "Retains the height-five proof. Adds the all-height additive obstruction, the exact onset of the construction, and the small set of varying gaps.",
+  "changes": "Adds a standalone Lean formalization of the written results and appendix checks in public r4.",
   "inventory_algorithm": "SHA-256 of each package file except PUBLICATION.json itself",
   "files": [
     {
       "path": "CORRECTIONS.txt",
       "bytes": 276,
-      "sha256": "dfa626030f3b54c7a253fae46b8ad2fce98938589775f1cafd65e8c14657bea6"
+      "sha256": "d19817589c2a413c7f2078839853b95651d9b16a81d51401a3c4a971ebf52416"
     },
     {
       "path": "LICENSE.txt",
@@ -36,38 +36,93 @@
     },
     {
       "path": "README.txt",
-      "bytes": 1479,
-      "sha256": "d9d897e5ec1aaa3414f36ce586987b68c7b27169abb370183d9da3c1ddc810ce"
+      "bytes": 1509,
+      "sha256": "145fe3c08fa176d01c65a8b68079fb4abf61c643e020a6071d4e46f7554ec367"
     },
     {
       "path": "SHA256SUMS",
-      "bytes": 1659,
-      "sha256": "03b62978c6974500eff89cb35850462ee07a13466bdab04b2e27c8c681b813c5"
+      "bytes": 2759,
+      "sha256": "1760844b1bb0a3bc508254b2d7fb7960fd214a484e3ab33a94ce3af81192a3ac"
     },
     {
       "path": "THIRD_PARTY_NOTICES.txt",
-      "bytes": 245,
-      "sha256": "e1cd8b61767ebdfc3fa6751bc08c00b616561ac986c51a1ad731b7a51f258d26"
+      "bytes": 332,
+      "sha256": "13c33060a9c9de984666e1c991d0abbb6f51c176f583d05065e899fcb0bb9787"
     },
     {
       "path": "build_report.sh",
       "bytes": 199,
-      "sha256": "4ca70da1933751373d1e07ff86a1d26b8e12569af679d148627c2ea21a4167fc"
+      "sha256": "8af2fac4602b04653b8dc53c94b5023cbca1c9e48dfe7debda5988f959c695f6"
     },
     {
       "path": "citation.bib",
       "bytes": 444,
-      "sha256": "caa2c6c580d8ae59fa36b3c0f860fee0b32e0933a0e1a4454abba189413c0a4a"
+      "sha256": "3b194b10ca099719e992e50cdbd993831aac04e805f65306cb7486887ff24735"
     },
     {
       "path": "disclosure.tex",
-      "bytes": 1139,
-      "sha256": "a7d6205b6350485299137293eac205bb425370fe91b5af1abf7457be94d5b723"
+      "bytes": 1116,
+      "sha256": "9ba1458ef023b30b0975c98d991cf0a656c8967b1b3afe70e858e539b171f8b0"
     },
     {
-      "path": "lean/PeriodicLiteralCertificate.lean",
-      "bytes": 15586,
-      "sha256": "d32c769bc054ef3a13d312cef36d59dd11bd0eb03b43e075c373d8caf6cd2100"
+      "path": "lean/Audit.lean",
+      "bytes": 18219,
+      "sha256": "e5891a1737ab6aeed5cb57e55db6f02544b1d247d688d48e081410786a29a616"
+    },
+    {
+      "path": "lean/NeraudSelmiPeriodic/Certificate.lean",
+      "bytes": 15741,
+      "sha256": "a9b5457ca413c5bdf108a37a5da5c1ea520da40f726b423f660f4db11a4f1261"
+    },
+    {
+      "path": "lean/NeraudSelmiPeriodic/Cutoff.lean",
+      "bytes": 3487,
+      "sha256": "bfcc8b815526dee2a8b238026d3c098d6d66b56057187874fe35fb8831c69050"
+    },
+    {
+      "path": "lean/NeraudSelmiPeriodic/Defs.lean",
+      "bytes": 47898,
+      "sha256": "7ac2bc7c43932c7464fa02c1c9d83aa9fc23335800df5b575d4daee8eed1bfc9"
+    },
+    {
+      "path": "lean/NeraudSelmiPeriodic/Example.lean",
+      "bytes": 37633,
+      "sha256": "f8146d51ed59aab419ccfbfaddf8fbd089abfc68250959a3b97d49aa61d33904"
+    },
+    {
+      "path": "lean/NeraudSelmiPeriodic/Foundation.lean",
+      "bytes": 3395,
+      "sha256": "14d8ace654fbea0afa5d3e1f9ceeae04d793c6900f0bff923789a0e7c40c9b6c"
+    },
+    {
+      "path": "lean/NeraudSelmiPeriodic/LinearExcess.lean",
+      "bytes": 187078,
+      "sha256": "b7f2a4493a458a54f2803ddb01a8c4c80cbf7dbe3cfa9f304330938dc4c639af"
+    },
+    {
+      "path": "lean/NeraudSelmiPeriodic/MinHeight.lean",
+      "bytes": 99172,
+      "sha256": "83155616a30d864b22f8e2048dd1b18ff5b6c140fe9a5bbe5ebb3f9eb74897fc"
+    },
+    {
+      "path": "lean/NeraudSelmiPeriodic/SmallGapPalette.lean",
+      "bytes": 125256,
+      "sha256": "e195bf958b3a01577f6a7e68024070abed233a0b5d633784aaadcb0bb7fc88df"
+    },
+    {
+      "path": "lean/NeraudSelmiPeriodic.lean",
+      "bytes": 2475,
+      "sha256": "8f644698eef19f8f1a4d34b9ef7a7702de596660cebd18951934a04405a30d1a"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3556,
+      "sha256": "a9b724845ec3e24d0b62baa6b2ac14958c5cc82a57e25081a85f71b327e77425"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 274,
+      "sha256": "f5752bd6add4b18a2dfa4fd062488c8bf3d63c1e50caff2558ff469535a932be"
     },
     {
       "path": "lean/lean-toolchain",
@@ -76,28 +131,28 @@
     },
     {
       "path": "neraud_selmi_periodic_uncompletable_words.pdf",
-      "bytes": 333994,
-      "sha256": "39f7a86b42adf32319cc4eff362240dd861e560b1c3a65c952840be8571dad22"
+      "bytes": 333986,
+      "sha256": "64a5457e8041023a20b556a2ca714b5830d55ffd87fbc30e710f0a6824537951"
     },
     {
       "path": "neraud_selmi_periodic_uncompletable_words.tex",
-      "bytes": 40624,
-      "sha256": "624851e268cc0029c449435258fb0a51d3ce0883543825c4186ac5c745f4151a"
+      "bytes": 40626,
+      "sha256": "8a1cd387b507bd4388e9ad5139f9636fb48393bb252802c3eb43fe72d9f07dc2"
     },
     {
       "path": "verification/BUILD_AND_AUDITS.txt",
-      "bytes": 991,
-      "sha256": "0f380e07e1d1b413a6243faba07d1639a2f2d5bfa7aef5242df04543af46d4e8"
+      "bytes": 1492,
+      "sha256": "561365d94ae29d55e131d6e5e4eb1a7bdfd8b20cfec9acfb33a7f4d16a81033c"
     },
     {
       "path": "verification/CLAIM_MAP.txt",
-      "bytes": 2055,
-      "sha256": "d1c5f2bb77ad02bd50b9914f5490059d0b61a717909071a202d5cd34ec69354f"
+      "bytes": 3191,
+      "sha256": "cdea14c36cab8a8494da4e6a35ffb0cab504141c09b383847c9b50ae414b39ca"
     },
     {
       "path": "verification/PROVENANCE.json",
-      "bytes": 5642,
-      "sha256": "c8c97fa788cf23ca3c136eb6ee506ec459bf92af97be7c3a2a79d9d716445276"
+      "bytes": 6084,
+      "sha256": "bb9265af23a66a57bd9cfc459eb9ad50c8675d6ac05b93eb7691558b34517a76"
     },
     {
       "path": "verification/check_finite_claims.py",
@@ -111,13 +166,13 @@
     },
     {
       "path": "verification/lean-axioms.txt",
-      "bytes": 502,
-      "sha256": "92331de528b94e3851fc50a86ea95291ba0a773c6ba8f15424ad4af1db082746"
+      "bytes": 10684,
+      "sha256": "8ef13af37ed49eda2ba1ee13e3ddf133e0cb0ac4cb3100c30e3471f94701c414"
     },
     {
       "path": "verification/source_closure.json",
-      "bytes": 1173,
-      "sha256": "85534d3fb3f63fc6f49cf27ceb73695742a4666f510afe791859547c31330dc0"
+      "bytes": 2297,
+      "sha256": "46f476b835b856718d826c66d70a8a352cd04b62a0f4ebd45e95f904952161aa"
     }
   ]
 }

@@ -1,7 +1,10 @@
 {
-  "edition": "r4",
-  "revision": "r4",
-  "edition_date": "2026-12-01",
+  "edition": "public",
+  "revision": "r5",
+  "edition_date": "2026-12-03",
+  "human_expert_review": {
+    "status": "not_recorded_for_this_edition"
+  },
   "proof_review": [
     {
       "model": "OpenAI Codex LLM",
@@ -30,59 +33,73 @@
       }
     }
   ],
-  "human_expert_review": {
-    "status": "not_recorded_for_this_edition"
+  "proof_review_reuse": {
+    "edition": "r4 public",
+    "written_proofs": "Same text, with revised title metadata, disclosure and verification scope.",
+    "sha256": "624851e268cc0029c449435258fb0a51d3ce0883543825c4186ac5c745f4151a"
   },
   "lean": {
-    "status": "passed_with_scoped_coverage",
     "toolchain": "leanprover/lean4:v4.33.1",
-    "toolchain_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-    "command": "cd lean && lean PeriodicLiteralCertificate.lean",
-    "environment": "Linux x86_64; Lean release binary; only Std imported",
-    "checked_on": "2026-12-01",
-    "source": "lean/PeriodicLiteralCertificate.lean",
-    "source_sha256": "d32c769bc054ef3a13d312cef36d59dd11bd0eb03b43e075c373d8caf6cd2100",
-    "declarations": [
-      "CodeDegree.Periodic.all_powers_factor",
-      "CodeDegree.Periodic.t_root_uncompletable",
-      "CodeDegree.Periodic.dictionary_prefix_free",
-      "CodeDegree.Periodic.height_five",
-      "CodeDegree.Periodic.excluded_power_missing"
+    "dependency": {
+      "repository": "https://github.com/leanprover-community/mathlib4.git",
+      "revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+    },
+    "commands": [
+      "cd lean",
+      "LAKE_ARTIFACT_CACHE=false lake build NeraudSelmiPeriodic",
+      "lake env lean Audit.lean"
     ],
-    "axioms": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "coverage": "The explicit height-five literal binary example. This includes prefix-freeness, height, the designated rooted failure, every short gap at all positive exponents, and the displayed missing fifth power.",
-    "limits": "The all-alphabet minimum height, least excluded period, minimum ordinary missing-factor length, all-height lift and distinct-gap theorems use the written and computational arguments stated in the report.",
-    "previous_checked_on": "2026-11-30"
+    "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "checked_on": "2026-12-03",
+    "environment": "Linux x86_64. The standalone build began with an empty project build directory and reused the pinned public dependency artifacts.",
+    "outcome": "Compilation succeeded. The selected statements match the canonical build after renaming the word foundations and normalizing whitespace.",
+    "axiom_audit": {
+      "count": 134,
+      "allowed_foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "receipt": "verification/lean-axioms.txt"
+    },
+    "scope": "Theorem 1, Lemmas 2–3, Corollary 4, Theorem 5, Corollary 6, Theorems 7–8, both appendix certificates and the construction-specific height-87 endpoint.",
+    "source_closure": "verification/source_closure.json"
   },
   "computational_checks": [
     {
-      "tool": "CPython 3.12.14",
-      "checked_on": "2026-12-01",
-      "command": "python3 -I -S -B verification/check_finite_claims.py",
-      "result": "Shortest ordinary factor length 20, and all 23 shorter root patterns passed."
+      "checked_on": "2026-12-03",
+      "command": "python3 -I -S -B -W error verification/check_finite_claims.py",
+      "sha256": "7fc0b32ffe64048bbd4416c09109eab2c85d612b1c5baf5216f250aefa4dbf60",
+      "exit_code": 0,
+      "result": [
+        "Shortest missing factor length: 20",
+        "Height 1 root patterns: 1",
+        "Height 2 root patterns: 2",
+        "Height 3 root patterns: 5",
+        "Height 4 root patterns: 15"
+      ]
     },
     {
-      "tool": "CPython 3.12.14",
-      "checked_on": "2026-12-01",
-      "command": "python3 -I -S -B verification/check_lift.py",
-      "result": "All 2047 short gaps survive, and each of seven exact seed witnesses is acyclic."
+      "checked_on": "2026-12-03",
+      "command": "python3 -I -S -B -W error verification/check_lift.py",
+      "sha256": "806ea69ed816bc0ae68916a5da5259129ad1c4b1cd4d4ee6cb6897580b53842e",
+      "exit_code": 0,
+      "result": [
+        "All 2047 seed gaps through length ten survive.",
+        "All seven tail cases have an acyclic nineteen-letter seed period."
+      ]
     }
   ],
   "artifact_validation": {
-    "checked_on": "2026-12-01",
+    "checked_on": "2026-12-03",
     "command": "sh build_report.sh",
-    "environment": "Debian Linux x86_64, Latexmk 4.86, pdfTeX 1.40.26",
-    "outcome": "13 pages. Two clean builds produced identical PDF bytes. Version, layout, references, link annotations and blank author metadata checked.",
-    "version_check": "Checked compact Revision rN against source, PDF, citation and package metadata.",
-    "pdf_sha256": "39f7a86b42adf32319cc4eff362240dd861e560b1c3a65c952840be8571dad22",
+    "outcome": "13 pages. Two independent builds produced byte-identical PDFs. Edition label, disclosure, verification scope and PDF links checked.",
+    "pdf_sha256": "64a5457e8041023a20b556a2ca714b5830d55ffd87fbc30e710f0a6824537951",
     "source_sha256": {
-      "neraud_selmi_periodic_uncompletable_words.tex": "624851e268cc0029c449435258fb0a51d3ce0883543825c4186ac5c745f4151a",
-      "disclosure.tex": "a7d6205b6350485299137293eac205bb425370fe91b5af1abf7457be94d5b723",
-      "verification/check_lift.py": "806ea69ed816bc0ae68916a5da5259129ad1c4b1cd4d4ee6cb6897580b53842e"
+      "neraud_selmi_periodic_uncompletable_words.tex": "8a1cd387b507bd4388e9ad5139f9636fb48393bb252802c3eb43fe72d9f07dc2",
+      "disclosure.tex": "9ba1458ef023b30b0975c98d991cf0a656c8967b1b3afe70e858e539b171f8b0",
+      "verification/check_lift.py": "806ea69ed816bc0ae68916a5da5259129ad1c4b1cd4d4ee6cb6897580b53842e",
+      "build_report.sh": "8af2fac4602b04653b8dc53c94b5023cbca1c9e48dfe7debda5988f959c695f6"
     }
   }
 }

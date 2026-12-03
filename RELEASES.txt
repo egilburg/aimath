@@ -243,3 +243,11 @@ https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r4/bounded
 Exact mortality at half rank, r4
 Lean checks both threshold theorems, Lemmas 3–5, the classical dimension bounds and the boundary witnesses.
 https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r4/exact_half_rank_mortality
+
+2026-12-03-r5 — A counterexample to the Néraud–Selmi conjecture on periodic uncompletable words
+
+Adds a standalone Lean development for all eight numbered results and the
+appendix certificates, including the height-87 witness and the exact
+onset of 88 for the binary construction. The report includes the written
+proofs and the claim map gives the reproduction routes.
+Edition archive: https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r5/neraud_selmi_periodic_uncompletable_words

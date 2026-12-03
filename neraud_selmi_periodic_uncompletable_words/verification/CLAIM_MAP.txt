@@ -1,38 +1,59 @@
 CLAIM COVERAGE
-Revision r4
+Revision r5
 
-Theorem 1 (binary counterexample at height five).
-Lean 4.33.1 checks the written dictionary in lean/PeriodicLiteralCertificate.lean.
-The audited declarations are CodeDegree.Periodic.dictionary_prefix_free,
-CodeDegree.Periodic.height_five, CodeDegree.Periodic.t_root_uncompletable,
-CodeDegree.Periodic.all_powers_factor and CodeDegree.Periodic.excluded_power_missing.
-These establish prefix-freeness, height five, the designated rooted failure,
-survival of every gap of length at most five at every positive exponent,
-and a missing fifth power for the exhibited length-six gap. The report
-proves uniqueness of the length-five root. The period minimum of 11 and
-the fifth-power minimum of 55 use the written boundary-graph argument.
-The ordinary factor minimum of 20 uses the finite Python replay.
+The declarations below are in namespace NeraudSelmiPeriodic. The numbered
+statements and their written arguments are in the report. BUILD_AND_AUDITS.txt
+gives the commands for the Lean build, audit and Python replays.
 
-Theorem 5 and Corollary 6 (minimum height).
-A written reduction to root patterns and the finite check of 23 patterns
-give delay-zero minimality over every alphabet with at least two letters.
-The executable reproduction is check_finite_claims.py. This scope uses
-roots of length k at delay zero. The Lean module has no corresponding
-all-alphabet minimality theorem.
+Theorem 1. theorem_1_complete checks the explicit binary dictionary, its
+height and unique length-five rooted failure, all positive powers for
+every gap of length at most five, and the successful gap 000001 for the
+fifth power. The dictionary in Certificate.lean uses the same protected
+length-four tokens and excludes the same length-five word. The exact
+minimum separator length of six gives length 55 for the shortest missing
+fifth power of the prescribed form.
 
-Theorem 7 (one repeated gap).
-The written proof gives the exact sparse binary family for each k >= 88.
-Appendix B and check_lift.py reproduce the seed and seven upper-witness cases.
-The unique-root enlargement uses the lower bound alone. The 88 onset is for
-the given construction. The universal minimum cutoff and a uniform linear
-upper bound for one repeated gap are outside these claims.
+Lemmas 2 and 3. lemma_2_boundary_cycle_iff is the equivalence between a
+boundary cycle and factor membership of every positive power for finite
+dictionaries of nonempty words. lemma_3_prefix_cycle_iff_pow checks the
+single height-th power criterion with the prefix-code, height and rooted
+failure conditions. The reader characterizations check the prefix and
+factor semantics used in the transition arguments.
 
-Theorem 8 (varying gaps).
-The written proof gives a logarithmic bound on the number of distinct gaps
-for each prescribed admissible root of any finite-delay code, with length
-at most 2k-1 per gap. It gives at most two distinct gaps when the reversed
-code has finite delay. Both this result and the all-height lift have
-written proofs and independent adversarial review.
+Corollary 4. corollary_4_shortest_excluded_period proves that every finite
+block at every phase of a period of length below eleven is a factor.
+The displayed period of length eleven has a missing fifth power.
 
-PROVENANCE.json records checks and limitations. No human expert review
-is recorded for this edition.
+Theorem 5 and Corollary 6. theorem_5_min_height_delay_zero proves the
+separator bound at heights one through four using only letters in the
+root. corollary_6_min_height_five_arbitrary_alphabet proves the lower
+bound and realizes the height-five example over every finite alphabet
+of size at least two, with exact minimum six at each admissible root.
+The scope is delay zero with root length equal to height.
+
+Theorem 7. theorem_7_lift checks the explicit code and root of each
+height k >= 88, the exact minimum 10M+1-j, a matching witness, and both
+scaled bounds giving 10k/9+O(1). The unique-root code is incomplete and
+retains the lower bound. theorem_7_refutes_uniform_additive_bound checks
+every constant additive allowance, and lift_witness_length_lower_bound
+checks the stated quadratic lower bound for the prescribed witnesses.
+
+Theorem 8. theorem_8_small_gap_palette_least_delay checks each root in
+X^d A^+ outside Pref(X*) at the least finite deciphering delay d.
+Every gap has length at most 2k-1. There are at most
+2*(Nat.log 2 (k+1)+1) distinct gaps, and at most two when the reversed
+code has finite delay.
+
+Appendix A. shortest_missing_factor_eq_20 checks the explicit missing
+word and every shorter word through the reachable-mask certificate.
+canonicalPatterns_count, refutationTrees_verified, and the associated
+soundness and alphabet-reduction lemmas check the 23 root patterns.
+
+Appendix B. seedDict_short_gaps_cycle checks all 2,047 short seed gaps.
+seedTailPairs_acyclic and computedTail_mem_seedTailPairs check the seven
+tail cases. liftRoot_87_prefix_readable supplies the boundary completion
+at height 87. liftConstruction_cutoff checks the resulting exact onset of
+88 for the stipulated construction.
+
+The uniform linear one-gap upper bound remains an open question.
+PROVENANCE.json records the exact verification and review scope.

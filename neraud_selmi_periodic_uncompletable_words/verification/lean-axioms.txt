@@ -1,5 +1,134 @@
-'CodeDegree.Periodic.all_powers_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CodeDegree.Periodic.t_root_uncompletable' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CodeDegree.Periodic.dictionary_prefix_free' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CodeDegree.Periodic.height_five' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CodeDegree.Periodic.excluded_power_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CodeDegree.Periodic.all_powers_factor: Classical.choice, Quot.sound, propext
+CodeDegree.Periodic.t_root_uncompletable: Classical.choice, Quot.sound, propext
+CodeDegree.Periodic.dictionary_prefix_free: Classical.choice, Quot.sound, propext
+CodeDegree.Periodic.height_five: Classical.choice, Quot.sound, propext
+CodeDegree.Periodic.excluded_power_missing: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.height_le_iff: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.streamBlock_wordPower: Quot.sound, propext
+NeraudSelmiPeriodic.boundaryWalk_sound: Quot.sound, propext
+NeraudSelmiPeriodic.readerRun_wordMonoid: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.mem_pref_wordMonoid_iff_readerRun: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.mem_fact_wordMonoid_iff_readerRun: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.lemma_2_boundary_cycle_iff: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.lemma_3_prefix_cycle_iff_pow: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.mem_exDict_iff: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.mem_wordMonoid_exDict_iff: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.mem_fact_exDict_iff: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.exDict_nonempty: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.exDict_isPrefixCode: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.exDict_hasMaxHeight_five: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.exDict_height_eq_five: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.exT_length: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.exT_not_mem_pref: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.exT_unique_length_five_outside_pref: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.exSep6_length: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.ex_all_powers_factor: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.ex_sep6_pow5_not_mem_fact: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.theorem_1_complete: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.exT_unbordered: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.exDict_boundaryCycle_of_no_exT: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.corollary_4_shortest_excluded_period: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.shortest_missing_factor_eq_20: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.canonicalPatterns_count: none
+NeraudSelmiPeriodic.trie4_notPref_sound: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.trie4_insertPF_sound: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.checkRefuteTree_sound: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.refutationTrees_verified: Quot.sound, propext
+NeraudSelmiPeriodic.reduction_to_canonical_pattern: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.theorem_5_min_height_delay_zero: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.corollary_6_min_height_five_arbitrary_alphabet: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.sigma: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.exists_pow_not_mem_fact_iff_pow_height_not_mem_fact: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.sigma_eq_sInf_height_pow: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.sigma_le_of_witness: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.le_sigma_of_forall_lt: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.sigma_eq_of_bounds: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.exists_pow_not_mem_fact_of_incomplete: Quot.sound, propext
+NeraudSelmiPeriodic.mem_seedDict_iff: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.seedDict_nonempty: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.seedDict_len_six_or_eight: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.seedDict_hasMaxHeight: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.seedDict_height_eq: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.seedDict_isPrefixCode: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.seedHole_length: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.seedHole_unbordered: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.seedHole_not_mem_pref: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.seedDict_window_edge: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.seedDict_boundaryCycle_of_no_seedHole: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.seedDict_short_gaps_cycle: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.seedDict_all_short_periods_cycle: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.seedTailPairs_acyclic: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.computedTail_mem_seedTailPairs: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.mem_wordsLen_iff: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.lift_params_spec: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.mem_yListsOfLen_iff: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.yTargetLen_bounds: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.yTargetLen_depends_take: Quot.sound, propext
+NeraudSelmiPeriodic.mem_yCode_iff: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.yCode_isPrefixCode: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.yBlockB_length: Quot.sound, propext
+NeraudSelmiPeriodic.yBlockC_length: Quot.sound, propext
+NeraudSelmiPeriodic.yBlockB_mem_yCode: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.yBlockC_mem_yCode: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.yProj_yBlockB: Quot.sound, propext
+NeraudSelmiPeriodic.yProj_yBlockC: Quot.sound, propext
+NeraudSelmiPeriodic.yCode_nonempty: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.mem_liftCode0_iff: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.liftCode0_nonempty: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.liftCode0_isPrefixCode: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.liftCode0_height: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.liftRoot0_length: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.liftRoot0_not_mem_pref: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.liftCode_nonempty: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.liftCode_isPrefixCode: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.liftCode_height: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.liftRoot_length: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.liftRoot_not_mem_pref: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.yParseTok_mem_yCode: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.yParse_cross_liftRoot0_alignment: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.liftCode0_short_gaps_cycle: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.liftCode_short_gaps_fact: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.seedPrefixForTail_spec: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.exactGap_concat: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.no_extended_root_in_exact_stream: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.liftCode_exact_gap_missing: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.uniqueRootCode_nonempty: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.uniqueRootCode_isPrefixCode: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.uniqueRootCode_height: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.uniqueRootCode_root_not_mem_pref: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.uniqueRootCode_root_unique: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.uniqueRootCode_incomplete: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.theorem_7_lift: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.theorem_7_refutes_uniform_additive_bound: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.lift_witness_length_lower_bound: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.wordPowLang: none
+NeraudSelmiPeriodic.HasDecipheringDelay: none
+NeraudSelmiPeriodic.HasFiniteDecipheringDelay: none
+NeraudSelmiPeriodic.leastDecipheringDelay: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.IsRightUncompletable: none
+NeraudSelmiPeriodic.interleaveSep: none
+NeraudSelmiPeriodic.hasDecipheringDelay_zero_iff_isPrefixCode: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.hasDecipheringDelay_mono: propext
+NeraudSelmiPeriodic.hasDecipheringDelay_isCode: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.leastDecipheringDelay_spec: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.missing_pure_power_of_no_pure_codeword: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.exists_unique_pure_codeword: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.PureTransition: none
+NeraudSelmiPeriodic.pureCut_on_cycle: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.pureTransition_unique_target: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.pureWordFunc: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.pureWordFunc_eq_some_iff: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.pureWordFunc_hole_of_add_b_dvd: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.pureTransition_replicate_a_iff: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.pureTransition_append_shift: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.cyclic_shift_averaging: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.exists_shift_palette_log: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.pureWordFunc_injective_of_rev_delay: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.exists_shift_palette_injective: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.missing_interleaveSep_of_killing_shifts: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.theorem_8_small_gap_palette_general: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.theorem_8_small_gap_palette_bidirectional: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.theorem_8_small_gap_palette: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.theorem_8_small_gap_palette_least_delay: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.liftRoot_87_prefix_readable: Classical.choice, Quot.sound, propext
+NeraudSelmiPeriodic.liftConstruction_cutoff: Classical.choice, Quot.sound, propext

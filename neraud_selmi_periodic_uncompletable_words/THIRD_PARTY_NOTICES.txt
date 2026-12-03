@@ -1,4 +1,5 @@
-The project-created report and included verification material are
-licensed under CC BY 4.0. The works cited in the report retain their
-own rights. TeX Live, Lean and its standard library are installed
-separately under their respective licenses.
+The included report and project-created proof material use CC BY 4.0.
+Cited works retain their own rights. TeX Live, Lean and Lean's standard
+library are installed separately under their respective licenses.
+The pinned Mathlib dependency is fetched separately and includes its
+Apache 2.0 license and third-party dependency notices.
