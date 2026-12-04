@@ -266,3 +266,12 @@ logspace-uniform Boolean NC² construction and both decision tests.
 The written arguments carry over from public r2. The claim map and audit
 instructions identify the checked results and how to reproduce them.
 Edition archive: https://github.com/egilburg/aimath/tree/real_corank_one_projection_monoids-r4/real_corank_one_projection_monoids
+
+2026-12-04-r4 — Finite noncompletion of Shor’s code and sharp triangle violations for complete bayonet codes
+
+Adds a standalone Lean proof of all eight numbered results, including
+the parity obstruction, the sharp order-72 triangle bounds, the
+order-144 embedding minima, and the binary cap-four exclusion.
+The package includes the finite polynomial factorization used in the
+cap-four proof, the written arguments, and the certificate replays.
+Edition archive: https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r4/shor_and_strong_triangle

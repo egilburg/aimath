@@ -1,19 +1,16 @@
-FINITE NONCOMPLETION OF SHOR’S CODE AND SHARP TRIANGLE VIOLATIONS FOR COMPLETE BAYONET CODES
-Revision r2 (public-format edition)
+Finite noncompletion of Shor’s code and sharp triangle violations for complete bayonet codes
+Revision r4 · 4 December 2026
+
+Five words already prevent finite maximal completion of Shor’s code over any finite enlargement of the alphabet. The parity obstruction excludes 66 catalogue codes. The CBC triangle bound first fails at order 72 and cutoff 31, and the sharp excess at 72 is two. The four thirteen-word seeds have exact least CBC order 144. A binary finite maximal completion of sparse X2 is impossible through marker cap four.
+
+Open shor_and_strong_triangle.pdf for the report.
+The standalone Lean proof covers all eight numbered results.
+See verification/CLAIM_MAP.txt for correspondence and
+verification/BUILD_AND_AUDITS.txt for reproduction.
+No human expert review is recorded.
+
 Source: github.com/egilburg/aimath
-Edition archive: https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r2/shor_and_strong_triangle
+License: CC BY 4.0. See LICENSE.txt and THIRD_PARTY_NOTICES.txt.
 
-Five specified words of Shor’s code exclude finite maximal completion at every pure order, including after alphabet extension. A common-border test excludes 66 specified catalogue examples. For complete bayonet codes, the first strong triangle violation is at order 72, and four small seeds first occur at order 144. The report also excludes binary completion of sparse X2 through marker cap four.
-
-Read shor_and_strong_triangle.pdf. Build the report with sh build_report.sh
-using Latexmk, pdfTeX and the ordinary TeX Live article packages.
-The references are in the main TeX file. The bibliography entry with
-the exact edition and archive locator is in citation.bib.
-
-Lean 4.33.1 checks the literal decipherability and counts of the named
-witnesses. The universal results use the written proof and finite certificates.
-The scope and instructions are in verification/CLAIM_MAP.txt and
-verification/BUILD_AND_AUDITS.txt. No human expert review is recorded.
-
-See CORRECTIONS.txt for reporting an issue and THIRD_PARTY_NOTICES.txt
-for dependency and third-party notices. The full license is LICENSE.txt.
+Earlier public r2
+https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r2/shor_and_strong_triangle

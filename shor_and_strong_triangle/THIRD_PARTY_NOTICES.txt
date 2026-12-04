@@ -1,9 +1,4 @@
-CC BY 4.0 covers the report and included project-created material.
-The works cited in the report retain their own rights. The TeX Live
-dependencies are fetched or installed separately under their own licenses.
-
-The certificate inputs give codeword data from C. Cordero, LATA 2019,
-DOI 10.1007/978-3-030-13435-8_30. That source retains its own rights.
-Lean 4.33.1 and its standard library are installed separately.
-Lean copyright and license notices are available with that toolchain
-and at https://github.com/leanprover/lean4/tree/v4.33.1.
+The report and project-created proof material use CC BY 4.0. Cited works
+retain their own rights. Lean and TeX Live are installed separately.
+Mathlib and its public dependencies are fetched at the pinned revisions.
+Mathlib uses Apache 2.0. See the dependency sources for their notices.

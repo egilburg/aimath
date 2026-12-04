@@ -1,0 +1,312 @@
+@ShorAndStrongTriangle.lemma_1_necessary : ∀ {A : Type u_1} [Fintype A] {C : Set (List A)},
+  CodeSeriesFoundations.IsMaximalCode C →
+    C.Finite →
+      ∀ {a b : A},
+        a ≠ b →
+          ∃ n,
+            0 < n ∧
+              List.replicate n a ∈ C ∧
+                (∀ (m : ℕ), 1 ≤ m → List.replicate m a ∈ C → m = n) ∧
+                  ∃ T,
+                    Bayonet.IsCBC n T ∧
+                      (∀ (i j : ℕ), ShorAndStrongTriangle.bayonetWord a b i j ∈ C → (i % n, j % n) ∈ T) ∧
+                        ∀ p ∈ T,
+                          ∃! ij, ShorAndStrongTriangle.bayonetWord a b ij.1 ij.2 ∈ C ∧ ij.1 % n = p.1 ∧ ij.2 % n = p.2
+'ShorAndStrongTriangle.lemma_1_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShorAndStrongTriangle.lemma_2_common_border : ∀ {n : ℕ} {T₀ : List Bayonet.Cell},
+  Bayonet.IsCBC n T₀ →
+    (∀ {T : Finset (ZMod n × ZMod n)},
+        ShorAndStrongTriangle.JoinClosure T₀ T → ShorAndStrongTriangle.IsZModCBC n T ∧ T.card = n) ∧
+      (∀ {S U : Finset (ZMod n × ZMod n)},
+          ShorAndStrongTriangle.JoinClosure T₀ S →
+            ShorAndStrongTriangle.JoinClosure T₀ U → ∀ (g : ZMod n), ShorAndStrongTriangle.HasUniqueJoin S U g) ∧
+        ∃ P Q,
+          0 ∈ P ∧
+            0 ∈ Q ∧
+              ShorAndStrongTriangle.ZModTiling n P Q ∧
+                (∀ {T : Finset (ZMod n × ZMod n)},
+                    ShorAndStrongTriangle.JoinClosure T₀ T → ShorAndStrongTriangle.IsRectPartition P Q T) ∧
+                  ∀ {T U : Finset (ZMod n × ZMod n)},
+                    ShorAndStrongTriangle.JoinClosure T₀ T →
+                      ShorAndStrongTriangle.JoinClosure T₀ U →
+                        ∀ (c e : ZMod n),
+                          ShorAndStrongTriangle.ZModTiling n (ShorAndStrongTriangle.rightVisible P T c)
+                              (ShorAndStrongTriangle.leftVisible Q U e) ∧
+                            (ShorAndStrongTriangle.rightVisible P T c).card = P.card ∧
+                              (ShorAndStrongTriangle.leftVisible Q U e).card = Q.card
+@ShorAndStrongTriangle.cordero_multiplier_closure : ∀ {n : ℕ} {T₀ : List Bayonet.Cell},
+  Bayonet.IsCBC n T₀ →
+    ∀ {P Q : Finset (ZMod n)},
+      0 ∈ P →
+        0 ∈ Q →
+          ShorAndStrongTriangle.ZModTiling n P Q →
+            (∀ {T : Finset (ZMod n × ZMod n)},
+                ShorAndStrongTriangle.JoinClosure T₀ T → ShorAndStrongTriangle.IsRectPartition P Q T) →
+              (∀ {S U : Finset (ZMod n × ZMod n)},
+                  ShorAndStrongTriangle.JoinClosure T₀ S →
+                    ShorAndStrongTriangle.JoinClosure T₀ U →
+                      ∀ (c e : ZMod n),
+                        ShorAndStrongTriangle.ZModTiling n (ShorAndStrongTriangle.rightVisible P S c)
+                          (ShorAndStrongTriangle.leftVisible Q U e)) →
+                (∀ {T : Finset (ZMod n × ZMod n)},
+                    ShorAndStrongTriangle.FullClosure T₀ P Q T →
+                      ShorAndStrongTriangle.IsRectPartition P Q T ∧ T.card = n) ∧
+                  (∀ {S U : Finset (ZMod n × ZMod n)},
+                      ShorAndStrongTriangle.FullClosure T₀ P Q S →
+                        ShorAndStrongTriangle.FullClosure T₀ P Q U →
+                          ∀ (c e : ZMod n),
+                            ShorAndStrongTriangle.ZModTiling n (ShorAndStrongTriangle.rightVisible P S c)
+                                (ShorAndStrongTriangle.leftVisible Q U e) ∧
+                              (ShorAndStrongTriangle.rightVisible P S c).card = P.card ∧
+                                (ShorAndStrongTriangle.leftVisible Q U e).card = Q.card) ∧
+                    (∀ {S U : Finset (ZMod n × ZMod n)},
+                        ShorAndStrongTriangle.FullClosure T₀ P Q S →
+                          ShorAndStrongTriangle.FullClosure T₀ P Q U →
+                            ∀ (g : ZMod n), ShorAndStrongTriangle.HasUniqueJoin S U g) ∧
+                      ∀ {T : Finset (ZMod n × ZMod n)},
+                        ShorAndStrongTriangle.FullClosure T₀ P Q T → ShorAndStrongTriangle.IsZModCBC n T
+'ShorAndStrongTriangle.lemma_2_common_border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.cordero_multiplier_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShorAndStrongTriangle.lemma_3_parity : ∀ {q r : ℕ} (hr : Odd r) {U V : Finset (ZMod (2 ^ (q + 1) * r))},
+  ShorAndStrongTriangle.ZModTiling (2 ^ (q + 1) * r) U V →
+    have U' := Finset.image (⇑(ShorAndStrongTriangle.crtProdEquiv (q + 1) r hr)) U;
+    have V' := Finset.image (⇑(ShorAndStrongTriangle.crtProdEquiv (q + 1) r hr)) V;
+    have U₀ := ShorAndStrongTriangle.halfSlice 0 U';
+    have U₁ := ShorAndStrongTriangle.halfSlice 1 U';
+    have V₀ := ShorAndStrongTriangle.halfSlice 0 V';
+    have V₁ := ShorAndStrongTriangle.halfSlice 1 V';
+    (ShorAndStrongTriangle.IsParityBalanced V ∧
+        ¬ShorAndStrongTriangle.IsParityBalanced U ∧
+          ∀ (h₀ h₁ : ZMod (2 ^ q)),
+            Disjoint (Finset.image (fun x => (x.1, x.2 + h₀)) U₀) (Finset.image (fun x => (x.1, x.2 + h₁)) U₁) ∧
+              ShorAndStrongTriangle.AddTiling
+                  (Finset.image (fun x => (x.1, x.2 + h₀)) U₀ ∪ Finset.image (fun x => (x.1, x.2 + h₁)) U₁) V₀ ∧
+                ShorAndStrongTriangle.AddTiling
+                  (Finset.image (fun x => (x.1, x.2 + h₀)) U₀ ∪ Finset.image (fun x => (x.1, x.2 + h₁)) U₁) V₁) ∨
+      ShorAndStrongTriangle.IsParityBalanced U ∧
+        ¬ShorAndStrongTriangle.IsParityBalanced V ∧
+          ∀ (h₀ h₁ : ZMod (2 ^ q)),
+            Disjoint (Finset.image (fun x => (x.1, x.2 + h₀)) V₀) (Finset.image (fun x => (x.1, x.2 + h₁)) V₁) ∧
+              ShorAndStrongTriangle.AddTiling
+                  (Finset.image (fun x => (x.1, x.2 + h₀)) V₀ ∪ Finset.image (fun x => (x.1, x.2 + h₁)) V₁) U₀ ∧
+                ShorAndStrongTriangle.AddTiling
+                  (Finset.image (fun x => (x.1, x.2 + h₀)) V₀ ∪ Finset.image (fun x => (x.1, x.2 + h₁)) V₁) U₁
+'ShorAndStrongTriangle.lemma_3_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShorAndStrongTriangle.theorem_4_no_cbc_completion : ∀ {B : Set (ℕ × ℕ)} {δL εL δR εR : ℕ},
+  Odd δL →
+    Even εL →
+      0 < εL →
+        Odd δR →
+          Even εR →
+            0 < εR →
+              ShorAndStrongTriangle.oddPartNat δL = ShorAndStrongTriangle.oddPartNat εR →
+                ShorAndStrongTriangle.oddPartNat δR = ShorAndStrongTriangle.oddPartNat εL →
+                  δL ∈ ShorAndStrongTriangle.leadDiffs B →
+                    εL ∈ ShorAndStrongTriangle.leadDiffs B →
+                      δR ∈ ShorAndStrongTriangle.tailDiffs B →
+                        εR ∈ ShorAndStrongTriangle.tailDiffs B →
+                          ∀ {n : ℕ} {T : List Bayonet.Cell},
+                            Bayonet.IsCBC n T →
+                              (∀ p ∈ B, (p.1 % n, p.2 % n) ∈ T) →
+                                (∀ p ∈ B, ∀ q ∈ B, (p.1 % n, p.2 % n) = (q.1 % n, q.2 % n) → p = q) → False
+@ShorAndStrongTriangle.theorem_4_no_finite_maximal_completion : ∀ {B : Set (ℕ × ℕ)} {δL εL δR εR : ℕ},
+  Odd δL →
+    Even εL →
+      0 < εL →
+        Odd δR →
+          Even εR →
+            0 < εR →
+              ShorAndStrongTriangle.oddPartNat δL = ShorAndStrongTriangle.oddPartNat εR →
+                ShorAndStrongTriangle.oddPartNat δR = ShorAndStrongTriangle.oddPartNat εL →
+                  δL ∈ ShorAndStrongTriangle.leadDiffs B →
+                    εL ∈ ShorAndStrongTriangle.leadDiffs B →
+                      δR ∈ ShorAndStrongTriangle.tailDiffs B →
+                        εR ∈ ShorAndStrongTriangle.tailDiffs B →
+                          ∀ {A : Type u_1} [Fintype A] {a b : A},
+                            a ≠ b →
+                              ∀ {C : Set (List A)},
+                                CodeSeriesFoundations.IsMaximalCode C →
+                                  C.Finite → (∀ p ∈ B, ShorAndStrongTriangle.bayonetWord a b p.1 p.2 ∈ C) → False
+'ShorAndStrongTriangle.theorem_4_no_cbc_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.theorem_4_no_finite_maximal_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ShorAndStrongTriangle.corollary_5_shor_family_no_cbc : ∀ (h : ℕ),
+  3 ≤ h →
+    ∀ {n : ℕ} {T : List Bayonet.Cell},
+      Bayonet.IsCBC n T →
+        (∀ p ∈ ShorAndStrongTriangle.shorFive h, (p.1 % n, p.2 % n) ∈ T) →
+          (∀ p ∈ ShorAndStrongTriangle.shorFive h,
+              ∀ q ∈ ShorAndStrongTriangle.shorFive h, (p.1 % n, p.2 % n) = (q.1 % n, q.2 % n) → p = q) →
+            False
+ShorAndStrongTriangle.corollary_5_shor_family : ∀ (h : ℕ),
+  3 ≤ h →
+    ∀ {A : Type u_1} [Fintype A] {a b : A},
+      a ≠ b →
+        ∀ {C : Set (List A)},
+          CodeSeriesFoundations.IsMaximalCode C →
+            C.Finite →
+              (∀ p ∈ ShorAndStrongTriangle.shorFive h, ShorAndStrongTriangle.bayonetWord a b p.1 p.2 ∈ C) → False
+@ShorAndStrongTriangle.shor16_no_cbc_completion : ∀ {n : ℕ} {T : List Bayonet.Cell},
+  Bayonet.IsCBC n T →
+    (∀ p ∈ ShorAndStrongTriangle.shor16List, (p.1 % n, p.2 % n) ∈ T) →
+      (∀ p ∈ ShorAndStrongTriangle.shor16List,
+          ∀ q ∈ ShorAndStrongTriangle.shor16List, (p.1 % n, p.2 % n) = (q.1 % n, q.2 % n) → p = q) →
+        False
+@ShorAndStrongTriangle.shor16_no_finite_maximal_completion : ∀ {A : Type u_1} [Fintype A] {a b : A},
+  a ≠ b →
+    ∀ {C : Set (List A)},
+      CodeSeriesFoundations.IsMaximalCode C →
+        C.Finite → (∀ p ∈ ShorAndStrongTriangle.shor16List, ShorAndStrongTriangle.bayonetWord a b p.1 p.2 ∈ C) → False
+ShorAndStrongTriangle.all_66_catalogue_codes_no_cbc : ∀ entry ∈ ShorAndStrongTriangle.catalogue66,
+  ∀ {n : ℕ} {T : List Bayonet.Cell},
+    Bayonet.IsCBC n T →
+      (∀ p ∈ entry.2.1, (p.1 % n, p.2 % n) ∈ T) →
+        (∀ p ∈ entry.2.1, ∀ q ∈ entry.2.1, (p.1 % n, p.2 % n) = (q.1 % n, q.2 % n) → p = q) → False
+@ShorAndStrongTriangle.all_66_catalogue_codes_uncompletable : ∀ {A : Type u_1} [Fintype A] {a b : A},
+  a ≠ b →
+    ∀ entry ∈ ShorAndStrongTriangle.catalogue66,
+      ∀ {C : Set (List A)},
+        CodeSeriesFoundations.IsMaximalCode C →
+          C.Finite → (∀ p ∈ entry.2.1, ShorAndStrongTriangle.bayonetWord a b p.1 p.2 ∈ C) → False
+'ShorAndStrongTriangle.corollary_5_shor_family_no_cbc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.corollary_5_shor_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.shor16_no_cbc_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.shor16_no_finite_maximal_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.all_66_catalogue_codes_no_cbc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.all_66_catalogue_codes_uncompletable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShorAndStrongTriangle.theorem_6_below_72 : ∀ {n : ℕ} {T : List Bayonet.Cell},
+  n ≤ 71 → Bayonet.IsCBC n T → ∀ (k : ℕ), (ShorAndStrongTriangle.shortCells k T.toFinset).card ≤ k
+@ShorAndStrongTriangle.theorem_6_below_72_shortLiteral : ∀ {n : ℕ} {T : List Bayonet.Cell},
+  n ≤ 71 → Bayonet.IsCBC n T → ∀ {k : ℕ}, k < n → (Bayonet.shortLiteral n T k).length ≤ k
+@ShorAndStrongTriangle.theorem_6_early_72 : ∀ {T : List Bayonet.Cell},
+  Bayonet.IsCBC 72 T →
+    (∀ k ≤ 30, (ShorAndStrongTriangle.shortCells k T.toFinset).card ≤ k) ∧
+      (ShorAndStrongTriangle.shortCells 31 T.toFinset).card ≤ 32
+ShorAndStrongTriangle.theorem_6_early_72_witness : ∃ T,
+  Bayonet.IsCBC 72 T ∧
+    (ShorAndStrongTriangle.shortCells 31 T.toFinset).card = 32 ∧ (Bayonet.shortLiteral 72 T 31).length = 32
+@ShorAndStrongTriangle.theorem_6_excess_72 : ∀ {T : List Bayonet.Cell},
+  Bayonet.IsCBC 72 T → ∀ (k : ℕ), (ShorAndStrongTriangle.shortCells k T.toFinset).card ≤ k + 2
+ShorAndStrongTriangle.theorem_6_excess_72_sharp : (∀ (T : List Bayonet.Cell),
+    Bayonet.IsCBC 72 T → ∀ k ≤ 31, (ShorAndStrongTriangle.shortCells k T.toFinset).card ≤ k + 1) ∧
+  ∃ T,
+    Bayonet.IsCBC 72 T ∧
+      (ShorAndStrongTriangle.shortCells 32 T.toFinset).card = 34 ∧ (Bayonet.shortLiteral 72 T 32).length = 34
+ShorAndStrongTriangle.theorem_6_scaling : ∀ (d : ℕ),
+  1 ≤ d → ∃ T, Bayonet.IsCBC (72 * d) T ∧ 34 * d ≤ (Bayonet.shortLiteral (72 * d) T (32 * d)).length
+ShorAndStrongTriangle.theorem_6_triangle : (∀ n ≤ 71,
+    ∀ (T : List Bayonet.Cell),
+      Bayonet.IsCBC n T → ∀ (k : ℕ), (ShorAndStrongTriangle.shortCells k T.toFinset).card ≤ k) ∧
+  ((∀ (T : List Bayonet.Cell),
+        Bayonet.IsCBC 72 T →
+          (∀ k ≤ 30, (ShorAndStrongTriangle.shortCells k T.toFinset).card ≤ k) ∧
+            (ShorAndStrongTriangle.shortCells 31 T.toFinset).card ≤ 32) ∧
+      ∃ T, Bayonet.IsCBC 72 T ∧ (ShorAndStrongTriangle.shortCells 31 T.toFinset).card = 32) ∧
+    ((∀ (T : List Bayonet.Cell),
+          Bayonet.IsCBC 72 T →
+            (∀ (k : ℕ), (ShorAndStrongTriangle.shortCells k T.toFinset).card ≤ k + 2) ∧
+              ∀ k ≤ 31, (ShorAndStrongTriangle.shortCells k T.toFinset).card ≤ k + 1) ∧
+        ∃ T, Bayonet.IsCBC 72 T ∧ (ShorAndStrongTriangle.shortCells 32 T.toFinset).card = 34) ∧
+      ∀ (d : ℕ),
+        1 ≤ d →
+          ∃ T,
+            Bayonet.IsCBC (72 * d) T ∧
+              34 * d ≤ (ShorAndStrongTriangle.shortCells (32 * d) T.toFinset).card ∧
+                34 * d ≤ (Bayonet.shortLiteral (72 * d) T (32 * d)).length
+@ShorAndStrongTriangle.theorem_6_finite_maximal_order_ge_72 : ∀ {A : Type u_1} [Fintype A] [DecidableEq A]
+  {C : Set (List A)} (hCfin : C.Finite),
+  CodeSeriesFoundations.IsMaximalCode C →
+    ∀ {a b : A},
+      a ≠ b →
+        ∀ {n : ℕ},
+          List.replicate n a ∈ C →
+            ∀ {k : ℕ},
+              k < {w ∈ hCfin.toFinset | ∃ i j, w = ShorAndStrongTriangle.bayonetWord a b i j ∧ i + j + 1 ≤ k}.card →
+                72 ≤ n
+'ShorAndStrongTriangle.theorem_6_below_72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.theorem_6_below_72_shortLiteral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.theorem_6_early_72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.theorem_6_early_72_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.theorem_6_excess_72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.theorem_6_excess_72_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.theorem_6_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.theorem_6_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.theorem_6_finite_maximal_order_ge_72' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShorAndStrongTriangle.theorem_7_upper : ∀ (v : Order144.Variant),
+  ∃ T,
+    Bayonet.IsCBC 144 T ∧
+      (∀ p ∈ ShorAndStrongTriangle.xPairs v, p ∈ T) ∧
+        (Bayonet.shortLiteral 144 T 12).length = 13 ∧
+          ∀ (w : Bayonet.Word),
+            w ∈ Bayonet.shortLiteral 144 T 12 ↔
+              w ∈
+                List.map (fun p => ShorAndStrongTriangle.bayonetWord false true p.1 p.2)
+                  (ShorAndStrongTriangle.xPairs v)
+ShorAndStrongTriangle.theorem_7_lower : ∀ (v : Order144.Variant) {n : ℕ} {T : List Bayonet.Cell},
+  Bayonet.IsCBC n T → (∀ p ∈ ShorAndStrongTriangle.xPairs v, p ∈ T) → 144 ≤ n
+ShorAndStrongTriangle.theorem_7_144 : ∀ (v : Order144.Variant),
+  (∃ T,
+      Bayonet.IsCBC 144 T ∧
+        (∀ p ∈ ShorAndStrongTriangle.xPairs v, p ∈ T) ∧
+          (Bayonet.shortLiteral 144 T 12).length = 13 ∧
+            ∀ (w : Bayonet.Word),
+              w ∈ Bayonet.shortLiteral 144 T 12 ↔
+                w ∈
+                  List.map (fun p => ShorAndStrongTriangle.bayonetWord false true p.1 p.2)
+                    (ShorAndStrongTriangle.xPairs v)) ∧
+    ∀ (n : ℕ) (T : List Bayonet.Cell), Bayonet.IsCBC n T → (∀ p ∈ ShorAndStrongTriangle.xPairs v, p ∈ T) → 144 ≤ n
+@ShorAndStrongTriangle.theorem_7_max_code_order_ge_144 : ∀ {A : Type u_1} [Fintype A] {C : Set (List A)},
+  CodeSeriesFoundations.IsMaximalCode C →
+    C.Finite →
+      ∀ {a b : A},
+        a ≠ b →
+          ∀ (v : Order144.Variant),
+            (∀ p ∈ ShorAndStrongTriangle.xPairs v, ShorAndStrongTriangle.bayonetWord a b p.1 p.2 ∈ C) →
+              ∃ n, 144 ≤ n ∧ List.replicate n a ∈ C ∧ ∀ (m : ℕ), 1 ≤ m → List.replicate m a ∈ C → m = n
+@ShorAndStrongTriangle.X2_max_code_order_ge_144 : ∀ {C : Set (List WordCodeFoundations.AB)},
+  CodeSeriesFoundations.IsMaximalCode C →
+    C.Finite →
+      {w | w ∈ ShorAndStrongTriangle.X2} ⊆ C →
+        ∃ n,
+          144 ≤ n ∧
+            List.replicate n WordCodeFoundations.AB.a ∈ C ∧
+              ∀ (m : ℕ), 1 ≤ m → List.replicate m WordCodeFoundations.AB.a ∈ C → m = n
+'ShorAndStrongTriangle.theorem_7_upper' depends on axioms: [propext, Quot.sound]
+'ShorAndStrongTriangle.theorem_7_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.theorem_7_144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.theorem_7_max_code_order_ge_144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.X2_max_code_order_ge_144' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShorAndStrongTriangle.theorem_8_cap4 : ∀ {C : Set (List WordCodeFoundations.AB)},
+  CodeSeriesFoundations.IsMaximalCode C →
+    C.Finite → (∀ w ∈ ShorAndStrongTriangle.X2, w ∈ C) → (∀ w ∈ C, ShorAndStrongTriangle.bCount w ≤ 4) → False
+@ShorAndStrongTriangle.theorem_8_cap4_binary : ∀ {A : Type u_1} [inst : DecidableEq A] {a b : A},
+  a ≠ b →
+    (∀ (x : A), x = a ∨ x = b) →
+      ∀ {C : Set (List A)},
+        CodeSeriesFoundations.IsMaximalCode C →
+          C.Finite →
+            (∀ ij ∈ ShorAndStrongTriangle.X2Pairs, ShorAndStrongTriangle.bayonetWord a b ij.1 ij.2 ∈ C) →
+              (∀ w ∈ C, List.count b w ≤ 4) → False
+'ShorAndStrongTriangle.theorem_8_cap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.theorem_8_cap4_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShorAndStrongTriangle.shorFive_isCode : ∀ {h : ℕ},
+  3 ≤ h →
+    ∀ {A : Type u_1} {a b : A},
+      a ≠ b →
+        WordCodeFoundations.IsCode
+          {x | ∃ p ∈ ShorAndStrongTriangle.shorFive h, ShorAndStrongTriangle.bayonetWord a b p.1 p.2 = x}
+@ShorAndStrongTriangle.shor16_isCode : ∀ {A : Type u_1} {a b : A},
+  a ≠ b →
+    WordCodeFoundations.IsCode
+      {x | ∃ p ∈ ShorAndStrongTriangle.shor16List, ShorAndStrongTriangle.bayonetWord a b p.1 p.2 = x}
+ShorAndStrongTriangle.catalogue66_length : ShorAndStrongTriangle.catalogue66.length = 66
+Order72.complete_bayonet_code : Bayonet.IsCBC 72 Order72.table
+ShorAndStrongTriangle.Witness31.complete_bayonet_code : Bayonet.IsCBC 72 ShorAndStrongTriangle.Witness31.table
+Order144.complete_bayonet_code : ∀ (v : Order144.Variant), Bayonet.IsCBC 144 (Order144.table v)
+'ShorAndStrongTriangle.shorFive_isCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.shor16_isCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorAndStrongTriangle.catalogue66_length' does not depend on any axioms
+'Order72.complete_bayonet_code' depends on axioms: [propext, Quot.sound]
+'ShorAndStrongTriangle.Witness31.complete_bayonet_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order144.complete_bayonet_code' depends on axioms: [propext, Quot.sound]

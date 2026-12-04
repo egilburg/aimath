@@ -1,62 +1,91 @@
 {
-  "edition": "r2",
+  "edition": "r4",
+  "revision": "r4",
+  "edition_date": "2026-12-04",
   "proof_review": [
     {
       "model": "OpenAI Codex LLM",
       "completed_on": "2026-11-29",
       "scope": "Five words of Shor’s code prevent finite maximal completion at all orders and under alphabet extension. A parity criterion excludes 66 named catalogue examples. The complete-bayonet triangle bound first fails at order 72, with exact cutoff and excess bounds. Four named seeds first embed at order 144. Sparse X2 has no binary finite maximal completion through b-cap four.",
       "limits": "The triangle refutation applies to complete bayonet codes. The triangle conjecture for actual finite maximal codes and ordinary completion of the four seeds remain separate. Lean coverage is limited to the explicit witnesses.",
-      "outcome": "Checked the full written proof and the advertised claims."
+      "outcome": "Checked the full written proof and the advertised claims.",
+      "applies_to": "Earlier written proof carried forward in this edition."
     },
     {
       "model": null,
       "completed_on": null,
       "recorded_on": "2026-11-28",
       "outcome": "Findings were addressed in the reviewed text.",
-      "scope": "Written proof in the reviewed draft."
+      "scope": "Written proof in the reviewed draft.",
+      "applies_to": "Earlier written proof carried forward in this edition."
     },
     {
       "model": "GPT 6.2 Astra",
       "completed_on": null,
       "recorded_on": "2026-11-27",
       "scope": "Source arguments of the Shor noncompletion proof.",
-      "outcome": "Checked the indicated mathematical arguments."
+      "outcome": "Checked the indicated mathematical arguments.",
+      "applies_to": "Earlier written proof carried forward in this edition."
     }
   ],
+  "written_proof_source": {
+    "edition": "r2",
+    "url": "https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r2/shor_and_strong_triangle"
+  },
   "human_expert_review": {
     "status": "not_recorded"
   },
   "lean": {
     "status": "passed",
-    "checked_on": "2026-11-29",
-    "toolchain": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6), Std",
-    "checked_declarations": 20,
-    "axioms": [
-      "propext",
-      "Quot.sound"
+    "checked_on": "2026-12-04",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "scope": "All eight numbered results and the stated supporting corollaries, including the Reutenauer factorization used in the binary cap-four proof.",
+    "entrypoint": "lean/ShorAndStrongTriangle.lean",
+    "audit": "lean/Audit.lean",
+    "factorization_audit": "lean/FactorizationAudit.lean",
+    "statement_checks": 37,
+    "transitive_axiom_checks": 37,
+    "axioms_seen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
     ],
-    "scope": "Lean checks literal unique decipherability and short-word counts for the compact order-72 witness and four order-144 dictionaries. The universal least-order, parity, cutoff and cap-four results use the written proof and the separate certificates.",
-    "entrypoint": "lean/BayonetWitnesses.lean",
-    "command": "cd lean && lean BayonetWitnesses.lean",
-    "audit": "verification/lean-axioms.txt",
-    "checked_input_binding": "The entrypoint and compiler pin match the earlier verified files byte for byte. The standalone compilation and the axiom audit were replayed."
-  },
-  "artifact_validation": {
-    "checked_on": "2026-11-29",
-    "tools": [
-      "Latexmk 4.86",
-      "pdfTeX 1.40.26",
-      "Poppler"
-    ],
-    "result": "Two isolated builds produced the same PDF. Checked headings, references, source and archive links, revision and blank author metadata.",
-    "report_sha256": "e2b8d40e46c0d55a0e375089100a2151b4841e87387024cf74e0552a3039e908",
-    "source_closure": "verification/source_closure.json"
+    "clean_project_build": true,
+    "artifact_cache": false,
+    "build_command": "LAKE_ARTIFACT_CACHE=false lake build ReutenauerFactorization ShorAndStrongTriangle",
+    "dependency_cache": "Reused compiled public dependency artifacts at the pinned revisions.",
+    "build_jobs": 2966,
+    "statement_output": "verification/lean-audit.txt",
+    "factorization_statement_output": "verification/factorization-audit.txt",
+    "audit_output_sha256": {
+      "lean-audit.txt": "e0bbaead8afaa18834aae05448a61b6a03b73018e02a694330a8ba1732969a1c",
+      "factorization-audit.txt": "48b8e1f9318bdc66d3fa473abe6288152940689029c18f98f5a2639b303c5977"
+    }
   },
   "computational_checks": {
     "status": "passed",
     "checked_on": "2026-11-29",
     "environment": "Python 3.12.14 (standard library)",
     "scope": "All nine commands pass. The checks cover the source catalogue and literal witnesses, finite small-order minima and excess certificates, and the sparse X2 cap-four case split.",
-    "instructions": "verification/BUILD_AND_AUDITS.txt"
+    "instructions": "verification/BUILD_AND_AUDITS.txt",
+    "edition_checked": "r2",
+    "reuse": "Original certificate inputs and Python scripts match the public r2 tree."
+  },
+  "artifact_validation": {
+    "checked_on": "2026-12-04",
+    "rendered_revision": "r4",
+    "pages": 11,
+    "verification_page": 10,
+    "two_clean_builds_byte_identical": true,
+    "pdf_sha256": "c6fb482f0f021a0482e0b9e56af196a5e977a84b5491b60cd30ec7b6ee3d6995",
+    "written_mathematics_matches_r2": true,
+    "source_closure": "verification/source_closure.json",
+    "command": "sh build_report.sh",
+    "visually_checked_pages": [
+      1,
+      10,
+      11
+    ]
   }
 }

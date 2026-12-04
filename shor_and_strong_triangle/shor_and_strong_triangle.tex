@@ -22,10 +22,11 @@
        and sharp triangle violations\\ for complete bayonet codes}
 \author{}
 \date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
-      \small Revision r2 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r2/shor_and_strong_triangle}{Archived edition}}
+      \small Revision r4 \(\cdot\) 4 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r4/shor_and_strong_triangle}{Archived edition}}
 \begin{document}
 \maketitle
 
+\newcommand{\ReportLeanVerified}{}
 \input{disclosure}
 
 \begin{abstract}
@@ -867,19 +868,13 @@ non-Haj\'os structure address a different property from
 the short-word bound. His author versions document the
 exact strong conjecture tested here \cite{Cor19,Cor24}.
 
-The \href{https://github.com/egilburg/aimath/blob/shor_and_strong_triangle-r2/shor_and_strong_triangle/verification/BUILD_AND_AUDITS.txt}{verification guide}
-links to the finite certificates and standalone replay commands. The catalogue commands check the 66 cases, the
-order-\(72\) exclusions for the four
-\(X_i\), and the four \(144\)-CBCs. The small-order
-scripts check the graph census, interval partitions,
-weighted bounds and Boolean traces.
-The binary cap-four scripts check the literal census
-and the exact rank eliminations. Lean 4.33.1 (Std only)
-checks the literal decipherability and short-word counts of the
-compact order-\(72\) witness and all four order-\(144\)
-tables. Least order, the universal cutoff bounds, the
-parity argument and the cap-four calculation have the
-separate proofs and checks described above.
+The accompanying Lean 4.33.1 development checks all eight numbered
+results, including the all-order parity obstruction, the sharp
+order-\(72\) and order-\(144\) results, and the binary cap-four
+exclusion. It includes Reutenauer's polynomial factorization used
+in the cap-four proof. The \href{https://github.com/egilburg/aimath/blob/shor_and_strong_triangle-r4/shor_and_strong_triangle/verification/CLAIM_MAP.txt}{claim map} identifies the checked declarations.
+The \href{https://github.com/egilburg/aimath/blob/shor_and_strong_triangle-r4/shor_and_strong_triangle/verification/BUILD_AND_AUDITS.txt}{verification guide} gives commands for building Lean and replaying the
+catalogue, small-order and cap-four certificates.
 
 \begin{thebibliography}{99}
 \bibitem{BPR}

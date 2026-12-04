@@ -1,15 +1,37 @@
 VERIFICATION AND REPRODUCIBILITY
-Report revision r2
+Revision r4
 
-From this package's root, run:
-    sh build_report.sh
+From a writable copy of the package root, run
+
     sha256sum -c SHA256SUMS
 
-The report is built from its two TeX files using Latexmk and pdfTeX.
-CLAIM_MAP.txt describes the precise scope. PROVENANCE.json records
-the checks and review dates.
+Run `sh build_report.sh` to rebuild the report with Latexmk, pdfTeX,
+TeX Live and Latin Modern.
 
-From verification/certificates, run:
+Install elan to use the toolchain pinned in lean/lean-toolchain. The
+Lake manifest pins Mathlib and its public dependencies. From the
+package root run
+
+    cd lean
+    lake exe cache get
+    LAKE_ARTIFACT_CACHE=false lake build ReutenauerFactorization ShorAndStrongTriangle
+    lake env lean -DwarningAsError=true Audit.lean > shor-audit.txt
+    lake env lean -DwarningAsError=true FactorizationAudit.lean > factorization-audit.txt
+    diff -u ../verification/lean-audit.txt shor-audit.txt
+    diff -u ../verification/factorization-audit.txt factorization-audit.txt
+
+The cache command is optional and fetches public dependency artifacts.
+For a clean build use an empty lean/.lake/build directory. The
+ShorAndStrongTriangle entrypoint imports the supporting Reutenauer
+factorization and word-series foundations. BayonetCBC, CommonBorder,
+ParityCore and ParityObstruction cover the general lemmas and catalogue.
+TriangleMain assembles the divisor-graph classification and exact
+packing and Boolean certificates. Order144Lower checks the four
+embedding orders. Cap4Main assembles the binary signed-factor case split.
+
+The following independent Python certificate replays are available from
+verification/certificates, relative to the package root
+
     python3 -B catalogue/replay.py
     python3 -B catalogue/check_72.py
     python3 -B catalogue/verify_144_literal.py
@@ -20,15 +42,5 @@ From verification/certificates, run:
     python3 -B sparse-cap4/dual_order3.py catalogue/primary_table.txt --rank 5
     python3 -B sparse-cap4/dual_order2_flow.py catalogue/primary_table.txt
 
-All nine commands pass. The checks cover the source catalogue and literal witnesses, finite small-order minima and excess certificates, and the sparse X2 cap-four case split.
-
-Run the standalone Lean check from the package root with Lean 4.33.1
-and its standard library. The toolchain is pinned in lean/lean-toolchain.
-
-    cd lean
-    lean BayonetWitnesses.lean
-
-The command prints axiom dependencies for the 20 audited declarations.
-The checked output is in verification/lean-axioms.txt. The claim map
-distinguishes the five formalized literal dictionaries from the
-universal bounds and computational checks.
+The inputs and scripts are the public r2 versions. CLAIM_MAP.txt gives
+statement correspondence. PROVENANCE.json records check dates and scope.

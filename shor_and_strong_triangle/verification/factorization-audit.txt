@@ -1,0 +1,26 @@
+@ReutenauerFactorization.reutenauer_factorization_fps : ∀ {A : Type u_1} [Fintype A] {C : Set (List A)},
+  CodeSeriesFoundations.IsMaximalCode C →
+    C.Finite →
+      ∃ P Q,
+        P.IsPoly ∧
+          Q.IsPoly ∧
+            P.coeff [] = 1 ∧
+              Q.coeff [] = 1 ∧
+                ReutenauerFactorization.FPS.char C - 1 = P * (ReutenauerFactorization.FPS.alpha A - 1) * Q
+'ReutenauerFactorization.reutenauer_factorization_fps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ReutenauerFactorization.reutenauer_factorization : ∀ {A : Type u_1} [Fintype A] {C : Set (List A)},
+  CodeSeriesFoundations.IsMaximalCode C →
+    C.Finite →
+      ∃ P Q,
+        (CodeSeriesFoundations.wsSupport P).Finite ∧
+          (CodeSeriesFoundations.wsSupport Q).Finite ∧
+            P [] = 1 ∧
+              Q [] = 1 ∧
+                CodeSeriesFoundations.wsSub (CodeSeriesFoundations.wsChar C) CodeSeriesFoundations.wsOne =
+                  CodeSeriesFoundations.wsMul P
+                    (CodeSeriesFoundations.wsMul
+                      (CodeSeriesFoundations.wsSub (CodeSeriesFoundations.wsAlpha A) CodeSeriesFoundations.wsOne) Q)
+'ReutenauerFactorization.reutenauer_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ReutenauerFactorization.exists_unique_pure_power : ∀ {A : Type u_1} [Fintype A] {C : Set (List A)},
+  CodeSeriesFoundations.IsMaximalCode C → C.Finite → ∀ (a : A), ∃! n, 1 ≤ n ∧ List.replicate n a ∈ C
+'ReutenauerFactorization.exists_unique_pure_power' depends on axioms: [propext, Classical.choice, Quot.sound]

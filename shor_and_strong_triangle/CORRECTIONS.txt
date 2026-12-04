@@ -1,9 +1,11 @@
-CORRECTIONS
-Report revision r2
+CORRECTIONS AND EDITION HISTORY
+Current manuscript/package version: r4
 
-Report mathematical, formalization, attribution or exposition issues at
-https://github.com/egilburg/aimath/issues
+This revision adds Lean verification of the eight numbered results.
+It carries over the written arguments and certificate replays from public r2.
 
-Include the report and its version, theorem, page or declaration, and supporting
-evidence. Confirmed corrections can be identified by a dated later revision.
-Earlier editions remain accessible through edition tags.
+Report issues with the revision, theorem or source location, and supporting
+evidence at https://github.com/egilburg/aimath/issues.
+
+Earlier public r2
+https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r2/shor_and_strong_triangle
