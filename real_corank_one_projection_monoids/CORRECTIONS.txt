@@ -1,9 +1,11 @@
-CORRECTIONS
-Report revision r2
+CORRECTIONS AND EDITION HISTORY
+Current manuscript/package version: r4
 
-Report mathematical, formalization, attribution or exposition issues at
-https://github.com/egilburg/aimath/issues
+This revision adds the standalone Lean verification of Theorem 1 and
+Lemma 2. The written arguments carry over from public r2.
 
-Include the report and its version, theorem, page or declaration, and supporting
-evidence. Confirmed corrections can be identified by a dated later revision.
-Earlier editions remain accessible through edition tags.
+Report issues with the revision, theorem or declaration, and a concrete
+example or proof reference at https://github.com/egilburg/aimath/issues.
+
+Public r2
+https://github.com/egilburg/aimath/tree/real_corank_one_projection_monoids-r2/real_corank_one_projection_monoids

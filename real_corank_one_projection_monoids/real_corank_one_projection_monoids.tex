@@ -24,10 +24,11 @@
 \title{Real corank-one projection monoids}
 \author{}
 \date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
-      \small Revision r2 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/real_corank_one_projection_monoids-r2/real_corank_one_projection_monoids}{Archived edition}}
+      \small Revision r4 \(\cdot\) 3 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/real_corank_one_projection_monoids-r4/real_corank_one_projection_monoids}{Archived edition}}
 \begin{document}
 \maketitle
 
+\newcommand{\ReportLeanVerified}{}
 \input{disclosure}
 
 \begin{abstract}
@@ -519,6 +520,14 @@ the factors of the coordinate flag are finite. On
 and maps \(e_3\) to \(e_3-e_1\), giving infinitely many powers.
 Finiteness of arbitrary rational matrix monoids is decidable in
 \(\mathrm{PSPACE}\) \cite{AEGLSW}.
+
+\paragraph{Lean verification.}
+The accompanying Lean development checks all three parts of
+Theorem~\ref{thm:main} and Lemma~\ref{lem:sparse}.
+The circuit formalization uses nonempty rational input lists.
+The empty alphabet gives the identity monoid and the empty optimal word.
+The \href{https://github.com/egilburg/aimath/blob/real_corank_one_projection_monoids-r4/real_corank_one_projection_monoids/verification/CLAIM_MAP.txt}{claim map} identifies the checked declarations and points to
+the reproduction instructions.
 
 \begin{thebibliography}{99}
 \bibitem{Fayers}

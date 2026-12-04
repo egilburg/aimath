@@ -1,0 +1,686 @@
+RealCorankOneMonoids.IsProjection.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (P : Module.End ℝ V) : Prop
+RealCorankOneMonoids.IsCorankOneProj.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (P : Module.End ℝ V) : Prop
+RealCorankOneMonoids.IsAllowedGen.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (P : Module.End ℝ V) : Prop
+RealCorankOneMonoids.rankOneProj.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (u : V) (f : Module.Dual ℝ V)
+  (_hfu : f u ≠ 0) : Module.End ℝ V
+RealCorankOneMonoids.evalWord.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] :
+  List (Module.End ℝ V) → Module.End ℝ V
+RealCorankOneMonoids.GenMonoid.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (G : Set (Module.End ℝ V)) :
+  Submonoid (Module.End ℝ V)
+RealCorankOneMonoids.linRank.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (M : Module.End ℝ V) : ℕ
+RealCorankOneMonoids.minRank.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
+  (G : Set (Module.End ℝ V)) : ℕ
+RealCorankOneMonoids.IsIrreducibleAct.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (G : Set (Module.End ℝ V)) :
+  Prop
+RealCorankOneMonoids.dualSet.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (G : Set (Module.End ℝ V)) :
+  Set (Module.End ℝ (Module.Dual ℝ V))
+RealCorankOneMonoids.IsSubmonoidEquivalent.{u_1, u_2} {V₁ : Type u_1} {V₂ : Type u_2} [AddCommGroup V₁] [Module ℝ V₁]
+  [AddCommGroup V₂] [Module ℝ V₂] (G : Set (Module.End ℝ V₁)) (H : Set (Module.End ℝ V₂)) : Prop
+RealCorankOneMonoids.ModelA (d : ℕ) : Set (Module.End ℝ ↥(RealCorankOneMonoids.SumZero d))
+RealCorankOneMonoids.ModelB2 (d : ℕ) : Set (Module.End ℝ (Fin d → ℝ))
+RealCorankOneMonoids.rankOneProj_isProjection.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (u : V)
+  (f : Module.Dual ℝ V) (hfu : f u ≠ 0) : RealCorankOneMonoids.IsProjection (RealCorankOneMonoids.rankOneProj u f hfu)
+RealCorankOneMonoids.rankOneProj_isCorankOneProj.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (u : V)
+  (f : Module.Dual ℝ V) (hfu : f u ≠ 0) :
+  RealCorankOneMonoids.IsCorankOneProj (RealCorankOneMonoids.rankOneProj u f hfu)
+RealCorankOneMonoids.exists_rankOneProj_of_corankOne.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  {P : Module.End ℝ V} (hP : RealCorankOneMonoids.IsCorankOneProj P) :
+  ∃ u f,
+    ∃ (_ : f u = 1), (∀ (hne : f u ≠ 0), P = RealCorankOneMonoids.rankOneProj u f hne) ∧ 1 - P = LinearMap.smulRight f u
+RealCorankOneMonoids.evalWord_rank_lower_bound.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] {w : List (Module.End ℝ V)} (hw : ∀ P ∈ w, RealCorankOneMonoids.IsAllowedGen P) :
+  Module.finrank ℝ V ≤ RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord w) + w.length
+RealCorankOneMonoids.minRank_word_length_lower_bound.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] {G : Set (Module.End ℝ V)} (hG : ∀ P ∈ G, RealCorankOneMonoids.IsAllowedGen P)
+  {w : List (Module.End ℝ V)} (hw : ∀ P ∈ w, P ∈ G)
+  (hmin : RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord w) = RealCorankOneMonoids.minRank G) :
+  Module.finrank ℝ V - RealCorankOneMonoids.minRank G ≤ w.length
+RealCorankOneMonoids.semisimple_one_of_finite_powers.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] (X : Module.End ℝ V) (hfin : {Y | ∃ n, X ^ n = Y}.Finite) : (X - 1).ker ⊓ (X - 1).range = ⊥
+RealCorankOneMonoids.eq_zero_or_pm_one_of_finite_powers {c : ℝ} (hfin : {r | ∃ n, c ^ n = r}.Finite) :
+  c = 0 ∨ c = 1 ∨ c = -1
+RealCorankOneMonoids.linRank_dualEnd.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
+  (M : Module.End ℝ V) : RealCorankOneMonoids.linRank (RealCorankOneMonoids.dualEnd M) = RealCorankOneMonoids.linRank M
+RealCorankOneMonoids.isIrreducibleAct_dualSet_iff.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] (G : Set (Module.End ℝ V)) :
+  RealCorankOneMonoids.IsIrreducibleAct (RealCorankOneMonoids.dualSet G) ↔ RealCorankOneMonoids.IsIrreducibleAct G
+RealCorankOneMonoids.minRank_dualSet.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
+  (G : Set (Module.End ℝ V)) :
+  RealCorankOneMonoids.minRank (RealCorankOneMonoids.dualSet G) = RealCorankOneMonoids.minRank G
+RealCorankOneMonoids.finrank_sumZero (d : ℕ) : Module.finrank ℝ ↥(RealCorankOneMonoids.SumZero d) = d
+RealCorankOneMonoids.ModelA_finite (d : ℕ) : (↑(RealCorankOneMonoids.GenMonoid (RealCorankOneMonoids.ModelA d))).Finite
+RealCorankOneMonoids.ModelB2_finite (d : ℕ) :
+  (↑(RealCorankOneMonoids.GenMonoid (RealCorankOneMonoids.ModelB2 d))).Finite
+'RealCorankOneMonoids.rankOneProj_isProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.rankOneProj_isCorankOneProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.exists_rankOneProj_of_corankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.evalWord_rank_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.minRank_word_length_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.semisimple_one_of_finite_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.eq_zero_or_pm_one_of_finite_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.linRank_dualEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.isIrreducibleAct_dualSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.minRank_dualSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.finrank_sumZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.ModelA_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.ModelB2_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+RealCorankOneMonoids.irreducible_iff_span_sep_scc.{u_1, u_2} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] {ι : Type u_2} [Nonempty ι] (u : ι → V) (f : ι → Module.Dual ℝ V)
+  (hfu : ∀ (i : ι), (f i) (u i) ≠ 0) :
+  RealCorankOneMonoids.IsIrreducibleAct (Set.range fun i => RealCorankOneMonoids.rankOneProj (u i) (f i) ⋯) ↔
+    Submodule.span ℝ (Set.range u) = ⊤ ∧
+      (∀ (x : V), (∀ (i : ι), (f i) x = 0) → x = 0) ∧
+        RealCorankOneMonoids.IsStronglyConnected (RealCorankOneMonoids.ContactArc u f)
+RealCorankOneMonoids.exists_transverseGraph.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
+  {G : Set (Module.End ℝ V)} (hGfin : G.Finite) (_hG : ∀ P ∈ G, RealCorankOneMonoids.IsAllowedGen P) :
+  ∃ T, RealCorankOneMonoids.IsTransverseGraphOf T G
+RealCorankOneMonoids.transverse_connected.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
+  {G : Set (Module.End ℝ V)} (hG : ∀ P ∈ G, RealCorankOneMonoids.IsAllowedGen P)
+  (hirr : RealCorankOneMonoids.IsIrreducibleAct G) (hdim : 2 ≤ Module.finrank ℝ V)
+  {T : RealCorankOneMonoids.TransverseGraph V} (hT : RealCorankOneMonoids.IsTransverseGraphOf T G) :
+  Nonempty T.KerIdx ∧ Nonempty T.ImgIdx ∧ ∀ (a b : T.KerIdx ⊕ T.ImgIdx), RealCorankOneMonoids.DiReach T.BipartiteAdj a b
+RealCorankOneMonoids.transverseChain_ker_and_range.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] {w : List (Module.End ℝ V)} (hw_ne : w ≠ [])
+  (hw_proj : ∀ P ∈ w, RealCorankOneMonoids.IsCorankOneProj P)
+  (hw_chain : List.IsChain (fun P Q => Q.ker ⊓ P.range = ⊥) w) :
+  LinearMap.ker (RealCorankOneMonoids.evalWord w) = LinearMap.ker w.head! ∧
+    LinearMap.range (RealCorankOneMonoids.evalWord w) = LinearMap.range w.getLast!
+RealCorankOneMonoids.fayers_completion.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
+  {G : Set (Module.End ℝ V)} (hG : ∀ P ∈ G, RealCorankOneMonoids.IsAllowedGen P)
+  (hfin : (↑(RealCorankOneMonoids.GenMonoid G)).Finite) (hirr : RealCorankOneMonoids.IsIrreducibleAct G)
+  (hdim : 2 ≤ Module.finrank ℝ V) {u : V} (hu : RealCorankOneMonoids.IsOccurringKerVec G u) {f : Module.Dual ℝ V}
+  (hf : RealCorankOneMonoids.IsOccurringImgFunc G f) (hfu : f u ≠ 0) :
+  RealCorankOneMonoids.rankOneProj u f hfu ∈ RealCorankOneMonoids.GenMonoid G ∧
+    ∃ w,
+      RealCorankOneMonoids.IsTransverseChainWord G u f w ∧
+        ∃ m,
+          0 < m ∧ RealCorankOneMonoids.evalWord (List.replicate m w).flatten = RealCorankOneMonoids.rankOneProj u f hfu
+RealCorankOneMonoids.exists_signed_representatives.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] {G : Set (Module.End ℝ V)} (hG : ∀ P ∈ G, RealCorankOneMonoids.IsAllowedGen P)
+  (hfin : (↑(RealCorankOneMonoids.GenMonoid G)).Finite) (hirr : RealCorankOneMonoids.IsIrreducibleAct G)
+  (hdim : 2 ≤ Module.finrank ℝ V) {T : RealCorankOneMonoids.TransverseGraph V}
+  (hT : RealCorankOneMonoids.IsTransverseGraphOf T G) :
+  ∃ u f,
+    (∀ (i : T.KerIdx), ℝ ∙ u i = ℝ ∙ T.kerVec i ∧ u i ≠ 0) ∧
+      (∀ (j : T.ImgIdx), LinearMap.ker (f j) = LinearMap.ker (T.imgFunc j) ∧ f j ≠ 0) ∧
+        (∀ (i : T.KerIdx) (j : T.ImgIdx), (f j) (u i) = 0 ∨ (f j) (u i) = 1 ∨ (f j) (u i) = -1) ∧
+          ∀ (i : T.KerIdx) (j : T.ImgIdx), (f j) (u i) ≠ 0 ↔ T.Adj i j
+RealCorankOneMonoids.contact_square_det_ne_zero.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] (u₁ u₂ : V) (f₁ f₂ : Module.Dual ℝ V) (hu_indep : LinearIndependent ℝ ![u₁, u₂])
+  (hf_indep : LinearIndependent ℝ ![f₁, f₂]) (h11 : f₁ u₁ ≠ 0) (h12 : f₁ u₂ ≠ 0) (h21 : f₂ u₁ ≠ 0) (h22 : f₂ u₂ ≠ 0)
+  (hfin :
+    (↑(RealCorankOneMonoids.GenMonoid
+          {RealCorankOneMonoids.rankOneProj u₁ f₁ h11, RealCorankOneMonoids.rankOneProj u₂ f₂ h22})).Finite) :
+  f₁ u₁ * f₂ u₂ - f₁ u₂ * f₂ u₁ ≠ 0
+RealCorankOneMonoids.not_adjacent_high_degree.{u_2} {W : Type u_2} [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
+  (u v₁ v₂ : W) (f g₁ g₂ : Module.Dual ℝ W) (hu_ne : Pairwise fun i j => ¬∃ c, ![u, v₁, v₂] i = c • ![u, v₁, v₂] j)
+  (hf_ne : Pairwise fun i j => ¬∃ c, ![f, g₁, g₂] i = c • ![f, g₁, g₂] j) (hfu : f u = 1) (hfv₁ : f v₁ = 1)
+  (hfv₂ : f v₂ = 1) (hg₁u : g₁ u = 1) (hg₂u : g₂ u = 1) (hg₁v₁ : g₁ v₁ = 0 ∨ g₁ v₁ = 1 ∨ g₁ v₁ = -1)
+  (hg₁v₂ : g₁ v₂ = 0 ∨ g₁ v₂ = 1 ∨ g₁ v₂ = -1) (hg₂v₁ : g₂ v₁ = 0 ∨ g₂ v₁ = 1 ∨ g₂ v₁ = -1)
+  (hg₂v₂ : g₂ v₂ = 0 ∨ g₂ v₂ = 1 ∨ g₂ v₂ = -1)
+  (hfin :
+    ∀
+      S ⊆
+        {P |
+          ∃ x φ,
+            ∃ (h : φ x ≠ 0),
+              (x = u ∨ x = v₁ ∨ x = v₂) ∧ (φ = f ∨ φ = g₁ ∨ φ = g₂) ∧ P = RealCorankOneMonoids.rankOneProj x φ h},
+      (↑(RealCorankOneMonoids.GenMonoid S)).Finite) :
+  False
+RealCorankOneMonoids.lemma_2_one_side_degree_le_two.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] {G : Set (Module.End ℝ V)} (hG : ∀ P ∈ G, RealCorankOneMonoids.IsAllowedGen P)
+  (hfin : (↑(RealCorankOneMonoids.GenMonoid G)).Finite) (hirr : RealCorankOneMonoids.IsIrreducibleAct G)
+  (hdim : 2 ≤ Module.finrank ℝ V) {T : RealCorankOneMonoids.TransverseGraph V}
+  (hT : RealCorankOneMonoids.IsTransverseGraphOf T G) :
+  (∀ (i : T.KerIdx), T.kerDeg i ≤ 2) ∨ ∀ (j : T.ImgIdx), T.imgDeg j ≤ 2
+'RealCorankOneMonoids.irreducible_iff_span_sep_scc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.exists_transverseGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.transverse_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.transverseChain_ker_and_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.fayers_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.exists_signed_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.contact_square_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.not_adjacent_high_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.lemma_2_one_side_degree_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+RealCorankOneMonoids.degree_one_supplied_and_rowDigraph_scc.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] {G : Set (Module.End ℝ V)} (hG : ∀ P ∈ G, RealCorankOneMonoids.IsAllowedGen P)
+  (hfin : (↑(RealCorankOneMonoids.GenMonoid G)).Finite) (hirr : RealCorankOneMonoids.IsIrreducibleAct G)
+  (hdim : 2 ≤ Module.finrank ℝ V) {T : RealCorankOneMonoids.TransverseGraph V}
+  (hT : RealCorankOneMonoids.IsTransverseGraphOf T G) (hdeg : ∀ (i : T.KerIdx), T.kerDeg i ≤ 2) :
+  (∀ (i : T.KerIdx), T.kerDeg i = 1 → ∀ (j : T.ImgIdx), T.Adj i j → RealCorankOneMonoids.IsSuppliedPair G i j) ∧
+    RealCorankOneMonoids.IsStronglyConnected (RealCorankOneMonoids.RowDigraphAdj G)
+RealCorankOneMonoids.exists_tree_word_rank_sub_k.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] {G : Set (Module.End ℝ V)} (hG : ∀ P ∈ G, RealCorankOneMonoids.IsAllowedGen P)
+  (hfin : (↑(RealCorankOneMonoids.GenMonoid G)).Finite) (hirr : RealCorankOneMonoids.IsIrreducibleAct G)
+  (hdim : 2 ≤ Module.finrank ℝ V) {T : RealCorankOneMonoids.TransverseGraph V}
+  (hT : RealCorankOneMonoids.IsTransverseGraphOf T G) (hdeg : ∀ (i : T.KerIdx), T.kerDeg i ≤ 2) :
+  ∃ w,
+    (∀ P ∈ w, P ∈ G ∧ RealCorankOneMonoids.IsCorankOneProj P) ∧
+      w.length = RealCorankOneMonoids.treeRankDrop T ∧
+        RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord w) + RealCorankOneMonoids.treeRankDrop T =
+          Module.finrank ℝ V
+RealCorankOneMonoids.mod2_lattice_rank_lower_bound.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] {G : Set (Module.End ℝ V)} (hG : ∀ P ∈ G, RealCorankOneMonoids.IsAllowedGen P)
+  (hfin : (↑(RealCorankOneMonoids.GenMonoid G)).Finite) (hirr : RealCorankOneMonoids.IsIrreducibleAct G)
+  (hdim : 2 ≤ Module.finrank ℝ V) {T : RealCorankOneMonoids.TransverseGraph V}
+  (hT : RealCorankOneMonoids.IsTransverseGraphOf T G) (hdeg : ∀ (i : T.KerIdx), T.kerDeg i ≤ 2) (M : Module.End ℝ V) :
+  M ∈ RealCorankOneMonoids.GenMonoid G →
+    Module.finrank ℝ V ≤ RealCorankOneMonoids.linRank M + RealCorankOneMonoids.treeRankDrop T
+RealCorankOneMonoids.irreducible_optimal_word_length.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] {G : Set (Module.End ℝ V)} (hG : ∀ P ∈ G, RealCorankOneMonoids.IsAllowedGen P)
+  (hfin : (↑(RealCorankOneMonoids.GenMonoid G)).Finite) (hirr : RealCorankOneMonoids.IsIrreducibleAct G) :
+  ∃ w,
+    (∀ P ∈ w, P ∈ G) ∧
+      w.length + RealCorankOneMonoids.minRank G = Module.finrank ℝ V ∧
+        RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord w) = RealCorankOneMonoids.minRank G
+RealCorankOneMonoids.theorem_1_part_2_irreducible_classification.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] {G : Set (Module.End ℝ V)} (hG : ∀ P ∈ G, RealCorankOneMonoids.IsAllowedGen P)
+  (hfin : (↑(RealCorankOneMonoids.GenMonoid G)).Finite) (hirr : RealCorankOneMonoids.IsIrreducibleAct G) :
+  RealCorankOneMonoids.IsSubmonoidEquivalent G (RealCorankOneMonoids.ModelA (Module.finrank ℝ V)) ∨
+    RealCorankOneMonoids.IsSubmonoidEquivalent G (RealCorankOneMonoids.ModelB2 (Module.finrank ℝ V)) ∨
+      RealCorankOneMonoids.IsSubmonoidEquivalent (RealCorankOneMonoids.dualSet G)
+          (RealCorankOneMonoids.ModelA (Module.finrank ℝ V)) ∨
+        RealCorankOneMonoids.IsSubmonoidEquivalent (RealCorankOneMonoids.dualSet G)
+          (RealCorankOneMonoids.ModelB2 (Module.finrank ℝ V))
+RealCorankOneMonoids.irreducible_finite_iff_sparse_signed_rescaling.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] {G : Set (Module.End ℝ V)} (_hGfin : G.Finite)
+  (hG : ∀ P ∈ G, RealCorankOneMonoids.IsAllowedGen P) (hirr : RealCorankOneMonoids.IsIrreducibleAct G)
+  (hdim : 2 ≤ Module.finrank ℝ V) {T : RealCorankOneMonoids.TransverseGraph V}
+  (hT : RealCorankOneMonoids.IsTransverseGraphOf T G) :
+  (↑(RealCorankOneMonoids.GenMonoid G)).Finite ↔
+    ((∀ (i : T.KerIdx), T.kerDeg i ≤ 2) ∨ ∀ (j : T.ImgIdx), T.imgDeg j ≤ 2) ∧
+      ∃ u f,
+        (∀ (i : T.KerIdx), ℝ ∙ u i = ℝ ∙ T.kerVec i ∧ u i ≠ 0) ∧
+          (∀ (j : T.ImgIdx), LinearMap.ker (f j) = LinearMap.ker (T.imgFunc j) ∧ f j ≠ 0) ∧
+            ∀ (i : T.KerIdx) (j : T.ImgIdx), (f j) (u i) = 0 ∨ (f j) (u i) = 1 ∨ (f j) (u i) = -1
+'RealCorankOneMonoids.degree_one_supplied_and_rowDigraph_scc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.exists_tree_word_rank_sub_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.mod2_lattice_rank_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.irreducible_optimal_word_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.theorem_1_part_2_irreducible_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RealCorankOneMonoids.irreducible_finite_iff_sparse_signed_rescaling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RealCorankOneMonoids.quotientEnd_evalWord.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (U : Submodule ℝ V)
+  (w : List (Module.End ℝ V)) (hw : ∀ P ∈ w, ∀ x ∈ U, P x ∈ U)
+  (hwe : ∀ x ∈ U, (RealCorankOneMonoids.evalWord w) x ∈ U) :
+  RealCorankOneMonoids.quotientEnd U (RealCorankOneMonoids.evalWord w) hwe =
+    RealCorankOneMonoids.evalWord
+      (List.map
+        (fun x =>
+          match x with
+          | ⟨P, hP⟩ => RealCorankOneMonoids.quotientEnd U P ⋯)
+        w.attach)
+RealCorankOneMonoids.exists_composition_series.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] (G : Set (Module.End ℝ V)) : Nonempty (RealCorankOneMonoids.GCompositionSeries G)
+RealCorankOneMonoids.corankOne_active_unique_factor.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] {G : Set (Module.End ℝ V)} (cs : RealCorankOneMonoids.GCompositionSeries G)
+  {P : Module.End ℝ V} (hP_mem : P ∈ G) (hP : RealCorankOneMonoids.IsCorankOneProj P) :
+  ∃! i₀,
+    have hle := ⋯;
+    have Q := RealCorankOneMonoids.subquotientEnd hle P ⋯ ⋯;
+    RealCorankOneMonoids.IsCorankOneProj Q ∧
+      ∀ (j : Fin cs.len), j ≠ i₀ → RealCorankOneMonoids.subquotientEnd ⋯ P ⋯ ⋯ = 1
+RealCorankOneMonoids.corankOne_fixes_invariant_of_active_above.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] (U : Submodule ℝ V) {P : Module.End ℝ V} (hP : RealCorankOneMonoids.IsCorankOneProj P)
+  (hU : ∀ x ∈ U, P x ∈ U) (hactive : RealCorankOneMonoids.quotientEnd U P hU ≠ 1) (x : V) : x ∈ U → P x = x
+RealCorankOneMonoids.reducible_split_optimal_word.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] {G : Set (Module.End ℝ V)} (hG : ∀ P ∈ G, RealCorankOneMonoids.IsAllowedGen P)
+  (hfin : (↑(RealCorankOneMonoids.GenMonoid G)).Finite) :
+  ∃ w,
+    (∀ P ∈ w, P ∈ G) ∧
+      w.length + RealCorankOneMonoids.minRank G = Module.finrank ℝ V ∧
+        RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord w) = RealCorankOneMonoids.minRank G
+RealCorankOneMonoids.prefix_idempotent_of_rank_drop.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] {w : List (Module.End ℝ V)} (hw : ∀ P ∈ w, RealCorankOneMonoids.IsAllowedGen P)
+  (hopt : w.length + RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord w) = Module.finrank ℝ V) (k : ℕ) :
+  k ≤ w.length →
+    RealCorankOneMonoids.IsProjection (RealCorankOneMonoids.evalWord (List.take k w)) ∧
+      RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord (List.take k w)) + k = Module.finrank ℝ V
+RealCorankOneMonoids.theorem_1_part_1_optimal_length_and_idempotents.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] {G : Set (Module.End ℝ V)} (hG : ∀ P ∈ G, RealCorankOneMonoids.IsAllowedGen P)
+  (hfin : (↑(RealCorankOneMonoids.GenMonoid G)).Finite) (_hdim : 1 ≤ Module.finrank ℝ V) :
+  (∃ w,
+      (∀ P ∈ w, P ∈ G) ∧
+        RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord w) = RealCorankOneMonoids.minRank G ∧
+          w.length + RealCorankOneMonoids.minRank G = Module.finrank ℝ V) ∧
+    (∀ (w : List (Module.End ℝ V)),
+        (∀ P ∈ w, P ∈ G) →
+          RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord w) = RealCorankOneMonoids.minRank G →
+            Module.finrank ℝ V - RealCorankOneMonoids.minRank G ≤ w.length) ∧
+      ∀ (t : ℕ),
+        RealCorankOneMonoids.minRank G ≤ t →
+          t ≤ Module.finrank ℝ V →
+            ∃ w,
+              (∀ P ∈ w, P ∈ G) ∧
+                w.length + t = Module.finrank ℝ V ∧
+                  RealCorankOneMonoids.IsProjection (RealCorankOneMonoids.evalWord w) ∧
+                    RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord w) = t ∧
+                      ∀ (w' : List (Module.End ℝ V)),
+                        (∀ P ∈ w', P ∈ G) →
+                          RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord w') ≤ t → w.length ≤ w'.length
+RealCorankOneMonoids.example_cyclic_A2 :
+  have P01 := RealCorankOneMonoids.modelAGen 2 0 1 ⋯;
+  have P12 := RealCorankOneMonoids.modelAGen 2 1 2 ⋯;
+  have P20 := RealCorankOneMonoids.modelAGen 2 2 0 ⋯;
+  have G := {P01, P12, P20};
+  RealCorankOneMonoids.IsIrreducibleAct G ∧
+    (↑(RealCorankOneMonoids.GenMonoid G)).Finite ∧
+      RealCorankOneMonoids.minRank G = 0 ∧
+        RealCorankOneMonoids.evalWord [P01, P12] = 0 ∧
+          RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord [P01, P12]) = 0
+RealCorankOneMonoids.example_reducible_B2 :
+  have T21 := RealCorankOneMonoids.modelB2Transfer 2 1 0 ⋯ (-1);
+  have D1 := RealCorankOneMonoids.modelB2Deletion 2 0;
+  have G := {T21, D1};
+  ¬RealCorankOneMonoids.IsIrreducibleAct G ∧
+    (↑(RealCorankOneMonoids.GenMonoid G)).Finite ∧
+      RealCorankOneMonoids.minRank G = 0 ∧
+        RealCorankOneMonoids.evalWord [T21, D1] = 0 ∧
+          RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord [T21, D1]) = 0
+RealCorankOneMonoids.counterexample_3d_reducible_infinite :
+  have G := {RealCorankOneMonoids.counterexampleP, RealCorankOneMonoids.counterexampleQ};
+  (∀ M ∈ G, RealCorankOneMonoids.IsCorankOneProj M) ∧
+    (∃ cs,
+        ∀ (i : Fin cs.len),
+          have hle := ⋯;
+          have G_i := {R | ∃ M, ∃ (hM : M ∈ G), R = RealCorankOneMonoids.subquotientEnd hle M ⋯ ⋯};
+          (↑(RealCorankOneMonoids.GenMonoid G_i)).Finite) ∧
+      (∀ (n : ℕ),
+          ((RealCorankOneMonoids.counterexampleP * RealCorankOneMonoids.counterexampleQ *
+                  RealCorankOneMonoids.counterexampleP) ^
+                n)
+              (Pi.single 2 1) =
+            Pi.single 2 1 - ↑n • Pi.single 0 1) ∧
+        (↑(RealCorankOneMonoids.GenMonoid G)).Infinite
+'RealCorankOneMonoids.quotientEnd_evalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.exists_composition_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.corankOne_active_unique_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.corankOne_fixes_invariant_of_active_above' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RealCorankOneMonoids.reducible_split_optimal_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.prefix_idempotent_of_rank_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.theorem_1_part_1_optimal_length_and_idempotents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RealCorankOneMonoids.example_cyclic_A2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.example_reducible_B2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.counterexample_3d_reducible_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+RealCorankOneMonoids.IsValidRatInput (d m : ℕ) (P : Fin m → Matrix (Fin d) (Fin d) ℚ) : Prop
+RealCorankOneMonoids.ratMatToEnd {d : ℕ} (M : Matrix (Fin d) (Fin d) ℚ) : Module.End ℝ (Fin d → ℝ)
+RealCorankOneMonoids.ratGenSet {d m : ℕ} (P : Fin m → Matrix (Fin d) (Fin d) ℚ) : Set (Module.End ℝ (Fin d → ℝ))
+RealCorankOneMonoids.contactArray {d m : ℕ} [NeZero d] (P : Fin m → Matrix (Fin d) (Fin d) ℚ) (i j : Fin m) : ℚ
+RealCorankOneMonoids.contactArc {d m : ℕ} [NeZero d] (P : Fin m → Matrix (Fin d) (Fin d) ℚ) (i j : Fin m) : Bool
+RealCorankOneMonoids.optWord {d m : ℕ} [NeZero d] (P : Fin m → Matrix (Fin d) (Fin d) ℚ) : List (Fin m)
+RealCorankOneMonoids.optRank {d m : ℕ} [NeZero d] (P : Fin m → Matrix (Fin d) (Fin d) ℚ) : ℕ
+RealCorankOneMonoids.testIrreducible {d m : ℕ} [NeZero d] (P : Fin m → Matrix (Fin d) (Fin d) ℚ) : Bool
+RealCorankOneMonoids.testFiniteIfIrreducible {d m : ℕ} [NeZero d] (P : Fin m → Matrix (Fin d) (Fin d) ℚ) : Bool
+RealCorankOneMonoids.optWord_correct_and_optimal {d m : ℕ} [NeZero d] {P : Fin m → Matrix (Fin d) (Fin d) ℚ}
+  (hvalid : RealCorankOneMonoids.IsValidRatInput d m P)
+  (hfin : (↑(RealCorankOneMonoids.GenMonoid (RealCorankOneMonoids.ratGenSet P))).Finite) :
+  (RealCorankOneMonoids.optWord P).length + RealCorankOneMonoids.minRank (RealCorankOneMonoids.ratGenSet P) = d ∧
+    RealCorankOneMonoids.optRank P = RealCorankOneMonoids.minRank (RealCorankOneMonoids.ratGenSet P) ∧
+      RealCorankOneMonoids.linRank
+          (RealCorankOneMonoids.evalWord
+            (List.map (fun i => RealCorankOneMonoids.ratMatToEnd (P i)) (RealCorankOneMonoids.optWord P))) =
+        RealCorankOneMonoids.minRank (RealCorankOneMonoids.ratGenSet P)
+RealCorankOneMonoids.testIrreducible_iff {d m : ℕ} [NeZero d] {P : Fin m → Matrix (Fin d) (Fin d) ℚ}
+  (hvalid : RealCorankOneMonoids.IsValidRatInput d m P) :
+  RealCorankOneMonoids.testIrreducible P = true ↔
+    RealCorankOneMonoids.IsIrreducibleAct (RealCorankOneMonoids.ratGenSet P)
+RealCorankOneMonoids.testFiniteIfIrreducible_iff {d m : ℕ} [NeZero d] {P : Fin m → Matrix (Fin d) (Fin d) ℚ}
+  (hvalid : RealCorankOneMonoids.IsValidRatInput d m P)
+  (hirr : RealCorankOneMonoids.IsIrreducibleAct (RealCorankOneMonoids.ratGenSet P)) :
+  RealCorankOneMonoids.testFiniteIfIrreducible P = true ↔
+    (↑(RealCorankOneMonoids.GenMonoid (RealCorankOneMonoids.ratGenSet P))).Finite
+'RealCorankOneMonoids.optWord_correct_and_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.testIrreducible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.testFiniteIfIrreducible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RealCorankOneMonoids.BoolCircuit : Type
+RealCorankOneMonoids.LogspaceTM : Type 1
+RealCorankOneMonoids.IsLogspaceUniformNC2 (C : ℕ → RealCorankOneMonoids.BoolCircuit) : Prop
+RealCorankOneMonoids.IsBoundedRat (B : ℕ) (q : ℚ) : Prop
+RealCorankOneMonoids.encodeRatInput (d m B : ℕ) (P : Fin m → Matrix (Fin d) (Fin d) ℚ) : List Bool
+RealCorankOneMonoids.encLen (d m B : ℕ) : ℕ
+RealCorankOneMonoids.optOutputBits (N : ℕ) : ℕ
+RealCorankOneMonoids.decodeOptOutput (N : ℕ) (bits : Fin (RealCorankOneMonoids.optOutputBits N) → Bool) : ℕ × List ℕ
+RealCorankOneMonoids.berkowitz_samuelson_identity.{u_1} {R : Type u_1} [CommRing R] {n : ℕ}
+  (A : Matrix (Fin (n + 1)) (Fin (n + 1)) R) :
+  RealCorankOneMonoids.charpolyCoeffVec A =
+    (RealCorankOneMonoids.berkowitzToeplitz A).mulVec
+      (RealCorankOneMonoids.charpolyCoeffVec (RealCorankOneMonoids.tailMinor A))
+RealCorankOneMonoids.berkowitz_det_correct.{u_1} {R : Type u_1} [CommRing R] {m : ℕ} (A : Matrix (Fin m) (Fin m) R) :
+  RealCorankOneMonoids.berkowitzPolyVec A (Fin.last m) = (-1) ^ m * A.det
+RealCorankOneMonoids.shortestPathTreeCircuit_correct_and_uniform :
+  (∀ (n : ℕ) (adj : Fin n → Fin n → Bool) (root : Fin n) (x : Fin (n * n + n) → Bool),
+      (∀ (a b : Fin n), x ⟨↑a * n + ↑b, ⋯⟩ = adj a b) →
+        (∀ (r : Fin n), x ⟨n * n + ↑r, ⋯⟩ = decide (r = root)) →
+          let w := Nat.log 2 (n + 2) + 1;
+          have out := (RealCorankOneMonoids.shortestPathTreeCircuit n).eval fun i => x ⟨↑i, ⋯⟩;
+          have bfsDist := fun y =>
+            (List.find? (fun t => RealCorankOneMonoids.boolMatPow adj t root y) (List.range n)).getD 0;
+          (∀ (y : Fin n),
+              RealCorankOneMonoids.DiReach (fun a b => adj a b = true) root y →
+                (RealCorankOneMonoids.bitsToNat fun b => out ⟨↑y * w + ↑b, ⋯⟩) = bfsDist y) ∧
+            ∀ (y : Fin n),
+              y ≠ root →
+                RealCorankOneMonoids.DiReach (fun a b => adj a b = true) root y →
+                  ∃ p,
+                    adj p y = true ∧
+                      bfsDist p + 1 = bfsDist y ∧
+                        (RealCorankOneMonoids.bitsToNat fun b => out ⟨n * w + ↑y * w + ↑b, ⋯⟩) = ↑p) ∧
+    (RealCorankOneMonoids.HasParamDirectCircuitGen 0 fun n x => RealCorankOneMonoids.shortestPathTreeCircuit n) ∧
+      (∃ p, ∀ (n : ℕ), (RealCorankOneMonoids.shortestPathTreeCircuit n).size ≤ Polynomial.eval n p) ∧
+        ∃ c, ∀ (n : ℕ), (RealCorankOneMonoids.shortestPathTreeCircuit n).circuitDepth ≤ c * Nat.log 2 (n + 2) ^ 2
+RealCorankOneMonoids.clearDenomStageCircuit_correct_and_uniform :
+  (∀ (d m B : ℕ) (hd : 1 ≤ d) (hm : 1 ≤ m) (hB : 1 ≤ B) (P : Fin m → Matrix (Fin d) (Fin d) ℚ),
+      RealCorankOneMonoids.IsValidRatInput d m P →
+        (∀ (i : Fin m) (r c : Fin d), RealCorankOneMonoids.IsBoundedRat B (P i r c)) →
+          ∀ (x : Fin (m * d * d * (2 * B + 1)) → Bool),
+            (∀ (k : Fin (m * d * d * (2 * B + 1))), x k = (RealCorankOneMonoids.encodePayload d m B P)[↑k]) →
+              let wInt := d * d * B + B + 5;
+              let wT := 2 * wInt + Nat.log 2 (d + 1) + 2;
+              have out := (RealCorankOneMonoids.clearDenomStageCircuit d m B).eval fun k => x ⟨↑k, ⋯⟩;
+              have Q := fun i => ∏ r, ∏ c, ↑(P i r c).den;
+              have _Ddiag := fun i =>
+                Q i * (RealCorankOneMonoids.pivotDenom (P i)).num / ↑(RealCorankOneMonoids.pivotDenom (P i)).den;
+              (∀ (i : Fin m), out ⟨↑i, ⋯⟩ = RealCorankOneMonoids.isIdMat (P i)) ∧
+                (∀ (i j : Fin m),
+                    out ⟨m + d * m * wInt + m * d * wInt + m * m * wT + m * m * wT + ↑i * m + ↑j, ⋯⟩ =
+                      RealCorankOneMonoids.contactArc P i j) ∧
+                  ∀ (i j : Fin m),
+                    ↑(RealCorankOneMonoids.bitsToInt fun b =>
+                            out ⟨m + d * m * wInt + m * d * wInt + (↑i * m + ↑j) * wT + ↑b, ⋯⟩) =
+                        RealCorankOneMonoids.contactArray P i j *
+                          ↑(RealCorankOneMonoids.bitsToInt fun b =>
+                              out ⟨m + d * m * wInt + m * d * wInt + m * m * wT + (↑i * m + ↑j) * wT + ↑b, ⋯⟩) ∧
+                      (RealCorankOneMonoids.bitsToInt fun b =>
+                          out ⟨m + d * m * wInt + m * d * wInt + m * m * wT + (↑i * m + ↑j) * wT + ↑b, ⋯⟩) ≠
+                        0) ∧
+    (RealCorankOneMonoids.HasParamDirectCircuitGen 2 fun d p =>
+        RealCorankOneMonoids.clearDenomStageCircuit d (p 0) (p 1)) ∧
+      (∃ p, ∀ (d m B : ℕ), (RealCorankOneMonoids.clearDenomStageCircuit d m B).size ≤ Polynomial.eval (d + m + B) p) ∧
+        ∃ c,
+          ∀ (d m B : ℕ),
+            (RealCorankOneMonoids.clearDenomStageCircuit d m B).circuitDepth ≤
+              c * Nat.log 2 (d * m * B + d + m + B + 2) ^ 2
+RealCorankOneMonoids.schemaOptRankAndWordCircuit_correct_and_uniform :
+  (∀ (d m B : ℕ) (hd : 1 ≤ d) (hm : 1 ≤ m) (hB : 1 ≤ B) (P : Fin m → Matrix (Fin d) (Fin d) ℚ),
+      RealCorankOneMonoids.IsValidRatInput d m P →
+        (∀ (i : Fin m) (r c : Fin d), RealCorankOneMonoids.IsBoundedRat B (P i r c)) →
+          (↑(RealCorankOneMonoids.GenMonoid (RealCorankOneMonoids.ratGenSet P))).Finite →
+            ∀ (x : Fin (m * d * d * (2 * B + 1)) → Bool),
+              (∀ (k : Fin (m * d * d * (2 * B + 1))), x k = (RealCorankOneMonoids.encodePayload d m B P)[↑k]) →
+                have N := RealCorankOneMonoids.encLen d m B;
+                (RealCorankOneMonoids.decodeOptOutput N fun o =>
+                    (RealCorankOneMonoids.schemaOptRankAndWordCircuit N d m B).eval (fun k => x ⟨↑k, ⋯⟩) ⟨↑o, ⋯⟩) =
+                  (RealCorankOneMonoids.optRank P, List.map Fin.val (RealCorankOneMonoids.optWord P))) ∧
+    (RealCorankOneMonoids.HasParamDirectCircuitGen 3 fun N p =>
+        RealCorankOneMonoids.schemaOptRankAndWordCircuit N (p 0) (p 1) (p 2)) ∧
+      (∃ pS,
+          ∀ (N d m B : ℕ),
+            1 ≤ d →
+              1 ≤ m →
+                1 ≤ B →
+                  RealCorankOneMonoids.encLen d m B = N →
+                    (RealCorankOneMonoids.schemaOptRankAndWordCircuit N d m B).size ≤ Polynomial.eval N pS) ∧
+        ∃ dS,
+          ∀ (N d m B : ℕ),
+            1 ≤ d →
+              1 ≤ m →
+                1 ≤ B →
+                  RealCorankOneMonoids.encLen d m B = N →
+                    (RealCorankOneMonoids.schemaOptRankAndWordCircuit N d m B).circuitDepth ≤ dS * Nat.log 2 (N + 2) ^ 2
+RealCorankOneMonoids.schemaTestIrreducibleCircuit_correct_and_uniform :
+  (∀ (d m B : ℕ) (hd : 1 ≤ d) (hm : 1 ≤ m) (hB : 1 ≤ B) (P : Fin m → Matrix (Fin d) (Fin d) ℚ),
+      RealCorankOneMonoids.IsValidRatInput d m P →
+        (∀ (i : Fin m) (r c : Fin d), RealCorankOneMonoids.IsBoundedRat B (P i r c)) →
+          ∀ (x : Fin (m * d * d * (2 * B + 1)) → Bool),
+            (∀ (k : Fin (m * d * d * (2 * B + 1))), x k = (RealCorankOneMonoids.encodePayload d m B P)[↑k]) →
+              have N := RealCorankOneMonoids.encLen d m B;
+              (RealCorankOneMonoids.schemaTestIrreducibleCircuit N d m B).eval (fun k => x ⟨↑k, ⋯⟩) ⟨0, ⋯⟩ =
+                RealCorankOneMonoids.testIrreducible P) ∧
+    (RealCorankOneMonoids.HasParamDirectCircuitGen 3 fun N p =>
+        RealCorankOneMonoids.schemaTestIrreducibleCircuit N (p 0) (p 1) (p 2)) ∧
+      (∃ pS,
+          ∀ (N d m B : ℕ),
+            1 ≤ d →
+              1 ≤ m →
+                1 ≤ B →
+                  RealCorankOneMonoids.encLen d m B = N →
+                    (RealCorankOneMonoids.schemaTestIrreducibleCircuit N d m B).size ≤ Polynomial.eval N pS) ∧
+        ∃ dS,
+          ∀ (N d m B : ℕ),
+            1 ≤ d →
+              1 ≤ m →
+                1 ≤ B →
+                  RealCorankOneMonoids.encLen d m B = N →
+                    (RealCorankOneMonoids.schemaTestIrreducibleCircuit N d m B).circuitDepth ≤
+                      dS * Nat.log 2 (N + 2) ^ 2
+RealCorankOneMonoids.schemaTestFiniteIfIrreducibleCircuit_correct_and_uniform :
+  (∀ (d m B : ℕ) (hd : 1 ≤ d) (hm : 1 ≤ m) (hB : 1 ≤ B) (P : Fin m → Matrix (Fin d) (Fin d) ℚ),
+      RealCorankOneMonoids.IsValidRatInput d m P →
+        (∀ (i : Fin m) (r c : Fin d), RealCorankOneMonoids.IsBoundedRat B (P i r c)) →
+          RealCorankOneMonoids.IsIrreducibleAct (RealCorankOneMonoids.ratGenSet P) →
+            ∀ (x : Fin (m * d * d * (2 * B + 1)) → Bool),
+              (∀ (k : Fin (m * d * d * (2 * B + 1))), x k = (RealCorankOneMonoids.encodePayload d m B P)[↑k]) →
+                have N := RealCorankOneMonoids.encLen d m B;
+                (RealCorankOneMonoids.schemaTestFiniteIfIrreducibleCircuit N d m B).eval (fun k => x ⟨↑k, ⋯⟩) ⟨0, ⋯⟩ =
+                  RealCorankOneMonoids.testFiniteIfIrreducible P) ∧
+    (RealCorankOneMonoids.HasParamDirectCircuitGen 3 fun N p =>
+        RealCorankOneMonoids.schemaTestFiniteIfIrreducibleCircuit N (p 0) (p 1) (p 2)) ∧
+      (∃ pS,
+          ∀ (N d m B : ℕ),
+            1 ≤ d →
+              1 ≤ m →
+                1 ≤ B →
+                  RealCorankOneMonoids.encLen d m B = N →
+                    (RealCorankOneMonoids.schemaTestFiniteIfIrreducibleCircuit N d m B).size ≤ Polynomial.eval N pS) ∧
+        ∃ dS,
+          ∀ (N d m B : ℕ),
+            1 ≤ d →
+              1 ≤ m →
+                1 ≤ B →
+                  RealCorankOneMonoids.encLen d m B = N →
+                    (RealCorankOneMonoids.schemaTestFiniteIfIrreducibleCircuit N d m B).circuitDepth ≤
+                      dS * Nat.log 2 (N + 2) ^ 2
+RealCorankOneMonoids.nc2OptRankAndWordCircuit : ℕ → RealCorankOneMonoids.BoolCircuit
+RealCorankOneMonoids.nc2TestIrreducibleCircuit : ℕ → RealCorankOneMonoids.BoolCircuit
+RealCorankOneMonoids.nc2TestFiniteIfIrreducibleCircuit : ℕ → RealCorankOneMonoids.BoolCircuit
+RealCorankOneMonoids.nc2OptRankAndWordCircuit_uniform_and_correct :
+  RealCorankOneMonoids.IsLogspaceUniformNC2 RealCorankOneMonoids.nc2OptRankAndWordCircuit ∧
+    ∀ (d m B : ℕ) (hd : 1 ≤ d) (hm : 1 ≤ m) (hB : 1 ≤ B) (P : Fin m → Matrix (Fin d) (Fin d) ℚ),
+      RealCorankOneMonoids.IsValidRatInput d m P →
+        (∀ (i : Fin m) (r c : Fin d), RealCorankOneMonoids.IsBoundedRat B (P i r c)) →
+          (↑(RealCorankOneMonoids.GenMonoid (RealCorankOneMonoids.ratGenSet P))).Finite →
+            ∀ (hin : Fin (RealCorankOneMonoids.encLen d m B) → Bool),
+              (∀ (i : Fin (RealCorankOneMonoids.encLen d m B)),
+                  hin i = (RealCorankOneMonoids.encodeRatInput d m B P)[↑i]) →
+                RealCorankOneMonoids.decodeOptOutput (RealCorankOneMonoids.encLen d m B)
+                    ((RealCorankOneMonoids.nc2OptRankAndWordCircuit (RealCorankOneMonoids.encLen d m B)).eval hin) =
+                  (RealCorankOneMonoids.optRank P, List.map Fin.val (RealCorankOneMonoids.optWord P))
+RealCorankOneMonoids.nc2TestIrreducibleCircuit_uniform_and_correct :
+  RealCorankOneMonoids.IsLogspaceUniformNC2 RealCorankOneMonoids.nc2TestIrreducibleCircuit ∧
+    ∀ (d m B : ℕ) (hd : 1 ≤ d) (hm : 1 ≤ m) (hB : 1 ≤ B) (P : Fin m → Matrix (Fin d) (Fin d) ℚ),
+      RealCorankOneMonoids.IsValidRatInput d m P →
+        (∀ (i : Fin m) (r c : Fin d), RealCorankOneMonoids.IsBoundedRat B (P i r c)) →
+          ∀ (hin : Fin (RealCorankOneMonoids.encLen d m B) → Bool),
+            (∀ (i : Fin (RealCorankOneMonoids.encLen d m B)),
+                hin i = (RealCorankOneMonoids.encodeRatInput d m B P)[↑i]) →
+              (RealCorankOneMonoids.nc2TestIrreducibleCircuit (RealCorankOneMonoids.encLen d m B)).eval hin ⟨0, ⋯⟩ =
+                RealCorankOneMonoids.testIrreducible P
+RealCorankOneMonoids.nc2TestFiniteIfIrreducibleCircuit_uniform_and_correct :
+  RealCorankOneMonoids.IsLogspaceUniformNC2 RealCorankOneMonoids.nc2TestFiniteIfIrreducibleCircuit ∧
+    ∀ (d m B : ℕ) (hd : 1 ≤ d) (hm : 1 ≤ m) (hB : 1 ≤ B) (P : Fin m → Matrix (Fin d) (Fin d) ℚ),
+      RealCorankOneMonoids.IsValidRatInput d m P →
+        (∀ (i : Fin m) (r c : Fin d), RealCorankOneMonoids.IsBoundedRat B (P i r c)) →
+          RealCorankOneMonoids.IsIrreducibleAct (RealCorankOneMonoids.ratGenSet P) →
+            ∀ (hin : Fin (RealCorankOneMonoids.encLen d m B) → Bool),
+              (∀ (i : Fin (RealCorankOneMonoids.encLen d m B)),
+                  hin i = (RealCorankOneMonoids.encodeRatInput d m B P)[↑i]) →
+                (RealCorankOneMonoids.nc2TestFiniteIfIrreducibleCircuit (RealCorankOneMonoids.encLen d m B)).eval hin
+                    ⟨0, ⋯⟩ =
+                  RealCorankOneMonoids.testFiniteIfIrreducible P
+RealCorankOneMonoids.theorem_1_part_3_nc2 :
+  RealCorankOneMonoids.IsLogspaceUniformNC2 RealCorankOneMonoids.nc2OptRankAndWordCircuit ∧
+    RealCorankOneMonoids.IsLogspaceUniformNC2 RealCorankOneMonoids.nc2TestIrreducibleCircuit ∧
+      RealCorankOneMonoids.IsLogspaceUniformNC2 RealCorankOneMonoids.nc2TestFiniteIfIrreducibleCircuit ∧
+        (∀ (d m B : ℕ) (hd : 1 ≤ d) (hm : 1 ≤ m) (hB : 1 ≤ B) (P : Fin m → Matrix (Fin d) (Fin d) ℚ),
+            RealCorankOneMonoids.IsValidRatInput d m P →
+              (∀ (i : Fin m) (r c : Fin d), RealCorankOneMonoids.IsBoundedRat B (P i r c)) →
+                (↑(RealCorankOneMonoids.GenMonoid (RealCorankOneMonoids.ratGenSet P))).Finite →
+                  ∀ (hin : Fin (RealCorankOneMonoids.encLen d m B) → Bool),
+                    (∀ (i : Fin (RealCorankOneMonoids.encLen d m B)),
+                        hin i = (RealCorankOneMonoids.encodeRatInput d m B P)[↑i]) →
+                      match
+                        RealCorankOneMonoids.decodeOptOutput (RealCorankOneMonoids.encLen d m B)
+                          ((RealCorankOneMonoids.nc2OptRankAndWordCircuit (RealCorankOneMonoids.encLen d m B)).eval
+                            hin) with
+                      | (s, idxList) =>
+                        s = RealCorankOneMonoids.minRank (RealCorankOneMonoids.ratGenSet P) ∧
+                          (∀ idx ∈ idxList, idx < m) ∧
+                            idxList.length + RealCorankOneMonoids.minRank (RealCorankOneMonoids.ratGenSet P) = d ∧
+                              RealCorankOneMonoids.linRank
+                                  (RealCorankOneMonoids.evalWord
+                                    (List.map
+                                      (fun idx =>
+                                        if hidx : idx < m then RealCorankOneMonoids.ratMatToEnd (P ⟨idx, hidx⟩) else 1)
+                                      idxList)) =
+                                RealCorankOneMonoids.minRank (RealCorankOneMonoids.ratGenSet P)) ∧
+          (∀ (d m B : ℕ) (hd : 1 ≤ d) (hm : 1 ≤ m) (hB : 1 ≤ B) (P : Fin m → Matrix (Fin d) (Fin d) ℚ),
+              RealCorankOneMonoids.IsValidRatInput d m P →
+                (∀ (i : Fin m) (r c : Fin d), RealCorankOneMonoids.IsBoundedRat B (P i r c)) →
+                  ∀ (hin : Fin (RealCorankOneMonoids.encLen d m B) → Bool),
+                    (∀ (i : Fin (RealCorankOneMonoids.encLen d m B)),
+                        hin i = (RealCorankOneMonoids.encodeRatInput d m B P)[↑i]) →
+                      ((RealCorankOneMonoids.nc2TestIrreducibleCircuit (RealCorankOneMonoids.encLen d m B)).eval hin
+                            ⟨0, ⋯⟩ =
+                          true ↔
+                        RealCorankOneMonoids.IsIrreducibleAct (RealCorankOneMonoids.ratGenSet P))) ∧
+            ∀ (d m B : ℕ) (hd : 1 ≤ d) (hm : 1 ≤ m) (hB : 1 ≤ B) (P : Fin m → Matrix (Fin d) (Fin d) ℚ),
+              RealCorankOneMonoids.IsValidRatInput d m P →
+                (∀ (i : Fin m) (r c : Fin d), RealCorankOneMonoids.IsBoundedRat B (P i r c)) →
+                  RealCorankOneMonoids.IsIrreducibleAct (RealCorankOneMonoids.ratGenSet P) →
+                    ∀ (hin : Fin (RealCorankOneMonoids.encLen d m B) → Bool),
+                      (∀ (i : Fin (RealCorankOneMonoids.encLen d m B)),
+                          hin i = (RealCorankOneMonoids.encodeRatInput d m B P)[↑i]) →
+                        ((RealCorankOneMonoids.nc2TestFiniteIfIrreducibleCircuit
+                                  (RealCorankOneMonoids.encLen d m B)).eval
+                              hin ⟨0, ⋯⟩ =
+                            true ↔
+                          (↑(RealCorankOneMonoids.GenMonoid (RealCorankOneMonoids.ratGenSet P))).Finite)
+RealCorankOneMonoids.theorem_1_complete.{u_1, u_2} :
+  (∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V] [inst_2 : FiniteDimensional ℝ V]
+      {G : Set (Module.End ℝ V)},
+      (∀ P ∈ G, RealCorankOneMonoids.IsAllowedGen P) →
+        (↑(RealCorankOneMonoids.GenMonoid G)).Finite →
+          1 ≤ Module.finrank ℝ V →
+            (∃ w,
+                (∀ P ∈ w, P ∈ G) ∧
+                  RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord w) = RealCorankOneMonoids.minRank G ∧
+                    w.length + RealCorankOneMonoids.minRank G = Module.finrank ℝ V) ∧
+              (∀ (w : List (Module.End ℝ V)),
+                  (∀ P ∈ w, P ∈ G) →
+                    RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord w) = RealCorankOneMonoids.minRank G →
+                      Module.finrank ℝ V - RealCorankOneMonoids.minRank G ≤ w.length) ∧
+                ∀ (t : ℕ),
+                  RealCorankOneMonoids.minRank G ≤ t →
+                    t ≤ Module.finrank ℝ V →
+                      ∃ w,
+                        (∀ P ∈ w, P ∈ G) ∧
+                          w.length + t = Module.finrank ℝ V ∧
+                            RealCorankOneMonoids.IsProjection (RealCorankOneMonoids.evalWord w) ∧
+                              RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord w) = t ∧
+                                ∀ (w' : List (Module.End ℝ V)),
+                                  (∀ P ∈ w', P ∈ G) →
+                                    RealCorankOneMonoids.linRank (RealCorankOneMonoids.evalWord w') ≤ t →
+                                      w.length ≤ w'.length) ∧
+    (∀ {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℝ V] [FiniteDimensional ℝ V] {G : Set (Module.End ℝ V)},
+        (∀ P ∈ G, RealCorankOneMonoids.IsAllowedGen P) →
+          (↑(RealCorankOneMonoids.GenMonoid G)).Finite →
+            RealCorankOneMonoids.IsIrreducibleAct G →
+              RealCorankOneMonoids.IsSubmonoidEquivalent G (RealCorankOneMonoids.ModelA (Module.finrank ℝ V)) ∨
+                RealCorankOneMonoids.IsSubmonoidEquivalent G (RealCorankOneMonoids.ModelB2 (Module.finrank ℝ V)) ∨
+                  RealCorankOneMonoids.IsSubmonoidEquivalent (RealCorankOneMonoids.dualSet G)
+                      (RealCorankOneMonoids.ModelA (Module.finrank ℝ V)) ∨
+                    RealCorankOneMonoids.IsSubmonoidEquivalent (RealCorankOneMonoids.dualSet G)
+                      (RealCorankOneMonoids.ModelB2 (Module.finrank ℝ V))) ∧
+      RealCorankOneMonoids.IsLogspaceUniformNC2 RealCorankOneMonoids.nc2OptRankAndWordCircuit ∧
+        RealCorankOneMonoids.IsLogspaceUniformNC2 RealCorankOneMonoids.nc2TestIrreducibleCircuit ∧
+          RealCorankOneMonoids.IsLogspaceUniformNC2 RealCorankOneMonoids.nc2TestFiniteIfIrreducibleCircuit ∧
+            (∀ (d m B : ℕ) (hd : 1 ≤ d) (hm : 1 ≤ m) (hB : 1 ≤ B) (P : Fin m → Matrix (Fin d) (Fin d) ℚ),
+                RealCorankOneMonoids.IsValidRatInput d m P →
+                  (∀ (i : Fin m) (r c : Fin d), RealCorankOneMonoids.IsBoundedRat B (P i r c)) →
+                    (↑(RealCorankOneMonoids.GenMonoid (RealCorankOneMonoids.ratGenSet P))).Finite →
+                      ∀ (hin : Fin (RealCorankOneMonoids.encLen d m B) → Bool),
+                        (∀ (i : Fin (RealCorankOneMonoids.encLen d m B)),
+                            hin i = (RealCorankOneMonoids.encodeRatInput d m B P)[↑i]) →
+                          match
+                            RealCorankOneMonoids.decodeOptOutput (RealCorankOneMonoids.encLen d m B)
+                              ((RealCorankOneMonoids.nc2OptRankAndWordCircuit (RealCorankOneMonoids.encLen d m B)).eval
+                                hin) with
+                          | (s, idxList) =>
+                            s = RealCorankOneMonoids.minRank (RealCorankOneMonoids.ratGenSet P) ∧
+                              (∀ idx ∈ idxList, idx < m) ∧
+                                idxList.length + RealCorankOneMonoids.minRank (RealCorankOneMonoids.ratGenSet P) = d ∧
+                                  RealCorankOneMonoids.linRank
+                                      (RealCorankOneMonoids.evalWord
+                                        (List.map
+                                          (fun idx =>
+                                            if hidx : idx < m then RealCorankOneMonoids.ratMatToEnd (P ⟨idx, hidx⟩)
+                                            else 1)
+                                          idxList)) =
+                                    RealCorankOneMonoids.minRank (RealCorankOneMonoids.ratGenSet P)) ∧
+              (∀ (d m B : ℕ) (hd : 1 ≤ d) (hm : 1 ≤ m) (hB : 1 ≤ B) (P : Fin m → Matrix (Fin d) (Fin d) ℚ),
+                  RealCorankOneMonoids.IsValidRatInput d m P →
+                    (∀ (i : Fin m) (r c : Fin d), RealCorankOneMonoids.IsBoundedRat B (P i r c)) →
+                      ∀ (hin : Fin (RealCorankOneMonoids.encLen d m B) → Bool),
+                        (∀ (i : Fin (RealCorankOneMonoids.encLen d m B)),
+                            hin i = (RealCorankOneMonoids.encodeRatInput d m B P)[↑i]) →
+                          ((RealCorankOneMonoids.nc2TestIrreducibleCircuit (RealCorankOneMonoids.encLen d m B)).eval hin
+                                ⟨0, ⋯⟩ =
+                              true ↔
+                            RealCorankOneMonoids.IsIrreducibleAct (RealCorankOneMonoids.ratGenSet P))) ∧
+                ∀ (d m B : ℕ) (hd : 1 ≤ d) (hm : 1 ≤ m) (hB : 1 ≤ B) (P : Fin m → Matrix (Fin d) (Fin d) ℚ),
+                  RealCorankOneMonoids.IsValidRatInput d m P →
+                    (∀ (i : Fin m) (r c : Fin d), RealCorankOneMonoids.IsBoundedRat B (P i r c)) →
+                      RealCorankOneMonoids.IsIrreducibleAct (RealCorankOneMonoids.ratGenSet P) →
+                        ∀ (hin : Fin (RealCorankOneMonoids.encLen d m B) → Bool),
+                          (∀ (i : Fin (RealCorankOneMonoids.encLen d m B)),
+                              hin i = (RealCorankOneMonoids.encodeRatInput d m B P)[↑i]) →
+                            ((RealCorankOneMonoids.nc2TestFiniteIfIrreducibleCircuit
+                                      (RealCorankOneMonoids.encLen d m B)).eval
+                                  hin ⟨0, ⋯⟩ =
+                                true ↔
+                              (↑(RealCorankOneMonoids.GenMonoid (RealCorankOneMonoids.ratGenSet P))).Finite)
+'RealCorankOneMonoids.berkowitz_samuelson_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.berkowitz_det_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.shortestPathTreeCircuit_correct_and_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RealCorankOneMonoids.clearDenomStageCircuit_correct_and_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RealCorankOneMonoids.schemaOptRankAndWordCircuit_correct_and_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RealCorankOneMonoids.schemaTestIrreducibleCircuit_correct_and_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RealCorankOneMonoids.schemaTestFiniteIfIrreducibleCircuit_correct_and_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RealCorankOneMonoids.nc2OptRankAndWordCircuit_uniform_and_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RealCorankOneMonoids.nc2TestIrreducibleCircuit_uniform_and_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RealCorankOneMonoids.nc2TestFiniteIfIrreducibleCircuit_uniform_and_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RealCorankOneMonoids.theorem_1_part_3_nc2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealCorankOneMonoids.theorem_1_complete' depends on axioms: [propext, Classical.choice, Quot.sound]

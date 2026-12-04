@@ -1,10 +1,32 @@
-VERIFICATION AND REPRODUCIBILITY
-Report revision r2
+BUILD AND AUDIT
+Revision r4
 
-From this package's root, run:
+From a writable copy of the package root, build the report with
+
     sh build_report.sh
-    sha256sum -c SHA256SUMS
 
-The report is built from its two TeX files using Latexmk and pdfTeX.
-CLAIM_MAP.txt describes the precise scope. PROVENANCE.json records
-the checks and review dates.
+The toolchain uses latexmk and pdfLaTeX with ordinary TeX Live packages and
+Latin Modern. The build script sets a fixed source date for reproducibility.
+
+For Lean, install elan to select the version in lean/lean-toolchain. From
+the package root run
+
+    cd lean
+    lake exe cache get
+    LAKE_ARTIFACT_CACHE=false lake build RealCorankOneMonoids
+    lake env lean -DwarningAsError=true Audit.lean > audit-output.txt
+    diff -u ../verification/lean-audit.txt audit-output.txt
+
+The cache command is optional. It fetches public dependency artifacts.
+For a clean replay use an empty local lean/.lake/build directory. The Lake
+manifest pins Mathlib and all transitive packages. The entrypoint imports
+the local proof modules using only those public dependencies.
+
+Read CLAIM_MAP.txt for theorem-level correspondence. Defs and
+TransverseGraph give the projection and contact foundations.
+TreeAndClassification and Reducible prove classification and optimal
+length. ParallelAlgorithm proves the rational algorithm. NC2Base,
+NC2Primitives and the specialized circuit modules build its Boolean
+implementations. NC2Circuits contains the final algorithm theorem and
+the bundled main theorem. Audit.lean prints the checked statements and
+their transitive axiom dependencies.

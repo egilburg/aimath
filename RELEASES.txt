@@ -258,3 +258,11 @@ Sections 4 and 5 explain the binary encoding, the forced codeword boundary
 and the coefficient contradiction in the proof of Theorem 1. The report
 reuses the Lean supplement verified on 1 December 2026.
 Edition archive: https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r6/bounded_rational_code_factors
+
+2026-12-04-r4 — Real corank-one projection monoids
+
+Adds the standalone Lean proof of Theorem 1 and Lemma 2, including the
+logspace-uniform Boolean NC² construction and both decision tests.
+The written arguments carry over from public r2. The claim map and audit
+instructions identify the checked results and how to reproduce them.
+Edition archive: https://github.com/egilburg/aimath/tree/real_corank_one_projection_monoids-r4/real_corank_one_projection_monoids
