@@ -1,6 +1,6 @@
 name = "BoundedCodeFactorsPublication"
-version = "1.0.0"
-defaultTargets = ["BoundedCodeFactors"]
+version = "2.0.0"
+defaultTargets = ["BoundedCodeFactors", "FourLetterEdition"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,6 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 
 [[lean_lib]]
 name = "BoundedCodeFactors"
+
+[[lean_lib]]
+name = "FourLetterEdition"

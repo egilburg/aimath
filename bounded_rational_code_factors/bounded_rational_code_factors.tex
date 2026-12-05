@@ -3,730 +3,752 @@
 \input glyphtounicode
 \pdfgentounicode=1
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
-\usepackage[margin=1in,top=.88in,bottom=.88in]{geometry}
+\usepackage[margin=.95in,top=.81in,bottom=.81in]{geometry}
 \usepackage{xcolor,hyperref}
 \definecolor{linkblue}{HTML}{174273}
 \hypersetup{colorlinks=true,allcolors=linkblue,
-  pdftitle={Bounded nondense factorizations of maximal codes},pdfauthor={}}
+  pdftitle={Bounded nondense factorizations of maximal codes},
+  pdfauthor={}}
 \renewcommand{\familydefault}{\sfdefault}
 \setlength{\emergencystretch}{2em}
+\raggedbottom
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\Supp}{\operatorname{supp}}
-\newcommand{\Suff}{\operatorname{Suff}}
-\newcommand{\Fact}{\operatorname{Fact}}
-
-
-\title{Bounded nondense factorizations of maximal codes}
-\author{}
-\date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
-      \small Revision r6 \quad 3 December 2026 \quad \href{https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r6/bounded_rational_code_factors}{Archived edition}}
+\newcommand{\ch}[1]{\underline{#1}}
+\newcommand{\bits}[1]{\mathtt{#1}}
 
 \begin{document}
-\maketitle
+\begin{center}
+{\LARGE Bounded nondense factorizations of maximal codes\par}
+\vspace{.7em}
+Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[.25em]
+{\small Revision r8 \(\cdot\) 4 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r8/bounded_rational_code_factors}{Archived edition}}
+\end{center}
 
 \newcommand{\ReportLeanVerified}{}
 \input{disclosure}
 
 \begin{abstract}
-In 1985, Reutenauer asked whether a nondense maximal code \(C\)
-has a noncommutative factorization \(C-1=P(A-1)Q\) with bounded
-coefficients and nondense factor supports, and whether one can
-choose rational factors when \(C\) is rational. On the formal-series
-reading the first answer is negative, even over the complex numbers.
-We construct a polynomial-time decidable nondense maximal binary
-code for which the requested factorization cannot exist.
-The second answer is affirmative. For regular maximal codes we
-construct integral rational factors with the required properties.
-An independent obstruction on a unary slice gives a second binary
-counterexample. Regular truncations quantify the failure of any
-uniform bound on the factor norms and omitted-word lengths.
+In 1985, Reutenauer asked whether every nondense maximal code \(C\)
+over an alphabet \(A\) admits a noncommutative factorization
+\(\ch C-1=P(\ch A-1)Q\) with bounded coefficients and nondense
+supports for both factors. Here \(\ch C\) and \(\ch A\) are the
+characteristic series of the code and its alphabet. He also asked
+whether the factors can be chosen rational when \(C\) is regular.
+
+On the formal-series reading, the first answer is negative even
+over \(\mathbb C\). We give a direct four-letter construction and
+encode it to obtain a polynomial-time decidable binary
+counterexample. The regular case has an affirmative answer.
+Over every finite nonempty alphabet we construct integral rational
+factors with the required properties. A converse characterizes
+regular maximal codes among nonnegative integral series with zero
+constant term. An independent argument on powers of zero gives
+a second binary counterexample. Regular truncations quantify the
+tradeoff between the coefficient bounds and the lengths of words
+avoided by the two supports.
 \end{abstract}
 
-\section{The two questions}
+\section{The questions and results}
 
-A code \(C\subseteq A^+\) has unique factorization into its words
-for every word of \(C^*\). It is maximal if no strictly larger code
-over \(A\) contains it. A language \(L\subseteq A^*\) is
-\emph{nondense}, or thin, if a nonempty word is absent as a
-contiguous factor of every word in \(L\). Write a language as its
-characteristic series, and \(A=\sum_{a\in A}a\) in algebraic
-expressions. The empty word is \(\varepsilon\) and its series is \(1\).
-For a series \(F\), use \(F[w]\) for the coefficient at \(w\) and
-\(\|F\|_\infty=\sup_w|F[w]|\).
+For a finite nonempty alphabet \(A\), a set \(C\subseteq A^+\) is a
+code if each word of \(C^*\) has a unique factorization into words
+of \(C\). Here \(C^*\) is the set of finite concatenations, including
+the empty word \(\varepsilon\). A code is maximal if no larger code
+over \(A\) contains it. A language is \emph{nondense}, or \emph{thin}, if some
+nonempty word occurs as a contiguous factor of none of its words.
 
-Reutenauer \cite[p.~185]{Reut85} asked whether every nondense
-maximal code admits \(C-1=P(A-1)Q\) with bounded coefficients
-and nondense supports, and whether the factors can be rational
-when the code is rational. The printed remark says
-\textquotedblleft polynomials,\textquotedblright{} although infinite
-codes require formal series. We answer that formal-series reading.
-A rational code is a regular language. A rational series is one
-constructed by the rational operations, equivalently recognized
-by a finite weighted automaton.
+Write \(\ch D\) for the characteristic series of a language \(D\).
+For a formal series \(F\) on words, write \(F[w]\) for its
+coefficient at \(w\) and \(\|F\|_\infty=\sup_w|F[w]|\).
+Its support is the set of words with nonzero coefficient.
+The product satisfies \((FG)[w]=\sum_{w=uv}F[u]G[v]\), and
+\(1=\ch{\{\varepsilon\}}\). Reutenauer~\cite[p.~185]{Reut85}
+asked whether a thin maximal code admits
+\begin{equation}\label{eq:factor}
+              \ch C-1=P(\ch A-1)Q
+\end{equation}
+with bounded coefficients and thin supports for both factors, and
+whether the factors can be chosen rational for a regular code.
+We interpret the printed word \emph{polynomials} as formal series
+for infinite codes.
+Integral rational series are those recognized by finite integer-weighted
+automata.
 
-\begin{theorem}[The unrestricted question]\label{t:negative}
+\begin{theorem}\label{thm:counter}
 There is an infinite, nonregular, polynomial-time decidable thin
-maximal binary code \(W\) for which \(W-1=P(A-1)Q\) has no solution
-by bounded complex formal series with both supports thin.
+maximal binary code for which \eqref{eq:factor} has no solution by
+bounded complex formal series with both supports thin. The same
+construction gives a four-letter counterexample.
 \end{theorem}
 
-Sections~\ref{a-tagged-code-and-its-forced-boundary}
-and~\ref{the-endpoint-counterexample} together prove Theorem~\ref{t:negative}.
-The first constructs the code and forces a boundary in the
-coefficient identity. The second derives the contradiction and
-proves effective membership. Appendix~\ref{a-unary-obstruction-by-rotation}
-gives an independent example.
-
-\begin{theorem}[The regular-input question]\label{t:regular}
-For every regular maximal code \(C\) over a finite nonempty
-alphabet there are integral rational series \(P,Q\) with bounded
-coefficients and nondense supports such that \(C-1=P(A-1)Q\).
-One can choose \(P\) characteristic and \(1-d\le Q[w]\le 1\)
-for every word \(w\), where \(d\) is the size of any deterministic
-automaton recognizing \(C^*\), including a partial trim automaton.
+\begin{theorem}\label{thm:positive}
+Every regular maximal code over a finite nonempty alphabet admits
+\eqref{eq:factor} with integral rational series \(P,Q\) of bounded
+coefficients and thin supports. One can choose \(P\) characteristic
+and \(1-d\le Q[w]\le 1\) for every \(w\), where \(d\) is the number
+of states in any deterministic automaton for \(C^*\), including
+a partial trim automaton.
 \end{theorem}
 
-The first answer applies in particular over \(\mathbb Q\) with
-unrestricted denominators. The second gives finite-state rational
-factors over the integers. The proof of Lavall\'ee, Reutenauer,
-Retakh and Perrin \cite[proof of Theorem~2]{LRRP} already produces
-a scalar rational factorization for a regular maximal code.
-The additional controls here are boundedness and nondensity of
-both factors in the same representation. The familiar prefix
-case already has characteristic factors: for a thin maximal
-prefix code, its proper-prefix language \(R\) is thin and
-\(RA=(R\setminus\{\varepsilon\})\sqcup C\), so
-\(C-1=R(A-1)\). Reversal gives the suffix case. For thin
-maximal bifix codes the bounded, thin tower \(T\) also gives
-\(C-1=(A-1)(T(A-1)+d)\) in the notation of
-Reutenauer~\cite[p.~399 of the conference version]{Reut94}.
-Here \(T\) is supported on internal factors, as follows from
-the finite-degree characterization of Berstel et
-al.~\cite[Theorem~4.2.8]{BDFPRR}. The questions concern signed
-formal factors. The nonnegative factorization conjecture concerns
-finite maximal codes.
+The obstruction over \(\mathbb C\) applies over \(\mathbb Q\)
+with arbitrary denominators. Binary is the smallest possible alphabet.
+In a unary alphabet any two nonempty words commute, so a maximal
+code is a singleton \(\{a^m\}\). Its factors may be taken to be
+\(1+a+\cdots+a^{m-1}\) and \(1\).
 
-\section{The regular-case proof}
+\paragraph{Lean verification.}
+The supplement verifies the numbered results, the comparison examples, and
+the linear and logarithmic truncation bounds. The main four-letter and binary
+codes have verified polynomial-time deciders. Appendix~\ref{app:rotation}
+gives the written polynomial-time argument for the rotation code.
+See \href{https://github.com/egilburg/aimath/blob/bounded_rational_code_factors-r8/bounded_rational_code_factors/verification/CLAIM_MAP.txt}{Claim map} for the declarations and coverage.
 
-Set \(s=|A|\) and \(\mu(w)=s^{-|w|}\). For a language sum these
-masses over its words. A maximal code is factor complete, meaning
-that every word is a factor of a word in \(C^*\). For \(|A|\ge2\),
-if \(u\) were missing, choose distinct \(a,b\in A\) and set
-\(z=b^{|u|+1}aua\). This word is unbordered, since its initial run
-of \(b\)'s of length \(|u|+1\) occurs only at the start and its
-last letter is \(a\). In two parses using \(C\cup\{z\}\), each
-occurrence used as a \(z\)-token in one parse must occur as a
-\(z\)-token in the other. Distinct occurrences cannot overlap and
-no occurrence lies within a \(C^*\) segment, because it contains
-\(u\). The intervening \(C^*\) segments have unique parses. Thus
-\(z\) could be adjoined, a contradiction. When \(|A|=1\), two
-nonempty words commute. A maximal unary code consists of one
-word, whose powers contain every unary word as a factor.
+\section{The tagged code}\label{sec:tagged}
 
-\begin{lemma}\label{l:thin}
-Every nondense language has finite uniform mass. A regular
-language of finite uniform mass is nondense.
+Take a test alphabet \(\Sigma\), a separator \(a\) and a tag letter
+\(c\), with \(a,c\) distinct and outside \(\Sigma\). Put
+\(A=\Sigma\cup\{a,c\}\). Color each nonempty test word red or
+blue. A left test is a finite nonempty \(S\subseteq\Sigma^+\)
+in which \(i,vi\in S\), \(v\ne\varepsilon\), requires \(v\) red.
+A right test is a finite nonempty \(T\subseteq\Sigma^+\) in
+which \(j,jv\in T\), \(v\ne\varepsilon\), requires \(v\) blue.
+For the four-letter construction take \(\Sigma=\{b,d\}\) and
+color a word red if its first and last letters agree, blue otherwise.
+
+Number the words of \(\Sigma^+\) in shortlex order from zero and
+put \(m(U)=1+\sum_{u\in U}2^{\operatorname{index}(u)}\). Let \(I\)
+contain \(\varepsilon\) and all \(ic^{m(S)}\) with \(i\in S\).
+Let \(J\) contain \(\varepsilon\) and all \(c^{m(T)}j\) with
+\(j\in T\).
+
+Each word of \(JI\) has a unique split. A tag at just one end
+identifies the nonempty side. When both tags are present, the
+initial and terminal runs of \(c\) identify \(T\) and \(S\)
+because the two payloads are nonempty. Two different splits of the
+intervening word \(ji\) would give \(j'=jv\) and \(i=vi'\) for a
+nonempty \(v\), after exchanging the splits if needed. The two test
+conditions would require both colors for \(v\).
+
+Put \(B=A\setminus\{a\}\) and define
+\[
+                  C=Ia\bigl((B^*\setminus JI)a\bigr)^*J.
+\]
+A word containing \(a\) belongs to \(C^*\) exactly when the gap
+before its first \(a\) is in \(I\) and the gap after its last \(a\)
+is in \(J\). Between successive occurrences of \(a\), a gap in
+\(JI\) gives a codeword boundary at its unique split. All other
+gaps lie inside a codeword. This gives a unique parse, proves
+\(aA^*a\subseteq C^*\), and shows that \(aa\) is absent inside
+every codeword, since \(\varepsilon\in JI\).
+
+For any strictly positive distribution on the letters of \(A\),
+write \(\mu\) for its product weight, summed over words of a
+language. Every code has weight at most one. Indeed, for a finite
+subcode \(F\) of maximum word length \(L\), unique factorization
+gives \(\mu(F)^r=\mu(F^r)\le rL+1\), since the weight at each
+length is one. Taking \(r\)-th roots and then finite subsums gives
+the bound. The words of \(aA^ka\) have weight \(\mu(a)^2\) for
+every \(k\ge0\), so \(\mu(C^*)=\infty\). Unique factorization
+gives \(\mu(C^*)=\sum_{r\ge0}\mu(C)^r\), and hence \(\mu(C)=1\).
+Adjoining any word would exceed weight one.
+
+For every \(i\in\Sigma^+\), the continuation \(c^{m(\{i\})}a\)
+forms a codeword after \(i\) alone among prefixes in \(\Sigma^+\).
+Thus the code is infinite and these prefixes have pairwise
+distinct continuation languages, proving nonregularity.
+On an input of length \(n\), a tag exponent is at most \(n\).
+The set bits of the exponent minus one give the shortlex
+indices in the test set. Each index is at most \(\log_2 n\),
+so the indexed words can be generated by shortlex enumeration.
+Pairwise comparisons and a polynomial-time coloring then test
+the defining conditions for \(I,J\) in polynomial time.
+For each interior gap, try every
+split to decide membership in \(JI\). Checking the presence of
+\(a\), the two endpoint gaps and the interior gaps decides
+membership in \(C\).
+
+\section{The proof with literal letters}
+
+\subsection{A common codeword boundary}
+
+Suppose \eqref{eq:factor} holds with bounded factors of thin support.
+The constant coefficient gives \(P[\varepsilon]Q[\varepsilon]=1\),
+so both factors are invertible as formal series. For any
+\(F[\varepsilon]=0\), the inverse of \(1-F\) is the coefficientwise
+finite sum \(\sum_{j\ge0}F^j\). Unique factorization identifies
+\((1-\ch C)^{-1}\) with \(\ch{C^*}\), and
+\((1-\ch A)^{-1}=\ch{A^*}\). Inverting
+\(1-\ch C=P(1-\ch A)Q\) gives
+\begin{equation}\label{eq:inverse}
+                    Q\ch{C^*}P=\ch{A^*}.
+\end{equation}
+Choose words \(v_Q,v_P\) that are missing as factors from the
+supports of \(Q,P\), respectively. Set \(s=av_Qa\) and \(t=av_Pa\).
+In each contributing decomposition of \(xsty\) in
+\eqref{eq:inverse}, the \(Q\)-prefix ends before the end of the
+displayed \(v_Q\), and the \(P\)-suffix starts after the start of
+the displayed \(v_P\). The middle word therefore contains the
+two successive occurrences of \(a\) at \(s\mid t\). They force
+a codeword boundary there. Conversely, any two accepted middle
+pieces on either side concatenate at that position. Consequently
+\begin{equation}\label{eq:split}
+          (Q\ch{C^*})[xs]\,(\ch{C^*}P)[ty]=1
+          \qquad (x,y\in A^*).
+\end{equation}
+Setting \(x\) or \(y\) to \(\varepsilon\) shows that each factor
+is constant. Their moduli are at most \((|s|+1)\|Q\|_\infty\)
+and \((|t|+1)\|P\|_\infty\), respectively, by counting cuts
+when \(x=y=\varepsilon\).
+
+\subsection{The tag estimates}
+
+Write \(q(u)=Q[u]\) and \(p(v)=P[v]\) for test words. In the
+left factor of \eqref{eq:split}, take \(x=wc^{m(S)}\), where
+\(w\in\Sigma^*\). A cut in \(w\) leaves a first gap
+\(ic^{m(S)}\) and contributes exactly when \(w=ui\) with \(i\in S\).
+A cut leaving just a nonempty tag fragment fails the \(I\) test.
+The other cuts, from the start of \(s\) onward, contribute a
+total of modulus at most \((|s|+1)\|Q\|_\infty\).
+On the right take \(y=c^{m(T)}w\). A cut in \(w\) contributes
+exactly when the terminal gap is \(c^{m(T)}j\) with \(w=jv\)
+and \(j\in T\). The pure tag fragments fail the \(J\) test,
+and the cuts up to the end of \(t\) give a bound of
+\((|t|+1)\|P\|_\infty\).
+
+Thus the sums of the selected coefficients have modulus at most
+\(D_Q=2(|s|+1)\|Q\|_\infty\) and \(D_P=2(|t|+1)\|P\|_\infty\).
+Every nonempty subset of an admissible test set also has a tag,
+so these bounds apply to all subsums. Splitting by the signs of
+the real and imaginary parts gives the absolute estimates
+\begin{equation}\label{eq:tests}
+ \sum_{\substack{w=ui\\i\in S}}|q(u)|\le4D_Q,\qquad
+ \sum_{\substack{w=jv\\j\in T}}|p(v)|\le4D_P .
+\end{equation}
+Indeed each of the four signed real or imaginary sums is bounded
+by the modulus of its complex subsum.
+
+\subsection{Summing the coefficients}
+
+For \(w\in\Sigma^{N+1}\), write \(w=u_kv_k\) at the cut after
+\(k\) letters, \(1\le k\le N\). For each repeat type
+\(b\mid b\) or \(d\mid d\), the suffixes \(v_k\) from those cuts
+form an admissible left test. The word between two such cuts
+starts and ends with the repeated letter. For each ordered change
+\(b\mid d\) or \(d\mid b\), the prefixes \(u_k\) form an
+admissible right test, because the word between two such cuts
+starts and ends differently.
+
+The repeat cuts give a total of at most \(8D_Q\) in
+\(|q(u_k)|\), and the change cuts give at most \(8D_P\) in
+\(|p(v_k)|\). On a uniform \(w\) of length \(N+1\), the next
+letter repeats with probability \(1/2\) conditional on the
+prefix. The preceding letter changes with probability \(1/2\)
+conditional on the suffix. Taking expectations gives
+\begin{equation}\label{eq:massbounds}
+ M_N(q)\le |q(\varepsilon)|+16D_Q,\qquad
+ M_N(p)\le |p(\varepsilon)|+16D_P ,
+\end{equation}
+where \(M_N(f)=\sum_{|u|\le N,\ u\in\Sigma^*}2^{-|u|}|f(u)|\).
+In particular the full absolute masses \(M(q),M(p)\) are finite.
+
+On the test alphabet the middle of \eqref{eq:inverse} can only
+be empty, because every codeword contains \(a\). Thus for each
+\(w\in\Sigma^*\) the sum of \(q(u)p(v)\) over \(w=uv\) is
+one. By the triangle inequality its total absolute mass is at
+most \(M(q)M(p)\). The constant series on words has one unit
+of mass at each length, giving the contradiction.
+
+\section{The binary extension}\label{sec:binary}
+
+Encode the four letters with the complete binary prefix code
+\[
+        h(b)=\bits{0},\qquad h(d)=\bits{10},\qquad
+        h(a)=\bits{110},\qquad h(c)=\bits{111}.
+\]
+Put \(W=h(C)\), extending \(h\) by concatenation. Prefix decoding
+is unique, so \(W\) is a code. Each \(\bits{0}\) ends a decoded
+letter, regardless of the preceding bits. Thus an occurrence of
+\(\bits{0}h(a)h(a)\) in a codeword of \(W\) would give consecutive
+decoded \(a\)'s in a codeword of \(C\). The missing binary word
+proves thinness. With source probabilities
+\(\mu(\ell)=2^{-|h(\ell)|}\), the weight of \(C\) is one by the
+preceding maximality argument, and equals the binary weight of
+\(W\). This proves maximality. Decoding takes linear time and
+reduces membership to \(C\). Regularity of \(W\) would give
+regularity of \(C=h^{-1}(W)\), by reading \(h(\ell)\) on each
+source letter \(\ell\).
+
+\subsection{Aligning the boundary and the tags}
+
+For a hypothetical factorization of \(W\), the inverse identity
+is \(Q\ch{W^*}P=\ch{\{\bits{0},\bits{1}\}^*}\). Choose missing
+words \(v_Q,v_P\) as before and use
+\[
+                 s=h(a)v_Q\bits{0}h(a),\qquad
+                 t=h(a)v_P\bits{0}h(a).
+\]
+Every binary word ending in zero decodes completely, so \(s,t\)
+decode to words beginning and ending in \(a\). The missing
+words force the middle of every contributing decomposition of
+\(xsty\) to contain the displayed zero in \(s\) followed by
+the two copies of \(h(a)\) at \(s\mid t\). That zero aligns
+the next letter. The decoded \(aa\) then forces a codeword
+boundary, giving \eqref{eq:split} over binary words with \(W\) in
+place of \(C\) and the same bounds \(D_Q,D_P\).
+
+Use the same test sets, now with \(x=h(wc^{m(S)})\) and
+\(y=h(c^{m(T)}w)\). If a left cut leaves any tag bits, they
+are ones and the following \(h(a)\) starts with \(\bits{11}\).
+The middle therefore starts with
+\(\bits{111}\), which decodes to \(c\). No word of \(C^*\)
+starts with \(c\). At a left cut in \(h(w)\), the remaining
+test suffix decodes as usual at a letter boundary. A cut between
+the bits of \(h(d)=\bits{10}\) instead leaves a suffix \(bv\)
+where \(w=udv\). In either case the retained suffix is tested
+against \(S\). On the right, the middle prefix starts at the
+initial boundary of \(t\) and must end at a letter boundary.
+As in the literal case, a pure tag prefix fails the \(J\) test,
+and the successful cuts in \(h(w)\) use exactly the prefixes
+selected by \(T\).
+
+\subsection{The additional cuts}
+
+Set \(q_0(u)=Q[h(u)]\), \(q_1(u)=Q[h(u)\bits{1}]\) and
+\(p(v)=P[h(v)]\). The repeat tests of the literal argument
+still select only aligned left cuts. At any given suffix length
+an interior cut would replace the first \(d\) of the aligned
+suffix by \(b\), yielding a different word. The right change
+tests see only aligned cuts. Hence \eqref{eq:massbounds}
+holds for \(q_0,p\).
+
+For a fixed \(w\), take as \(S\) all the modified suffixes \(bv\)
+from the interior cuts \(w=udv\). They are pairwise
+suffix-incomparable. The suffix of a longer modified word at a
+shorter selected length is the original suffix of \(w\) at that
+length and begins with \(d\). The shorter modified word starts
+with \(b\). These tests therefore select exactly the interior cuts,
+including after taking any subset. The bound by \(4D_Q\)
+and the probability \(1/2\) of a \(d\) after a given prefix
+give \(M_N(q_1)\le8D_Q\) on averaging over words of length \(N+1\).
+
+The word \(h(w)\) for \(w\in\Sigma^*\) contains no consecutive
+ones, so it cannot contain the image \(h(a)\) that occurs in
+every codeword of \(W\). The inverse identity on \(h(w)\) is
+therefore
+\[
+          1=\sum_{w=uv}q_0(u)p(v)
+            +\sum_{w=udv}q_1(u)p(bv).
+\]
+The aligned sum has absolute mass at most \(M(q_0)M(p)\).
+In the new sum the test weight at \(w=udv\) is
+\(2^{-|u|}2^{-|bv|}\), giving mass at most \(M(q_1)M(p)\).
+This gives the same contradiction to the mass of the constant
+series and completes Theorem~\ref{thm:counter}.
+
+\paragraph{Finite test families.}
+Restrict the tags to tests whose words have length at most
+\(N+1\). The two codes become regular, since \(I,J\) are finite,
+and all estimates above through \(N\) still hold. If their
+factors omit words of lengths \(L_Q,L_P\), the fixed contexts
+have lengths \(L_Q+O(1),L_P+O(1)\). Summing the slice identities
+through length \(N\) bounds \(N+1\) by
+\((|Q[\varepsilon]|+24D_Q)(|P[\varepsilon]|+16D_P)\).
+In either alphabet this gives the uniform lower bound
+\[
+        (L_Q+1)(L_P+1)\|Q\|_\infty\|P\|_\infty=\Omega(N).
+\]
+
+\section{Regular maximal codes}
+
+We now prove Theorem~\ref{thm:positive}. A maximal code \(K\)
+is factor complete, meaning that every word is a factor of
+some word of \(K^*\). For an alphabet with distinct letters
+\(a,b\), a missing factor \(u\) would give an unbordered word
+\(z=b^{|u|+1}aua\). Its initial run of \(b\)'s occurs nowhere
+else and short borders are excluded by its last letter \(a\).
+Any occurrence of \(z\) in a word parsed over \(K\cup\{z\}\)
+must intersect a \(z\)-token, because it contains \(u\).
+Unborderedness forces it to be that token. Thus the \(z\) positions
+are forced and the intervening \(K^*\) segments parse uniquely,
+contradicting maximality. The unary singleton is factor complete
+by taking powers.
+
+Give a word of length \(n\) uniform weight \(|A|^{-n}\).
+
+\begin{lemma}\label{lem:mass}
+A thin language has finite uniform weight. A regular language
+of finite uniform weight is thin.
 \end{lemma}
 
 \begin{proof}
-If \(L\) omits \(v\in A^\ell\), the mass of its words of length
-\(m\) is bounded by
-\((1-s^{-\ell})^{\lfloor m/\ell\rfloor}\), by avoiding \(v\)
-in disjoint length-\(\ell\) windows. This bound is summable,
-including the unary case. Conversely, suppose a regular language
-has every word as a factor. In a trim finite automaton for \(L\),
-fix a path from an initial state and a path to a final state for
-each state, with lengths at most \(M\). Every length-\(m\) word
-labels a path in the trim automaton, which can be extended by
-these paths to an accepted word of length between \(m\) and
-\(m+2M\). Each accepted word is selected by at most \(M+1\) of
-the middle words, according to the position at which a middle
-word starts. The mass in that band is at least
-\(s^{-2M}/(M+1)\). Take arbitrarily many disjoint bands.
+If the missing word has
+length \(k\), each of the disjoint length-\(k\) blocks of a
+random word avoids it with probability \(1-|A|^{-k}\), giving
+a summable bound over lengths. Conversely, a dense regular
+language has infinite weight. Using paths to and from states
+in a trim automaton, every length-\(n\) word can be included
+in an accepted word by adding at most \(D\) letters on each
+side for a fixed \(D\). At most \(D+1\) distinct length-\(n\)
+words can map to any accepted word in this procedure, since their
+starting positions range from zero to \(D\). Thus lengths
+\(n,\ldots,n+2D\) carry weight at least
+\(|A|^{-2D}/(D+1)\). Disjoint length intervals give infinite
+weight.
 \end{proof}
-
-For a code, the Kraft--McMillan inequality gives \(\mu(C)\le1\).
-In particular, a regular code and its suffix language
-\(\Suff(C)\) are nondense. The code is thin by
-Lemma~\ref{l:thin}, and its suffixes omit the same factor.
 
 \subsection{The suffix construction}
 
-Put \(Y=\Suff(C^*)\). It is regular, is suffix closed, and
-contains \(\varepsilon\). Let \(H\) consist of the nonempty
-words outside \(Y\) whose suffix obtained by deleting the first
-letter belongs to \(Y\). Then \(H\) is a regular suffix code.
-The equality \(AY=(Y\setminus\{\varepsilon\})\sqcup H\) gives
+Let \(Y\) be the language of suffixes of \(K^*\), including
+\(\varepsilon\). An automaton for \(Y\) is obtained by taking
+every reachable state of an automaton for \(K^*\) as initial.
+Let \(H\) consist of the nonempty words outside \(Y\)
+whose tail after deletion of the first letter lies in \(Y\).
+Every proper suffix of a word of \(H\) lies in \(Y\), so \(H\)
+is a regular suffix code. We have
 \[
-    (1-A)Y=1-H,\qquad P=H^*,\qquad Q=Y(1-C).
+      (1-\ch A)\ch Y=1-\ch H,\qquad
+      P=\ch{H^*},\qquad Q=\ch Y(1-\ch K).
 \]
-The first equality is an identity of characteristic series,
-since the first letter uniquely specifies the split in \(AY\).
-The suffix-code property gives \(H^*=(1-H)^{-1}\) as series.
-Thus \(P(A-1)Q=-(1-H)^{-1}(1-H)(1-C)=C-1\).
-Both factors are integer-rational.
+Since \(\ch{H^*}=(1-\ch H)^{-1}\), these factors give
+\(P(\ch A-1)Q=\ch K-1\). Both are integer rational by the
+finite automata for the regular languages and closure under
+products and differences. Rational factorization itself appears
+in Lavall\'ee, Reutenauer, Retakh and Perrin~\cite[proof of
+Theorem~2]{LRRP}. The estimates below establish boundedness
+and thinness for these factors.
 
-For a word \(w\), the coefficient \((YC)[w]\) counts cuts
-\(w=uc\) with \(u\in Y\) and \(c\in C\). For each cut choose \(t\)
-with \(tu\in C^*\), and record the state reached by \(t\) in the
-given automaton for \(C^*\). If two cuts were assigned the same
-state, the first context \(t\) would work for the second cut as
-well. This gives two parses of \(tw\) with distinct last
-codewords, contradicting unique decipherability. Thus
-\((YC)[w]\le d\). Also \(YC\subseteq Y\), since \(tu\in C^*\)
-implies \(tuc\in C^*\). This proves the coefficient bounds.
+The coefficient \((\ch Y\ch K)[w]\) counts cuts \(w=uc\) with
+\(u\in Y\) and \(c\in K\). For each cut choose \(t\) with
+\(tu\in K^*\) and record the state reached by \(t\) in a
+deterministic automaton for \(K^*\). If two cuts share a
+state, the first context works also for the second cut. The
+resulting word \(tw\) has two parses with distinct final
+codewords. Thus the number of cuts is at most \(d\).
+Also \(YK\subseteq Y\), since \(tu\in K^*\) implies
+\(tuc\in K^*\) for \(c\in K\). This proves \(1-d\le Q[w]\le1\).
 
-For the support of \(P\), factor completeness implies that
-every word is a prefix of some word in \(Y\). A trim automaton
-for \(Y\) bounds the length of the necessary right extension by
-some \(L\). Set \(y_m=\mu(Y\cap A^m)\). Suffix closure gives
-\(y_{m+1}\le y_m\). Extend each length-\(m\) word into \(Y\),
-using at most \(L\) letters, so the extended words are distinct
-and each has mass at least \(s^{-m-L}\). It follows that
-\[
- (L+1)y_m\ \ge\ \sum_{j=0}^{L}y_{m+j}\ \ge\ s^{-L}.
-\]
-The mass of \(H\) at length \(m\ge1\) is \(y_{m-1}-y_m\).
-Since \(y_0=1\), we have
-\(\mu(H)=1-\lim_m y_m<1\).
-The suffix code \(H\) then gives
-\(\mu(P)=\sum_{j\ge0}\mu(H)^j<\infty\). Apply Lemma~\ref{l:thin}
-to \(P=H^*\).
+\subsection{Thin supports}
 
-If \(Q[w]>0\), then \(w\in Y\) and there is no \((Y,C)\) cut.
-For \(w\ne\varepsilon\), choose \(t\) with \(tw\in C^*\).
-The final codeword of the parse of \(tw\) has \(w\) as a suffix
-or is a strict suffix of \(w\). In the latter case it would give
-a cut, so \(w\in \Suff(C)\). Hence the positive part \(Q^+\)
-has finite mass and its nonzero coefficients are \(1\).
-For \(0<r<1\), evaluate at \(\mu_r(w)=r^{|w|}\mu(w)\).
-Absolute convergence follows from \(\mu_r(Y)\le(1-r)^{-1}\)
-and \(\mu_r(C)\le1\). Therefore
-\[
-        \mu_r(Q)=\mu_r(Y)(1-\mu_r(C))\ge0.
-\]
-The negative part \(Q^-\), taken with nonnegative coefficients,
-satisfies \(\mu_r(Q^-)\le\mu_r(Q^+)\le\mu(Q^+)\).
-Monotone convergence as \(r\) increases to one gives finite
-mass for \(Q^-\). The positive support is \(Y\setminus YC\).
-The negative support consists of words with two or more
-distinct \((Y,C)\) cuts. A finite automaton can guess two cut
-positions in increasing order, running an automaton for \(Y\)
-on each prefix and an automaton for \(C\) on each suffix.
-Thus the full support is regular and has finite mass. Another
-application of Lemma~\ref{l:thin} finishes the proof of
-Theorem~\ref{t:regular}.
+Put \(y_n=\mu(Y\cap A^n)\). Suffix closure gives \(y_{n+1}\le y_n\).
+Factor completeness means every word has some right extension
+in \(Y\), and a finite automaton for \(Y\) bounds the required
+extension length by a constant \(L\). Extend each length-\(n\)
+word into \(Y\) using at most \(L\) letters. The extensions are
+distinct and have total weight at least \(|A|^{-L}\).
+Consequently \((L+1)y_n\ge\sum_{j=0}^L y_{n+j}\ge |A|^{-L}\).
+The weight of \(H\) at length \(n\ge1\) is \(y_{n-1}-y_n\).
+It follows that \(\mu(H)=1-\lim_n y_n<1\), so the suffix code
+identity gives \(\mu(H^*)<\infty\). Regularity gives thinness
+of the support of \(P\).
 
-\subsection{Converse and comparison}
+The positive part \(Q^+\) is the characteristic series of
+\(Y\setminus YK\). For any word \(w\) there, choose a nonempty
+\(tw\in K^*\). A last codeword shorter than \(w\) would give a
+\((Y,K)\) cut, so \(w\) is a suffix of that codeword.
+The regular code \(K\) has weight at most one and is therefore
+thin. Its suffix language is thin too, yielding
+\(\mu(Q^+)<\infty\).
 
-Theorem~\ref{t:regular} and the following converse characterize
-regular maximal codes among nonnegative integral series with
-zero constant coefficient.
+For \(0<r<1\), discount the word weights by \(r^{|w|}\) and
+write \(\mu_r\) for the resulting sum. Absolute convergence
+follows from \(\mu_r(Y)\le 1/(1-r)\) and \(\mu_r(K)\le1\).
+The identity \(\mu_r(Q)=\mu_r(Y)(1-\mu_r(K))\ge0\) bounds
+the discounted mass of the negative part \(Q^-\) by
+\(\mu(Q^+)\). Letting \(r\) increase to one yields finite mass
+of \(Q^-\). The support of \(Q\) is regular. Its positive
+support is \(Y\setminus YK\), and its negative support consists
+of words with two or more distinct \((Y,K)\) cuts. A finite
+automaton can guess two cut positions in increasing order and
+check each prefix in \(Y\) and each suffix in \(K\).
+Nonzero integer coefficients have modulus at least one,
+so this regular support has finite weight. It is thin, which
+finishes Theorem~\ref{thm:positive}.
 
-\begin{proposition}\label{p:converse}
+\section{The converse}
+
+\begin{proposition}\label{prop:converse}
 Let \(F\) be a nonnegative integral series with zero constant
-coefficient. If \(F-1=P(A-1)Q\) for bounded integral series
+coefficient. If \(F-1=P(\ch A-1)Q\) for bounded integral series
 \(P,Q\) of thin support, then \(F\) is the characteristic series
 of a thin maximal code. If both factors are integral rational
 series, the code is regular.
 \end{proposition}
 
-\begin{proof}
-The bounded factors are absolutely summable at \(\mu\), by the
-missing-word estimate of Lemma~\ref{l:thin}. Evaluation gives
-\(\mu(F)=1\). The constant terms of \(P,Q\) multiply to \(1\),
-so inversion gives \(A^*=QF^*P\). Write \(X=\Supp F\).
-Every word belongs to \(\Supp(Q)X^*\Supp(P)\), and \(A^*\)
-has infinite mass. Since the outer languages have finite mass,
-\(\mu(X^*)=\infty\). If \(\mu(X)<1\), summing the mass of all
-token sequences gives the finite upper bound
-\((1-\mu(X))^{-1}\). Thus \(\mu(X)=\mu(F)=1\), and the
-integral coefficients of \(F\) make it characteristic.
+Together with Theorem~\ref{thm:positive}, this characterizes regular
+maximal codes among nonnegative integral series with zero constant
+coefficient. Reutenauer~\cite[Theorem~2]{Reut85} proved the finite
+polynomial converse.
 
-If two distinct token blocks spelled the same word, order
-parses first by token count and then lexicographically.
-Every word has finitely many parses, and its least parse avoids
-the larger of the two blocks because any occurrence can be
-replaced by the smaller one. With independent token probabilities
-\(\mu(x)\), \(x\in X\), a block of length \(\ell\) and probability
-\(\eta>0\) has avoidance probability at most
-\((1-\eta)^{\lfloor j/\ell\rfloor}\) in \(j\) tokens.
-Summing gives finite mass for the least parses, contradicting
-\(\mu(X^*)=\infty\). Hence \(X\) is a code and Kraft equality
-gives maximality.
+\subsection{Recovering the support}
 
-A product of languages omitting \(u\) and \(v\) omits \(uv\):
-for any split of an occurrence, either the first factor contains
-\(u\) or the second contains \(v\). Thus the support in the
-factorization of \(F\) is thin. If \(P,Q\) are rational, then
-\(F\) has a finite linear representation \(F[w]=\lambda M_w\gamma\).
-Choose a basis from the suffix functionals
-\(x\mapsto xM_u\gamma\) on the reachable row space. Their values
-on \(\lambda M_w\) are all in \(\{0,1\}\) and determine the
-right quotient of \(X\) by \(w\). There are finitely many such
-quotients, so \(X\) is regular.
-\end{proof}
+By Lemma~\ref{lem:mass}, bounded thin factors are absolutely
+summable at the uniform weight. For any absolutely summable
+series write \(\mu(F)=\sum_w |A|^{-|w|}F[w]\).
+The product rule and absolute convergence make this evaluation
+multiplicative. Since \(\mu(\ch A)=1\), the identity gives
+\(\mu(F)=1\).
 
-The finite polynomial converse is due to Reutenauer
-\cite[Theorem~2]{Reut85}. To see why the context factorization
-of Lavall\'ee et al.~\cite[proof of Theorem~2]{LRRP} needs
-additional control, take \(C=A^6\), \(S=1+A+A^5\), \(U=1+A^3\)
-and \(E=A^2\). The lengths \(0,1,3,4,5,8\) in \(SU\) give
-distinct residues modulo six, leaving only length two uncovered
-in \(A^*=SC^*U+E\). The resulting factor
-\(U(1-(1-A)E)^{-1}\), in the length variable \(t\), is
-\((1+t^3)/(1-t^2+t^3)\). Its denominator has an uncancelled
-root in \((-1,0)\). The coefficients are unbounded and give
-every word at infinitely many nonzero lengths, hence dense
-support. This example concerns the choice of contexts above.
+Write \(X=\operatorname{supp}(F)\) and \(F^*=(1-F)^{-1}\).
+The constant terms of \(P,Q\) multiply to one, so inversion gives
+\(\ch{A^*}=QF^*P\). Every word therefore lies in
+\(\operatorname{supp}(Q)X^*\operatorname{supp}(P)\).
+The two outer languages have finite weight, and the weight of
+a product of languages is bounded above by the product of their
+weights. Since \(A^*\) has infinite weight, so does \(X^*\).
+If \(\mu(X)<1\), summing over all sequences of tokens from \(X\)
+would bound \(\mu(X^*)\) by \((1-\mu(X))^{-1}\). Thus
+\(\mu(X)=1=\mu(F)\). Each coefficient in the support is a
+positive integer, so equality forces \(F=\ch X\).
 
-\section{Proof of Theorem \texorpdfstring{\ref{t:negative}}{1}. The code and a
-fixed decoding boundary}\label{a-tagged-code-and-its-forced-boundary}
+\subsection{Unique factorization}
 
-We first construct a uniquely decipherable code over a larger
-alphabet and encode it in binary. We then use the hypothesis that the
-two factor supports omit words to force a codeword boundary in a
-family of coefficient identities. Section~\ref{the-endpoint-counterexample}
-uses those identities to derive the contradiction.
+Suppose two distinct blocks of \(X\)-tokens spell the same word.
+Order the parses of a word by token count and then lexicographically
+in a fixed order on \(X\). Its least parse cannot contain the
+larger of the two blocks, since substitution of the smaller
+would decrease the parse. This order has a least parse for every
+word of \(X^*\) because all tokens are nonempty.
 
-\subsection{The code before binary encoding}
+Take independent tokens with probabilities \(\mu(x)\), \(x\in X\).
+If the excluded block has \(\ell\) tokens and probability
+\(\eta>0\), the total weight of its avoiding sequences of
+length \(j\) is at most \((1-\eta)^{\lfloor j/\ell\rfloor}\),
+by testing disjoint blocks of length \(\ell\).
+The sum over all \(j\) is finite. Since every word of \(X^*\)
+has a least parse with that word's weight, this contradicts
+\(\mu(X^*)=\infty\). Hence \(X\) is a code, and its weight one
+implies maximality.
 
-Let \(A_0\) be a finite alphabet with a distinguished letter \(a\).
-Write \(B=A_0\setminus\{a\}\). Choose a nonempty subalphabet
-\(\Sigma\subset B\), a letter \(b_0\in\Sigma\), and four distinct
-letters \(c,d,e,f\) of \(B\setminus\Sigma\). The letter \(a\)
-marks the separation between consecutive words over \(B\).
+\subsection{Thinness and regularity}
 
-We will specify two families \(\mathcal S,\mathcal T\) of finite
-nonempty subsets of \(\Sigma^*\). For every \(S\in\mathcal S\) and
-\(T\in\mathcal T\), require that each word in \(TS\) have a unique
-expression as \(ji\) with \(j\in T\) and \(i\in S\). Assign different
-positive integers \(m(S)\) to the sets on the left and different
-positive integers \(m(T)\) to those on the right. Define
+A product of languages omitting factors \(u\) and \(v\) omits
+\(uv\). At a proposed split of an occurrence of \(uv\), either
+the first language contains the whole \(u\) or the second
+contains the whole \(v\). Apply this to the supports in
+\(F=1+P(\ch A-1)Q\), using the finite middle support as a
+third thin language. The support of \(F\) is thin.
+
+If \(P,Q\) are rational, then \(F\) has a finite linear
+representation \(F[w]=\lambda M_w\gamma\). Choose a basis from
+the suffix functionals \(x\mapsto xM_u\gamma\) on the reachable
+row space. The values of these basis functionals on
+\(\lambda M_w\) are in \(\{0,1\}\) and determine all coefficients
+\(F[wu]\). There are finitely many such value lists and hence
+finitely many continuation languages \(X_w=\{u:wu\in X\}\).
+They form a finite automaton with initial state \(X_\varepsilon\),
+transition \(X_w\to X_{wa}\) on \(a\), and acceptance when
+\(\varepsilon\in X_w\).
+
+\section{Classical factors and an unbounded example}
+
+\subsection{Prefix, suffix and bifix codes}
+
+Let \(K\) be a thin maximal code that is also a prefix code,
+and let \(R\) be its language of proper prefixes. For \(r\in R\)
+and \(a\in A\), the word \(ra\) has no proper prefix in \(K\).
+It must belong to \(R\cup K\), since otherwise it could be
+adjoined to \(K\) as another prefix codeword. Conversely each
+nonempty word of \(R\cup K\) has its immediate prefix in \(R\).
+With \(t=\ch A\), this gives \(\ch K-1=\ch R(t-1)\).
+Thus \(\ch R,1\) are characteristic factors of thin support.
+Reversing gives \(\ch K-1=(t-1)\ch S\) for a thin maximal suffix
+code, where \(S\) is the language of proper suffixes.
+
+For a bifix code (both prefix and suffix), the two identities
+give \(\ch S\ch{A^*}=\ch{A^*}\ch R\). At a word \(w\), their
+common coefficient \(\delta(w)\) counts prefixes in \(S\), or
+equivalently suffixes in \(R\). Each such prefix in \(S\) leaves
+a remainder that parses greedily into codewords followed by a
+word in \(R\), by maximality and the prefix property. Thus
+\(\delta(w)\) counts these parses. The two counts show that
+\(\delta\) is nondecreasing under extension at either end.
+An extension by one letter increases it only if the result is
+in \(S\) on the right or in \(R\) on the left. Choose a nonempty
+word \(z\) missing as a factor of \(K\). Then
+\(\delta(uzv)=\delta(z)\) for all \(u,v\), since no word containing
+\(z\) belongs to \(R\) or \(S\). In particular
+\(\delta(w)\le\delta(wz)=\delta(z)\).
+
+Put \(e=\delta(z)\) and \(T[w]=e-\delta(w)\). This \(e\) is the
+maximum parse count, called the degree. For nonempty \(w\), the
+difference of \(\delta(w)\) and its value at the immediate prefix
+is \(\ch S[w]\). Also \(\delta(\varepsilon)=1\). Therefore
+\(\ch S=T(t-1)+e\), and \(\ch K-1=(t-1)(T(t-1)+e)\).
+If \(w\) has no occurrence with a letter on each side in any
+codeword, no nonempty right extension of \(w\) belongs to \(S\). Then
+\(\delta(w)=\delta(wz)=e\). Hence the bounded \(T\) is supported
+on internal factors. This is the classical tower
+identity~\cite{Reut94}\cite[Theorem~4.2.8]{BDFPRR}.
+
+\subsection{A context choice with an unbounded factor}
+
+Take \(K=A^3\), a code of uniform weight one. Put \(t=\ch A\)
+and choose \(S=1+t+t^5\) and \(E=t^2\).
+The three lengths in \(S\) represent the residues modulo three.
+They cover each length in \(S\ch{K^*}\) once, with only length two
+missing from \(\ch{A^*}\). Thus \(\ch{A^*}=S\ch{K^*}+E\).
+Multiplying on the left by \(1-t\) and on the right by \(1-\ch K\)
+gives \((1-t)S=(1-(1-t)E)(1-\ch K)\). This yields the
+factorization \(\ch K-1=P(t-1)S\) with
 \[
- I=\{\varepsilon\}\cup\{i\,d c^{m(S)}:i\in S,\ S\in\mathcal S\},
- \qquad
- J=\{\varepsilon\}\cup\{e^{m(T)}f\,j:j\in T,\ T\in\mathcal T\}.
+                        P=(1-t^2+t^3)^{-1}.
 \]
-The blocks \(dc^{m(S)}\) and \(e^{m(T)}f\) identify the sets used in
-a product in \(JI\). If both blocks are present, the intervening
-word \(ji\) has a unique split by the requirement on \(TS\). If
-only one block is present, the other factor is empty. This proves
-that each word in \(JI\) has a unique split into a word of \(J\)
-followed by a word of \(I\).
+The denominator has a real root between
+\(-1\) and \(0\). Bounded coefficients would make \(P(t)\)
+converge absolutely there, contradicting
+\((1-t^2+t^3)P(t)=1\). Thus its coefficients are unbounded.
+At every length with nonzero coefficient the support contains all
+words, and these lengths are unbounded. The support is dense.
+This illustrates how the context construction of Lavall\'ee
+et al.~\cite[proof of Theorem~2]{LRRP} can yield an unbounded factor.
 
-Put
-\[
- C=Ia\bigl((B^*\setminus JI)a\bigr)^*J.
-\]
-To decode a word with at least one \(a\), consider the words over
-\(B\) before the first \(a\), after the last \(a\), and between
-successive occurrences of \(a\). The first and last must belong
-to \(I\) and \(J\). For each intervening word in \(JI\), the
-unique \(J\)-\(I\) split is a boundary between two \(C\)-codewords.
-Every other intervening word lies inside one \(C\)-codeword.
-These rules give a unique decomposition whenever the end
-conditions hold. In particular, \(C\) is a code, and
-\(aA_0^*a\subseteq C^*\). The empty word belongs to \(JI\), so two
-consecutive letters \(aa\) always straddle a \(C\)-codeword boundary
-in a word of \(C^*\).
-
-\subsection{The binary encoding and maximality}
-
-Let \(r=|A_0|\), and choose a bijection \(h\) from its letters onto
-the binary prefix code
-\[
- D_r=\{1^j0:0\le j\le r-2\}\cup\{1^{r-1}\}.
-\]
-We use \(h(b_0)=0\) and give the full letter assignment for the
-example in Section~\ref{the-endpoint-counterexample}. Extend \(h\)
-to words by concatenation. The prefix property follows by looking
-at the first \(0\). Every infinite binary sequence reaches a word
-of \(D_r\) within \(r-1\) bits, so \(D_r\) is a maximal prefix code.
-
-The decoding automaton has states \(\varepsilon,1,\ldots,1^{r-2}\),
-the proper prefixes of words of \(D_r\). Its state records the bits
-read since the last encoded letter was completed. From state \(1^j\),
-reading \(0\) completes \(1^j0\) and returns to \(\varepsilon\).
-Reading \(1\) advances to \(1^{j+1}\) for \(j<r-2\). From \(1^{r-2}\)
-it completes \(1^{r-1}\) and returns to \(\varepsilon\).
-Thus the position after every \(0\) is a boundary between encoded
-letters. The \(0\) may complete any word \(1^j0\).
-
-Let \(W=h(C)\). Unique binary decoding makes \(h\) injective, so
-\(W\) is a code. If \(0h(a)h(a)\) occurred inside one of its
-codewords, the first \(0\) would align the two images \(h(a)\).
-This would put \(aa\) inside one \(C\)-codeword. Hence \(W\) omits
-\(0h(a)h(a)\) and is thin.
-
-For a source letter \(\ell\), give it probability
-\(\pi(\ell)=2^{-|h(\ell)|}\). These probabilities sum to one
-because \(D_r\) is a finite maximal prefix code. The words in
-\(aA_0^ka\) have total probability \(\pi(a)^2\) for each \(k\),
-so \(aA_0^*a\subseteq C^*\) gives \(\pi(C^*)=\infty\).
-Unique decipherability gives
-\(\pi(C^*)=\sum_{j\ge0}\pi(C)^j\), and Kraft--McMillan gives
-\(\pi(C)\le1\). Thus \(\pi(C)=1\), which is the binary Kraft
-sum of \(W\). Equality proves maximality of \(W\).
-
-Both examples use the singleton \(\{i\}\) as a left test for every
-\(i\in\Sigma^*\). Appending \(c^{m(\{i\})}a\) to \(id\) gives a
-word of \(C\). Appending it to \(i'd\) for \(i'\ne i\) does not.
-The languages \((id)^{-1}C=\{u:id\,u\in C\}\) are therefore
-pairwise distinct. This proves that \(C\) is nonregular, and
-\(C=h^{-1}(W)\) gives nonregularity of \(W\).
-
-\subsection{A boundary common to all contributing decompositions}
-
-From now on the series are over the binary alphabet, and \(A\)
-denotes the sum of its two letters. Assume that
-\(1-W=P(1-A)Q\).
-Suppose both factors have bounded coefficients and thin supports.
-Their constant terms multiply to one, so we normalize both to
-one. On inverting the identity we get \(QW^*P=A^*\).
-Choose binary words \(v_Q,v_P\) omitted as factors by the supports
-of \(Q,P\), respectively. Both words are nonempty because the
-normalized supports contain \(\varepsilon\). Every binary word
-ending in \(0\) is in \(D_r^*\), so we can write \(v_Q0=h(u_Q)\)
-and \(v_P0=h(u_P)\).
-Use the fixed binary words
-\[
- s=h(au_Qb_0a)=h(a)v_Q00h(a),\qquad
- t=h(au_Pa)=h(a)v_P0h(a).
-\]
-
-Consider a nonzero summand in the coefficient \((QW^*P)[xsty]\).
-The prefix assigned to \(Q\) ends before the end of the displayed
-\(v_Q\), since that prefix cannot contain \(v_Q\). The suffix
-assigned to \(P\) begins after the start of the displayed \(v_P\).
-The middle word therefore contains the second \(0\) in the
-displayed \(00\), followed by the final \(h(a)\) in \(s\) and the
-first \(h(a)\) in \(t\). After that \(0\), these two copies are
-decoded as consecutive source letters \(aa\). Consequently the
-junction \(s\mid t\) is a boundary between \(W\)-codewords in the
-middle word. Conversely, any middle word on the left can be
-concatenated with any middle word on the right. Coefficient
-extraction therefore gives, for all binary \(x,y\),
-\begin{equation}\label{eq:forced-split}
- (QW^*)[xs]\,(W^*P)[ty]=1.
-\end{equation}
-Taking \(x=y=\varepsilon\) proves that both quantities are
-nonzero. Varying \(x\) and \(y\) independently shows that the left
-quantity is a constant \(c_0\) and the right one is \(c_0^{-1}\).
-
-For the tests below, a cut within the fixed word \(s\) or \(t\),
-or at the single additional position where the retained suffix or
-prefix of the variable word is empty, contributes a bounded error. We use the bounds
-\[
- D_Q=|c_0|+(|s|+2)\|Q\|_\infty,\qquad
- D_P=|c_0^{-1}|+(|t|+2)\|P\|_\infty .
-\]
-For example, there are \(|s|+1\) cut positions in \(s\) including
-its ends, and each contributes at most \(\|Q\|_\infty\). Also
-\(|c_0|\le(|s|+1)\|Q\|_\infty\) by taking \(x=\varepsilon\)
-in \eqref{eq:forced-split}. Thus if \(L_Q=|v_Q|\) and \(L_P=|v_P|\),
-\[
- D_Q=O((L_Q+1)\|Q\|_\infty),\qquad
- D_P=O((L_P+1)\|P\|_\infty).
-\]
-We will be able to select any subset of each test set. If every
-subset sum of complex numbers has absolute value at most \(D\),
-the sum of their absolute values is at most \(4D\). Apply the
-bound to the positive and negative real parts and to the positive
-and negative imaginary parts, and use
-\(|z|\le|\operatorname{Re}z|+|\operatorname{Im}z|\).
-
-\section{Proof of Theorem \texorpdfstring{\ref{t:negative}}{1}. The
-coefficient contradiction}\label{the-endpoint-counterexample}
-
-\subsection{The two families of tests}
-
-Take \(\Sigma=\{b_0,b_1\}\). Call a nonempty word over \(\Sigma\)
-red if its first and last letters agree, and blue if they differ.
-Let \(\mathcal S\) consist of all finite nonempty sets \(S\)
-with the following property. Whenever \(i,vi\in S\) with \(v\)
-nonempty, \(v\) is red. Let \(\mathcal T\) consist of all finite
-nonempty sets \(T\) for which \(j,jv\in T\) with \(v\) nonempty
-implies that \(v\) is blue. In a putative equality \(ji=j'i'\)
-with \(j,j'\in T\), \(i,i'\in S\), distinct prefixes \(j,j'\)
-would have \(j'=jv\) after exchanging the two sides if necessary.
-Then \(i=vi'\) and \(v\) would be both red and blue. So the two
-families meet the requirement on products \(TS\).
-
-For \(A_0=\{b_0,b_1,c,d,e,f,a,g\}\), the binary assignment is
-\[
-\begin{array}{c|cccccccc}
-\ell & b_0&b_1&c&d&e&f&a&g\\ \hline
-h(\ell)&0&10&110&1110&11110&111110&1111110&1111111 .
-\end{array}
-\]
-The letter \(g\) supplies the all-ones word that completes \(D_8\).
-For example, \(aga\in C\) because \(g\in B^*\setminus JI\).
-
-\subsection{The two kinds of binary cuts}
-
-For \(u,v\in\Sigma^*\) write
-\[
- q(u)=Q[h(u)],\qquad q_1(u)=Q[h(u)1],\qquad p(v)=P[h(v)].
-\]
-For a word \(w=w_0\cdots w_{n-1}\), write \(w[:k]\) for its
-prefix of length \(k\) and \(w[k:]\) for the remaining suffix.
-The binary word \(h(w)\) uses only \(0\) and \(10\) as encoded
-letters, and cannot contain the factor \(h(a)=1111110\).
-Every nonempty word in \(W^*\) contains \(h(a)\), so only the
-empty middle word contributes to \((QW^*P)[h(w)]=1\).
-A cut in \(h(w)\) is either at a boundary between encoded letters
-or inside a copy of \(h(b_1)=10\), between its two bits. In the
-latter case the remaining \(0\) is decoded from the cut as \(b_0\).
-For example, the cut \(1\mid00\) in \(h(b_1b_0)=100\) leaves a
-suffix decoded as \(b_0b_0\). Thus
-\begin{equation}\label{eq:binary-slice}
- 1=\sum_{k=0}^{n}q(w[:k])p(w[k:])
-   +\sum_{\substack{0\le k<n\\w_k=b_1}}
-         q_1(w[:k])p(b_0w[k+1:]).
-\end{equation}
-
-To select cuts on the \(Q\)-side, take
-\(x=h(wdc^{m(S)})\) in \eqref{eq:forced-split}. Consider a cut
-strictly before the end of \(h(w)\). The remaining part of \(x\)
-decodes as \(i\,dc^{m(S)}\), where \(i\) is the suffix \(w[k:]\)
-at a boundary, or \(b_0w[k+1:]\) at an interior cut in \(10\).
-The rest of the middle word is \(s\), which begins and ends with
-the encoded letter \(a\). By the end conditions for \(C^*\),
-this middle word belongs to \(W^*\) exactly when \(i\in S\).
-The only run of three consecutive \(1\)'s in \(x\) occurs in
-\(h(d)=1110\). A cut inside the tag \(h(dc^{m(S)})\) therefore
-cannot leave a complete \(d\) to be decoded, so the remaining
-tag fragment cannot supply a word of \(I\).
-The cut before the tag with empty \(i\), and cuts within \(s\),
-are covered by \(D_Q\).
-
-For the \(P\)-side, take \(y=h(e^{m(T)}fw)\). A contributing
-middle prefix of \(ty\) beyond \(t\) ends at an encoded-letter
-boundary because it lies in \(W^*\) and is read from the initial
-boundary of \(t\). The terminal word over \(B\) must belong to
-\(J\). This requires the complete tag \(e^{m(T)}f\) followed by
-a prefix \(w[:k]\in T\). For \(k>0\) the coefficient is
-\(p(w[k:])\). The empty prefix after the tag and cuts within \(t\)
-are covered by \(D_P\). In both tests the tag can specify any
-nonempty subset of an admissible set. Therefore the absolute
-values of the selected coefficients sum to at most \(4D_Q\) or
-\(4D_P\), respectively, whenever the chosen set selects only the
-cuts in question.
-
-\subsection{Bounds obtained by averaging the tests}
-
-Fix \(w\) of length \(N+1\). The following selections separate
-the cuts explicitly.
-
-\begin{enumerate}
-\item For each \(i=0,1\), take the aligned suffixes \(w[k:]\)
-with \(1\le k\le N\) and \(w_{k-1}=w_k=b_i\). For any two selected
-indices \(k<l\), the segment between the cuts starts with \(w_k=b_i\)
-and ends with \(w_{l-1}=b_i\). The set is therefore in \(\mathcal S\)
-when nonempty. An interior \(1\mid0\) cut can give a suffix of
-the same length only at the same index, where it begins with
-\(b_0\) instead of \(b_1\). It cannot be selected by these tests.
-\item Take the suffixes \(b_0w[k+1:]\) from the interior cuts
-with \(0\le k\le N\) and \(w_k=b_1\). If \(k<l\) are two such indices,
-truncating the longer suffix to the length at \(l\) gives \(w[l:]\),
-which begins with \(b_1\). The shorter selected suffix starts with \(b_0\).
-Thus the selected suffixes are pairwise suffix-incomparable and
-form an admissible left set. They also differ from the aligned
-suffix at the same length.
-\item For each of the two ordered changes \(b_0\mid b_1\) and
-\(b_1\mid b_0\), take the prefixes \(w[:k]\) ending at the
-corresponding cuts, \(1\le k\le N\). Between two cuts of the same
-type the first and last letters differ, so each set of prefixes
-is in \(\mathcal T\) when nonempty. The right test sees only
-aligned cuts.
-\end{enumerate}
-
-Let \(v_0(k),v_1(k),u_0(k)\) be the means of
-\(|q|,|q_1|,|p|\), respectively, on \(\Sigma^k\).
-Now choose \(w\) uniformly. In the first test, conditional on the
-prefix of length \(k\), the next letter repeats the previous one
-with probability \(1/2\). The two sets give a total bound
-\(8D_Q\), so \(\sum_{k=1}^N v_0(k)\le16D_Q\).
-In the second test, \(w_k=b_1\) has conditional probability \(1/2\)
-given the preceding prefix. The single test gives
-\(\sum_{k=0}^N v_1(k)\le8D_Q\).
-In the third test, conditional on the suffix from position \(k\),
-the preceding letter differs from its first letter with
-probability \(1/2\). The suffix lengths \(N+1-k\) range from \(N\)
-down to \(1\), so the two changes give
-\(\sum_{k=1}^N u_0(k)\le16D_P\). Including the normalized constant
-terms gives
-\[
- \sum_{k=0}^{N}(v_0(k)+v_1(k))\le1+24D_Q,\qquad
- \sum_{k=0}^{N}u_0(k)\le1+16D_P .
-\]
-
-Apply the triangle inequality to \eqref{eq:binary-slice} and
-average over \(\Sigma^n\). In each aligned term the prefix and
-suffix are independent. In an interior term, \(w_k=b_1\) has
-probability \(1/2\), and the suffix passed to \(p\) begins with
-\(b_0\). Its mean is at most twice the unrestricted suffix mean.
-Hence for every \(n\),
-\[
- 1\le\sum_{k=0}^n (v_0(k)+v_1(k))u_0(n-k).
-\]
-Summing this inequality for \(0\le n\le N\) gives
-\(N+1\le(1+24D_Q)(1+16D_P)\). The right side is independent of
-\(N\), a contradiction.
-
-\subsection{Effective membership and finite test families}
-
-For a canonical assignment of the tag exponents, number the
-words of \(\Sigma^*\) from zero in shortlex order with \(b_0<b_1\).
-Set \(m(S)=1+\sum_{i\in S}2^{\operatorname{index}(i)}\), and similarly
-for \(T\). In a source word of length at most \(n\), a tag
-exponent is at most \(n\). The nonzero bits of its exponent minus
-one give a test set with indices at most \(\log_2 n\). Decode the
-set and check its color condition by pairwise comparisons.
-Membership in \(I\) and \(J\) is thereby decidable in polynomial
-time. To test \(JI\) in a gap, try each cut. A word belongs to
-\(C\) exactly when it contains at least one \(a\), the two end
-words lie in \(I,J\), respectively, and none of its interior
-gaps belongs to \(JI\). Binary decoding takes linear time, so
-this gives polynomial-time membership in \(W\), completing
-Theorem~\ref{t:negative}.
-
-If the tests are restricted to sets of words of lengths at most
-\(N+1\), all tests used above through \(N\) still apply. The
-resulting \(I,J\), source code, and binary code are regular.
-The same inequality and the bounds on \(D_Q,D_P\) give
-\[
- \|P\|_\infty\|Q\|_\infty(L_P+1)(L_Q+1)=\Omega(N).
-\]
-The product of the two norms is invariant under normalization.
-For each fixed regular code, the existence of factors follows
-from Theorem~\ref{t:regular}.
-
+\clearpage
 \appendix
-\section{A unary obstruction by rotation}\label{a-unary-obstruction-by-rotation}
+\section{A second binary code, tested on powers of zero}
+\label{app:rotation}
 
-For this construction \(\Sigma=\{b_0\}\). Color a positive
-integer \(d\) red if \(f(d)=\{d\phi\}<1/2\), with
-\(\phi=(\sqrt5-1)/2\), and blue otherwise. Use the finite
-cliques for this distance coloring, now permitting zero
-as an index. Unambiguous sums follow from the disjoint
-color classes. The seven source letters in order
-\(b_0,c,d,e,f,a,g\) have binary images
-\(0,10,110,1110,11110,111110,111111\).
+\subsection{The rotation tests}
 
-The corresponding tag tests give
+Use the construction of Section~\ref{sec:tagged} with \(\Sigma=\{b\}\). Set
+\(\phi=(\sqrt5-1)/2\) and \(f(k)=\{k\phi\}\). Color \(b^k\),
+for \(k>0\), red if \(f(k)<1/2\) and blue otherwise.
+Thus the allowed exponent sets have pairwise differences of their
+specified color. The coloring is computable in polynomial time
+by the parity of \(\lfloor\sqrt{5k^2}\rfloor-k\).
+
+Use the complete prefix encoding
+\(h(b)=\bits{0}\), \(h(a)=\bits{10}\), \(h(c)=\bits{11}\).
+The weight and decoding arguments of Section~\ref{sec:binary} give an infinite,
+nonregular, polynomial-time decidable thin maximal binary code.
+Zero resets the decoder, and each codeword before encoding
+omits \(aa\). These facts give the forced boundary with the
+contexts \(s,t\) of the binary proof. After a left cut inside
+a tag, the remaining tag bits and the initial one of \(h(a)\)
+give the prefix \(\bits{11}\), so the middle starts with \(h(c)\)
+and is excluded. On the right, a pure tag prefix is excluded by
+\(J\). The test words are powers of zero, with all their cuts aligned.
+
+Write \(v_i=Q[\bits{0}^i]\) and \(u_i=P[\bits{0}^i]\) for the
+coefficients of hypothetical bounded thin factors. For a finite set
+of indices \(R\) with red differences, choose \(n>\max R\) and use
+the left test \(\{b^{n-i}:i\in R\}\) on \(\bits{0}^n\).
+The distances are preserved and all test words are nonempty. For a
+set \(B\) with blue differences use \(\{b^{n-i}:i\in B\}\)
+on the right. The tag estimates and the inverse identity give
+\begin{equation}\label{eq:unarytests}
+    \sum_{i\in R}|v_i|\le4D_Q,\qquad
+    \sum_{i\in B}|u_i|\le4D_P,\qquad
+    \sum_{i+j=n} v_i u_j=1\quad(n\ge0).
+\end{equation}
+The last identity uses the fact that every nonempty encoded
+codeword contains a one. We call a set of indices whose pairwise
+positive distances have one color a clique of that color.
+
+\subsection{Covering short arcs}
+
+Let \(B_m=[D,2D)\cap\mathbb N_0\) with \(D=2^m\) and \(m\ge5\).
+For an arc of length at most \(w\), where \(D^{-1}\le w\le1/4\),
+the indices in \(B_m\) with angles \(f(k)\) in the arc can be
+covered by \(O(\sqrt{wD})\) cliques of either specified color.
+
+Choose the first Fibonacci denominator \(q=F_j\ge\sqrt{D/w}\)
+of the parity giving the desired sign of \(q\phi-F_{j-1}\).
+With \(p=F_{j-1}\), the Fibonacci recurrence gives
 \[
- v*u=1,\qquad
- \sum_{k\in S}|v_k|\le4D_Q,\quad
- \sum_{k\in T}|u_k|\le4D_P,\quad
- v_k=Q[0^k],\quad u_k=P[0^k].
+ q<3\sqrt{D/w},\qquad e=q\phi-p=(-1)^{j-1}\phi^j,\qquad
+ |e|<\frac{1}{2q}.
 \]
-Indeed the left test word \(0^n h(d c^{m(S)})\) has a
-unique delimiter \(110\), so the permitted suffixes give
-\(v_{n-i}\) for \(i\in S,\ i\le n\). The aligned right test
-gives the reflected \(u\)-sum. Reflecting a clique through
-its largest index preserves its distances. Sign or phase
-splitting works over \(\mathbb C\) as above. The unary
-slice has no codeword, so the inverse identity gives the
-convolution equation.
+Indeed \(F_j<3F_{j-2}\), and \(\phi^2=1-\phi\) turns each
+error into \(-\phi\) times the preceding one.
+The recurrence also gives
+\(F_j=(\phi^{-j}-(-\phi)^j)/\sqrt5\), by checking the first two
+values. Thus \(F_j\phi^j\le(1+\phi^6)/\sqrt5<1/2\) for \(j\ge3\).
+Within a residue class modulo \(q\), the drift in angle across
+the band is at most \(D/(2q^2)\le w/2\). Its sign gives red
+distances for \(e>0\) and blue distances for \(e<0\).
 
-\subsection{Arc covers and an energy estimate}\label{arc-covers-and-an-energy-estimate}
+The first representatives of the classes in the band have the
+form \(D+r\), where \(0\le r<q\). Their angles are within
+\(1/(2q)\) of the translate \(f(D)+rp/q\) of a \(1/q\)-grid,
+since \(p,q\) are coprime. If a class meets the arc, its first
+angle is within \(w/2\) of it. At most \(O(qw+1)\) grid points
+can lie in the resulting enlarged arc. This is
+\(O(\sqrt{wD})\), as claimed.
 
-Write \(E_m=[2^m,2^{m+1})\cap\mathbb N_0\), \(m\ge5\),
-and \(D=2^m\). For an arc \(J\) of length at most \(w\) with
-\(D^{-1}\le w\le1/4\), the points \(k\in E_m\) with
-\(f(k)\in J\) split into \(O(\sqrt{wD})\) cliques of either
-specified color. To see this, choose the first Fibonacci
-denominator \(q=F_j\ge\sqrt{D/w}\) of the parity for which
-\(q\phi-F_{j-1}\) has the desired sign. The Fibonacci
-recurrence gives \(q<3\sqrt{D/w}\) and
+\subsection{A bound across dyadic bands}
+
+Give each \(f(k)\) in band \(B_m\) weight \(2^{-m/2}|v_k|\).
+Let \(\alpha_m\) be the band's total weight. We show that
+\(\sum_m\alpha_m^2=O(D_Q^2)\), first for any finite list of
+bands. Choose a half-circle \(H\) whose band weights \(a_m\)
+satisfy \(E_0=\sum_m a_m^2\ge\frac14\sum_m\alpha_m^2\).
+Such a half exists by \((x+y)^2\le2(x^2+y^2)\).
+
+When \(E_0=0\) the estimate holds. Otherwise discard bands
+with \(a_m^2<4\cdot 2^{-m}E_0\).
+The discarded weight in the sum of squares is at most \(E_0/4\),
+since \(m\ge5\). Write \(E_1\) for the retained sum of squares
+and assign its bands the widths \(w_m=a_m^2/(4E_1)\).
+The widths sum to \(1/4\) and satisfy \(2^{-m}\le w_m\le1/4\).
+
+Place consecutive intervals of these widths in increasing band
+order. If the left end of \(H\) is \(h\), translate the whole
+list by choosing its starting point uniformly in
+\([h-1/4,h+1/2]\), using real angles in \(H\).
+Each point of \(H\) is in its band's interval with probability
+\(4w_m/3\). In each interval choose a heaviest red clique
+from the arc cover. The expected contribution in the original
+weights \(|v_k|\) is at least a constant times
 \[
- q\phi-F_{j-1}=(-1)^{j-1}\phi^j,\qquad
- |\phi^j|<1/(2q).
+              \frac{2^{m/2}w_m a_m}{\sqrt{w_m2^m}}
+              =a_m\sqrt{w_m}.
 \]
-A residue class modulo \(q\) has index differences at
-most \(D\), hence phase drift at most \(D/(2q^2)\le w/2\)
-and is monochromatic. Take its first representative in
-the band. Those representatives are a translate of a
-subset of a \(1/q\)-grid up to errors of size \(1/(2q)\),
-by coprimality of consecutive Fibonacci numbers. Only
-\(O(qw+1)=O(\sqrt{wD})\) can lie within the expanded arc
-needed for a class to hit \(J\).
+The union is a red clique. Between different bands both the
+indices and angles increase, and the angles span at most \(1/4\).
+By \eqref{eq:unarytests} its weight is at most \(4D_Q\).
+Since \(\sum_m a_m\sqrt{w_m}=\sqrt{E_1}/2\), we obtain
+\(\sum_m\alpha_m^2=O(D_Q^2)\).
 
-For the red side write \(\mu_m\) for the measure placing
-\(2^{-m/2}|v_k|\) at \(f(k)\) for \(k\in E_m\), and let
-\(\alpha_m=\mu_m([0,1))\). For any finite list of bands choose
-one of the two half-circles with
-\(A_0^2=\sum_m a_m^2\ge\frac14\sum_m\alpha_m^2\), where
-\(a_m\) is the mass of that half-circle in band \(m\).
-Indeed, if \(x_m,y_m\) are the two half-circle masses, then
-\(\alpha_m^2=(x_m+y_m)^2\le2(x_m^2+y_m^2)\), and
-the larger of the two energy sums is at least half their sum.
-Discard bands with \(a_m^2<4\cdot2^{-m}A_0^2\).
-Their energy is at most \(A_0^2/4\). For the retained
-energy \(A_1^2=\sum a_m^2\) assign widths
-\(w_m=a_m^2/(4A_1^2)\), summing to \(1/4\) with
-\(2^{-m}\le w_m\le1/4\).
+For \(u_k\) use the reflected angles \(\{-k\phi\}\). Increasing
+angles at distance at most \(1/4\) now give blue distances,
+and the arc cover applies by reflection. It follows that
+\(\sum_m\beta_m^2=O(D_P^2)\) for
+\(\beta_m=2^{-m/2}\sum_{k\in B_m}|u_k|\).
 
-Place adjacent intervals of those widths in increasing
-band order and translate them uniformly across the chosen
-half-circle, allowing a start up to \(1/4\) before it.
-Every point in the half-circle lands in the interval for
-band \(m\) with probability \(4w_m/3\). At each translation
-choose a heaviest red clique within that interval and band
-using the arc cover. The union is red since angles strictly
-increase between bands with total spread less than \(1/2\).
-Its expected weight is at least a fixed positive constant
-times \(\sum_m a_m\sqrt{w_m}=A_1/2\).
-The uniform clique bound therefore gives \(\|\alpha\|_2=O(D_Q)\).
-Using angles \(\{-k\phi\}\) gives the blue estimate
-\(\|\beta\|_2=O(D_P)\) for \(\beta_m=2^{-m/2}\sum_{k\in E_m}|u_k|\).
-The estimates hold for every finite initial list of bands.
+\subsection{The contradiction and finite truncations}
 
-\subsection{The convolution contradiction}\label{the-convolution-contradiction}
-
-Set \(V(N)=\sum_{k<N}|v_k|\) and \(U(N)=\sum_{k<N}|u_k|\).
-The convolution equation implies \(V(N)U(N)\ge N\). At
-\(N=2^{m+1}\), the sequence \(2^{-(m+1)/2}V(N)\), as \(m\)
-varies, is the dyadic band sequence convolved with a
-summable geometric kernel, plus an exponentially decaying
-initial term. Its \(\ell^2\) norm is \(O(D_Q)\) by the
-triangle inequality for translates in \(\ell^2\). The
-initial term has this bound because singleton tests bound
-each coefficient. The analogous normalized \(U\) sequence
-has \(\ell^2\) norm \(O(D_P)\). Their pointwise product is
-at least one at every dyadic scale. Cauchy--Schwarz forbids
-infinitely many such scales.
-
-The same proof for tags limited to indices \(0,\ldots,N-1\)
-counts \(\Theta(\log N)\) dyadic scales and gives the
-unary truncation bound
+Put \(V(N)=\sum_{k<N}|v_k|\) and \(U(N)=\sum_{k<N}|u_k|\).
+Summing the first \(N\) convolution identities in
+\eqref{eq:unarytests} and taking absolute values gives
+\(V(N)U(N)\ge N\). At \(N=2^{m+1}\),
 \[
- \|P\|_\infty\|Q\|_\infty(L_P+1)(L_Q+1)=\Omega(\log N).
+ \frac{V(2^{m+1})}{2^{(m+1)/2}}=
+ \frac{V(32)}{2^{(m+1)/2}}
+ +\sum_{j=5}^m 2^{-(m+1-j)/2}\alpha_j .
 \]
-In particular, if both norms are at most \(M\) and both
-missing lengths at most \(L\), then \(M(L+1)=\Omega(\sqrt{\log N})\).
+The singleton tests bound \(V(32)\) by a constant times \(D_Q\).
+The sum is a combination of translates of \(\alpha\) with
+summable geometric weights. The triangle inequality in
+\(\ell^2\) therefore bounds the norm of the displayed sequence by
+\(O(D_Q)\), and the corresponding sequence for \(U\) by
+\(O(D_P)\). Their product is at least one at every dyadic scale,
+contradicting Cauchy--Schwarz.
 
-The unary code is also polynomial-time decidable. The color of
-\(d>0\) follows from the parity of \(\lfloor\sqrt{5d^2}\rfloor-d\),
-which can be tested by integer arithmetic. Again the singleton
-tags give nonregularity.
-
-The companion script \href{https://github.com/egilburg/aimath/blob/bounded_rational_code_factors-r6/bounded_rational_code_factors/verification/replay_checks.py}{\texttt{replay\_checks.py}} checks finite
-samples of the literal cuts, endpoint tags and Fibonacci arc
-covers. The arguments above give the universal assertions.
-
-\paragraph{Lean verification.}
-The accompanying Lean development checks both numbered theorems,
-Lemma~\ref{l:thin} and Proposition~\ref{p:converse}. It verifies
-polynomial-time membership on literal binary input and the truncation
-tradeoff for the endpoint example. Appendix A gives the written proof
-of the rotation construction and its truncation bound. Reproduction
-instructions and checked statements appear in the \href{https://github.com/egilburg/aimath/blob/bounded_rational_code_factors-r6/bounded_rational_code_factors/verification/CLAIM_MAP.txt}{claim map}.
+Limiting the exponents of \(b\) in the test sets to \(1,\ldots,N\)
+still gives all clique bounds on indices \(0,\ldots,N-1\), using
+the reflection \(i\mapsto N-i\). The code is then regular.
+There are \(\Theta(\log N)\) dyadic scales through \(N\), and
+Cauchy--Schwarz bounds their number by a constant times \(D_QD_P\).
+Here \(D_Q=2(L_Q+6)\|Q\|_\infty\) and similarly for \(D_P\).
+This gives the separate truncation bound
+\[
+       (L_Q+1)(L_P+1)\|Q\|_\infty\|P\|_\infty=\Omega(\log N).
+\]
+In particular, with both norms at most \(M\) and both
+omission lengths at most \(L\), one needs
+\(M(L+1)=\Omega(\sqrt{\log N})\).
 
 \begin{thebibliography}{9}
 \bibitem{BDFPRR}
@@ -738,25 +760,21 @@ Bifix codes and Sturmian words.
 \bibitem{LRRP}
 S. Lavall\'ee, C. Reutenauer, V. Retakh and D. Perrin.
 Codes and noncommutative stochastic matrices.
-\emph{Journal of Noncommutative Geometry} \textbf{4} (2010),
-531--554. \href{https://doi.org/10.4171/JNCG/65}{DOI}.
-\href{https://arxiv.org/abs/0808.4100}{Author version}.
+\emph{Journal of Noncommutative Geometry} \textbf{4} (2010), 531--554.
+\href{https://doi.org/10.4171/JNCG/65}{DOI}.
 
 \bibitem{Reut85}
 C. Reutenauer.
 Noncommutative factorization of variable-length codes.
-\emph{Journal of Pure and Applied Algebra} \textbf{36} (1985),
-167--186.
+\emph{Journal of Pure and Applied Algebra} \textbf{36} (1985), 167--186.
 \href{https://doi.org/10.1016/0022-4049(85)90069-6}{DOI}.
-\href{https://reutenauer.math.uqam.ca/wp-content/uploads/2024/04/Factorization-of-codes.pdf#page=19}{Question on p.~185}.
 
 \bibitem{Reut94}
 C. Reutenauer.
 A survey of noncommutative rational series.
-In L. J. Billera, C. Greene, R. Simion and R. P. Stanley (eds.),
-\emph{Formal Power Series and Algebraic Combinatorics},
+In \emph{Formal Power Series and Algebraic Combinatorics},
 DIMACS Series \textbf{24}, AMS, 1996, 159--169.
-\href{https://doi.org/10.1090/dimacs/024}{Proceedings volume}.
-\href{https://fpsac-archive.github.io/FPSAC94/ARTICLES/45Reutenauer.pdf#page=7}{1994 conference version, p.~399}.
+\href{https://fpsac-archive.github.io/FPSAC94/ARTICLES/45Reutenauer.pdf#page=7}{Conference version, p.~399}.
 \end{thebibliography}
+
 \end{document}

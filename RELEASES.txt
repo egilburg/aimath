@@ -275,3 +275,12 @@ order-144 embedding minima, and the binary cap-four exclusion.
 The package includes the finite polynomial factorization used in the
 cap-four proof, the written arguments, and the certificate replays.
 Edition archive: https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r4/shor_and_strong_triangle
+
+2026-12-04-r8 — Bounded nondense factorizations of maximal codes
+
+Separates the four-letter construction from its binary encoding. The
+standalone Lean supplement verifies both main witnesses and their
+polynomial-time deciders, the regular-case theorem and converse, the
+comparison examples, and both truncation bounds. Appendix A gives the
+written polynomial-time argument for the rotation code.
+Edition archive: https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r8/bounded_rational_code_factors

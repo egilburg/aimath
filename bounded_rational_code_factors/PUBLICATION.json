@@ -1,30 +1,33 @@
 {
-  "title": "Bounded nondense factorizations of maximal codes",
-  "version": "r6",
-  "edition_date": "2026-12-03",
-  "license": "CC-BY-4.0",
   "schema_version": 1,
   "id": "bounded_rational_code_factors",
+  "title": "Bounded nondense factorizations of maximal codes",
+  "version": "r8",
+  "edition_date": "2026-12-04",
+  "release_date": "2026-12-04",
   "public_release_status": "released",
+  "public_url": "https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r8/bounded_rational_code_factors",
+  "license": "CC-BY-4.0",
   "source_credit": {
     "text": "Source: github.com/egilburg/aimath",
     "url": "https://github.com/egilburg/aimath",
     "role": null
   },
-  "correction_route": "https://github.com/egilburg/aimath/issues",
   "professional_mathematical_review": false,
+  "correction_route": "https://github.com/egilburg/aimath/issues",
   "verification": {
     "status": "passed",
     "provenance": "verification/PROVENANCE.json",
-    "checksums": "SHA256SUMS"
+    "checksums": "SHA256SUMS",
+    "claim_map": "verification/CLAIM_MAP.txt"
   },
+  "changes": "Reorganizes the counterexample proof into a direct four-letter construction and its binary encoding. The new Lean supplement covers both main witnesses, the regular-case theorem and converse, the comparison examples, and the linear and logarithmic truncation bounds.",
   "inventory_algorithm": "SHA-256 of each package file except PUBLICATION.json itself",
-  "changes": "Expanded the written proof of Theorem 1 in Sections 4 and 5, including the binary decoding, the codeword boundary, and the coefficient estimates. The formal statements and proof sources match public r4.",
   "files": [
     {
       "path": "CORRECTIONS.txt",
-      "bytes": 739,
-      "sha256": "91ef5799e21eff7608507527580fade6fd9bd2c9bb170a3ac81855da55ea537c"
+      "bytes": 749,
+      "sha256": "129aa50a51ef21f4c9d96453dbf80b708e8cf6df535bce3957fa3e7c7a4c1a80"
     },
     {
       "path": "LICENSE.txt",
@@ -33,13 +36,13 @@
     },
     {
       "path": "README.txt",
-      "bytes": 1078,
-      "sha256": "a7e3d5e33f042b0e3d844f7507b9782e0c442558b47541d9d669e9ca9c892883"
+      "bytes": 1029,
+      "sha256": "13525f2222017a06678eba7fc1f51a0adc9d0d3f020871642cc98e06d2bdbbc3"
     },
     {
       "path": "SHA256SUMS",
-      "bytes": 2530,
-      "sha256": "29ce0d8ea5d1241d951dbb4ebf128d5081c8050766a696debd726a156c229077"
+      "bytes": 4189,
+      "sha256": "c255b464c1e80bd7d5c7d0bff93fae583bc922963578669ac92cdf85fb8c96d0"
     },
     {
       "path": "THIRD_PARTY_NOTICES.txt",
@@ -48,23 +51,23 @@
     },
     {
       "path": "bounded_rational_code_factors.pdf",
-      "bytes": 337568,
-      "sha256": "8ce9a0720de0d3118b38c6f343684116c5522e5b6a71fd5ba89b74d92df5bf0d"
+      "bytes": 292703,
+      "sha256": "e7f1072500b2f88804f7278c952adf1e43d0acab31abc7d35f6831d9c844f3ea"
     },
     {
       "path": "bounded_rational_code_factors.tex",
-      "bytes": 35823,
-      "sha256": "69d7cf49299a03fbc4803d1f5d5874e5abab0e5ba63e82a5808392fc32f2c65d"
+      "bytes": 36094,
+      "sha256": "a186f01bb2222260e3262c4535c90048619b39e92832a21ff32cb1106056015a"
     },
     {
       "path": "build_report.sh",
-      "bytes": 187,
-      "sha256": "c1e7407661b246b7be60c2849f5993e95defcb81a36b9c9047c8b18b81ed0f5c"
+      "bytes": 200,
+      "sha256": "15fd871216b5446d831b170cd55c51b20115bff289519d40c27b601fce83a30d"
     },
     {
       "path": "citation.bib",
-      "bytes": 319,
-      "sha256": "c878152399346673ee169ae79bfdbb0b2f2942c0ec69ac2c60a97a71f7c1bfe3"
+      "bytes": 308,
+      "sha256": "080478477b5bfd165740fe1ccd2ef42eb1d8003a15934a04cc4f067c4639e47d"
     },
     {
       "path": "disclosure.tex",
@@ -72,9 +75,24 @@
       "sha256": "9ba1458ef023b30b0975c98d991cf0a656c8967b1b3afe70e858e539b171f8b0"
     },
     {
+      "path": "lean/.gitignore",
+      "bytes": 7,
+      "sha256": "fde850d24186b6e99c8c0debd641fb3ab85198b109eb66f71a1fea02bd6ea1b3"
+    },
+    {
       "path": "lean/Audit.lean",
-      "bytes": 8235,
-      "sha256": "9346872228acf30581bd06f125e3ebe67305a8e548d1bfc89fa97029c851fa9e"
+      "bytes": 10393,
+      "sha256": "09bfcd2e08a5e214eb195b8ea08f0aefdf9ba6c42503e543ca71b1a538fa5c7a"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/BinaryExtension.lean",
+      "bytes": 158818,
+      "sha256": "cd334b0f2fb30a0bc2318ce62b754acdf8b1a6c7def9803711c9ea88e209d327"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/ClassicalExamples.lean",
+      "bytes": 46546,
+      "sha256": "664821485eda2d9a6d621ad79d7beb400a869fde01572563551cbdcb388f7270"
     },
     {
       "path": "lean/BoundedCodeFactors/Converse.lean",
@@ -82,19 +100,59 @@
       "sha256": "3521eb75b137e8cdf4c3dbede751b9e681ca9b37f38979afcffb95458c123872"
     },
     {
-      "path": "lean/BoundedCodeFactors/Counterexample.lean",
-      "bytes": 276388,
-      "sha256": "ec1453846ea4e955cc12cd63544a0754fd621f29da0853d876e0810cba8493c7"
+      "path": "lean/BoundedCodeFactors/Core.lean",
+      "bytes": 40173,
+      "sha256": "83bd326aaf0438bba8d0a95e2819173c60884dd16e7adb1f62e4f063a679fd0a"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/ForcedBoundary.lean",
+      "bytes": 35610,
+      "sha256": "484b8b7e1ddc963befe0471cc108fcc782f58849c561a263bef5351b75723636"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/FourLetterCounterexample.lean",
+      "bytes": 76791,
+      "sha256": "ff12bbe1f69fedebfdbd0f97dfdd18c0e5a8badf902dd2b5dd25168934ce70f2"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/FourLetterDefs.lean",
+      "bytes": 9937,
+      "sha256": "004143a404f1d3b631e5fd9434ec39886e883873fa947dbfb9ffaa61007229d0"
     },
     {
       "path": "lean/BoundedCodeFactors/Mass.lean",
-      "bytes": 69002,
-      "sha256": "62fb642ff0d83b64526f54910b182ab4e808b536112addf72d1708004b806f0d"
+      "bytes": 115,
+      "sha256": "476bd00de1044c54da672ef64ef18b0d2eccef7886c1ec8bb128102cf7e81719"
     },
     {
-      "path": "lean/BoundedCodeFactors/PolyTime.lean",
-      "bytes": 624593,
-      "sha256": "06e521a833c4b00155e91e2aecac9a941984d5787dd9325a6410e5ba9b7cc112"
+      "path": "lean/BoundedCodeFactors/PolyTimeBinary.lean",
+      "bytes": 19235,
+      "sha256": "36f27469abf8faed1ce95d9ca10182410d42a1795a08bba3e3c6175957783545"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/PolyTimeBinaryDecode.lean",
+      "bytes": 36532,
+      "sha256": "1d9b0b76df0944e7566b063b638dbb8f11f5821dc3445957df01b846b212fb1a"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/PolyTimeFourLetter.lean",
+      "bytes": 130735,
+      "sha256": "f82b6e9d725b13d04a086fd87f032bf98f2349600dc16418efcdbed8b7810a9c"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/PolyTimeFourLetterBase.lean",
+      "bytes": 161841,
+      "sha256": "6f0e99b652eb638db2fa09fdfeb9b8745b275f36fd88312a50e632b540f7749f"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/PolyTimeFourLetterClique.lean",
+      "bytes": 211255,
+      "sha256": "f54ab125aac35a4f766fd7ac84aa75ea18ce59ab03380f6e2361720e0961f60d"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/RationalSeries.lean",
+      "bytes": 25206,
+      "sha256": "f80a0202b615bfcb94d6c6cddaca7160c1bf86e4bb3f77d07028a6ce0f3dac9d"
     },
     {
       "path": "lean/BoundedCodeFactors/RegularCase.lean",
@@ -102,9 +160,29 @@
       "sha256": "bc7520813b4e7fef6342c76f762354274c3b26e7da674e5af5a76f1961e2ed11"
     },
     {
-      "path": "lean/BoundedCodeFactors/Series.lean",
-      "bytes": 60672,
-      "sha256": "adece9ad111dcee45ada0f15f1be1403413e4509dd014a223cc7b06f1e3b0724"
+      "path": "lean/BoundedCodeFactors/RotationCounterexample.lean",
+      "bytes": 173042,
+      "sha256": "e574785bb7c2860d7dfc604c1c70aff1a3bddf2ce56c2471489aac2b724ec83c"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/TM2Compiler.lean",
+      "bytes": 46955,
+      "sha256": "554f19d683078247a56706cc54f7ea37cb227fe394a2701b44bbd00c82394efb"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/TaggedCode.lean",
+      "bytes": 78997,
+      "sha256": "1d5a31245cb0dc0734303559139dd470467f096a24e8c049c43e5720bf3fe4b3"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/ThinMass.lean",
+      "bytes": 46219,
+      "sha256": "84cfeed703ca697f0c1d53648849ddb4f2776a9eacc3cc68060816c4e03587c9"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/WeightedMass.lean",
+      "bytes": 37707,
+      "sha256": "433f48e1af899e3249d617559caf0afabf697b405c4a2190e6380460dfe0ac3f"
     },
     {
       "path": "lean/BoundedCodeFactors/WordBasis.lean",
@@ -118,8 +196,13 @@
     },
     {
       "path": "lean/BoundedCodeFactors.lean",
-      "bytes": 2109,
-      "sha256": "4068ace919e40015bf5c843ca0d62e9975c4ada7c4ae1bde968aadfcfbeae78d"
+      "bytes": 2912,
+      "sha256": "c335e0baebd3f6738ff510783be3bff406d43795887f8398cb9a9cd4da4469d4"
+    },
+    {
+      "path": "lean/FourLetterEdition.lean",
+      "bytes": 2143,
+      "sha256": "5637300b7d88bb23b9dc1313057b55c5e4e25a19621e56a523f89c7d7a44949b"
     },
     {
       "path": "lean/lake-manifest.json",
@@ -128,8 +211,8 @@
     },
     {
       "path": "lean/lakefile.toml",
-      "bytes": 279,
-      "sha256": "b7e515475e2538a3989d04fc1c930cadbac2daf0df8ae7ea7ad02772780fc9b9"
+      "bytes": 341,
+      "sha256": "069ee39561995578216133d9f6c5e2a1408f3213ed74767227b0fffa20b70ecd"
     },
     {
       "path": "lean/lean-toolchain",
@@ -138,30 +221,23 @@
     },
     {
       "path": "verification/BUILD_AND_AUDITS.txt",
-      "bytes": 1205,
-      "sha256": "afa8fb1c18a39cf7679ac6aa6d6f63453da40f4223473993d75228c0489ff71f"
+      "bytes": 791,
+      "sha256": "42ed2dc7d59b0cde27b136cb43f4c8f73dc54f35df1ef1b519cd02dd68f2c450"
     },
     {
       "path": "verification/CLAIM_MAP.txt",
-      "bytes": 2102,
-      "sha256": "2de478c8436b40e25055a2555cc6124df0f00d89e9049a721635531f6b61c5a7"
+      "bytes": 2796,
+      "sha256": "f42fd1ebd439a825618bc8cc029bd12b5a788e3ae4855b4a2a9837b948e5e5df"
     },
     {
       "path": "verification/PROVENANCE.json",
-      "bytes": 3710,
-      "sha256": "6e8950d36370a9fe0a30e5bf1f58ce94c129fde37624188b95de55746c1e349e"
-    },
-    {
-      "path": "verification/replay_checks.py",
-      "bytes": 6231,
-      "sha256": "b6116f2d7ed27fe1f89c63e905486f6de005de436e97c5e7670294a92b3db81e"
+      "bytes": 2533,
+      "sha256": "5841dafd42f43c70b9ac8e28d5ee19f2774d14605ba20e9584c195b9cf6eefad"
     },
     {
       "path": "verification/source_closure.json",
-      "bytes": 2838,
-      "sha256": "3d66e85dc81d46560dd889912503b7b7e503c4498050fcce9e0286dde5e4512e"
+      "bytes": 5173,
+      "sha256": "1fff5883509b54bd9e5f3300214a285ab170cf8287e2f814e226263637a54727"
     }
-  ],
-  "release_date": "2026-12-03",
-  "public_url": "https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r6/bounded_rational_code_factors"
+  ]
 }

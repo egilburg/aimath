@@ -1,44 +1,53 @@
 Bounded nondense factorizations of maximal codes
-Report revision r6
+Revision r8
 
-All declaration names below are in the BoundedCodeFactors namespace.
-Sections 4 and 5 give the written proof of Theorem 1. The Lean
-supplement and its 1 December 2026 verification carry over from r4.
+Theorem 1 and Sections 3–5
+PolyTimeBinary.lean: theorem_1_combined_complete and theorem_1_binary_complete.
+PolyTimeFourLetter.lean: theorem_1_fourLetter_complete.
+The endpoints use the exact tagged code and its prefix image from the report.
+The red tests compare endpoints of a nonempty test word. Shortlex numbering
+starts at zero and the tag exponent is one plus the binary mask.
+hDict4 maps b, d, a, c to 0, 10, 110, 111. The deciders use literal input,
+finite stack alphabets, and Mathlib's TM2ComputableInPolyTime.
+FourLetterCounterexample.lean: fourLetter_no_rat_factors and
+fourLetter_truncation_tradeoff. BinaryExtension.lean: binary_no_rat_factors
+and binary_truncation_tradeoff. The linear bounds hold for every pair of
+bounded complex factors and nonempty omission words, with the tag test
+words restricted to length at most N+1 as in Section 5.
 
-Theorem 1 (Counterexample.lean and PolyTime.lean)
-theorem_1_complete gives all clauses for endpointBinaryCode. It is an
-infinite nonregular thin maximal binary code with no factorization
-by bounded complex formal series with thin supports. decEndpointBinary_iff
-identifies its language on literal binary input. endpointTM2Poly proves
-a 4096 (n+1)^6 step bound for the finite machine on an n-letter input.
-The tag exponent in Section 5 agrees with cliqueIndex, using one plus the
-shortlex binary mask, indexed from zero.
+Theorem 2 and Lemma 3 in Section 6
+RegularCase.lean: theorem_2_exists and
+theorem_2_regular_maximal_code_factorization. The coefficient estimate
+1-d <= Q[w] <= 1 uses any recognizing finite partial DFA for C*.
+PartialDFA.ofDFA keeps the state count for total DFAs.
+ThinMass.lean: hasFiniteMass_of_isThin and
+isThin_of_isRegular_hasFiniteMass use uniform weight.
+RationalSeries.lean uses finite integer linear representations.
 
-Theorem 2 (RegularCase.lean)
-theorem_2_exists gives the integral rational bounded thin factors for a
-regular maximal code over a finite nonempty alphabet.
-theorem_2_regular_maximal_code_factorization gives P characteristic and
-1-d <= Q[w] <= 1 for any recognizing d-state PartialDFA. PartialDFA.ofDFA
-includes total deterministic automata with the same states and language.
+Proposition 4 in Section 7
+Converse.lean: proposition_4_converse. The input is a nonnegative integral
+series with zero constant term. The factors are bounded integral series
+with thin supports. The conclusion recovers a thin maximal code and gives
+regularity when both factors are rational.
 
-Lemma 3 (Mass.lean)
-hasFiniteMass_of_isThin proves finite uniform Bernoulli mass for thin
-languages. isThin_of_isRegular_hasFiniteMass proves the regular converse.
+Classical choices in Section 8 and the unary remark in Section 2
+ClassicalExamples.lean: unary_maximal_code_eq_singleton,
+unary_singleton_factorization, maximal_prefix_code_factorization,
+maximal_suffix_code_factorization, and bifix_tower_identity.
+A3_context_factorization, P3_not_isBoundedInt, P3_not_isBoundedComplex,
+and P3_not_isThin give the context example K = A^3.
 
-Proposition 4 (Converse.lean)
-proposition_4_converse shows that the nonnegative integral series is
-the characteristic series of a thin maximal code if it has the stated
-factorization by bounded thin integral factors. Rational factors imply
-regularity.
+Appendix A
+RotationCounterexample.lean: rotation_counterexample_math,
+rotationBinaryCode_no_rat_factors, and rotation_truncation_log_tradeoff.
+The code uses the same rotation test, unary shortlex index and
+prefix encoding (0, 10, 11) as Appendix A.1. The formal truncation
+parameter N admits exponents through N+1. To match the report's
+cutoff N, specialize the formal result at N-1. The resulting log(N-1)
+bound gives the stated order log N.
+Polynomial-time decidability of the rotation code in Appendix A.1 is
+proved in the report and is outside the Lean audit.
 
-Endpoint truncations (Counterexample.lean)
-truncation_tradeoff gives regular maximal codes truncBinaryCode N
-and a uniform positive lower bound on the product of the two coefficient
-norm bounds and the two omission lengths plus one, divided by N+1.
-
-The separate rotation construction and its truncation bound in Appendix A
-and the example in Section 3.2 have written arguments in the report.
-
-Lean entrypoint: lean/BoundedCodeFactors.lean
-Statement and axiom audit: lean/Audit.lean
-Reproduction: BUILD_AND_AUDITS.txt
+The names above are in the BoundedCodeFactors namespace. The library entry
+point is lean/BoundedCodeFactors.lean. See BUILD_AND_AUDITS.txt for the
+reproduction commands and PROVENANCE.json for the exact check scope.

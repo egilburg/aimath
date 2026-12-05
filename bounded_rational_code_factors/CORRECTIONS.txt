@@ -1,15 +1,15 @@
 CORRECTIONS
-Report revision r6
+Report revision r8
 
 Report mathematical, formalization, attribution or exposition issues at
 https://github.com/egilburg/aimath/issues
 
-Include the report and its version, theorem, page or declaration, and supporting
-evidence. Confirmed corrections can be identified by a dated later revision.
+Include the report version, theorem, page or declaration, and evidence.
+Confirmed corrections can be identified by a dated later revision.
 Earlier editions remain accessible through edition tags.
 
 Revision changes
-Theorem 1 now points to its proof in Sections 4 and 5. Those sections explain the binary code, the forced boundary between codewords, and the coefficient estimates. The theorem statements and Lean supplement are the same as in public r4.
+Reorganizes the counterexample proof into a direct four-letter construction and its binary encoding. The new Lean supplement covers both main witnesses, the regular-case theorem and converse, the comparison examples, and the linear and logarithmic truncation bounds.
 
 Previous edition
-https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r4/bounded_rational_code_factors
+https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r6/bounded_rational_code_factors

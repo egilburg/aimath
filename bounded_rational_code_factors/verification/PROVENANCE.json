@@ -1,76 +1,54 @@
 {
-  "edition": "r6",
-  "revision": "r6",
-  "human_expert_review": {
-    "status": "not_recorded"
-  },
-  "proof_review": [
+  "title": "Bounded nondense factorizations of maximal codes",
+  "version": "r8",
+  "checked_on": "2026-12-04",
+  "source_closure": "verification/source_closure.json",
+  "scope": "The four-letter and binary constructions, the polynomial-time deciders for both main witnesses, the regular factorization with its automaton-state bound, the converse, the classical comparisons, and both linear truncation bounds are formalized. The rotation obstruction and logarithmic truncation bound are also formalized. The rotation code’s polynomial-time membership is covered by the written proof.",
+  "claim_map": "verification/CLAIM_MAP.txt",
+  "checks": [
     {
-      "model": "OpenAI Codex LLM",
-      "completed_on": "2026-11-29",
-      "scope": "For Reutenauer’s 1985 question read in formal series, an infinite thin binary maximal code admits no factorization with both factors bounded and thin, even over the complex numbers. For every regular maximal code both factors can be integral, rational, bounded and thin. The report gives two counterexample mechanisms and quantitative truncations.",
-      "limits": "The results concern signed factorizations. The unrestricted negative applies to infinite nonregular input. Published priority remains open.",
-      "outcome": "Checked the full written proof and the advertised claims."
+      "method": "Mathematical statement correspondence",
+      "role": "Codex review",
+      "date": "2026-12-04",
+      "outcome": "passed",
+      "scope": "Read the revised test sets, literal and binary images, hypotheses and endpoint definitions against the written arguments. Checked both automaton models, the converse, factor examples and the truncation parameter shift.",
+      "limitation": "Polynomial-time decidability of the rotation code in Appendix A.1 has a written proof."
     },
     {
-      "model": null,
-      "completed_on": null,
-      "recorded_on": "2026-11-28",
-      "outcome": "Findings were addressed in the reviewed text.",
-      "scope": "Written proof in the reviewed draft."
+      "method": "Lean kernel build and statement and transitive axiom audit",
+      "date": "2026-12-04",
+      "outcome": "passed",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "environment": "Isolated fresh Lean project on Linux x86_64. Only public dependency artifacts at the locked revisions were reused.",
+      "commands_from_lean": [
+        "LAKE_ARTIFACT_CACHE=false lake build BoundedCodeFactors",
+        "lake env lean -DwarningAsError=true Audit.lean"
+      ],
+      "declared_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audited_declarations": 75,
+      "build_warnings": 13,
+      "audit_warnings": 0,
+      "audit_stdout_sha256": "8e3ac93bcebd343e46e54b383aa4dc147c900a80aea3dd2083bece8b586752a4"
     },
     {
-      "model": "GPT 6.2 Astra",
-      "completed_on": null,
-      "recorded_on": "2026-11-27",
-      "scope": "Regular signed-factor construction only.",
-      "outcome": "Checked the indicated mathematical arguments."
-    },
-    {
-      "model": "GPT 6.2 Astra",
-      "completed_on": "2026-12-03",
-      "scope": "Rewritten Sections 4 and 5, including binary decoding, the forced codeword boundary, the two kinds of cuts, the averaging bounds, and decidability.",
-      "outcome": "Independently checked the argument and the rewritten exposition. The final clarity edits were checked against the code definition and the existing Lean statements."
+      "method": "PDF verification",
+      "tool": "latexmk and Poppler",
+      "date": "2026-12-04",
+      "outcome": "passed",
+      "pages": 9,
+      "pdf_sha256": "e7f1072500b2f88804f7278c952adf1e43d0acab31abc7d35f6831d9c844f3ea",
+      "checks": [
+        "two byte-identical isolated builds",
+        "visual inspection",
+        "rendered Lean disclosure matches the canonical template",
+        "retained written proofs and verified edition metadata"
+      ]
     }
   ],
-  "written_proof": {
-    "source_edition": "r4",
-    "correspondence": "Expanded the written proof of Theorem 1 in Sections 4 and 5, including the binary decoding, the codeword boundary, and the coefficient estimates. The formal statements and proof sources match public r4.",
-    "named_review_credit": [
-      "GPT 6.2 Astra",
-      "Gemini Neon"
-    ],
-    "named_review_credit_source": "User's cross-system report of the mathematical review."
-  },
-  "lean": {
-    "status": "passed",
-    "checked_on": "2026-12-01",
-    "toolchain": "leanprover/lean4:v4.33.1",
-    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "build": "LAKE_ARTIFACT_CACHE=false lake build BoundedCodeFactors",
-    "audit": "lake env lean -DwarningAsError=true Audit.lean",
-    "statement_signatures_checked": 69,
-    "declarations_checked": 64,
-    "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "scope": "Theorems 1 and 2, Lemma 3, Proposition 4, and the endpoint truncation tradeoff. Appendix A's separate rotation construction and the example in Section 3.2 have written arguments.",
-    "claim_map": "verification/CLAIM_MAP.txt",
-    "carry_forward": "The 1 December 2026 build and audit are reused. The Lean source, imports, executable axiom audit, toolchain and dependency pins are byte-identical to public r4."
-  },
-  "artifact_validation": {
-    "checked_on": "2026-12-03",
-    "report_sha256": "8ce9a0720de0d3118b38c6f343684116c5522e5b6a71fd5ba89b74d92df5bf0d",
-    "pages": 9,
-    "result": "Two byte-identical clean PDF renders. Checked rendered disclosure, headings, version, edition and verification links, mathematical notation and blank PDF author metadata.",
-    "source_closure": "verification/source_closure.json"
-  },
-  "computational_checks": {
-    "status": "passed",
-    "checked_on": "2026-12-03",
-    "scope": "126 literal cut lists, 466 endpoint tag tests and 312 exact Fibonacci cover samples.",
-    "instructions": "verification/BUILD_AND_AUDITS.txt"
-  }
+  "professional_mathematical_review": false
 }

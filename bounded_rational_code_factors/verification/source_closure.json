@@ -1,30 +1,27 @@
 {
-  "version": "r6",
+  "entrypoint": "lean/BoundedCodeFactors.lean",
+  "audit": "lean/Audit.lean",
+  "public_dependencies": "lean/lake-manifest.json",
   "files": [
     {
-      "path": "bounded_rational_code_factors.tex",
-      "bytes": 35823,
-      "sha256": "69d7cf49299a03fbc4803d1f5d5874e5abab0e5ba63e82a5808392fc32f2c65d"
-    },
-    {
-      "path": "build_report.sh",
-      "bytes": 187,
-      "sha256": "c1e7407661b246b7be60c2849f5993e95defcb81a36b9c9047c8b18b81ed0f5c"
-    },
-    {
-      "path": "disclosure.tex",
-      "bytes": 1116,
-      "sha256": "9ba1458ef023b30b0975c98d991cf0a656c8967b1b3afe70e858e539b171f8b0"
-    },
-    {
-      "path": "verification/replay_checks.py",
-      "bytes": 6231,
-      "sha256": "b6116f2d7ed27fe1f89c63e905486f6de005de436e97c5e7670294a92b3db81e"
+      "path": "lean/.gitignore",
+      "bytes": 7,
+      "sha256": "fde850d24186b6e99c8c0debd641fb3ab85198b109eb66f71a1fea02bd6ea1b3"
     },
     {
       "path": "lean/Audit.lean",
-      "bytes": 8235,
-      "sha256": "9346872228acf30581bd06f125e3ebe67305a8e548d1bfc89fa97029c851fa9e"
+      "bytes": 10393,
+      "sha256": "09bfcd2e08a5e214eb195b8ea08f0aefdf9ba6c42503e543ca71b1a538fa5c7a"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/BinaryExtension.lean",
+      "bytes": 158818,
+      "sha256": "cd334b0f2fb30a0bc2318ce62b754acdf8b1a6c7def9803711c9ea88e209d327"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/ClassicalExamples.lean",
+      "bytes": 46546,
+      "sha256": "664821485eda2d9a6d621ad79d7beb400a869fde01572563551cbdcb388f7270"
     },
     {
       "path": "lean/BoundedCodeFactors/Converse.lean",
@@ -32,19 +29,59 @@
       "sha256": "3521eb75b137e8cdf4c3dbede751b9e681ca9b37f38979afcffb95458c123872"
     },
     {
-      "path": "lean/BoundedCodeFactors/Counterexample.lean",
-      "bytes": 276388,
-      "sha256": "ec1453846ea4e955cc12cd63544a0754fd621f29da0853d876e0810cba8493c7"
+      "path": "lean/BoundedCodeFactors/Core.lean",
+      "bytes": 40173,
+      "sha256": "83bd326aaf0438bba8d0a95e2819173c60884dd16e7adb1f62e4f063a679fd0a"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/ForcedBoundary.lean",
+      "bytes": 35610,
+      "sha256": "484b8b7e1ddc963befe0471cc108fcc782f58849c561a263bef5351b75723636"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/FourLetterCounterexample.lean",
+      "bytes": 76791,
+      "sha256": "ff12bbe1f69fedebfdbd0f97dfdd18c0e5a8badf902dd2b5dd25168934ce70f2"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/FourLetterDefs.lean",
+      "bytes": 9937,
+      "sha256": "004143a404f1d3b631e5fd9434ec39886e883873fa947dbfb9ffaa61007229d0"
     },
     {
       "path": "lean/BoundedCodeFactors/Mass.lean",
-      "bytes": 69002,
-      "sha256": "62fb642ff0d83b64526f54910b182ab4e808b536112addf72d1708004b806f0d"
+      "bytes": 115,
+      "sha256": "476bd00de1044c54da672ef64ef18b0d2eccef7886c1ec8bb128102cf7e81719"
     },
     {
-      "path": "lean/BoundedCodeFactors/PolyTime.lean",
-      "bytes": 624593,
-      "sha256": "06e521a833c4b00155e91e2aecac9a941984d5787dd9325a6410e5ba9b7cc112"
+      "path": "lean/BoundedCodeFactors/PolyTimeBinary.lean",
+      "bytes": 19235,
+      "sha256": "36f27469abf8faed1ce95d9ca10182410d42a1795a08bba3e3c6175957783545"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/PolyTimeBinaryDecode.lean",
+      "bytes": 36532,
+      "sha256": "1d9b0b76df0944e7566b063b638dbb8f11f5821dc3445957df01b846b212fb1a"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/PolyTimeFourLetter.lean",
+      "bytes": 130735,
+      "sha256": "f82b6e9d725b13d04a086fd87f032bf98f2349600dc16418efcdbed8b7810a9c"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/PolyTimeFourLetterBase.lean",
+      "bytes": 161841,
+      "sha256": "6f0e99b652eb638db2fa09fdfeb9b8745b275f36fd88312a50e632b540f7749f"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/PolyTimeFourLetterClique.lean",
+      "bytes": 211255,
+      "sha256": "f54ab125aac35a4f766fd7ac84aa75ea18ce59ab03380f6e2361720e0961f60d"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/RationalSeries.lean",
+      "bytes": 25206,
+      "sha256": "f80a0202b615bfcb94d6c6cddaca7160c1bf86e4bb3f77d07028a6ce0f3dac9d"
     },
     {
       "path": "lean/BoundedCodeFactors/RegularCase.lean",
@@ -52,9 +89,29 @@
       "sha256": "bc7520813b4e7fef6342c76f762354274c3b26e7da674e5af5a76f1961e2ed11"
     },
     {
-      "path": "lean/BoundedCodeFactors/Series.lean",
-      "bytes": 60672,
-      "sha256": "adece9ad111dcee45ada0f15f1be1403413e4509dd014a223cc7b06f1e3b0724"
+      "path": "lean/BoundedCodeFactors/RotationCounterexample.lean",
+      "bytes": 173042,
+      "sha256": "e574785bb7c2860d7dfc604c1c70aff1a3bddf2ce56c2471489aac2b724ec83c"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/TM2Compiler.lean",
+      "bytes": 46955,
+      "sha256": "554f19d683078247a56706cc54f7ea37cb227fe394a2701b44bbd00c82394efb"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/TaggedCode.lean",
+      "bytes": 78997,
+      "sha256": "1d5a31245cb0dc0734303559139dd470467f096a24e8c049c43e5720bf3fe4b3"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/ThinMass.lean",
+      "bytes": 46219,
+      "sha256": "84cfeed703ca697f0c1d53648849ddb4f2776a9eacc3cc68060816c4e03587c9"
+    },
+    {
+      "path": "lean/BoundedCodeFactors/WeightedMass.lean",
+      "bytes": 37707,
+      "sha256": "433f48e1af899e3249d617559caf0afabf697b405c4a2190e6380460dfe0ac3f"
     },
     {
       "path": "lean/BoundedCodeFactors/WordBasis.lean",
@@ -68,8 +125,13 @@
     },
     {
       "path": "lean/BoundedCodeFactors.lean",
-      "bytes": 2109,
-      "sha256": "4068ace919e40015bf5c843ca0d62e9975c4ada7c4ae1bde968aadfcfbeae78d"
+      "bytes": 2912,
+      "sha256": "c335e0baebd3f6738ff510783be3bff406d43795887f8398cb9a9cd4da4469d4"
+    },
+    {
+      "path": "lean/FourLetterEdition.lean",
+      "bytes": 2143,
+      "sha256": "5637300b7d88bb23b9dc1313057b55c5e4e25a19621e56a523f89c7d7a44949b"
     },
     {
       "path": "lean/lake-manifest.json",
@@ -78,8 +140,8 @@
     },
     {
       "path": "lean/lakefile.toml",
-      "bytes": 279,
-      "sha256": "b7e515475e2538a3989d04fc1c930cadbac2daf0df8ae7ea7ad02772780fc9b9"
+      "bytes": 341,
+      "sha256": "069ee39561995578216133d9f6c5e2a1408f3213ed74767227b0fffa20b70ecd"
     },
     {
       "path": "lean/lean-toolchain",

@@ -1,24 +1,17 @@
-Verification and reproducibility
-Report revision r6
+Lean toolchain: leanprover/lean4:v4.33.1
+Mathlib revision: 0df444a360eaa60ab8c11dca51a86af692955474
 
-Build the PDF at the package root with sh build_report.sh using Latexmk
-and pdfTeX. With elan and internet access to the pinned dependencies,
-run these commands from lean/:
+Download this report package and install the pinned Lean toolchain with Elan.
+From the package root, run:
 
+    cd lean
+    lake exe cache get
     LAKE_ARTIFACT_CACHE=false lake build BoundedCodeFactors
     lake env lean -DwarningAsError=true Audit.lean
 
-Lean 4.33.1; Mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474.
-The successful audit checks 69 statement signatures and the transitive
-axioms of 64 declarations. The recorded axioms are propext,
-Classical.choice and Quot.sound.
-
-Series.lean and Mass.lean set up formal series, rationality and uniform
-mass. RegularCase.lean and Converse.lean give the positive results.
-Counterexample.lean constructs the endpoint code and its truncations.
-PolyTime.lean implements and verifies its decision algorithm.
-WordBasis.lean and WordMorphism.lean provide elementary word, code,
-regular language and morphism lemmas used by the report's proofs.
-See CLAIM_MAP.txt for the correspondence to the manuscript.
-
-From the package root, run python3 -I -S -B verification/replay_checks.py for independent finite samples of literal cuts, endpoint tags and Fibonacci arc covers.
+The cache step is optional and fetches pinned public dependency artifacts.
+Building from source also works with the dependencies declared by Lake.
+Build and audit use the local files shipped with this report. The build emits
+linter diagnostics in a few proof modules. The audit must succeed and report
+only propext, Classical.choice, and Quot.sound when axioms are used.
+See CLAIM_MAP.txt for the statement correspondence and coverage.
