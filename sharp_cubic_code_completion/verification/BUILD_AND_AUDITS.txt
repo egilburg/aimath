@@ -1,15 +1,25 @@
-VERIFICATION AND REPRODUCIBILITY
-Report revision r2
+BUILD AND AUDIT INSTRUCTIONS
+Revision r4
 
-From this package's root, run:
-    sh build_report.sh
-    sha256sum -c SHA256SUMS
+From the package root, build the PDF with sh build_report.sh.
 
-The report is built from its two TeX files using Latexmk and pdfTeX.
-CLAIM_MAP.txt describes the precise scope. PROVENANCE.json records
-the checks and review dates.
+Install the pinned Lean toolchain with Elan. The lean/ directory contains all
+project-specific proofs, dependency pins, and audits. Run these commands from
+lean/.
 
-From verification, run:
-    python3 -I -S -B cubic_replay.py
+    lake exe cache get
+    LAKE_ARTIFACT_CACHE=false LEAN_NUM_THREADS=3 lake build SharpCubicCodeCompletion
+    lake env lean -DwarningAsError=true Audit.lean
+    lake env lean -DwarningAsError=true ReviewChecks.lean
 
-The finite standard-library solver replay matches the earlier output. It checks the named examples and finite controls for cubic and unary-factor reconstruction.
+The optional cache command retrieves artifacts for the pinned public
+dependencies. Both audits print statement types and transitive axioms.
+The allowed axioms are propext, Classical.choice, and Quot.sound.
+
+Run the Python controls from the verification directory.
+
+    python3 -I -S -B -W error cubic_replay.py
+
+CLAIM_MAP.txt maps the written results to their declarations.
+PROVENANCE.json records the check dates and scope. The written proof is
+included in the report.

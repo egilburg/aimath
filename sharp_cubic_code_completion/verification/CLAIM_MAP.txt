@@ -1,16 +1,90 @@
 Sharp order bounds and a complexity transition for finite maximal code completion
-Report revision r2
+Revision r4
 
-Written claims
-For finite maximal code completion with at most three occurrences of the other letters per word, the report proves decidability, the sharp pure-letter order bound 2H and an exact singleton classification. It gives polynomial reconstruction at cap two and binary NP-completeness at cap three for the stated input class.
+Build the standalone Lean supplement and run the two audits using
+BUILD_AND_AUDITS.txt in this directory. All Lean paths below are relative
+to lean/. SharpCubicCodeCompletion.lean is the entry point.
 
-Scope and limits
-A negative answer under a cap leaves higher-cap completion possible. The complexity statements are for explicitly spelled inputs and the specified bounded-output class.
+Theorem 1. Order selection
+SharpCubicCodeCompletion/TransportOrder.lean, thm_order, supplies a
+positive pure order n <= 2H and preserves the finite input over the
+same alphabet and at the same output marker cap. CoreDefs.lean defines
+H as the maximum of one and the longest input a-run. In
+Cap3Decidability.lean, thm_order_decidable_reconstruct_alpha gives a
+computable decision procedure with a finite maximal code as its
+successful output. It works with any explicit finite alphabet
+enumeration and designated pure letter.
 
-Proof review
-Adversarial LLM review covers the written proof and advertised scope.
-See PROVENANCE.json for the review dates, model credits and verification details.
+Theorem 2. Singleton classification
+SharpCubicCodeCompletion/Singletons.lean proves the exceptional
+symmetric profile and the exact minimum cap four. The declaration
+thm_single_sharp_2H proves the matching pure order for every H >= 1.
+The root declaration thm_single bundles the classification. The
+auxiliary review audit gives the exact obstruction biconditional and
+checks the sharpness case H = 1.
 
-Machine verification
-No Lean formalization accompanies this edition.
-See BUILD_AND_AUDITS.txt for reproducibility instructions.
+Theorem 3. Complexity transition
+SharpCubicCodeCompletion/Cap2PolyTime.lean, cap2_inP,
+cap2_reconstruct_polyTime, and cap2_reconstruct_sound, proves
+deterministic polynomial-time cap-two decision and reconstruction over
+an explicitly supplied alphabet. The reconstructor returns an actual
+finite maximal completion containing the input.
+
+SharpCubicCodeCompletion/VarAlphaCap3NP.lean proves NP-completeness of
+cap three with the alphabet part of the input. card_cap3_words_le_fin
+gives the sum from Section 7. isPolyTimeFn_varAlphaCap3Verify checks the
+uniform verifier with binary integer arithmetic for Kraft equality.
+varAlphaCap3_inNP bounds the complete encoded witness polynomially in
+the input size and proves verifier soundness and completeness.
+binaryCap3_to_varAlphaCap3 transports the binary reduction to the
+general encoding. The reductions use the finite-alphabet Turing
+machine model. The root declaration thm_complexity collects these
+results and the binary classifications.
+
+The source encodings include a trivial empty-alphabet case. The paper
+assumes a distinguished letter, so ReviewChecks.lean gives the
+corresponding P and NP-completeness theorems on the positive alphabet
+sizes via paper_cap2_inP and paper_cap3_npComplete.
+
+Lemma 4. Balanced positivity and orientation
+SharpCubicCodeCompletion/CubicStructure.lean verifies binary cap-three
+positivity of normalized signed factors, the coefficient restriction
+to {0,1}, and the extension by two-letter restrictions used in
+lem_structure. In BalancedCharts.lean,
+CubicFactorization.exists_rightAnchored gives the orientation after
+reversing words and swapping factors if needed.
+
+Lemma 5. Unary row criterion
+SharpCubicCodeCompletion/UnarySolver.lean verifies the unary polynomial
+row equation, the existence criterion lem_unary_row, and certified row
+reconstruction via solveUnaryRow_sound.
+
+Lemma 6. Balanced row criterion
+SharpCubicCodeCompletion/BalancedCharts.lean, lem_chart and
+BalancedChart.toCubicCompletion, verifies both directions. The
+declarations eq_chart_left, eq_chart_right, eq_oneout, and eq_gap_poly
+give the displayed row identities. The worked chart with
+{aabb, aabbb, bb} is also verified.
+
+Proposition 7. Selected witness length
+SharpCubicCodeCompletion/RunsCutoff.lean, prop_runs and
+prop_runs_card_bound, gives the same-order run bound
+R = 2H + 2n^2 + 8n + 1 and word-length bound 4R + 3.
+The compression keeps the literal supplied words.
+
+Theorem 8. Binary hardness without a supplied pure word
+SharpCubicCodeCompletion/Cap3Hardness.lean proves a polynomial-time
+many-one reduction from graph 3-colorability.
+graphToCap3Map_promises proves unique decipherability and that every
+supplied word has two or three markers. The root declaration
+thm_cubic_hardness records the hardness and the binary NP bounds.
+The supplement includes the NP-hardness proof for the exact encoded
+source language.
+
+Review and reproducibility
+The report includes its written arguments. Lean checks every numbered
+result and selected worked examples. The accompanying Python replay
+runs the finite control suites. Capped and unrestricted completion are
+separate questions, and the complexity bounds measure explicitly
+spelled inputs. See PROVENANCE.json for the proof review, checks and
+dates. No human expert review is recorded.

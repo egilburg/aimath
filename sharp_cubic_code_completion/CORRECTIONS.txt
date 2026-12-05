@@ -1,5 +1,5 @@
 CORRECTIONS
-Report revision r2
+Current manuscript/package version: r4
 
 Report mathematical, formalization, attribution or exposition issues at
 https://github.com/egilburg/aimath/issues
@@ -7,3 +7,8 @@ https://github.com/egilburg/aimath/issues
 Include the report and its version, theorem, page or declaration, and supporting
 evidence. Confirmed corrections can be identified by a dated later revision.
 Earlier editions remain accessible through edition tags.
+
+Adds machine verification of all numbered results, including uniform NP-completeness at cap three with the alphabet part of the input. The written arguments carry over from public r2.
+
+Previous public edition
+https://github.com/egilburg/aimath/tree/sharp_cubic_code_completion-r2/sharp_cubic_code_completion

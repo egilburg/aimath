@@ -19,12 +19,13 @@
        for finite maximal code completion}
 \author{}
 \date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
-      \small Revision r2 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/sharp_cubic_code_completion-r2/sharp_cubic_code_completion}{Archived edition}}
+      \small Revision r4 \quad 5 December 2026 \quad \href{https://github.com/egilburg/aimath/tree/sharp_cubic_code_completion-r4/sharp_cubic_code_completion}{Archived edition}}
 
 \renewcommand{\familydefault}{\sfdefault}
 \begin{document}
 \maketitle
 
+\newcommand{\ReportLeanVerified}{}
 \input{disclosure}
 
 \begin{abstract}
@@ -154,6 +155,13 @@ quantity is an ordering of two actual representatives in each cyclic
 residue. We preserve these inequalities when shortening the order.
 An additional polynomial bound on run lengths supplies the NP
 certificate.
+
+\paragraph{Lean verification.}
+The standalone supplement verifies the numbered theorems, lemmas,
+and proposition. It checks the polynomial verifier and certificate
+bound for arbitrary explicitly spelled alphabets at cap three, and
+the unique-decipherability and marker promises of the binary reduction.
+See the \href{https://github.com/egilburg/aimath/blob/sharp_cubic_code_completion-r4/sharp_cubic_code_completion/verification/CLAIM_MAP.txt}{claim map} for the declarations and reproduction commands.
 
 \section{Factorization and interval tilings}\label{sec:prelim}
 

@@ -292,3 +292,12 @@ numbered lemmas, including the Cook–Levin proof, the exact source
 reductions, and the distinct-codeword binary guards. The written proofs
 carry over from public r4. The claim map gives the verification scope.
 Edition archive: https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r6/complexity_of_finite_maximal_code_inclusion
+
+2026-12-05-r4 — Sharp order bounds and a complexity transition for finite maximal code completion
+
+Adds standalone Lean verification of all eight numbered results. This
+includes the sharp pure-order bound, the exact singleton classification,
+and cap-three NP-completeness with the alphabet supplied as input. It
+checks the binary reduction's unique-decipherability and marker promises.
+The 14-page report retains the written arguments of r2.
+Edition archive: https://github.com/egilburg/aimath/tree/sharp_cubic_code_completion-r4/sharp_cubic_code_completion

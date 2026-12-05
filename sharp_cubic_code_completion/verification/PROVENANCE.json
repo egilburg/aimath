@@ -1,5 +1,8 @@
 {
-  "edition": "r2",
+  "edition": "r4",
+  "revision": "r4",
+  "edition_date": "2026-12-05",
+  "comparison_public_edition": "https://github.com/egilburg/aimath/tree/sharp_cubic_code_completion-r2/sharp_cubic_code_completion",
   "proof_review": [
     {
       "model": "OpenAI Codex LLM",
@@ -27,18 +30,110 @@
     "status": "not_recorded"
   },
   "lean": {
-    "status": "not_included"
-  },
-  "artifact_validation": {
-    "checked_on": "2026-11-29",
-    "tools": [
-      "Latexmk 4.86",
-      "pdfTeX 1.40.26",
-      "Poppler"
+    "status": "verified",
+    "checked_on": "2026-12-05",
+    "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "method": "Built all 41 project modules in a fresh standalone project. The project artifact cache was disabled. Only pinned public dependency artifacts were reused. Some bundled foundations emitted lint warnings.",
+    "scope": "Theorems 1–3 and 8, Lemmas 4–6, and Proposition 7. This includes the exact nonempty-alphabet complexity transition, sharp singleton order for every H >= 1, and the unique-decipherability and two-or-three-marker promise on the binary graph reduction.",
+    "limits": "The complexity claims use explicitly spelled alphabets and words. Cap-three decidability concerns the bounded output class. A failed capped completion can admit a higher-cap completion. The finite Python controls are reproduced separately.",
+    "statement_correspondence": "Compared the written statements with the Lean declarations and verified the polynomial-time cap-two and NP-complete cap-three languages on nonempty alphabets, the exact singleton obstruction, and the sharp height-one boundary.",
+    "allowed_and_observed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
     ],
-    "result": "Two isolated builds produced the same PDF. Checked headings, references, source and archive links, revision and blank author metadata.",
-    "report_sha256": "7ac2dea9168190237fcb767de931a1709b47eaa4fbe6e374535cde6627a56ee7",
-    "source_closure": "verification/source_closure.json"
+    "declaration_audit_count": 82,
+    "audited_declarations": {
+      "Audit.lean": [
+        "SharpCubicCodeCompletion.char_completion_of_factorization",
+        "SharpCubicCodeCompletion.isMaximalCode_reverse_general",
+        "SharpCubicCodeCompletion.subsingleton_alpha_cap_iff",
+        "SharpCubicCodeCompletion.verifyCapWitness_sound",
+        "SharpCubicCodeCompletion.verifyCapWitnessAB_sound",
+        "SharpCubicCodeCompletion.isIntervalFact_iff_mixedRadix",
+        "SharpCubicCodeCompletion.mem_allIntervalFacts_iff",
+        "SharpCubicCodeCompletion.allIntervalFacts_length_le",
+        "SharpCubicCodeCompletion.liftedComplement_iff_rowPoly",
+        "SharpCubicCodeCompletion.liftedComplement_mod_of_block",
+        "SharpCubicCodeCompletion.extendComplement_sound",
+        "SharpCubicCodeCompletion.extendComplement_iff",
+        "SharpCubicCodeCompletion.intervalFact_dyadic_Q0",
+        "SharpCubicCodeCompletion.binary_cap3_balanced_nonneg",
+        "SharpCubicCodeCompletion.binary_cap3_nonneg",
+        "SharpCubicCodeCompletion.coeff_in_zero_one_of_nonneg",
+        "SharpCubicCodeCompletion.lem_structure",
+        "SharpCubicCodeCompletion.eq_gap_layers",
+        "SharpCubicCodeCompletion.solveUnaryRow_sound",
+        "SharpCubicCodeCompletion.lem_unary_row",
+        "SharpCubicCodeCompletion.solveCap2_sound",
+        "SharpCubicCodeCompletion.solveCap2_complete_of_order_le",
+        "SharpCubicCodeCompletion.BalancedChart.toCubicCompletion",
+        "SharpCubicCodeCompletion.lem_chart",
+        "SharpCubicCodeCompletion.worked_chart_aabb_aabbb_bb",
+        "SharpCubicCodeCompletion.worked_chart_no_unary_cap3",
+        "SharpCubicCodeCompletion.prop_runs_unary",
+        "SharpCubicCodeCompletion.prop_runs",
+        "SharpCubicCodeCompletion.prop_runs_card_bound",
+        "SharpCubicCodeCompletion.thm_order",
+        "SharpCubicCodeCompletion.thm_order_cap2",
+        "SharpCubicCodeCompletion.solveCap2_iff_hasCapCompletion",
+        "SharpCubicCodeCompletion.sharp_cap2_multiword_order_2H",
+        "SharpCubicCodeCompletion.isCodeBool_iff",
+        "SharpCubicCodeCompletion.solveCap3Alpha_sound",
+        "SharpCubicCodeCompletion.solveCap3Alpha_isSome_iff",
+        "SharpCubicCodeCompletion.thm_order_decidable_reconstruct_alpha",
+        "SharpCubicCodeCompletion.solveCap3_sound",
+        "SharpCubicCodeCompletion.solveCap3_isSome_iff",
+        "SharpCubicCodeCompletion.decidable_hasCapCompletion3",
+        "SharpCubicCodeCompletion.thm_order_decidable_reconstruct",
+        "SharpCubicCodeCompletion.thm_single_nonexceptional",
+        "SharpCubicCodeCompletion.thm_single_exceptional_eq_impossible",
+        "SharpCubicCodeCompletion.thm_single_exceptional_eq_cap4",
+        "SharpCubicCodeCompletion.thm_single_exceptional_ne_bounds",
+        "SharpCubicCodeCompletion.thm_single_sharp_2H",
+        "SharpCubicCodeCompletion.replay_singleton_controls",
+        "SharpCubicCodeCompletion.thm_single",
+        "SharpCubicCodeCompletion.cap2_reconstruct_polyTime",
+        "SharpCubicCodeCompletion.cap2_decide_polyTime",
+        "SharpCubicCodeCompletion.cap2_inP",
+        "SharpCubicCodeCompletion.cap2_reconstruct_sound",
+        "SharpCubicCodeCompletion.binaryCap3_inNP",
+        "SharpCubicCodeCompletion.binaryCap3UDMarkers23_inNP",
+        "SharpCubicCodeCompletion.graphToCap3Dict_markers",
+        "SharpCubicCodeCompletion.graphToCap3Dict_isCode",
+        "SharpCubicCodeCompletion.graphToCap3_correct",
+        "SharpCubicCodeCompletion.isPolyTimeFn_graphToCap3Map",
+        "SharpCubicCodeCompletion.graphToCap3Map_promises",
+        "SharpCubicCodeCompletion.graph3Colorable_to_binaryCap3",
+        "SharpCubicCodeCompletion.graph3Colorable_to_binaryCap3UDMarkers23",
+        "SharpCubicCodeCompletion.binaryCap3_npHard",
+        "SharpCubicCodeCompletion.binaryCap3_npComplete",
+        "SharpCubicCodeCompletion.binaryCap3UDMarkers23_npHard",
+        "SharpCubicCodeCompletion.binaryCap3UDMarkers23_npComplete",
+        "SharpCubicCodeCompletion.replay_graph_controls",
+        "SharpCubicCodeCompletion.card_cap3_words_le_fin",
+        "SharpCubicCodeCompletion.isPolyTimeFn_natPowUnary",
+        "SharpCubicCodeCompletion.isPolyTimeFn_varAlphaCap3Verify",
+        "SharpCubicCodeCompletion.varAlphaCap3_inNP",
+        "SharpCubicCodeCompletion.isPolyTimeFn_binDictToVarAlpha",
+        "SharpCubicCodeCompletion.binaryCap3_to_varAlphaCap3",
+        "SharpCubicCodeCompletion.binaryCap3UDMarkers23_to_varAlphaCap3",
+        "SharpCubicCodeCompletion.graph3Colorable_to_varAlphaCap3",
+        "SharpCubicCodeCompletion.varAlphaCap3_npHard",
+        "SharpCubicCodeCompletion.varAlphaCap3_npComplete",
+        "SharpCubicCodeCompletion.thm_complexity",
+        "SharpCubicCodeCompletion.thm_cubic_hardness"
+      ],
+      "ReviewChecks.lean": [
+        "SharpCubicCodeCompletion.Review.paper_singleton_classification",
+        "SharpCubicCodeCompletion.Review.sharp_at_height_one",
+        "SharpCubicCodeCompletion.Review.paper_cap2_inP",
+        "SharpCubicCodeCompletion.Review.paper_cap3_npComplete"
+      ]
+    },
+    "instructions": "verification/BUILD_AND_AUDITS.txt",
+    "claim_map": "verification/CLAIM_MAP.txt"
   },
   "computational_checks": {
     "status": "passed",
@@ -46,5 +141,22 @@
     "environment": "Python 3.12.14 (standard library)",
     "scope": "The finite standard-library solver replay matches the earlier output. It checks the named examples and finite controls for cubic and unary-factor reconstruction.",
     "instructions": "verification/BUILD_AND_AUDITS.txt"
+  },
+  "computational_recheck": {
+    "checked_on": "2026-12-05",
+    "status": "passed",
+    "method": "Ran the unchanged cubic_replay.py with python3 -I -S -B -W error.",
+    "scope": "All published control suites. Each graph suite checked 75 uniquely decipherable inputs and 5,421 head vectors. The singleton controls and example benchmarks also passed."
+  },
+  "artifact_validation": {
+    "checked_on": "2026-12-05",
+    "tools": [
+      "Latexmk",
+      "pdfTeX",
+      "Poppler"
+    ],
+    "result": "Two clean builds reproduce this 14-page PDF. The written arguments match public r2. The edition label, Lean disclosure, and current links were checked.",
+    "report_sha256": "f0b1fc28247b0e7b9253177113dcf50cb825b2113c54d09daddbec9abee6e77e",
+    "source_closure": "verification/source_closure.json"
   }
 }
