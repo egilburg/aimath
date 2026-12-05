@@ -284,3 +284,11 @@ polynomial-time deciders, the regular-case theorem and converse, the
 comparison examples, and both truncation bounds. Appendix A gives the
 written polynomial-time argument for the rotation code.
 Edition archive: https://github.com/egilburg/aimath/tree/bounded_rational_code_factors-r8/bounded_rational_code_factors
+
+2026-12-04-r6 — The Complexity of Finite Maximal Code Inclusion
+
+Adds a standalone Lean supplement for both numbered theorems and both
+numbered lemmas, including the Cook–Levin proof, the exact source
+reductions, and the distinct-codeword binary guards. The written proofs
+carry over from public r4. The claim map gives the verification scope.
+Edition archive: https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r6/complexity_of_finite_maximal_code_inclusion

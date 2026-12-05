@@ -1,16 +1,18 @@
 The Complexity of Finite Maximal Code Inclusion
-Report revision r4 (29 November 2026)
+Revision r6 · 4 December 2026
+Source: github.com/egilburg/aimath
+Edition archive: https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r6/complexity_of_finite_maximal_code_inclusion
 
-For a variable input alphabet, ordinary and positive finite maximal code inclusion are NP-hard with unrestricted output length even at input word length at most 30. For every fixed output word-length cap L >= 61 both variants are NP-complete. The reduction gives a polynomial-size positive witness of length at most 61. For binary codes the two variants are NP-complete under the stated logarithmic length restriction, including the version allowing no increase from the longest input word.
+Ordinary and positive finite maximal code inclusion are NP-hard over
+variable alphabets even at input word length at most 30. Both variants are
+NP-complete for each fixed output cap L >= 61 and for the two stated
+logarithmically capped binary formulations. See the report for the
+polynomial-size positive witnesses and the exclusion over superalphabets.
 
-The constant 61 is attained by this construction. The least hard fixed cap, unrestricted NP membership, unrestricted binary hardness and general decidability remain open. The block encoding of the new witness gives a binary YES implication. The logarithmically capped binary classification has its own graph reduction.
+Read complexity_of_finite_maximal_code_inclusion.pdf or rebuild it with sh build_report.sh.
+The mathematical arguments of public r4 are preserved. The companion
+Lean code verifies the numbered results, with the Cook–Levin proof and
+polynomial-time reductions bundled. No human expert review is recorded.
+See verification/CLAIM_MAP.txt and verification/BUILD_AND_AUDITS.txt.
 
-Read complexity_of_finite_maximal_code_inclusion.pdf or its editable TeX source.
-Build from the package root with sh build_report.sh. It uses Latexmk, pdfTeX and the two bundled TeX files.
-Adversarial LLM review and exact finite checks are recorded in
-verification/PROVENANCE.json. No Lean or human expert review is recorded.
-Publisher-controlled report and reproduction material are CC BY 4.0.
-See LICENSE.txt.
-
-Suggested citation
-The Complexity of Finite Maximal Code Inclusion. Revision r4, 29 November 2026. https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r4/complexity_of_finite_maximal_code_inclusion
+See LICENSE.txt and THIRD_PARTY_NOTICES.txt.

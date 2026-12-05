@@ -1,7 +1,8 @@
 {
-  "edition": "r4",
-  "revision": "r4",
-  "edition_date": "2026-11-29",
+  "edition": "r6",
+  "revision": "r6",
+  "edition_date": "2026-12-04",
+  "comparison_public_edition": "https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r4/complexity_of_finite_maximal_code_inclusion",
   "proof_review": [
     {
       "model": "OpenAI Codex, GPT-6 family",
@@ -33,7 +34,86 @@
     "status": "not_recorded_for_this_edition"
   },
   "lean": {
-    "status": "not_included"
+    "status": "verified",
+    "checked_on": "2026-12-04",
+    "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "method": "Built from an empty project output directory with the project artifact cache disabled. Only the declared public dependencies and their compiled artifacts were reused. All 50 bundled project modules compiled. Shared foundation modules emit lint warnings.",
+    "scope": "Theorem 1, Theorem 2, and both numbered lemmas. This includes the length-30 input restriction, all fixed output caps at least 61, and the two binary formulations for ordinary and positive completion.",
+    "limits": "The attainment examples and the separate binary block-encoding observation remain in the written proof. The least hard fixed cap, unrestricted NP membership, unrestricted binary hardness, and general decidability are open.",
+    "statement_correspondence": "Compared all numbered results and their definitions with the Lean declarations, including both cap guards, the unconditional source complexity classes, and the no-completion assertion over finite superalphabets.",
+    "checks": [
+      "lean/Audit.lean",
+      "lean/ReviewChecks.lean"
+    ],
+    "declaration_audit_count": 58,
+    "audited_declarations": [
+      "ComplexityFMCInclusion.univariate_cyclotomic_split",
+      "ComplexityFMCInclusion.square_code_split",
+      "ComplexityFMCInclusion.lemma_1_fiber_marker_unique",
+      "ComplexityFMCInclusion.lemma_1_fiber_marker_conv",
+      "ComplexityFMCInclusion.lemma_1_fiber_marker_poly",
+      "ComplexityFMCInclusion.lemma_1_fiber_nomarker_unique",
+      "ComplexityFMCInclusion.lemma_1_fiber_nomarker_conv",
+      "ComplexityFMCInclusion.lemma_1_fiber_nomarker_poly",
+      "ComplexityFMCInclusion.pins_orientation",
+      "ComplexityFMCInclusion.order30_clause_nae",
+      "ComplexityFMCInclusion.localTemplate_char",
+      "ComplexityFMCInclusion.all_local_profiles_verified",
+      "ComplexityFMCInclusion.Unbounded.unboundedDict_isCode",
+      "ComplexityFMCInclusion.Unbounded.unboundedDict_length_le_30",
+      "ComplexityFMCInclusion.Unbounded.unbounded_no_superalphabet",
+      "ComplexityFMCInclusion.Unbounded.unbounded_yes_positive_completion",
+      "ComplexityFMCInclusion.Unbounded.unbounded_yes_superalphabet",
+      "ComplexityFMCInclusion.unboundedReduction_correct",
+      "ComplexityFMCInclusion.theorem_1_unbounded_ordinary_hard",
+      "ComplexityFMCInclusion.theorem_1_unbounded_positive_hard",
+      "ComplexityFMCInclusion.theorem_1_fixed_cap_ordinary_np_complete",
+      "ComplexityFMCInclusion.theorem_1_fixed_cap_positive_np_complete",
+      "ComplexityFMCInclusion.theorem_1_unbounded",
+      "ComplexityFMCInclusion.D_bin_isCode",
+      "ComplexityFMCInclusion.D_bin_max_length",
+      "ComplexityFMCInclusion.D_bin_log_bound",
+      "ComplexityFMCInclusion.binary_yes_positive_completion",
+      "ComplexityFMCInclusion.binary_yes_positive_completion_edges",
+      "ComplexityFMCInclusion.PF_deg_eq",
+      "ComplexityFMCInclusion.QF_deg_eq",
+      "ComplexityFMCInclusion.binary_locking",
+      "ComplexityFMCInclusion.binary_no_color_recovery",
+      "ComplexityFMCInclusion.binary_no_color_recovery_edges",
+      "ComplexityFMCInclusion.binaryReduction_correct",
+      "ComplexityFMCInclusion.theorem_2_binary_samelen_ordinary_np_complete",
+      "ComplexityFMCInclusion.theorem_2_binary_samelen_positive_np_complete",
+      "ComplexityFMCInclusion.theorem_2_binary_cap_ordinary_np_complete",
+      "ComplexityFMCInclusion.theorem_2_binary_cap_positive_np_complete",
+      "ComplexityFMCInclusion.theorem_2_binary",
+      "ComplexityFMCInclusion.inP_iff_isPolyTimeDecidable",
+      "ComplexityFMCInclusion.PolyManyOneReducible.trans",
+      "ComplexityFMCInclusion.inNP_of_polyManyOneReducible",
+      "ComplexityFMCInclusion.compileFinTM2_simulates",
+      "ComplexityFMCInclusion.cook_levin_3sat",
+      "ComplexityFMCInclusion.threeSAT_npHard",
+      "ComplexityFMCInclusion.threeSAT_npComplete",
+      "ComplexityFMCInclusion.threeSAT_to_nae3sat",
+      "ComplexityFMCInclusion.nae3sat_inNP",
+      "ComplexityFMCInclusion.nae3sat_npHard",
+      "ComplexityFMCInclusion.nae3sat_npComplete",
+      "ComplexityFMCInclusion.threeSAT_to_graph3Colorable",
+      "ComplexityFMCInclusion.graph3Colorable_inNP",
+      "ComplexityFMCInclusion.graph3Colorable_npHard",
+      "ComplexityFMCInclusion.graph3Colorable_npComplete",
+      "ComplexityFMCInclusion.duplicate_singleton_not_mem_binaryFMCInclusionSameLen",
+      "ComplexityFMCInclusion.Review.theorem_1_hardness_with_input_bound",
+      "ComplexityFMCInclusion.Review.duplicate_singleton_rejected_at_cap_one",
+      "ComplexityFMCInclusion.duplicate_singleton_not_mem_binaryFMCInclusionSameLen"
+    ],
+    "allowed_and_observed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "instructions": "verification/BUILD_AND_AUDITS.txt",
+    "claim_map": "verification/CLAIM_MAP.txt"
   },
   "computational_checks": {
     "checked_on": "2026-11-29",
@@ -42,15 +122,21 @@
     "environment": "Python 3.12.14",
     "instructions": "verification/BUILD_AND_AUDITS.txt"
   },
+  "computational_recheck": {
+    "checked_on": "2026-12-04",
+    "method": "Ran the three unchanged bundled Python replays with python3 -I -S -B -W error.",
+    "result": "All 128 order-30 splits and six binary verification suites checked. The local computation covered 1,571 equality profiles and 216,758 coefficient tests.",
+    "status": "passed"
+  },
   "artifact_validation": {
-    "checked_on": "2026-11-29",
+    "checked_on": "2026-12-04",
     "tools": [
-      "Latexmk 4.86",
-      "pdfTeX 1.40.26",
+      "Latexmk",
+      "pdfTeX",
       "Poppler"
     ],
-    "result": "14 pages. Two clean builds reproduced the PDF; reference, source-link, edition-link and author-metadata checks passed.",
-    "report_sha256": "da177c524398a826ef8843c13c8252a98cb5e14e3b8a02dead0936b47432e087",
+    "result": "Two clean builds produced byte-identical 14-page PDFs for this edition. The written proof matches public r4, apart from the added verification paragraph and edition and disclosure updates.",
+    "report_sha256": "2c5b3fa5bdc175897897c5c7319f69c6e05f0f4f76db22b1d587c56affa122fe",
     "source_closure": "verification/source_closure.json"
   }
 }

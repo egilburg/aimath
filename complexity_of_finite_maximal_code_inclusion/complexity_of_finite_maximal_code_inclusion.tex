@@ -20,11 +20,12 @@
 
 \title{The Complexity of Finite Maximal Code Inclusion}
 \author{}
-\date{Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\\[0.6em]
-      \small Revision r4 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r4/complexity_of_finite_maximal_code_inclusion}{Archived edition}}
+\date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
+      \small Revision r6 \quad 4 December 2026 \quad \href{https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r6/complexity_of_finite_maximal_code_inclusion}{Archived edition}}
 
 \begin{document}
 \maketitle
+\newcommand{\ReportLeanVerified}{}
 \input{disclosure}
 
 \begin{abstract}
@@ -95,6 +96,13 @@ splitting \(1+x\) encode a Boolean value. A core of order \(30\) then tests
 a three-variable relation. In the binary reduction the longest required
 words force the degrees of the two factors. The resulting coefficient
 identities extract a proper coloring.
+
+\paragraph{Lean verification.}
+The standalone Lean supplement verifies both theorems and both lemmas.
+The complexity proofs include Cook--Levin for the verifier model,
+polynomial-time reductions to the two encoded source problems, and
+verifiers that count distinct codewords for the binary length restriction.
+See \href{https://github.com/egilburg/aimath/blob/complexity_of_finite_maximal_code_inclusion-r6/complexity_of_finite_maximal_code_inclusion/verification/CLAIM_MAP.txt}{Claim map} for the declarations and build instructions.
 
 \section{Integer factorizations and residue classes}
 

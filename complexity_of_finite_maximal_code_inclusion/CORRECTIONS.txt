@@ -1,12 +1,16 @@
 CORRECTIONS
-Report revision r4
+Revision r6
 
-Report mathematical, formalization, attribution or exposition issues at
-https://github.com/egilburg/aimath/issues
-
-Include the report and its version, theorem, page or declaration, and supporting
-evidence. Confirmed corrections can be identified by a dated later revision.
+Report issues at https://github.com/egilburg/aimath/issues
+Include the report version, the affected proof or declaration, and the evidence.
+Confirmed corrections can be identified by a dated later revision.
 Earlier editions remain accessible through edition tags.
 
+Revision changes
+Adds a standalone Lean verification of the four numbered results, including Cook–Levin, the encoded source reductions, and the distinct-word binary guards.
+
+Previous public edition
+https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r4/complexity_of_finite_maximal_code_inclusion
 Revision r4 adds fixed-output-length NP-completeness for variable alphabets.
-Earlier public r2: https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r2/complexity_of_finite_maximal_code_inclusion
+Earlier public r2
+https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r2/complexity_of_finite_maximal_code_inclusion

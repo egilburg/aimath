@@ -1,14 +1,27 @@
-VERIFICATION AND REPRODUCIBILITY
-Report revision r4
+BUILD AND AUDIT INSTRUCTIONS
+Revision r6
 
-Build from the package root with sh build_report.sh. It uses Latexmk, pdfTeX and the two bundled TeX files.
-Use a clean copy for each build.
+From the package root, build the PDF with sh build_report.sh.
 
-From the verification folder, run:
+Install Lean via Elan. The local lean/ directory contains the project
+proofs, toolchain and pinned public dependency manifest. Run the following
+commands from lean/.
+
+    lake exe cache get
+    LAKE_ARTIFACT_CACHE=false LEAN_NUM_THREADS=3 lake build ComplexityFMCInclusion
+    lake env lean -DwarningAsError=true Audit.lean
+    lake env lean -DwarningAsError=true ReviewChecks.lean
+
+The cache command is optional and retrieves artifacts for the public
+dependencies. Lean sources for all project-specific imports are bundled.
+The statement and axiom checks must succeed and use only propext,
+Classical.choice, and Quot.sound where axioms are needed.
+
+Run the exact finite replays from the verification directory.
+
     python3 -I -S -B -W error check_order_thirty.py
     python3 -I -S -B -W error verify_binary_r2_bound.py
     python3 -I -S -B -W error check_local_constant_length.py
 
-The new exact coefficient check covers 1,571 profiles and 216,758 coefficient tests. The order-30 control and six binary graph suites pass.
-The finite checks support the examples and Appendix B calculation.
-CLAIM_MAP.txt and PROVENANCE.json describe proof-review coverage.
+The finite replays support the two computational appendices and the binary
+construction. CLAIM_MAP.txt and PROVENANCE.json give the verified scope.
