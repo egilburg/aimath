@@ -1,0 +1,37 @@
+Report claim map
+
+The Lean entry point is lean/DeFeliceLetterCode.lean. The main
+declarations are in the DeFeliceLetterCode namespace.
+
+- Theorem 1, sharp minimum. thm_main and thm_sharp_minimum give
+  1+12(q-1) for every finite alphabet of size q >= 2. The universal
+  lower bound covers every finite maximal positively factorizing
+  code below that size, including codes containing no letter.
+  Attainment holds for any prescribed letter. The claims use both
+  Generated true (positive) and Generated false (integral),
+  with both orientations of shared-factor substitution.
+- Theorem 1, unary case. unary_letter_code_eq_singleton covers a
+  code with the sole letter as a codeword and also derives positive
+  generation of the singleton.
+- The displayed witness is C₁₃ with factors P₁₃ and S₁₃.
+  StatementCheck.lean checks the printed 13 words and both
+  nongeneration claims. Lemma 2 is lem_unique, also exposed as
+  C₁₃_unique_factorization, for normalized integral factors.
+- The lower-bound proof uses general_lt_min_generatedPos in
+  LowerBound.lean. Three-term factors on both sides give
+  three_by_three_generatedPos. The closure lemmas and the
+  manuscript's composition argument give positive generation.
+  TwoTermFactor.lean proves De Felice's two-term-factor case.
+- LargerAlphabets.lean and Generated.restrict_inj give the
+  prescribed-letter construction. WitnessObstruction.lean checks
+  the binary base cases, composition and both substitutions.
+
+From the lean/ directory run:
+
+    LAKE_ARTIFACT_CACHE=false lake build DeFeliceLetterCode
+    lake env lean -DwarningAsError=true Audit.lean
+    lake env lean -DwarningAsError=true StatementCheck.lean
+
+Audit.lean prints the exact types and transitive axioms.
+StatementCheck.lean checks the claim endpoints. See PROVENANCE.json
+in this verification directory for the toolchain and check results.

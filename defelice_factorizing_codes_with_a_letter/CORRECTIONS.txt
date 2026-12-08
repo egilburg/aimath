@@ -1,0 +1,3 @@
+Send corrections to https://github.com/egilburg/aimath/issues.
+Give the report title, revision r5, the page or Lean declaration, and
+the relevant mathematical or reproduction detail.

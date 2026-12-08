@@ -1,0 +1,457 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{linkblue}{HTML}{174273}
+\hypersetup{colorlinks=true,allcolors=linkblue,
+  pdftitle={A Counterexample to De Felice's Problem on Factorizing Codes},
+  pdfauthor={}}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ch}[1]{\underline{#1}}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries A Counterexample to De Felice's Problem\\[2pt]
+    on Factorizing Codes\par}
+  \vspace{.8em}
+  {\small Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\par}
+  \vspace{.35em}
+  {\small Revision r5 \(\cdot\) 7 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/defelice_factorizing_codes_with_a_letter-r5/defelice_factorizing_codes_with_a_letter}{Archived edition}\par}
+\end{center}
+
+\newcommand{\ReportLeanVerified}{}
+\input{disclosure}
+
+\begin{abstract}
+In \emph{On a complete set of operations for factorizing codes} (2006),
+Clelia De Felice asks whether every factorizing code containing a
+letter can be built from prefix or suffix codes by composition and
+substitution~\cite[Problem~3.1, p.~39]{DF06}. We prove that the
+smallest positively factorizing counterexample over a finite alphabet
+of size \(q\geq2\) has \(1+12(q-1)\) codewords. The lower bound covers
+all positively factorizing codes. For each prescribed letter, we
+give a minimizing example containing it. The same minimum holds
+when shared-factor substitution allows integral factors in both
+orientations. De Felice's earlier obstruction led to our first
+letter-containing example. Her
+two-term-factor theorem guided the search for the 13-word binary
+example and reduces the lower bound to three-term factors. The unary
+case is affirmative.
+\end{abstract}
+
+\section{The question}
+
+A code is a set of nonempty words whose concatenations have unique
+factorizations. It is prefix or suffix if no codeword is a proper
+prefix or suffix, respectively, of another. Maximality is over the
+given alphabet. For a finite set \(X\) of words, write
+\(\ch X=\sum_{x\in X}x\) in the free polynomial ring
+\(\mathbb Z\langle A\rangle\), and denote the empty word by \(1\).
+A finite maximal code \(C\) over \(A\) is positively factorizing if
+\[
+  \ch C-1=P(\ch A-1)S
+\]
+with \(P,S\) nonnegative. The empty-word coefficient forces the two
+constant coefficients of any integral factorization to be units of the
+same sign. We normalize them both to \(1\).
+
+De Felice's 256-word binary obstruction to composition and
+substitution contains no letter as a codeword~\cite[Section~3.2]{DF06}.
+For our first counterexample containing a letter, we deleted the
+constant term of one auxiliary polynomial in her example and obtained
+205 words. De Felice's two-term-factor theorem~\cite{DF00}, recalled
+in~\cite[Section~2.5, p.~37]{DF06}, then reduces a search for small
+counterexamples to pairs with at least three terms in each factor.
+This leads to the 13-word code below, whose proof and minimality
+are independent of the search.
+
+Berstel, Perrin and Reutenauer give a separate letter-containing
+code that is indecomposable under composition and can be built by
+substitution~\cite[Example~14.1.3 and Exercise~14.1.7]{BPR}.
+Problem~3.1 asks for generation of the whole code. De Felice also
+studies realizing a prescribed layer in some code~\cite[p.~715]{DF07}.
+
+The operations are those of~\cite[Section~2.5]{DF06}. In a composition
+\(C=\phi(X)\), the morphism \(\phi\) maps a token alphabet bijectively onto
+the inner code \(Y\), and \(X\) is the outer code on the token alphabet.
+The morphism is injective because \(Y\) is a code. A finite maximal output
+forces both operands to be finite maximal. Extending \(X\) would extend
+\(C\) by encoding. A word extending \(Y\) could be adjoined to \(C\) as
+the image of a fresh single token. An unused token of \(Y\) would also
+extend \(C\) this way. Thus every inner word is used in the finite output.
+If the operand factors are \(P_X,S_X\) and \(P_Y,S_Y\), then
+\begin{equation}\label{eq:composition}
+  \ch C-1=\phi(P_X)P_Y(\ch A-1)S_Y\phi(S_X).
+\end{equation}
+
+In De Felice's substitution rule, two finite maximal codes \(C'\) and
+\(D\) share a right factor \(S\). A word \(w\in C'\) is replaced by
+\(wD\), with the characteristic polynomial of the result given by
+\begin{equation}\label{eq:substitution}
+  \ch C'-w+w\ch D=1+(P'+wP_D)(\ch A-1)S .
+\end{equation}
+The mirror operation shares a left factor \(P\) and replaces \(w\)
+by \(Dw\), giving right factor \(S'+S_Dw\). De Felice states
+the shared-factor rule for integral factors~\cite[Section~2.5]{DF06}.
+We use that version on finite maximal codes, with its mirror as well. A finite maximal prefix code has right factor
+\(1\) and left factor given by its proper prefixes. Summing all
+children in its full prefix tree and subtracting the internal vertices
+gives the factorization. Reversal gives the suffix identity.
+Equations~\eqref{eq:composition} and \eqref{eq:substitution} therefore
+give integral factorizations along derivations of finite maximal codes.
+
+\begin{theorem}\label{thm:main}
+Over every finite alphabet of size \(q\geq2\), the smallest
+positively factorizing code that cannot be generated from prefix
+and suffix codes by composition and shared-factor substitution
+has \(1+12(q-1)\) codewords. The minimum holds with positive
+substitutions and with signed substitutions, allowing both
+orientations in each case. For each prescribed letter there is a
+minimizing code containing that letter.
+
+Over a unary alphabet the singleton is the only code containing
+the letter.
+\end{theorem}
+
+\section{The binary witness}
+
+On \(A=\{a,b\}\), put
+\[
+  P=1+b+b^3a,\qquad S=1+ba+aba+baba,\qquad
+  \ch C=1+P(a+b-1)S.
+\]
+Expansion gives the following 13 words, grouped by the number of \(b\)'s.
+\begin{center}
+\begin{tabular}{c l}
+  \hline
+  \(b\)-count & Codewords \\
+  \hline
+  0 & \(a\) \\
+  1 & \(aaba\) \\
+  2 & \(ababa,\ baaba,\ bb\) \\
+  3 & \(bababa,\ bbaba,\ bbbaa\) \\
+  4 & \(bbbaaaba,\ bbbab\) \\
+  5 & \(bbbaababa,\ bbbabba\) \\
+  6 & \(bbbabbaba\) \\
+  \hline
+\end{tabular}
+\end{center}
+For this and the later alphabet extension, inversion in the ring of
+formal series gives
+\begin{equation}\label{eq:inverse}
+  S(1-\ch C)^{-1}P=(1-\ch A)^{-1}.
+\end{equation}
+The end factors have nonnegative coefficients and constant term one.
+Thus the coefficient of each word in \((1-\ch C)^{-1}\), which counts
+its factorizations over \(C\), is at most one. Evaluating \(\ch C\)
+at \(a=b=1/2\) gives Kraft sum one. The Kraft inequality then gives
+maximality. The words \(a,aaba\) rule out both the prefix and the
+suffix property.
+
+\subsection{Uniqueness of the normalized factors}
+
+\begin{lemma}\label{lem:unique}
+If \(\ch C-1=U(a+b-1)V\) with integral factors of constant term one,
+then \(U=P\) and \(V=S\).
+\end{lemma}
+
+\begin{proof}
+Use the free variables \(a,t\), where \(t=a+b-1\). In this proof
+write \(H_i\) for the part of a polynomial \(H\) containing exactly
+\(i\) occurrences of \(t\). Represent a word \(a^{n_0}t a^{n_1}
+\cdots t a^{n_i}\) in layer \(i\) by \(x_0^{n_0}\cdots x_i^{n_i}\).
+In \(H_i t K_j\) the two polynomials use disjoint sets of block
+variables. Such a product is nonzero for nonzero factors. If it is
+a single monomial, both factors are monomials.
+
+Expanding \(b=t+1-a\) gives
+\[
+\begin{aligned}
+ P_0&=2-3a^2+3a^3-a^4, & S_0&=1+a+a^2-3a^3+a^4,\\
+ P_3&=t^3a,            & S_2&=tata .
+\end{aligned}
+\]
+The maximum initial \(a\)-run lengths in \(P_1,P_2\) are two and
+one, respectively. The coefficient of \(a^2ta\) in \(P_1\) is one,
+and \(P_2\) contains \(-t^2a^2\). The maximum terminal \(a\)-run
+length in \(S_1\) is three, attained by \(-ta^3\).
+
+Compare \(\ch C-1=UtV=PtS\) in the first three \(t\)-layers.
+Layer one fixes \(U_0=P_0\) and \(V_0=S_0\) up to reciprocal
+scaling, which we choose temporarily over \(\mathbb Q\).
+Layer two gives
+\[
+ U_1-P_1=P_0th,\qquad V_1-S_1=-htS_0\qquad(h\in\mathbb Q[a]).
+\]
+Indeed, its block-variable equation is
+\((U_1-P_1)(x_0,x_1)S_0(x_2)+P_0(x_0)(V_1-S_1)(x_1,x_2)=0\).
+Taking a nonzero coefficient of \(S_0(x_2)\) gives the left
+divisibility by \(P_0(x_0)\) with quotient in \(x_1\) alone.
+Substitution gives the right identity. In layer three we obtain
+\[
+ (U_2-P_2-P_1th)tS_0+
+ P_0t(V_2-S_2+htS_1-hthtS_0)=0.
+\]
+The same coefficient comparison shows that \(U_2-P_2-P_1th\)
+is left divisible by \(P_0\), and \(V_2-S_2+htS_1\) is right
+divisible by \(S_0\).
+
+The top layer of \(PtS\) is the single monomial \(t^3a t^2ata\),
+so the \(t\)-degrees of \(U,V\) sum to five. Cutting this monomial
+at the separating \(t\) determines the proposed top factors up to
+reciprocal scalars.
+\begin{itemize}
+\item The splits \((0,5)\) and \((5,0)\) require \(P_0\) or
+\(S_0\) to be a monomial.
+\item In split \((1,4)\), \(U_1\) is a multiple of \(t\).
+The initial block degree of \(U_1-P_1\) is below four, so its
+divisibility by \(P_0\) forces it to vanish. This contradicts
+the term \(a^2ta\) of \(P_1\). In split \((4,1)\), \(V_1\) is a
+multiple of \(ata\). The terminal block degree of \(V_1-S_1\) is
+below four, so the divisibility by \(S_0\) forces \(V_1=S_1\).
+The term \(-ta^3\) of \(S_1\) excludes this split.
+\item In split \((2,3)\), \(U_2\) is a multiple of \(t^2\).
+The initial block degree of \(U_2-P_2-P_1th\) is below four,
+so \(U_2=P_2+P_1th\). The initial block term of degree two
+forces \(h=0\). The term \(-t^2a^2\) of \(P_2\) excludes the
+split.
+\item In split \((3,2)\), \(V_2\) is a multiple of \(tata\).
+The terminal block degree of \(V_2-S_2+htS_1\) is below four,
+so \(V_2=S_2-htS_1\). The terminal block term of degree three
+forces \(h=0\). Therefore \(V_2=S_2,\ V_1=S_1,\ V_0=S_0\).
+Cancellation gives \(U=P\).
+\end{itemize}
+The original constant terms in \(a,b\) fix the reciprocal scaling.
+\end{proof}
+
+\subsection{Excluding a final composition}
+
+Both \(P\) and \(S\) are irreducible as products of nonconstant
+polynomials of constant term one. In a putative split of \(P\),
+one factor is a polynomial in \(b\), because the \(a\)-degree is one.
+If this is the left factor, it divides both \(1+b\) from the zero-\(a\)
+layer and \(b^3\) from the initial \(b\)-block of \(b^3a\). If it is the
+right factor, it divides the terminal block \(1\) of \(b^3a\).
+Both cases force that factor to be \(1\).
+
+In a split of \(S\) its pure \(a\)-part is a product equal to one,
+so the two pure \(a\)-parts are one. A proper split would give two
+factors of \(b\)-degree one, whose one-\(b\) terms multiply to \(baba\).
+In the three \(a\)-block variables \(x,y,z\), that product is \(yz\).
+The two factors use \(x,y\) and \(y,z\) respectively, so their
+one-\(b\) layers must be \(b,aba\) or \(ba,ba\), up to reciprocal
+scalars. Neither pair sums to \(ba+aba\).
+
+For a last composition \(C=\phi(X)\) through \(Y\), the composition
+identity and Lemma~\ref{lem:unique} give
+\(P=\phi(P_X)P_Y\) and \(S=S_Y\phi(S_X)\).
+Consequently \(P_Y\in\{1,P\}\) and \(S_Y\in\{1,S\}\).
+The pairs \((1,1)\) and \((P,S)\) force respectively an identity
+inner code \(Y=A\) and an identity outer code \(X\) equal to its token
+alphabet. For \((1,S)\) the coefficient of \(ba\) in the proposed
+inner code is \(-1\). For \((P,1)\) the coefficient of \(b^3a\)
+is \(-1\). This leaves no proper composition.
+
+\subsection{Excluding a final substitution}
+
+In a putative substitution the replacement words are disjoint from
+the retained words, because the formal replacement and the target
+both have Kraft sum one. The common factor must be \(S\) or \(P\)
+by Lemma~\ref{lem:unique}. Write \(D\) for the replacement code and
+\(w\) for the nonempty replaced word. Restricting the factorization
+of \(D\) to \(a^*\) and evaluating at \(a=1\) shows that \(D\) has
+a unique pure \(a\)-word \(a^N\), where \(N\geq 1\). The product of
+the two restricted factors is \(I_N=1+a+\cdots+a^{N-1}\).
+The word \(w\) must contain \(b\), since the only pure \(a\)-word
+of \(C\) is \(a\).
+
+\paragraph{Common right factor \(S\).}
+The other factor \(P_D\) must contain a \(b\)-term. Otherwise \(P_D=I_N\)
+and the one-\(b\) layer of \(D\) is
+\(I_N b+(a^N-1)(1+a)ba\), which has coefficient \(-1\) at \(ba\).
+The top \(b\)-layer of \(wD\) is \(w(P_D)_{\max}bbaba\), where the
+subscript denotes the top \(b\)-layer. Its words are distinct for
+distinct monomials in \((P_D)_{\max}\), and each has at least five
+\(b\)'s. The only such word ending in \(bbaba\) in the table is
+\(bbbabbaba\). The prefix \(w\) of \(bbba\) contains a \(b\) and
+leaves at least one \(b\) for \((P_D)_{\max}\), so \(w=b\) or \(bb\).
+Neither \(ba^N\) nor \(bba^N\) belongs to \(C\), contrary to
+\(wD\subseteq C\).
+
+\paragraph{Common left factor \(P\).}
+The top \(b\)-layer of \(D\) is \(b^3ab(S_D)_{\max}\).
+Since \(Dw\subseteq C\) and \(w\) contains \(b\), the \(b\)-degree
+of \(S_D\) is at most one. If \(S_D=I_N\) is pure in \(a\), the
+three-\(b\) layer of \(D\) is \(b^3a^{N+1}-b^3a\), impossible.
+Thus \(S_D\) and \(w\) each have \(b\)-degree one. Comparing the
+top layer of \(Dw\) with the table gives \((S_D)_1 w=baba\),
+where the subscript now counts \(b\)'s. This yields \(w=ba\) or
+\(w=aba\), and \(a^Nw=aaba\) gives \(N=2\) or \(1\), respectively.
+In the first case \(S_D=1+a+ba\) and \(S-S_Dw=1\).
+The pre-substitution code would have characteristic polynomial
+\(1+P(a+b-1)\), with coefficient \(-1\) at \(b^3a\).
+In the second case \(S_D=1+b\) and \(D\) itself has coefficient
+\(-1\) at \(b\).
+
+An identity composition can be removed from a derivation up to renaming
+its tokens. The base codes and every proper last step are excluded for
+integral factors as well.
+
+\section{The sharp lower bound}\label{sec:minimum}
+
+Let \(C\) be a positively factorizing code over \(A\), where
+\(q=|A|\geq2\). Equation~\eqref{eq:inverse} shows that its normalized
+nonnegative factors \(P,S\) are characteristic polynomials, by taking
+the empty-word terms of the other two series. Write \(|P|,|S|\) for
+the sizes of their supports. Evaluating each letter at \(1\) gives
+\[
+  |C|-1=(q-1)|P||S|.
+\]
+When one factor is \(1\), \(C\) is a prefix or suffix code. For
+example, in \(\ch C=1+P(\ch A-1)\), nonnegativity at each nonempty
+word of the support of \(P\) forces its immediate prefix to belong
+to that support. The suffix case follows by reversal.
+
+De Felice's 2006 article~\cite[Section~2.5, p.~37]{DF06} recalls
+her theorem~\cite{DF00} that a factorizing code with right factor
+\(1+w\), with \(w\) a nonempty word, is generated by substitutions
+from prefix or suffix codes. Reversal covers a left factor of
+that form. Thus below \(1+12(q-1)\) words a counterexample must
+have \(|P|=|S|=3\).
+
+Whenever the support of \(P\) is prefix-closed, the full prefix tree
+with that internal set has leaf code \(\ch{Y'}=1+P(\ch A-1)\).
+The identity \(\ch C+S=1+\ch{Y'}S\) lets us peel a \(Y'\)-word
+from every nonempty word in the support of \(S\). Induction puts
+that support in \((Y')^*\), and the same identity puts \(C\)
+there. Decode over the token alphabet \(T\) of \(Y'\). The
+decoded code has polynomial \(1+(\ch T-1)S_{\rm tok}\).
+Nonnegativity at each nonempty word in the support of \(S_{\rm tok}\)
+forces its suffix after deleting the first token to belong to the
+support. The decoded code is thus the leaf set of a full suffix
+tree. This gives \(C\) as a composition of a prefix code and a
+suffix code. Reversal gives a composition when the support of
+\(S\) is suffix-closed.
+
+It remains to check the two factors of size three. If both
+nonempty words of one factor are letters, that factor already has
+the required closure. If neither factor contains a single-letter
+word, the coefficient of each letter in \(\ch C\) is one and
+\(C=A\). This alphabet code is generated. In the remaining cases,
+reversal if necessary gives \(P=1+b+u\), where \(b\) is a letter
+and \(|u|\geq2\). Put
+\[
+  Y=(A\setminus\{b\})\cup bA,\qquad U=\operatorname{supp} S.
+\]
+The coefficient identity
+\begin{equation}\label{eq:three-by-three}
+  \ch C=1+(\ch Y-1)S+u(\ch A-1)S
+\end{equation}
+shows that any negative contribution at a nonempty word must
+have a positive contribution from \(YU\) or \(uAU\).
+
+\paragraph{A letter in each factor.}
+Write \(S=1+c+v\) with a letter \(c\) and \(|v|\geq2\).
+The term \(-uv\) in~\eqref{eq:three-by-three} needs a positive
+contribution. A contribution from \(YU\) must use suffix \(v\),
+since \(|uv|\geq4\) and the other suffixes give length at most
+three. This forces \(u\in bA\). A contribution from \(uAU\)
+requires \(v\in AU\), which forces \(v\in Ac\) because \(|v|\geq2\).
+The first option makes the support of \(P\) prefix-closed.
+The second makes the support of \(S\) suffix-closed.
+
+\paragraph{A letter in just the left factor.}
+Write \(S=1+v+z\) with \(2\leq|v|\leq|z|\).
+Suppose \(u\notin bA\). The term \(-u\) forces \(u\in YU\) with
+a nonempty \(U\)-suffix, so \(|u|>|v|\) and \(|u|\geq3\).
+The term \(-v\) can receive a positive contribution only from
+\(Y\) with empty suffix, giving \(v\in bA\).
+The word \(uz\) is too long to occur in \(YU\). Balancing \(-uz\)
+therefore requires \(z\in AU\), so \(z=dv\) for some letter \(d\)
+and \(|z|=3\). Since \(|v|=2\) and \(U\) has no letter, \(uv\)
+gets no contribution from \(uAU\). It must belong to \(YU\).
+The length bound \(|uv|\leq5\) gives \(|u|=3\), and a word of
+length five in \(YU\) must use \(z\) after a word \(y\in bA\).
+Thus \(uv=ydv\) and \(u=yd\) begins with \(b\). But the only
+length-three words in \(YU\) with a nonempty \(U\)-suffix have
+the form \(xv\) with \(x\in A\setminus\{b\}\). This contradiction
+gives \(u\in bA\), making the support of \(P\) prefix-closed.
+
+The size-three case is therefore generated by composition.
+Together with the factor-size reductions, this proves the
+lower bound using positive operations. The construction below
+reaches it and excludes integral substitutions.
+
+\section{Larger alphabets}
+
+Let \(B\) contain \(A=\{a,b\}\). Adjoin the words with a single fresh
+letter placed between a \(P\)-word and an \(S\)-word.
+\[
+  \ch C_B=\ch C+\sum_{x\in B\setminus A}P x S
+           =1+P(\ch B-1)S.
+\]
+The fresh letter determines the split, so the sum is characteristic.
+The maximality argument applies, the letter \(a\) is retained,
+and the word count is \(1+12(|B|-1)\).
+
+Restrict a prospective derivation by sending the deleted letters to
+zero. A restricted code is still a code since it is a subset, and the
+restricted polynomial identity gives Kraft sum \(1\) over the retained
+alphabet. Prefix and suffix properties are preserved. In a composition
+keep precisely the tokens whose inner codewords use only retained
+letters, then restrict the outer code to that token alphabet.
+The restricted output is their composition. The retained token
+alphabet is nonempty because the restricted inner code is maximal on
+a nonempty alphabet. In a substitution, when \(w\) survives the
+restricted inputs still share the same factor on the relevant side.
+When \(w\) vanishes, every replacement word vanishes together with it,
+so the step restricts to the first input. These identities also hold
+for signed factors and for the mirror.
+
+A derivation of \(C_B\) would therefore restrict to a derivation of the
+binary witness. Relabeling makes the literal codeword the prescribed
+letter. In the unary case, adjoining any longer power of the letter
+to its singleton creates two factorizations, so only the singleton is
+possible. This proves Theorem~\ref{thm:main}.
+
+\section*{Lean verification}
+
+The accompanying Lean project verifies Theorem~\ref{thm:main}.
+It proves the lower bound for all positively factorizing codes on
+every finite alphabet of size \(q\geq2\). For each prescribed letter
+it verifies a counterexample of size \(1+12(q-1)\) for both positive
+and integral substitutions, with both orientations, and it checks
+the unary case. The project also verifies Lemma~\ref{lem:unique}
+for the displayed binary witness and positive generation in
+De Felice's two-term-factor case. The
+\href{https://github.com/egilburg/aimath/blob/defelice_factorizing_codes_with_a_letter-r5/defelice_factorizing_codes_with_a_letter/verification/CLAIM_MAP.txt}{claim map} gives the declarations and the
+instructions for reproducing the checks.
+
+\begin{thebibliography}{9}
+\bibitem{DF00}
+C. De Felice, Factorizing codes and Sch\"utzenberger conjectures, 2000.
+\href{https://doi.org/10.1007/3-540-44612-5_25}{doi:10.1007/3-540-44612-5\_25}.
+
+\bibitem{DF06}
+C. De Felice, On a complete set of operations for factorizing codes,
+\emph{RAIRO Theoretical Informatics and Applications} 40 (2006), 29--52.
+\href{https://doi.org/10.1051/ita:2005040}{doi:10.1051/ita:2005040}.
+
+\bibitem{BPR}
+J. Berstel, D. Perrin and C. Reutenauer, \emph{Codes and Automata},
+Encyclopedia of Mathematics and its Applications 129,
+Cambridge University Press, 2009.
+
+\bibitem{DF07}
+C. De Felice, Finite completions via factorizing codes,
+\emph{International Journal of Algebra and Computation} 17 (2007), 715--760.
+\href{https://doi.org/10.1142/S0218196707003871}{doi:10.1142/S0218196707003871}.
+\end{thebibliography}
+\end{document}

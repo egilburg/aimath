@@ -1,0 +1,342 @@
+thm_main : (∀ (A : Type u_1) [inst : Fintype A],
+    2 ≤ Fintype.card A →
+      (∀ (a₀ : A),
+          ∃ (C : Set (List A)),
+            C.Finite ∧
+              BoundedCodeFactors.IsMaximalCode C ∧
+                PosFactorizing C ∧
+                  [a₀] ∈ C ∧ C.ncard = 1 + 12 * (Fintype.card A - 1) ∧ ¬GeneratedPos C ∧ ¬GeneratedSigned C) ∧
+        ∀ (C : Set (List A)),
+          C.Finite →
+            BoundedCodeFactors.IsMaximalCode C →
+              PosFactorizing C → C.ncard < 1 + 12 * (Fintype.card A - 1) → GeneratedPos C ∧ GeneratedSigned C) ∧
+  ∀ (A : Type u_1) [inst : Fintype A],
+    Fintype.card A = 1 →
+      ∀ (a₀ : A) (C : Set (List A)),
+        BinaryNonfreeFactorization.IsCode C →
+          [a₀] ∈ C → C = {[a₀]} ∧ C.Finite ∧ BoundedCodeFactors.IsMaximalCode C ∧ PosFactorizing C ∧ GeneratedPos C
+'DeFeliceLetterCode.thm_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+@thm_sharp_minimum : ∀ {A : Type u_1} [inst : Fintype A],
+  2 ≤ Fintype.card A →
+    (∀ (a₀ : A),
+        ∃ (C : Set (List A)),
+          C.Finite ∧
+            BoundedCodeFactors.IsMaximalCode C ∧
+              PosFactorizing C ∧
+                [a₀] ∈ C ∧ C.ncard = 1 + 12 * (Fintype.card A - 1) ∧ ¬GeneratedPos C ∧ ¬GeneratedSigned C) ∧
+      ∀ (C : Set (List A)),
+        C.Finite →
+          BoundedCodeFactors.IsMaximalCode C →
+            PosFactorizing C → C.ncard < 1 + 12 * (Fintype.card A - 1) → GeneratedPos C ∧ GeneratedSigned C
+'DeFeliceLetterCode.thm_sharp_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@thm_binary_sharp_minimum : ∀ {A : Type u_1} [inst : Fintype A],
+  Fintype.card A = 2 →
+    (∃ (C : Set (List A)),
+        C.Finite ∧
+          BoundedCodeFactors.IsMaximalCode C ∧
+            PosFactorizing C ∧ (∃ (a : A), [a] ∈ C) ∧ C.ncard = 13 ∧ ¬GeneratedPos C ∧ ¬GeneratedSigned C) ∧
+      ∀ (C : Set (List A)),
+        C.Finite →
+          BoundedCodeFactors.IsMaximalCode C →
+            PosFactorizing C → (∃ (a : A), [a] ∈ C) → C.ncard < 13 → GeneratedPos C ∧ GeneratedSigned C
+'DeFeliceLetterCode.thm_binary_sharp_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@thm_larger_alphabets : ∀ {B : Type u_1} [inst : Fintype B],
+  2 ≤ Fintype.card B →
+    ∀ (a₀ : B),
+      ∃ (C : Set (List B)),
+        C.Finite ∧
+          BoundedCodeFactors.IsMaximalCode C ∧
+            PosFactorizing C ∧ [a₀] ∈ C ∧ C.ncard = 1 + 12 * (Fintype.card B - 1) ∧ ¬GeneratedPos C ∧ ¬GeneratedSigned C
+'DeFeliceLetterCode.thm_larger_alphabets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@unary_letter_code_eq_singleton : ∀ {A : Type u_1} [inst : Fintype A],
+  Fintype.card A = 1 →
+    ∀ (a₀ : A) {C : Set (List A)},
+      BinaryNonfreeFactorization.IsCode C →
+        [a₀] ∈ C → C = {[a₀]} ∧ C.Finite ∧ BoundedCodeFactors.IsMaximalCode C ∧ PosFactorizing C ∧ GeneratedPos C
+'DeFeliceLetterCode.unary_letter_code_eq_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+@lem_unique : ∀ {U V : ReutenauerFactorization.FPS BinLet ℤ}, IsFactorization C₁₃ U V → U = P₁₃ ∧ V = S₁₃
+'DeFeliceLetterCode.lem_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@C₁₃_unique_factorization : ∀ {U V : ReutenauerFactorization.FPS BinLet ℤ}, IsFactorization C₁₃ U V → U = P₁₃ ∧ V = S₁₃
+'DeFeliceLetterCode.C₁₃_unique_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@factorization_const_eq_one_of_nonneg : ∀ {A : Type u_1} {C : Set (List A)},
+  [] ∉ C →
+    ∀ {P Q : ReutenauerFactorization.FPS A ℤ},
+      (∀ (w : List A), 0 ≤ P.coeff w) →
+        (∀ (w : List A), 0 ≤ Q.coeff w) →
+          ReutenauerFactorization.FPS.char C - 1 = P * (ReutenauerFactorization.FPS.alpha A - 1) * Q →
+            P.coeff [] = 1 ∧ Q.coeff [] = 1
+'DeFeliceLetterCode.factorization_const_eq_one_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_normalized_of_integral_factorization : ∀ {A : Type u_1} {C : Set (List A)},
+  [] ∉ C →
+    ∀ {P Q : ReutenauerFactorization.FPS A ℤ},
+      P.IsPoly →
+        Q.IsPoly →
+          ReutenauerFactorization.FPS.char C - 1 = P * (ReutenauerFactorization.FPS.alpha A - 1) * Q →
+            ∃ (P' : ReutenauerFactorization.FPS A ℤ) (Q' : ReutenauerFactorization.FPS A ℤ),
+              IsFactorization C P' Q' ∧ (P' = P ∧ Q' = Q ∨ P' = -P ∧ Q' = -Q)
+'DeFeliceLetterCode.exists_normalized_of_integral_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@comp_isMaximalCode_operands : ∀ {T : Type u_1} {A : Type u_2} [Fintype T] [Fintype A] (φ : T → List A),
+  Function.Injective φ →
+    ∀ {X : Set (List T)},
+      BinaryNonfreeFactorization.IsCode (Set.range φ) →
+        (wordLift φ '' X).Finite →
+          BoundedCodeFactors.IsMaximalCode (wordLift φ '' X) →
+            X.Finite ∧
+              BoundedCodeFactors.IsMaximalCode X ∧ (Set.range φ).Finite ∧ BoundedCodeFactors.IsMaximalCode (Set.range φ)
+'DeFeliceLetterCode.comp_isMaximalCode_operands' depends on axioms: [propext, Classical.choice, Quot.sound]
+@comp_factorizes : ∀ {posOnly : Bool} {T : Type u_1} {A : Type u_2} [Fintype T] [Fintype A] (φ : T → List A),
+  Function.Injective φ →
+    ∀ {X : Set (List T)},
+      X.Finite →
+        BoundedCodeFactors.IsMaximalCode X →
+          (Set.range φ).Finite →
+            BoundedCodeFactors.IsMaximalCode (Set.range φ) →
+              ∀ {P_X Q_X : ReutenauerFactorization.FPS T ℤ} {P_Y Q_Y : ReutenauerFactorization.FPS A ℤ},
+                Factorizes posOnly X P_X Q_X →
+                  Factorizes posOnly (Set.range φ) P_Y Q_Y →
+                    (wordLift φ '' X).Finite ∧
+                      BoundedCodeFactors.IsMaximalCode (wordLift φ '' X) ∧
+                        Factorizes posOnly (wordLift φ '' X) (liftPoly φ P_X * P_Y) (Q_Y * liftPoly φ Q_X)
+'DeFeliceLetterCode.comp_factorizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@substRight_disjoint_and_factorizes : ∀ {posOnly : Bool} {A : Type u_1} [Fintype A] {C' D : Set (List A)} {w : List A},
+  w ∈ C' →
+    BoundedCodeFactors.IsMaximalCode C' →
+      BoundedCodeFactors.IsMaximalCode D →
+        ∀ {P' P_D S : ReutenauerFactorization.FPS A ℤ},
+          Factorizes posOnly C' P' S →
+            Factorizes posOnly D P_D S →
+              have C := C' \ {w} ∪ (fun (d : List A) => w ++ d) '' D;
+              Disjoint (C' \ {w}) ((fun (d : List A) => w ++ d) '' D) ∧
+                C.Finite ∧
+                  BoundedCodeFactors.IsMaximalCode C ∧
+                    Factorizes posOnly C (P' + ReutenauerFactorization.FPS.single w 1 * P_D) S
+'DeFeliceLetterCode.substRight_disjoint_and_factorizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@substLeft_disjoint_and_factorizes : ∀ {posOnly : Bool} {A : Type u_1} [Fintype A] {C' D : Set (List A)} {w : List A},
+  w ∈ C' →
+    BoundedCodeFactors.IsMaximalCode C' →
+      BoundedCodeFactors.IsMaximalCode D →
+        ∀ {P S' S_D : ReutenauerFactorization.FPS A ℤ},
+          Factorizes posOnly C' P S' →
+            Factorizes posOnly D P S_D →
+              have C := C' \ {w} ∪ (fun (d : List A) => d ++ w) '' D;
+              Disjoint (C' \ {w}) ((fun (d : List A) => d ++ w) '' D) ∧
+                C.Finite ∧
+                  BoundedCodeFactors.IsMaximalCode C ∧
+                    Factorizes posOnly C P (S' + S_D * ReutenauerFactorization.FPS.single w 1)
+'DeFeliceLetterCode.substLeft_disjoint_and_factorizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@prefix_iff_right_factor_one : ∀ {A : Type u_1} [Fintype A] {C : Set (List A)},
+  [] ∉ C →
+    (C.Finite ∧ BoundedCodeFactors.IsMaximalCode C ∧ BinaryNonfreeFactorization.IsPrefixCode C ↔
+      ∃ (P : ReutenauerFactorization.FPS A ℤ), IsPosFactorization C P 1)
+'DeFeliceLetterCode.prefix_iff_right_factor_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@suffix_iff_left_factor_one : ∀ {A : Type u_1} [Fintype A] {C : Set (List A)},
+  [] ∉ C →
+    (C.Finite ∧ BoundedCodeFactors.IsMaximalCode C ∧ BinaryNonfreeFactorization.IsSuffixCode C ↔
+      ∃ (S : ReutenauerFactorization.FPS A ℤ), IsPosFactorization C 1 S)
+'DeFeliceLetterCode.suffix_iff_left_factor_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PosFactorizing.char_factors : ∀ {A : Type u_1} [Fintype A] {C : Set (List A)},
+  BoundedCodeFactors.IsMaximalCode C →
+    ∀ {P Q : ReutenauerFactorization.FPS A ℤ},
+      IsPosFactorization C P Q →
+        (∀ (w : List A), P.coeff w = 0 ∨ P.coeff w = 1) ∧ ∀ (w : List A), Q.coeff w = 0 ∨ Q.coeff w = 1
+'DeFeliceLetterCode.PosFactorizing.char_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PosFactorizing.ncard_sub_one_eq : ∀ {A : Type u_1} [inst : Fintype A] {C : Set (List A)},
+  C.Finite →
+    BoundedCodeFactors.IsMaximalCode C →
+      ∀ {P Q : ReutenauerFactorization.FPS A ℤ},
+        IsPosFactorization C P Q →
+          C.ncard - 1 =
+            (BoundedCodeFactors.wsSupport P.coeff).ncard * (Fintype.card A - 1) *
+              (BoundedCodeFactors.wsSupport Q.coeff).ncard
+'DeFeliceLetterCode.PosFactorizing.ncard_sub_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Generated.pos_to_signed : ∀ {A : Type u_1} {C : Set (List A)}, GeneratedPos C → GeneratedSigned C
+'DeFeliceLetterCode.Generated.pos_to_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Generated.finite : ∀ {posOnly : Bool} {A : Type u_1} {C : Set (List A)}, Generated posOnly C → C.Finite
+'DeFeliceLetterCode.Generated.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Generated.isMaximalCode : ∀ {posOnly : Bool} {A : Type u_1} [Fintype A] {C : Set (List A)},
+  Generated posOnly C → BoundedCodeFactors.IsMaximalCode C
+'DeFeliceLetterCode.Generated.isMaximalCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Generated.factorizes : ∀ {posOnly : Bool} {A : Type u_1} [Fintype A] {C : Set (List A)},
+  Generated posOnly C →
+    ∃ (P : ReutenauerFactorization.FPS A ℤ) (Q : ReutenauerFactorization.FPS A ℤ), Factorizes posOnly C P Q
+'DeFeliceLetterCode.Generated.factorizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Generated.reverse_iff : ∀ {posOnly : Bool} {A : Type u_1} {C : Set (List A)},
+  Generated posOnly (List.reverse '' C) ↔ Generated posOnly C
+'DeFeliceLetterCode.Generated.reverse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Generated.map_equiv : ∀ {posOnly : Bool} {A : Type u_1} {B : Type u_2} (e : A ≃ B) {C : Set (List A)},
+  Generated posOnly (List.map ⇑e '' C) ↔ Generated posOnly C
+'DeFeliceLetterCode.Generated.map_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Generated.restrict_inj : ∀ {posOnly : Bool} {A : Type u_1} {B : Type u_2} {ι : A → B},
+  Function.Injective ι → ∀ {C : Set (List B)}, Generated posOnly C → Generated posOnly (List.map ι ⁻¹' C)
+'DeFeliceLetterCode.Generated.restrict_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+C₁₃_eq_words : C₁₃ = {w : List BinLet | w ∈ C₁₃_words}
+'DeFeliceLetterCode.C₁₃_eq_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+C₁₃_finite : C₁₃.Finite
+'DeFeliceLetterCode.C₁₃_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+C₁₃_ncard : C₁₃.ncard = 13
+'DeFeliceLetterCode.C₁₃_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+C₁₃_isMaximalCode : BoundedCodeFactors.IsMaximalCode C₁₃
+'DeFeliceLetterCode.C₁₃_isMaximalCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+C₁₃_posFactorizing : PosFactorizing C₁₃
+'DeFeliceLetterCode.C₁₃_posFactorizing' depends on axioms: [propext, Classical.choice, Quot.sound]
+C₁₃_mem_a : [BinLet.a] ∈ C₁₃
+'DeFeliceLetterCode.C₁₃_mem_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+C₁₃_not_prefix : ¬BinaryNonfreeFactorization.IsPrefixCode C₁₃
+'DeFeliceLetterCode.C₁₃_not_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+C₁₃_not_suffix : ¬BinaryNonfreeFactorization.IsSuffixCode C₁₃
+'DeFeliceLetterCode.C₁₃_not_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P₁₃_irreducible : ∀ {F G : ReutenauerFactorization.FPS BinLet ℤ},
+  F.IsPoly → G.IsPoly → F.coeff [] = 1 → G.coeff [] = 1 → P₁₃ = F * G → F = 1 ∨ G = 1
+'DeFeliceLetterCode.P₁₃_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@S₁₃_irreducible : ∀ {F G : ReutenauerFactorization.FPS BinLet ℤ},
+  F.IsPoly → G.IsPoly → F.coeff [] = 1 → G.coeff [] = 1 → S₁₃ = F * G → F = 1 ∨ G = 1
+'DeFeliceLetterCode.S₁₃_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@C₁₃_not_comp_step : ∀ {T : Type u_1} [Fintype T] (φ : T → List BinLet),
+  Function.Injective φ →
+    ∀ {X : Set (List T)},
+      X.Finite →
+        BoundedCodeFactors.IsMaximalCode X →
+          BoundedCodeFactors.IsMaximalCode (Set.range φ) →
+            ∀ {P_X Q_X : ReutenauerFactorization.FPS T ℤ} {P_Y Q_Y : ReutenauerFactorization.FPS BinLet ℤ},
+              IsFactorization X P_X Q_X →
+                IsFactorization (Set.range φ) P_Y Q_Y →
+                  wordLift φ '' X = C₁₃ → (∃ (e' : BinLet ≃ T), X = List.map ⇑e' '' C₁₃) ∨ Set.range φ = C₁₃
+'DeFeliceLetterCode.C₁₃_not_comp_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@C₁₃_not_substRight_step : ∀ {C' D : Set (List BinLet)} {w : List BinLet},
+  w ∈ C' →
+    BoundedCodeFactors.IsMaximalCode C' →
+      D.Finite →
+        BoundedCodeFactors.IsMaximalCode D →
+          ∀ {P' P_D S : ReutenauerFactorization.FPS BinLet ℤ},
+            IsFactorization C' P' S →
+              IsFactorization D P_D S → C' \ {w} ∪ (fun (d : List BinLet) => w ++ d) '' D = C₁₃ → False
+'DeFeliceLetterCode.C₁₃_not_substRight_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@C₁₃_not_substLeft_step : ∀ {C' D : Set (List BinLet)} {w : List BinLet},
+  w ∈ C' →
+    BoundedCodeFactors.IsMaximalCode C' →
+      D.Finite →
+        BoundedCodeFactors.IsMaximalCode D →
+          ∀ {P S' S_D : ReutenauerFactorization.FPS BinLet ℤ},
+            IsFactorization C' P S' →
+              IsFactorization D P S_D → C' \ {w} ∪ (fun (d : List BinLet) => d ++ w) '' D = C₁₃ → False
+'DeFeliceLetterCode.C₁₃_not_substLeft_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@C₁₃_not_generatedSigned_equiv : ∀ {A : Type u_1} (e : BinLet ≃ A) {C : Set (List A)},
+  GeneratedSigned C → C ≠ List.map ⇑e '' C₁₃
+'DeFeliceLetterCode.C₁₃_not_generatedSigned_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+C₁₃_not_generatedSigned : ¬GeneratedSigned C₁₃
+'DeFeliceLetterCode.C₁₃_not_generatedSigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+C₁₃_not_generatedPos : ¬GeneratedPos C₁₃
+'DeFeliceLetterCode.C₁₃_not_generatedPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@generatedPos_of_right_factor_one_add_word : ∀ {A : Type u_1} [Fintype A] {C P_set : Set (List A)} {w : List A},
+  C.Finite →
+    BoundedCodeFactors.IsMaximalCode C →
+      P_set.Finite →
+        w ≠ [] →
+          IsPosFactorization C (ReutenauerFactorization.FPS.char P_set) (1 + ReutenauerFactorization.FPS.single w 1) →
+            GeneratedPos C
+'DeFeliceLetterCode.generatedPos_of_right_factor_one_add_word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@generatedPos_of_left_factor_one_add_word : ∀ {A : Type u_1} [Fintype A] {C S_set : Set (List A)} {w : List A},
+  C.Finite →
+    BoundedCodeFactors.IsMaximalCode C →
+      S_set.Finite →
+        w ≠ [] →
+          IsPosFactorization C (1 + ReutenauerFactorization.FPS.single w 1) (ReutenauerFactorization.FPS.char S_set) →
+            GeneratedPos C
+'DeFeliceLetterCode.generatedPos_of_left_factor_one_add_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+@generatedPos_of_factor_card_two : ∀ {A : Type u_1} [Fintype A] {C : Set (List A)},
+  C.Finite →
+    BoundedCodeFactors.IsMaximalCode C →
+      ∀ {P Q : ReutenauerFactorization.FPS A ℤ},
+        IsPosFactorization C P Q →
+          (BoundedCodeFactors.wsSupport P.coeff).ncard = 2 ∨ (BoundedCodeFactors.wsSupport Q.coeff).ncard = 2 →
+            GeneratedPos C
+'DeFeliceLetterCode.generatedPos_of_factor_card_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@generatedPos_of_prefixClosed_left : ∀ {A : Type u_1} [Fintype A] {C : Set (List A)},
+  C.Finite →
+    BoundedCodeFactors.IsMaximalCode C →
+      ∀ {P S : ReutenauerFactorization.FPS A ℤ},
+        IsPosFactorization C P S →
+          (∀ p ∈ BoundedCodeFactors.wsSupport P.coeff,
+              ∀ (u : List A), u <+: p → u ∈ BoundedCodeFactors.wsSupport P.coeff) →
+            GeneratedPos C
+'DeFeliceLetterCode.generatedPos_of_prefixClosed_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@generatedPos_of_suffixClosed_right : ∀ {A : Type u_1} [Fintype A] {C : Set (List A)},
+  C.Finite →
+    BoundedCodeFactors.IsMaximalCode C →
+      ∀ {P S : ReutenauerFactorization.FPS A ℤ},
+        IsPosFactorization C P S →
+          (∀ s ∈ BoundedCodeFactors.wsSupport S.coeff,
+              ∀ (u : List A), u <:+ s → u ∈ BoundedCodeFactors.wsSupport S.coeff) →
+            GeneratedPos C
+'DeFeliceLetterCode.generatedPos_of_suffixClosed_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@three_by_three_generatedPos : ∀ {A : Type u_1} [inst : Fintype A],
+  2 ≤ Fintype.card A →
+    ∀ {C : Set (List A)},
+      C.Finite →
+        BoundedCodeFactors.IsMaximalCode C →
+          ∀ {P S : ReutenauerFactorization.FPS A ℤ},
+            IsPosFactorization C P S →
+              (BoundedCodeFactors.wsSupport P.coeff).ncard = 3 →
+                (BoundedCodeFactors.wsSupport S.coeff).ncard = 3 → GeneratedPos C
+'DeFeliceLetterCode.three_by_three_generatedPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@general_lt_min_generatedPos : ∀ {A : Type u_1} [inst : Fintype A],
+  2 ≤ Fintype.card A →
+    ∀ {C : Set (List A)},
+      C.Finite →
+        BoundedCodeFactors.IsMaximalCode C → PosFactorizing C → C.ncard < 1 + 12 * (Fintype.card A - 1) → GeneratedPos C
+'DeFeliceLetterCode.general_lt_min_generatedPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@binary_three_by_three_generatedPos : ∀ {C : Set (List BinLet)},
+  C.Finite →
+    BoundedCodeFactors.IsMaximalCode C →
+      [BinLet.a] ∈ C →
+        ∀ {P S : ReutenauerFactorization.FPS BinLet ℤ},
+          IsPosFactorization C P S →
+            (BoundedCodeFactors.wsSupport P.coeff).ncard = 3 →
+              (BoundedCodeFactors.wsSupport S.coeff).ncard = 3 → GeneratedPos C
+'DeFeliceLetterCode.binary_three_by_three_generatedPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@binary_lt13_generatedPos : ∀ {A : Type u_1} [inst : Fintype A],
+  Fintype.card A = 2 →
+    ∀ {C : Set (List A)},
+      C.Finite →
+        BoundedCodeFactors.IsMaximalCode C → PosFactorizing C → (∃ (a : A), [a] ∈ C) → C.ncard < 13 → GeneratedPos C
+'DeFeliceLetterCode.binary_lt13_generatedPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@liftedWitness_isPosFactorization : ∀ {B : Type u_1} [Fintype B] {a₀ b₀ : B},
+  a₀ ≠ b₀ →
+    IsPosFactorization (liftedWitness a₀ b₀)
+      (liftPoly
+        (fun (x : BinLet) =>
+          match x with
+          | BinLet.a => [a₀]
+          | BinLet.b => [b₀])
+        P₁₃)
+      (liftPoly
+        (fun (x : BinLet) =>
+          match x with
+          | BinLet.a => [a₀]
+          | BinLet.b => [b₀])
+        S₁₃)
+'DeFeliceLetterCode.liftedWitness_isPosFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@liftedWitness_isMaximalCode : ∀ {B : Type u_1} [Fintype B] {a₀ b₀ : B},
+  a₀ ≠ b₀ → BoundedCodeFactors.IsMaximalCode (liftedWitness a₀ b₀)
+'DeFeliceLetterCode.liftedWitness_isMaximalCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@liftedWitness_mem_letter : ∀ {B : Type u_1} [Fintype B] {a₀ b₀ : B}, a₀ ≠ b₀ → [a₀] ∈ liftedWitness a₀ b₀
+'DeFeliceLetterCode.liftedWitness_mem_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@liftedWitness_ncard : ∀ {B : Type u_1} [inst : Fintype B] {a₀ b₀ : B},
+  a₀ ≠ b₀ → (liftedWitness a₀ b₀).ncard = 1 + 12 * (Fintype.card B - 1)
+'DeFeliceLetterCode.liftedWitness_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+@restrict_liftedWitness_eq : ∀ {B : Type u_1} [Fintype B] {a₀ b₀ : B},
+  a₀ ≠ b₀ →
+    (List.map fun (x : BinLet) =>
+          match x with
+          | BinLet.a => a₀
+          | BinLet.b => b₀) ⁻¹'
+        liftedWitness a₀ b₀ =
+      C₁₃
+'DeFeliceLetterCode.restrict_liftedWitness_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@liftedWitness_not_generatedSigned : ∀ {B : Type u_1} [Fintype B] {a₀ b₀ : B},
+  a₀ ≠ b₀ → ¬GeneratedSigned (liftedWitness a₀ b₀)
+'DeFeliceLetterCode.liftedWitness_not_generatedSigned' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -301,3 +301,12 @@ and cap-three NP-completeness with the alphabet supplied as input. It
 checks the binary reduction's unique-decipherability and marker promises.
 The 14-page report retains the written arguments of r2.
 Edition archive: https://github.com/egilburg/aimath/tree/sharp_cubic_code_completion-r4/sharp_cubic_code_completion
+
+2026-12-08-r5 — A Counterexample to De Felice's Problem on Factorizing Codes
+
+First public edition. The report gives the sharp minimum 1+12(q-1)
+for every finite alphabet of size q >= 2, with an attaining code
+for each prescribed letter. The standalone Lean supplement checks
+the lower bound, both substitution regimes, the unary case and
+uniqueness of the normalized binary witness factors.
+Edition archive: https://github.com/egilburg/aimath/tree/defelice_factorizing_codes_with_a_letter-r5/defelice_factorizing_codes_with_a_letter

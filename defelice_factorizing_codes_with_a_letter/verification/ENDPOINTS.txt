@@ -1,0 +1,47 @@
+table_witness : C₁₃ = {w : List BinLet | w ∈ printedWords} ∧
+  C₁₃.Finite ∧
+    IsMaximalCode C₁₃ ∧
+      PosFactorizing C₁₃ ∧ [BinLet.a] ∈ C₁₃ ∧ C₁₃.ncard = 13 ∧ ¬Generated true C₁₃ ∧ ¬Generated false C₁₃
+'DeFeliceReportCheck.table_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+general_minimum : ∀ (A : Type u_1) [inst : Fintype A],
+  2 ≤ Fintype.card A →
+    (∀ (a : A),
+        ∃ (C : Set (List A)),
+          C.Finite ∧
+            IsMaximalCode C ∧
+              PosFactorizing C ∧
+                [a] ∈ C ∧ C.ncard = 1 + 12 * (Fintype.card A - 1) ∧ ¬Generated true C ∧ ¬Generated false C) ∧
+      ∀ (C : Set (List A)),
+        C.Finite →
+          IsMaximalCode C →
+            PosFactorizing C → C.ncard < 1 + 12 * (Fintype.card A - 1) → Generated true C ∧ Generated false C
+'DeFeliceReportCheck.general_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+binary_minimum : ∀ (A : Type u_1) [inst : Fintype A],
+  Fintype.card A = 2 →
+    (∃ (C : Set (List A)),
+        C.Finite ∧
+          IsMaximalCode C ∧
+            PosFactorizing C ∧ (∃ (a : A), [a] ∈ C) ∧ C.ncard = 13 ∧ ¬Generated true C ∧ ¬Generated false C) ∧
+      ∀ (C : Set (List A)),
+        C.Finite →
+          IsMaximalCode C →
+            PosFactorizing C → (∃ (a : A), [a] ∈ C) → C.ncard < 13 → Generated true C ∧ Generated false C
+'DeFeliceReportCheck.binary_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+prescribed_letter : ∀ (A : Type u_1) [inst : Fintype A],
+  2 ≤ Fintype.card A →
+    ∀ (a : A),
+      ∃ (C : Set (List A)),
+        C.Finite ∧
+          IsMaximalCode C ∧
+            PosFactorizing C ∧
+              [a] ∈ C ∧ C.ncard = 1 + 12 * (Fintype.card A - 1) ∧ ¬Generated true C ∧ ¬Generated false C
+'DeFeliceReportCheck.prescribed_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+unary : ∀ (A : Type u_1) [inst : Fintype A],
+  Fintype.card A = 1 →
+    ∀ (a : A) (C : Set (List A)),
+      IsCode C → [a] ∈ C → C = {[a]} ∧ C.Finite ∧ IsMaximalCode C ∧ PosFactorizing C ∧ Generated true C
+'DeFeliceReportCheck.unary' depends on axioms: [propext, Classical.choice, Quot.sound]
+unique_integral_factors : ∀ (P S : FPS BinLet ℤ),
+  P.IsPoly →
+    S.IsPoly → P.coeff [] = 1 → S.coeff [] = 1 → FPS.char C₁₃ - 1 = P * (FPS.alpha BinLet - 1) * S → P = P₁₃ ∧ S = S₁₃
+'DeFeliceReportCheck.unique_integral_factors' depends on axioms: [propext, Classical.choice, Quot.sound]

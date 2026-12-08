@@ -1,0 +1,14 @@
+Review and verification
+
+GPT-6.2 Astra xhigh independently reviewed the written proof on
+7 December 2026. The written theorem, proof and attribution carry
+forward to r5. A separate semantic read-back of compiler-rendered
+Lean types and an adversarial comparison checked the correspondence
+of the general minimum, the per-letter witness, the unary boundary,
+the normalized integral factors, and the two substitution regimes.
+
+The standalone build and both strict audits passed on 7 December
+2026 with Lean and Mathlib 4.33.1. The 55 declaration checks and
+six statement endpoints use only propext, Classical.choice and
+Quot.sound. Additional compiled checks specialize the bound to
+two, three and four letters. Human expert review is pending.
