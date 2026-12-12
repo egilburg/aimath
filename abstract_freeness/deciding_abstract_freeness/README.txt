@@ -1,4 +1,4 @@
-Deciding abstract freeness in free associative algebras
+Recognizing abstractly free subalgebras
 
 Revision r2, published 2026-12-12.
 Archived edition: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness

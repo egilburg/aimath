@@ -1,4 +1,4 @@
-Undecidability of abstract freeness in free associative algebras on two letters
+Abstract freeness, finite presentability, and growth in free associative algebras
 
 Revision r2, published 2026-12-12.
 Archived edition: https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters
