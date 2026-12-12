@@ -1,0 +1,2410 @@
+@isFreeRingSubalgebra_iff_isFreeAlgSubalgebra.{u_1, u_2,
+    u_3} : ∀ {K : Type u_1} {A : Type u_2} [inst : Field.{u_1} K]
+  (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A)),
+  IsFreeRingSubalgebra.{u_1, u_2, u_3} R ↔ IsFreeAlgSubalgebra.{u_1, u_2, u_3} R
+'DecidingAbstractFreenessFull.isFreeRingSubalgebra_iff_isFreeAlgSubalgebra' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@isFreeAlgSubalgebra_iff_exists_fin_basis.{u_1, u_2,
+    u_3} : ∀ {K : Type u_1} {A : Type u_2} [inst : Field.{u_1} K] (Y : Set.{max u_2 u_1} (FreeAlgebra.{u_1, u_2} K A)),
+  Set.Finite.{max u_1 u_2} Y →
+    (IsFreeAlgSubalgebra.{u_1, u_2, u_3} (Algebra.adjoin.{u_1, max u_1 u_2} K Y) ↔
+      IsFreeFinAlgSubalgebra.{u_1, u_2} (Algebra.adjoin.{u_1, max u_1 u_2} K Y))
+'DecidingAbstractFreenessFull.isFreeAlgSubalgebra_iff_exists_fin_basis' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+instEffectiveFieldRat : EffectiveField.{0} ℚ
+'DecidingAbstractFreenessFull.instEffectiveFieldRat' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+instEffectiveFieldFintype : ∀ (F : Type) [inst : Field.{0} F] [Fintype.{0} F] [inst_2 : DecidableEq.{1} F]
+  [inst_3 : Primcodable.{0} F], EffectiveField.{0} F
+'DecidingAbstractFreenessFull.instEffectiveFieldFintype' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+example_x_xSq_free.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K],
+  have x := FreeAlgebra.ι.{u_1, 0} K 0;
+  Eq.{u_1 + 1} K[x, HMul.hMul.{u_1, u_1, u_1} x x] Top.top.{u_1} ∧
+    IsFreeFinAlgSubalgebra.{u_1, 0} K[x, HMul.hMul.{u_1, u_1, u_1} x x]
+'DecidingAbstractFreenessFull.example_x_xSq_free' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@quadratic_rewrite_criterion.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K]
+  [Fintype.{u_2} Alph] [Fintype.{u_3} Z] [Fintype.{u_4} RuleIdx] [DecidableEq.{u_2 + 1} Alph] [DecidableEq.{u_3 + 1} Z]
+  [DecidableEq.{u_4 + 1} RuleIdx] (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx 1),
+  (∀ (ρ : RuleIdx), Eq.{u_1 + 1} (WeightedRewriteSystem.weight.{u_1, u_2, u_3, u_4} W ρ) 1) →
+    WeightedRewriteSystem.outdegLeOne.{u_1, u_2, u_3, u_4} W →
+      WeightedRewriteSystem.OneCellAcyclic.{u_1, u_2, u_3, u_4} W →
+        (IsFreeAlgSubalgebra.{u_1, max u_2 u_3, 0} (WeightedRewriteSystem.subalgebra.{u_1, u_2, u_3, u_4} W) ↔
+          ¬WeightedRewriteSystem.HasCycle.{u_1, u_2, u_3, u_4} W)
+'DecidingAbstractFreenessFull.quadratic_rewrite_criterion' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@quadratic_rewrite_displayed_freeBasis.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K]
+  [Fintype.{u_2} Alph] [Fintype.{u_3} Z] [Fintype.{u_4} RuleIdx] [DecidableEq.{u_2 + 1} Alph] [DecidableEq.{u_3 + 1} Z]
+  [DecidableEq.{u_4 + 1} RuleIdx] (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx 1),
+  (∀ (ρ : RuleIdx), Eq.{u_1 + 1} (WeightedRewriteSystem.weight.{u_1, u_2, u_3, u_4} W ρ) 1) →
+    WeightedRewriteSystem.outdegLeOne.{u_1, u_2, u_3, u_4} W →
+      WeightedRewriteSystem.OneCellAcyclic.{u_1, u_2, u_3, u_4} W →
+        (IsFreeAlgSubalgebra.{u_1, max u_2 u_3, 0} (WeightedRewriteSystem.subalgebra.{u_1, u_2, u_3, u_4} W) ↔
+            Function.Injective.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1), max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)}
+              ⇑(WeightedRewriteSystem.evalHom.{u_1, u_2, u_3, u_4} W)) ∧
+          (Function.Injective.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1), max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)}
+              ⇑(WeightedRewriteSystem.evalHom.{u_1, u_2, u_3, u_4} W) ↔
+            ¬WeightedRewriteSystem.HasCycle.{u_1, u_2, u_3, u_4} W)
+'DecidingAbstractFreenessFull.quadratic_rewrite_displayed_freeBasis' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@weighted_rewrite_criterion.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K]
+  [Fintype.{u_2} Alph] [Fintype.{u_3} Z] [Fintype.{u_4} RuleIdx] [DecidableEq.{u_2 + 1} Alph] [DecidableEq.{u_3 + 1} Z]
+  [DecidableEq.{u_4 + 1} RuleIdx] {r : ℕ},
+  LT.lt.{0} 0 r →
+    ∀ (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r),
+      WeightedRewriteSystem.outdegLeOne.{u_1, u_2, u_3, u_4} W →
+        WeightedRewriteSystem.OneCellAcyclic.{u_1, u_2, u_3, u_4} W →
+          (IsFreeAlgSubalgebra.{u_1, max u_2 u_3, 0} (WeightedRewriteSystem.subalgebra.{u_1, u_2, u_3, u_4} W) ↔
+            ∀
+              (edges :
+                List.{max u_2 u_4}
+                  (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))),
+              WeightedRewriteSystem.IsSimpleCycle.{u_1, u_2, u_3, u_4} W edges →
+                Ne.{u_1 + 1}
+                  (Matrix.det.{u_1, 0}
+                    (HSub.hSub.{u_1, u_1, u_1} 1
+                      (WeightedRewriteSystem.cycleProduct.{u_1, u_2, u_3, u_4} W
+                        (List.map.{max u_2 u_4, u_4}
+                          (fun
+                              (e :
+                                Prod.{u_2, max u_2 u_4} (List.{u_2} Alph)
+                                  (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) =>
+                            e.2.1)
+                          edges))))
+                  0)
+'DecidingAbstractFreenessFull.weighted_rewrite_criterion' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@weighted_rewrite_displayed_freeBasis.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K]
+  [Fintype.{u_2} Alph] [Fintype.{u_3} Z] [Fintype.{u_4} RuleIdx] [DecidableEq.{u_2 + 1} Alph] [DecidableEq.{u_3 + 1} Z]
+  [DecidableEq.{u_4 + 1} RuleIdx] {r : ℕ},
+  LT.lt.{0} 0 r →
+    ∀ (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r),
+      WeightedRewriteSystem.outdegLeOne.{u_1, u_2, u_3, u_4} W →
+        WeightedRewriteSystem.OneCellAcyclic.{u_1, u_2, u_3, u_4} W →
+          (IsFreeAlgSubalgebra.{u_1, max u_2 u_3, 0} (WeightedRewriteSystem.subalgebra.{u_1, u_2, u_3, u_4} W) ↔
+              Function.Injective.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1), max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)}
+                ⇑(WeightedRewriteSystem.evalHom.{u_1, u_2, u_3, u_4} W)) ∧
+            (Function.Injective.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1), max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)}
+                ⇑(WeightedRewriteSystem.evalHom.{u_1, u_2, u_3, u_4} W) ↔
+              ∀
+                (edges :
+                  List.{max u_2 u_4}
+                    (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))),
+                WeightedRewriteSystem.IsSimpleCycle.{u_1, u_2, u_3, u_4} W edges →
+                  Ne.{u_1 + 1}
+                    (Matrix.det.{u_1, 0}
+                      (HSub.hSub.{u_1, u_1, u_1} 1
+                        (WeightedRewriteSystem.cycleProduct.{u_1, u_2, u_3, u_4} W
+                          (List.map.{max u_2 u_4, u_4}
+                            (fun
+                                (e :
+                                  Prod.{u_2, max u_2 u_4} (List.{u_2} Alph)
+                                    (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) =>
+                              e.2.1)
+                            edges))))
+                    0)
+'DecidingAbstractFreenessFull.weighted_rewrite_displayed_freeBasis' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+oneCell_acyclic_necessary.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K],
+  ∃ (Alph : Type) (Z : Type) (RuleIdx : Type) (x : Fintype.{0} Alph) (x : Fintype.{0} Z) (x : Fintype.{0} RuleIdx) (x :
+    DecidableEq.{1} Alph) (x : DecidableEq.{1} Z) (x : DecidableEq.{1} RuleIdx) (W :
+    WeightedRewriteSystem.{u_1, 0, 0, 0} K Alph Z RuleIdx 1),
+    (∀ (ρ : RuleIdx), Eq.{u_1 + 1} (WeightedRewriteSystem.weight.{u_1, 0, 0, 0} W ρ) 1) ∧
+      WeightedRewriteSystem.outdegLeOne.{u_1, 0, 0, 0} W ∧
+        WeightedRewriteSystem.HasCycle.{u_1, 0, 0, 0} W ∧
+          ¬WeightedRewriteSystem.OneCellAcyclic.{u_1, 0, 0, 0} W ∧
+            IsFreeAlgSubalgebra.{u_1, 0, 0} (WeightedRewriteSystem.subalgebra.{u_1, 0, 0, 0} W)
+'DecidingAbstractFreenessFull.oneCell_acyclic_necessary' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+not_computablePred_hasBinaryPCPSolution : ¬ComputablePred.{0} HasBinaryPCPSolution
+'DecidingAbstractFreenessFull.not_computablePred_hasBinaryPCPSolution' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+exists_undecidable_counterMachine : ∃ (k : ℕ) (M : CounterMachine k), LT.lt.{0} 0 k ∧ ¬ComputablePred.{0} M.Accepts
+'DecidingAbstractFreenessFull.exists_undecidable_counterMachine' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pcpVerifier_cycle_iff_pcp : ∀ (P : BinaryPCPInstance),
+  ∃ (Alph : Type) (Z : Type) (RuleIdx : Type) (x : Fintype.{0} Alph) (x : Fintype.{0} Z) (x : Fintype.{0} RuleIdx) (x :
+    DecidableEq.{1} Alph) (x : DecidableEq.{1} Z) (x : DecidableEq.{1} RuleIdx) (W :
+    WeightedRewriteSystem.{0, 0, 0, 0} ℚ Alph Z RuleIdx 1),
+    (∀ (ρ : RuleIdx), Eq.{1} (WeightedRewriteSystem.weight.{0, 0, 0, 0} W ρ) 1) ∧
+      WeightedRewriteSystem.outdegLeOne.{0, 0, 0, 0} W ∧
+        WeightedRewriteSystem.OneCellAcyclic.{0, 0, 0, 0} W ∧
+          (WeightedRewriteSystem.HasCycle.{0, 0, 0, 0} W ↔ HasBinaryPCPSolution P)
+'DecidingAbstractFreenessFull.pcpVerifier_cycle_iff_pcp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pcp12ToQuadBinom_spec : ∃ (red : BinaryPCPInstance → QuadBinomInput),
+  Computable.{0, 0} red ∧
+    ∀ (P : BinaryPCPInstance) (K : Type) [inst : Field.{0} K],
+      MissingLinearDirCount.{0} K (red P) 12 ∧
+        (IsFreeFinAlgSubalgebra.{0, 0} (adjoinQuadBinom.{0} K (red P)) ↔ ¬HasBinaryPCPSolution P)
+'DecidingAbstractFreenessFull.pcp12ToQuadBinom_spec' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+undecidable_free_varAlph_quadBinom_codim12 : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  ¬ComputablePred.{0} fun (x : QuadBinomCodim12Input) => IsFreeFinAlgSubalgebra.{0, 0} (adjoinQuadBinom.{0} K ↑x)
+'DecidingAbstractFreenessFull.undecidable_free_varAlph_quadBinom_codim12' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+undecidable_free_varAlph_quadBinom : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  ¬ComputablePred.{0} fun (x : QuadBinomInput) => IsFreeFinAlgSubalgebra.{0, 0} (adjoinQuadBinom.{0} K x)
+'DecidingAbstractFreenessFull.undecidable_free_varAlph_quadBinom' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@free_of_deg_le_one.{u_1,
+    u_2} : ∀ {K : Type u_1} {A : Type u_2} [inst : Field.{u_1} K] (Y : Set.{max u_2 u_1} (FreeAlgebra.{u_1, u_2} K A)),
+  Set.Finite.{max u_1 u_2} Y →
+    (∀ (y : FreeAlgebra.{u_1, u_2} K A),
+        Membership.mem.{max u_1 u_2, max u_1 u_2} Y y → LE.le.{0} (polyDeg.{u_1, u_2} y) 1) →
+      IsFreeFinAlgSubalgebra.{u_1, u_2} (Algebra.adjoin.{u_1, max u_1 u_2} K Y)
+'DecidingAbstractFreenessFull.free_of_deg_le_one' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+undecidable_free_two_letter_signedWordPairs : ∃ (red : BinaryPCPInstance → SignedTwoLetterInput),
+  Computable.{0, 0} red ∧
+    ∀ (P : BinaryPCPInstance) (K : Type) [inst : Field.{0} K],
+      IsFreeFinAlgSubalgebra.{0, 0}
+          (adjoinRawPolyList.{0, 0} (List.map.{0, 0} (RawPoly.mapCoeff.{0, 0, 0} Int.cast.{0}) ↑(red P))) ↔
+        ¬HasBinaryPCPSolution P
+'DecidingAbstractFreenessFull.undecidable_free_two_letter_signedWordPairs' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+undecidable_free_two_letter : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K], ¬ComputablePred.{0} (FreeTwoLetterPred.{0} K)
+'DecidingAbstractFreenessFull.undecidable_free_two_letter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+undecidable_free_ring_two_letter : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K], ¬ComputablePred.{0} (FreeTwoLetterRingPred.{0} K)
+'DecidingAbstractFreenessFull.undecidable_free_ring_two_letter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+no_computable_relation_degree_bound_binary : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  ∃ (red : BinaryPCPInstance → SignedTwoLetterInput),
+    Computable.{0, 0} red ∧
+      (∀ (P : BinaryPCPInstance) (K' : Type) [inst : Field.{0} K'],
+          IsFreeFinAlgSubalgebra.{0, 0}
+              (adjoinRawPolyList.{0, 0} (List.map.{0, 0} (RawPoly.mapCoeff.{0, 0, 0} Int.cast.{0}) ↑(red P))) ↔
+            ¬HasBinaryPCPSolution P) ∧
+        ∀ (B : ℕ → ℕ),
+          Computable.{0, 0} B →
+            ¬∀ (P : BinaryPCPInstance),
+                HasBinaryPCPSolution P →
+                  let Y := List.map.{0, 0} (RawPoly.mapCoeff.{0, 0, 0} Int.cast.{0}) ↑(red P);
+                  ∃ (r : FreeAlgebra.{0, 0} K (Fin (List.length.{0} Y))),
+                    Ne.{1} r 0 ∧
+                      LE.le.{0} (polyDeg.{0, 0} r) (B (Encodable.encode.{0} (red P))) ∧
+                        Eq.{1}
+                          (((FreeAlgebra.lift.{0, 0, 0} K) fun (i : Fin (List.length.{0} Y)) =>
+                              evalRawPoly.{0, 0} (getElem.{0, 0, 0} Y i ⋯))
+                            r)
+                          0
+'DecidingAbstractFreenessFull.no_computable_relation_degree_bound_binary' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+no_computable_relation_degree_bound_quad : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  ∃ (red : BinaryPCPInstance → QuadBinomInput),
+    Computable.{0, 0} red ∧
+      (∀ (P : BinaryPCPInstance) (K' : Type) [inst : Field.{0} K'],
+          IsFreeFinAlgSubalgebra.{0, 0} (adjoinQuadBinom.{0} K' (red P)) ↔ ¬HasBinaryPCPSolution P) ∧
+        ∀ (B : ℕ → ℕ),
+          Computable.{0, 0} B →
+            ¬∀ (P : BinaryPCPInstance),
+                HasBinaryPCPSolution P →
+                  let x := red P;
+                  ∃ (r : FreeAlgebra.{0, 0} K (Fin (List.length.{0} (↑x).2))),
+                    Ne.{1} r 0 ∧
+                      LE.le.{0} (polyDeg.{0, 0} r) (B (Encodable.encode.{0} x)) ∧
+                        Eq.{1}
+                          (((FreeAlgebra.lift.{0, 0, 0} K) fun (i : Fin (List.length.{0} (↑x).2)) =>
+                              evalRawPolyFin.{0} (↑x).1
+                                (RawPoly.mapCoeff.{0, 0, 0} Int.cast.{0} (getElem.{0, 0, 0} (↑x).2 i ⋯)))
+                            r)
+                          0
+'DecidingAbstractFreenessFull.no_computable_relation_degree_bound_quad' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pcp_nonfree_not_fp : ∃ (red : BinaryPCPInstance → SignedTwoLetterInput),
+  Computable.{0, 0} red ∧
+    ∀ (P : BinaryPCPInstance) (K : Type) [inst : Field.{0} K],
+      let R := adjoinRawPolyList.{0, 0} (List.map.{0, 0} (RawPoly.mapCoeff.{0, 0, 0} Int.cast.{0}) ↑(red P));
+      (IsFreeFinAlgSubalgebra.{0, 0} R ↔ ¬HasBinaryPCPSolution P) ∧
+        (IsFreeFinAlgSubalgebra.{0, 0} R ↔ IsFinitelyPresentedAlg.{0, 0} K ↥R)
+'DecidingAbstractFreenessFull.pcp_nonfree_not_fp' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+decidable_free_one_letter : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K] [inst_2 : Primcodable.{0} K]
+  [EffectiveField.{0} K],
+  ComputablePred.{0} fun (Y : RawPolyList.{0, 0} (Fin 1) K) =>
+    IsFreeFinAlgSubalgebra.{0, 0} (adjoinRawPolyList.{0, 0} Y)
+'DecidingAbstractFreenessFull.decidable_free_one_letter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+decidable_free_ring_one_letter : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  ComputablePred.{0} fun (Y : RawPolyList.{0, 0} (Fin 1) K) =>
+    IsFreeRingSubalgebra.{0, 0, 0} (adjoinRawPolyList.{0, 0} Y)
+'DecidingAbstractFreenessFull.decidable_free_ring_one_letter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@unaryFreeDecider.{u_1} : {K : Type u_1} →
+  [Field.{u_1} K] → [DecidableEq.{u_1 + 1} K] → [Primcodable.{u_1} K] → RawPolyList.{0, u_1} (Fin 1) K → Bool
+'DecidingAbstractFreenessFull.unaryFreeDecider' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@unaryFreeDeciderSome.{u_1} : {K : Type u_1} →
+  [Field.{u_1} K] → [DecidableEq.{u_1 + 1} K] → [Primcodable.{u_1} K] → List.{u_1} (List.{u_1} K) → List.{u_1} K → Bool
+'DecidingAbstractFreenessFull.unaryFreeDeciderSome' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@computable_unaryFreeDecider.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : DecidableEq.{u_1 + 1} K]
+  [inst_2 : Primcodable.{u_1} K] [EffectiveField.{u_1} K], Computable.{u_1, 0} unaryFreeDecider.{u_1}
+'DecidingAbstractFreenessFull.computable_unaryFreeDecider' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@unaryFreeDecider_iff.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : DecidableEq.{u_1 + 1} K]
+  [inst_2 : Primcodable.{u_1} K] (Y : RawPolyList.{0, u_1} (Fin 1) K),
+  Eq.{1} (unaryFreeDecider.{u_1} Y) true ↔ IsFreeFinAlgSubalgebra.{u_1, 0} (adjoinRawPolyList.{u_1, 0} Y)
+'DecidingAbstractFreenessFull.unaryFreeDecider_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@stabHNF.{u_1} : {K : Type u_1} →
+  [Field.{u_1} K] →
+    [DecidableEq.{u_1 + 1} K] →
+      List.{u_1} K → List.{u_1} (List.{u_1} K) → List.{u_1} (Prod.{0, u_1} ℕ (List.{u_1} (List.{u_1} K)))
+'DecidingAbstractFreenessFull.stabHNF' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@stabHNF_coord_mem_iff.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : DecidableEq.{u_1 + 1} K]
+  (f : List.{u_1} K) (gs : List.{u_1} (List.{u_1} K)) (hf : Polynomial.Monic.{u_1} (listToPoly.{u_1} f)),
+  LE.le.{0} 1 (Polynomial.natDegree.{u_1} (listToPoly.{u_1} f)) →
+    Membership.mem.{u_1, u_1}
+        (Algebra.adjoin.{u_1, u_1} K
+          (Set.image.{u_1, u_1} listToPoly.{u_1}
+            (Set.ofPred.{u_1} fun (g : List.{u_1} K) => Membership.mem.{u_1, u_1} gs g)))
+        (listToPoly.{u_1} f) →
+      ∀ (p : Polynomial.{u_1} K),
+        (Membership.mem.{u_1, u_1}
+            (hnfSpan.{u_1} (HSub.hSub.{0, 0, 0} (List.length.{u_1} (trimPoly.{u_1} f)) 1) (stabHNF.{u_1} f gs))
+            fun (i : Fin (HSub.hSub.{0, 0, 0} (List.length.{u_1} (trimPoly.{u_1} f)) 1)) =>
+            coordVec.{u_1} (listToPoly.{u_1} f) p ⟨↑i, ⋯⟩) ↔
+          Membership.mem.{u_1, u_1}
+            (Algebra.adjoin.{u_1, u_1} K
+              (Set.image.{u_1, u_1} listToPoly.{u_1}
+                (Set.ofPred.{u_1} fun (g : List.{u_1} K) => Membership.mem.{u_1, u_1} gs g)))
+            p
+'DecidingAbstractFreenessFull.stabHNF_coord_mem_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@stabHNF_list_mem_iff.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : DecidableEq.{u_1 + 1} K]
+  (f : List.{u_1} K) (gs : List.{u_1} (List.{u_1} K)),
+  Polynomial.Monic.{u_1} (listToPoly.{u_1} f) →
+    LE.le.{0} 1 (Polynomial.natDegree.{u_1} (listToPoly.{u_1} f)) →
+      Membership.mem.{u_1, u_1}
+          (Algebra.adjoin.{u_1, u_1} K
+            (Set.image.{u_1, u_1} listToPoly.{u_1}
+              (Set.ofPred.{u_1} fun (g : List.{u_1} K) => Membership.mem.{u_1, u_1} gs g)))
+          (listToPoly.{u_1} f) →
+        ∀ (p : List.{u_1} K),
+          Membership.mem.{u_1, u_1}
+              (hnfSpan.{u_1} (HSub.hSub.{0, 0, 0} (List.length.{u_1} (trimPoly.{u_1} f)) 1) (stabHNF.{u_1} f gs))
+              (rowVec.{u_1} (HSub.hSub.{0, 0, 0} (List.length.{u_1} (trimPoly.{u_1} f)) 1)
+                (polyToCoordList.{u_1} f p)) ↔
+            Membership.mem.{u_1, u_1}
+              (Algebra.adjoin.{u_1, u_1} K
+                (Set.image.{u_1, u_1} listToPoly.{u_1}
+                  (Set.ofPred.{u_1} fun (g : List.{u_1} K) => Membership.mem.{u_1, u_1} gs g)))
+              (listToPoly.{u_1} p)
+'DecidingAbstractFreenessFull.stabHNF_list_mem_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@minMonicRel.{u_1} : {K : Type u_1} →
+  [Field.{u_1} K] →
+    [DecidableEq.{u_1 + 1} K] →
+      [Primcodable.{u_1} K] → List.{u_1} K → List.{u_1} (Prod.{0, u_1} ℕ (List.{u_1} (List.{u_1} K))) → List.{u_1} K
+'DecidingAbstractFreenessFull.minMonicRel' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@minMonicRel_spec.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : DecidableEq.{u_1 + 1} K]
+  [inst_2 : Primcodable.{u_1} K] (f : List.{u_1} K) (gs : List.{u_1} (List.{u_1} K)),
+  Polynomial.Monic.{u_1} (listToPoly.{u_1} f) →
+    LE.le.{0} 1 (Polynomial.natDegree.{u_1} (listToPoly.{u_1} f)) →
+      Membership.mem.{u_1, u_1}
+          (Algebra.adjoin.{u_1, u_1} K
+            (Set.image.{u_1, u_1} listToPoly.{u_1}
+              (Set.ofPred.{u_1} fun (g : List.{u_1} K) => Membership.mem.{u_1, u_1} gs g)))
+          (listToPoly.{u_1} f) →
+        have h := listToPoly.{u_1} (minMonicRel.{u_1} f (stabHNF.{u_1} f gs));
+        Polynomial.Monic.{u_1} h ∧
+          LE.le.{0} 1 (Polynomial.natDegree.{u_1} h) ∧
+            LE.le.{0} (Polynomial.natDegree.{u_1} h) (Polynomial.natDegree.{u_1} (listToPoly.{u_1} f)) ∧
+              Membership.mem.{u_1, u_1}
+                  (Algebra.adjoin.{u_1, u_1} K
+                    (Set.image.{u_1, u_1} listToPoly.{u_1}
+                      (Set.ofPred.{u_1} fun (g : List.{u_1} K) => Membership.mem.{u_1, u_1} gs g)))
+                  h ∧
+                ∀ (q : Polynomial.{u_1} K),
+                  Membership.mem.{u_1, u_1}
+                      (Algebra.adjoin.{u_1, u_1} K
+                        (Set.image.{u_1, u_1} listToPoly.{u_1}
+                          (Set.ofPred.{u_1} fun (g : List.{u_1} K) => Membership.mem.{u_1, u_1} gs g)))
+                      q →
+                    LT.lt.{0} 0 (Polynomial.natDegree.{u_1} q) →
+                      LE.le.{0} (Polynomial.natDegree.{u_1} h) (Polynomial.natDegree.{u_1} q)
+'DecidingAbstractFreenessFull.minMonicRel_spec' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@inAdjoinPoly.{u_1} : {K : Type u_1} → [Field.{u_1} K] → [DecidableEq.{u_1 + 1} K] → List.{u_1} K → List.{u_1} K → Bool
+'DecidingAbstractFreenessFull.inAdjoinPoly' depends on axioms: [propext, Quot.sound.{u}]
+@inAdjoinPoly_eq_true_iff.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : DecidableEq.{u_1 + 1} K]
+  {h : List.{u_1} K},
+  Polynomial.Monic.{u_1} (listToPoly.{u_1} h) →
+    LE.le.{0} 1 (Polynomial.natDegree.{u_1} (listToPoly.{u_1} h)) →
+      ∀ (p : List.{u_1} K),
+        Eq.{1} (inAdjoinPoly.{u_1} h p) true ↔ Membership.mem.{u_1, u_1} K[listToPoly.{u_1} h] (listToPoly.{u_1} p)
+'DecidingAbstractFreenessFull.inAdjoinPoly_eq_true_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+computable_decider_deg_two_two_letter : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  ∃ (dec : RawPolyList.{0, 0} (Fin 2) K → Bool),
+    Computable.{0, 0} dec ∧
+      ∀ (Y : RawPolyList.{0, 0} (Fin 2) K),
+        (∀ (p : RawPoly.{0, 0} (Fin 2) K),
+            Membership.mem.{0, 0} Y p → LE.le.{0} (polyDeg.{0, 0} (evalRawPoly.{0, 0} p)) 2) →
+          (Eq.{1} (dec Y) true ↔ FreeTwoLetterPred.{0} K Y)
+'DecidingAbstractFreenessFull.computable_decider_deg_two_two_letter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+decidable_deg_two_two_letter : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K], ComputablePred.{0} (FreeBoundedDegPred.{0} K 2)
+'DecidingAbstractFreenessFull.decidable_deg_two_two_letter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@filteredHilbertSeries_eq_hilbertSeries_of_homog.{u_1,
+    u_2} : ∀ {K : Type u_1} {A : Type u_2} [inst : Field.{u_1} K] [Finite.{u_2 + 1} A]
+  (S : Set.{max u_2 u_1} (FreeAlgebra.{u_1, u_2} K A)),
+  (∀ (g : FreeAlgebra.{u_1, u_2} K A), Membership.mem.{max u_1 u_2, max u_1 u_2} S g → IsHomogeneous.{u_1, u_2} g) →
+    Eq.{1} (filteredHilbertSeries.{u_1, u_2} (Algebra.adjoin.{u_1, max u_1 u_2} K S))
+      (hilbertSeries.{u_1, u_2} (Algebra.adjoin.{u_1, max u_1 u_2} K S))
+'DecidingAbstractFreenessFull.filteredHilbertSeries_eq_hilbertSeries_of_homog' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+computable_decider_quad_codim_le_one : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  ∃ (dec : VarAlphInput.{0} K → Bool),
+    Computable.{0, 0} dec ∧
+      ∀ (x : VarAlphInput.{0} K),
+        HasQuadDegAndLinearCodimLeOne.{0} (↑x).1 (↑x).2 →
+          (Eq.{1} (dec x) true ↔ IsFreeFinAlgSubalgebra.{0, 0} (adjoinVarAlph.{0} x))
+'DecidingAbstractFreenessFull.computable_decider_quad_codim_le_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@codimOne_free_filteredHilbertSeries.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] (n : ℕ)
+  (Y : RawPolyList.{0, u_1} ℕ K),
+  HasQuadDegAndLinearCodimLeOne.{u_1} n Y →
+    IsFreeFinAlgSubalgebra.{u_1, 0}
+        (Algebra.adjoin.{u_1, u_1} K
+          (Set.image.{u_1, u_1} (evalRawPolyFin.{u_1} n)
+            (Set.ofPred.{u_1} fun (g : RawPoly.{0, u_1} ℕ K) => Membership.mem.{u_1, u_1} Y g))) →
+      ∃ (s : ℕ) (q : ℕ),
+        LE.le.{0} s n ∧
+          Eq.{1}
+            (HMul.hMul.{0, 0, 0}
+              (filteredHilbertSeries.{u_1, 0}
+                (Algebra.adjoin.{u_1, u_1} K
+                  (Set.image.{u_1, u_1} (evalRawPolyFin.{u_1} n)
+                    (Set.ofPred.{u_1} fun (g : RawPoly.{0, u_1} ℕ K) => Membership.mem.{u_1, u_1} Y g))))
+              (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (↑s) PowerSeries.X.{0}))
+                (HMul.hMul.{0, 0, 0} (↑q) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2))))
+            1
+'DecidingAbstractFreenessFull.codimOne_free_filteredHilbertSeries' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@binary_quad_classification_with_free_basis.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  (Y : RawPolyList.{0, u_1} (Fin 2) K),
+  (∀ (p : RawPoly.{0, u_1} (Fin 2) K),
+      Membership.mem.{u_1, u_1} Y p → LE.le.{0} (polyDeg.{u_1, 0} (evalRawPoly.{u_1, 0} p)) 2) →
+    let R := adjoinRawPolyList.{u_1, 0} Y;
+    (IsFreeFinAlgSubalgebra.{u_1, 0} R ∧
+        IsFinitelyPresentedAlg.{u_1, u_1} K ↥R ∧
+          ∃ (p : ℕ) (q : ℕ), Nonempty.{u_1 + 1} (BinaryQuadraticFreeBasis.{u_1} R p q)) ∨
+      ¬IsFreeFinAlgSubalgebra.{u_1, 0} R ∧
+          (∃ (f : AlgHom.{u_1, u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin 3)) ↥R) (rel : FreeAlgebra.{u_1, 0} K (Fin 3)),
+              Function.Surjective.{u_1 + 1, u_1 + 1} ⇑f ∧
+                Eq.{u_1 + 1} (TwoSidedIdeal.ker.{u_1, u_1, u_1} (AlgHom.toRingHom.{u_1, u_1, u_1} f))
+                  (TwoSidedIdeal.span.{u_1} (singleton.{u_1, u_1} rel))) ∧
+            IsFinitelyPresentedAlg.{u_1, u_1} K ↥R ∧
+              Eq.{1}
+                (HMul.hMul.{0, 0, 0} (filteredHilbertSeries.{u_1, 0} R)
+                  (HAdd.hAdd.{0, 0, 0}
+                    (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 PowerSeries.X.{0})
+                      (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+                    (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 3)))
+                1 ∨
+        ¬IsFreeFinAlgSubalgebra.{u_1, 0} R ∧
+          ¬IsFinitelyPresentedAlg.{u_1, u_1} K ↥R ∧
+            Eq.{1}
+              (HMul.hMul.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0} (filteredHilbertSeries.{u_1, 0} R)
+                  (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 PowerSeries.X.{0})))
+                (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2))))
+              (HSub.hSub.{0, 0, 0}
+                (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+                (HMul.hMul.{0, 0, 0} PowerSeries.X.{0}
+                  (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 PowerSeries.X.{0}))))
+'DecidingAbstractFreenessFull.binary_quad_classification_with_free_basis' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@BinaryQuadraticFreeBasis.{u_1} : {K : Type u_1} →
+  [inst : Field.{u_1} K] → Subalgebra.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin 2)) → ℕ → ℕ → Type u_1
+'DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@BinaryQuadraticFreeBasis.adjoin_eq.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  {R : Subalgebra.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin 2))} {p q : ℕ}
+  (self : BinaryQuadraticFreeBasis.{u_1} R p q),
+  Eq.{u_1 + 1} (Algebra.adjoin.{u_1, u_1} K (Set.range.{u_1, 1} (BinaryQuadraticFreeBasis.generators.{u_1} self))) R
+'DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.adjoin_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@BinaryQuadraticFreeBasis.lift_injective.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  {R : Subalgebra.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin 2))} {p q : ℕ}
+  (self : BinaryQuadraticFreeBasis.{u_1} R p q),
+  Function.Injective.{u_1 + 1, u_1 + 1}
+    ⇑((FreeAlgebra.lift.{u_1, 0, u_1} K) (BinaryQuadraticFreeBasis.generators.{u_1} self))
+'DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.lift_injective' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@BinaryQuadraticFreeBasis.generator_degree.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  {R : Subalgebra.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin 2))} {p q : ℕ} (self : BinaryQuadraticFreeBasis.{u_1} R p q)
+  (i : Fin (HAdd.hAdd.{0, 0, 0} p q)),
+  Eq.{1} (polyDeg.{u_1, 0} (BinaryQuadraticFreeBasis.generators.{u_1} self i)) (ite.{1} (LT.lt.{0} (↑i) p) 1 2)
+'DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.generator_degree' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@BinaryQuadraticFreeBasis.generator_counts.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  {R : Subalgebra.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin 2))} {p q : ℕ} (b : BinaryQuadraticFreeBasis.{u_1} R p q),
+  Eq.{1}
+      (Nat.card.{0}
+        (Subtype.{1} fun (i : Fin (HAdd.hAdd.{0, 0, 0} p q)) =>
+          Eq.{1} (polyDeg.{u_1, 0} (BinaryQuadraticFreeBasis.generators.{u_1} b i)) 1))
+      p ∧
+    Eq.{1}
+      (Nat.card.{0}
+        (Subtype.{1} fun (i : Fin (HAdd.hAdd.{0, 0, 0} p q)) =>
+          Eq.{1} (polyDeg.{u_1, 0} (BinaryQuadraticFreeBasis.generators.{u_1} b i)) 2))
+      q
+'DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.generator_counts' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@BinaryQuadraticFreeBasis.filtration.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  {R : Subalgebra.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin 2))} {p q : ℕ} (self : BinaryQuadraticFreeBasis.{u_1} R p q)
+  (f : FreeAlgebra.{u_1, 0} K (Fin (HAdd.hAdd.{0, 0, 0} p q))) (n : ℕ),
+  LE.le.{0} (polyDeg.{u_1, 0} (((FreeAlgebra.lift.{u_1, 0, u_1} K) (BinaryQuadraticFreeBasis.generators.{u_1} self)) f))
+      n ↔
+    ∀ (w : FreeMonoid.{0} (Fin (HAdd.hAdd.{0, 0, 0} p q))),
+      Membership.mem.{0, 0} (Finsupp.support.{0, u_1} (MonoidAlgebra.coeff.{u_1, 0} (toMA.{u_1, 0} f))) w →
+        LE.le.{0} (wordWeight.{u_1, 0, 0} (BinaryQuadraticFreeBasis.generators.{u_1} self) (FreeMonoid.toList.{0} w)) n
+'DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.filtration' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@BinaryQuadraticFreeBasis.hilbert_series.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  {R : Subalgebra.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin 2))} {p q : ℕ}
+  (self : BinaryQuadraticFreeBasis.{u_1} R p q),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0} (filteredHilbertSeries.{u_1, 0} R)
+      (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (↑p) PowerSeries.X.{0}))
+        (HMul.hMul.{0, 0, 0} (↑q) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2))))
+    1
+'DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.hilbert_series' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@polyDeg_lift_le_iff_of_leadWord_flatten_injective.{u_1, u_2,
+    u_3} : ∀ {K : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Field.{u_1} K] [inst_1 : LinearOrder.{u_2} A]
+  (g : B → FreeAlgebra.{u_1, u_2} K A),
+  (∀ (i : B), Ne.{max (u_1 + 1) (u_2 + 1)} (g i) 0) →
+    (Function.Injective.{u_3 + 1, u_2 + 1} fun (ws : List.{u_3} B) =>
+        List.flatten.{u_2} (List.map.{u_3, u_2} (fun (i : B) => leadWord.{u_1, u_2} (g i)) ws)) →
+      ∀ (Q : FreeAlgebra.{u_1, u_3} K B) (n : ℕ),
+        LE.le.{0} (polyDeg.{u_1, u_2} (((FreeAlgebra.lift.{u_1, u_3, max u_1 u_2} K) g) Q)) n ↔
+          ∀ (w : FreeMonoid.{u_3} B),
+            Membership.mem.{u_3, u_3} (Finsupp.support.{u_3, u_1} (MonoidAlgebra.coeff.{u_1, u_3} (toMA.{u_1, u_3} Q)))
+                w →
+              LE.le.{0} (wordWeight.{u_1, u_2, u_3} g (FreeMonoid.toList.{u_3} w)) n
+'DecidingAbstractFreenessFull.polyDeg_lift_le_iff_of_leadWord_flatten_injective' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@binary_quad_classification.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] (Y : RawPolyList.{0, u_1} (Fin 2) K),
+  (∀ (p : RawPoly.{0, u_1} (Fin 2) K),
+      Membership.mem.{u_1, u_1} Y p → LE.le.{0} (polyDeg.{u_1, 0} (evalRawPoly.{u_1, 0} p)) 2) →
+    let R := adjoinRawPolyList.{u_1, 0} Y;
+    (IsFreeFinAlgSubalgebra.{u_1, 0} R ∧
+        IsFinitelyPresentedAlg.{u_1, u_1} K ↥R ∧
+          ∃ (p : ℕ) (q : ℕ),
+            Eq.{1}
+              (HMul.hMul.{0, 0, 0} (filteredHilbertSeries.{u_1, 0} R)
+                (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (↑p) PowerSeries.X.{0}))
+                  (HMul.hMul.{0, 0, 0} (↑q) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2))))
+              1) ∨
+      ¬IsFreeFinAlgSubalgebra.{u_1, 0} R ∧
+          (∃ (f : AlgHom.{u_1, u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin 3)) ↥R) (rel : FreeAlgebra.{u_1, 0} K (Fin 3)),
+              Function.Surjective.{u_1 + 1, u_1 + 1} ⇑f ∧
+                Eq.{u_1 + 1} (TwoSidedIdeal.ker.{u_1, u_1, u_1} (AlgHom.toRingHom.{u_1, u_1, u_1} f))
+                  (TwoSidedIdeal.span.{u_1} (singleton.{u_1, u_1} rel))) ∧
+            IsFinitelyPresentedAlg.{u_1, u_1} K ↥R ∧
+              Eq.{1}
+                (HMul.hMul.{0, 0, 0} (filteredHilbertSeries.{u_1, 0} R)
+                  (HAdd.hAdd.{0, 0, 0}
+                    (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 PowerSeries.X.{0})
+                      (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+                    (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 3)))
+                1 ∨
+        ¬IsFreeFinAlgSubalgebra.{u_1, 0} R ∧
+          ¬IsFinitelyPresentedAlg.{u_1, u_1} K ↥R ∧
+            Eq.{1}
+              (HMul.hMul.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0} (filteredHilbertSeries.{u_1, 0} R)
+                  (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 PowerSeries.X.{0})))
+                (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2))))
+              (HSub.hSub.{0, 0, 0}
+                (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+                (HMul.hMul.{0, 0, 0} PowerSeries.X.{0}
+                  (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 PowerSeries.X.{0}))))
+'DecidingAbstractFreenessFull.binary_quad_classification' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@rational_filteredHilbert_deg_two_two_letter.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  (Y : RawPolyList.{0, u_1} (Fin 2) K),
+  (∀ (p : RawPoly.{0, u_1} (Fin 2) K),
+      Membership.mem.{u_1, u_1} Y p → LE.le.{0} (polyDeg.{u_1, 0} (evalRawPoly.{u_1, 0} p)) 2) →
+    IsRationalSeries (filteredHilbertSeries.{u_1, 0} (adjoinRawPolyList.{u_1, 0} Y))
+'DecidingAbstractFreenessFull.rational_filteredHilbert_deg_two_two_letter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+computable_decider_fp_deg_two_two_letter : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  ∃ (dec : RawPolyList.{0, 0} (Fin 2) K → Bool),
+    Computable.{0, 0} dec ∧
+      ∀ (Y : RawPolyList.{0, 0} (Fin 2) K),
+        (∀ (p : RawPoly.{0, 0} (Fin 2) K),
+            Membership.mem.{0, 0} Y p → LE.le.{0} (polyDeg.{0, 0} (evalRawPoly.{0, 0} p)) 2) →
+          (Eq.{1} (dec Y) true ↔ IsFinitelyPresentedAlg.{0, 0} K ↥(adjoinRawPolyList.{0, 0} Y))
+'DecidingAbstractFreenessFull.computable_decider_fp_deg_two_two_letter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+decidable_fp_deg_two_two_letter : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  ComputablePred.{0} fun (Y : BoundedDegInput.{0} K 2) => IsFinitelyPresentedAlg.{0, 0} K ↥(adjoinRawPolyList.{0, 0} ↑Y)
+'DecidingAbstractFreenessFull.decidable_fp_deg_two_two_letter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+monomial_four_gen_nonfp_rational.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K],
+  have x := FreeAlgebra.ι.{u_1, 0} K 0;
+  have y := FreeAlgebra.ι.{u_1, 0} K 1;
+  let R := K[x, HMul.hMul.{u_1, u_1, u_1} x y, HMul.hMul.{u_1, u_1, u_1} y x, HMul.hMul.{u_1, u_1, u_1} y y];
+  ¬IsFreeFinAlgSubalgebra.{u_1, 0} R ∧
+    ¬IsFinitelyPresentedAlg.{u_1, u_1} K ↥R ∧
+      IsRationalSeries (hilbertSeries.{u_1, 0} R) ∧
+        Eq.{1}
+          (HMul.hMul.{0, 0, 0} (hilbertSeries.{u_1, 0} R)
+            (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 PowerSeries.X.{0}))
+              (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))))
+          (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+            (HMul.hMul.{0, 0, 0} PowerSeries.X.{0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 PowerSeries.X.{0}))))
+'DecidingAbstractFreenessFull.monomial_four_gen_nonfp_rational' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+undecidable_bounded_deg_infinite_order : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] (g : K),
+  Ne.{1} g 0 →
+    (∀ (n : ℕ), LT.lt.{0} 0 n → Ne.{1} (HPow.hPow.{0, 0, 0} g n) 1) →
+      ∃ (d : ℕ) (red : ℕ → BoundedDegInput.{0} K d),
+        Computable.{0, 0} red ∧
+          (∀ (m : ℕ),
+              ∃ (hlen : Eq.{1} (List.length.{0} ↑(red m)) (List.length.{0} ↑(red 0))) (idx :
+                Fin (List.length.{0} ↑(red 0))),
+                ∀ (j : Fin (List.length.{0} ↑(red 0))),
+                  Ne.{1} j idx → Eq.{1} (getElem.{0, 0, 0} ↑(red m) ↑j ⋯) (getElem.{0, 0, 0} (↑(red 0)) j ⋯)) ∧
+            ¬ComputablePred.{0} fun (m : ℕ) => FreeBoundedDegPred.{0} K d (red m)
+'DecidingAbstractFreenessFull.undecidable_bounded_deg_infinite_order' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+undecidable_bounded_deg_charZero_affine : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] [CharZero.{0} K],
+  ∃ (d : ℕ) (red : ℕ → BoundedDegInput.{0} K d),
+    Computable.{0, 0} red ∧
+      (∀ (m : ℕ),
+          ∃ (hlen : Eq.{1} (List.length.{0} ↑(red m)) (List.length.{0} ↑(red 0))) (idx :
+            Fin (List.length.{0} ↑(red 0))),
+            ∀ (j : Fin (List.length.{0} ↑(red 0))),
+              Ne.{1} j idx → Eq.{1} (getElem.{0, 0, 0} ↑(red m) ↑j ⋯) (getElem.{0, 0, 0} (↑(red 0)) j ⋯)) ∧
+        ¬ComputablePred.{0} fun (m : ℕ) => FreeBoundedDegPred.{0} K d (red m)
+'DecidingAbstractFreenessFull.undecidable_bounded_deg_charZero_affine' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+effective_minpoly_seq : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K] [inst_2 : Primcodable.{0} K]
+  [inst_3 : EffectiveField.{0} K] [inst_4 : Infinite.{1} K] (p : ℕ) [inst_5 : Fact (Nat.Prime p)]
+  [inst_6 : CharP.{0} K p]
+  (htors : ∀ (g : K), Ne.{1} g 0 → ∃ (n : ℕ), LT.lt.{0} 0 n ∧ Eq.{1} (HPow.hPow.{0, 0, 0} g n) 1),
+  Computable.{0, 0} (effectiveMinPolySeq K p htors) ∧
+    (∀ (m : ℕ),
+        have τ := (effectiveMinPolySeq K p htors m).1;
+        have cs := (effectiveMinPolySeq K p htors m).2;
+        Ne.{1} τ 0 ∧
+          Eq.{1} (List.getLast?.{0} cs) (some.{0} 1) ∧
+            ValidFinExtPoly cs ∧
+              Ne.{1} (listToPoly.{0} cs) Polynomial.X.{0} ∧
+                Eq.{1} ((Polynomial.aeval.{0, 0} τ) (listToPoly.{0} cs)) 0 ∧
+                  Eq.{1} (minpoly.{0, 0} (ZMod p) τ) (listToPoly.{0} cs)) ∧
+      Function.Injective.{1, 1} fun (m : ℕ) => (effectiveMinPolySeq K p htors m).2
+'DecidingAbstractFreenessFull.effective_minpoly_seq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+undecidable_bounded_deg_algebraic_charP : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] [Infinite.{1} K] (p : ℕ) [Fact (Nat.Prime p)] [CharP.{0} K p],
+  (∀ (g : K), Ne.{1} g 0 → ∃ (n : ℕ), LT.lt.{0} 0 n ∧ Eq.{1} (HPow.hPow.{0, 0, 0} g n) 1) →
+    ∃ (d : ℕ), ¬ComputablePred.{0} (FreeBoundedDegPred.{0} K d)
+'DecidingAbstractFreenessFull.undecidable_bounded_deg_algebraic_charP' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+undecidable_bounded_deg_of_infinite : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] [Infinite.{1} K],
+  ∃ (d : ℕ), ¬ComputablePred.{0} (FreeBoundedDegPred.{0} K d)
+'DecidingAbstractFreenessFull.undecidable_bounded_deg_of_infinite' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+decidable_bounded_deg_of_fintype : ∀ (K : Type) [inst : Field.{0} K] [Fintype.{0} K] [DecidableEq.{1} K]
+  [inst_3 : Primcodable.{0} K] (d : ℕ), ComputablePred.{0} (FreeBoundedDegPred.{0} K d)
+'DecidingAbstractFreenessFull.decidable_bounded_deg_of_fintype' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+undecidable_uniform_finExt_bounded_deg : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  ∃ (d : ℕ), ¬ComputablePred.{0} (FreeFinExtBoundedDegPred p d)
+'DecidingAbstractFreenessFull.undecidable_uniform_finExt_bounded_deg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+bounded_deg_nonfree_not_fp : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K] [inst_2 : Primcodable.{0} K]
+  [EffectiveField.{0} K] [Infinite.{1} K],
+  ∃ (d : ℕ) (red : ℕ → BoundedDegInput.{0} K d),
+    Computable.{0, 0} red ∧
+      (¬ComputablePred.{0} fun (m : ℕ) => FreeBoundedDegPred.{0} K d (red m)) ∧
+        ∀ (m : ℕ),
+          FreeBoundedDegPred.{0} K d (red m) ↔ IsFinitelyPresentedAlg.{0, 0} K ↥(adjoinRawPolyList.{0, 0} ↑(red m))
+'DecidingAbstractFreenessFull.bounded_deg_nonfree_not_fp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+uniform_finExt_nonfree_not_fp : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  ∃ (d : ℕ) (red : ℕ → BoundedFinExtInput p d),
+    Computable.{0, 0} red ∧
+      (¬ComputablePred.{0} fun (m : ℕ) => FreeFinExtBoundedDegPred p d (red m)) ∧
+        ∀ (m : ℕ),
+          ∃ (h : ValidFinExtPoly (↑(red m)).1),
+            IsFreeFinAlgSubalgebra.{0, 0} (adjoinFinExt (listToPoly.{0} (↑(red m)).1) (↑(red m)).2) ↔
+              IsFinitelyPresentedAlg.{0, 0} (AdjoinRoot.{0} (listToPoly.{0} (↑(red m)).1))
+                ↥(adjoinFinExt (listToPoly.{0} (↑(red m)).1) (↑(red m)).2)
+'DecidingAbstractFreenessFull.uniform_finExt_nonfree_not_fp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+free_varAlph_homog_isPi01 : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K] [inst_2 : Primcodable.{0} K]
+  [EffectiveField.{0} K],
+  ∃ (R : HomogVarAlphInput.{0} K → ℕ → Prop),
+    (ComputablePred.{0} fun (p : Prod.{0, 0} (HomogVarAlphInput.{0} K) ℕ) => R p.1 p.2) ∧
+      ∀ (x : HomogVarAlphInput.{0} K), IsFreeFinAlgSubalgebra.{0, 0} (adjoinHomogVarAlph.{0} x) ↔ ∀ (n : ℕ), R x n
+'DecidingAbstractFreenessFull.free_varAlph_homog_isPi01' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pi01_complete_free_varAlph_quadBinom_codim12 : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  IsPi01Complete.{0} fun (x : QuadBinomCodim12Input) => IsFreeFinAlgSubalgebra.{0, 0} (adjoinQuadBinom.{0} K ↑x)
+'DecidingAbstractFreenessFull.pi01_complete_free_varAlph_quadBinom_codim12' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pi01_complete_free_two_letter_homog : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  IsPi01Complete.{0} fun (Y : HomogTwoLetterInput.{0} K) => FreeTwoLetterPred.{0} K ↑Y
+'DecidingAbstractFreenessFull.pi01_complete_free_two_letter_homog' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pi01_complete_free_bounded_deg_infinite : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] [Infinite.{1} K],
+  ∃ (d : ℕ),
+    IsPi01Complete.{0} fun (Y : HomogBoundedDegInput.{0} K d) => FreeBoundedDegPred.{0} K d (Subtype.mk.{1} ↑Y ⋯)
+'DecidingAbstractFreenessFull.pi01_complete_free_bounded_deg_infinite' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pi01_complete_free_uniform_finExt : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  ∃ (d : ℕ),
+    IsPi01Complete.{0} fun (x : HomogBoundedFinExtInput p d) => FreeFinExtBoundedDegPred p d (Subtype.mk.{1} ↑x ⋯)
+'DecidingAbstractFreenessFull.pi01_complete_free_uniform_finExt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@weighted_cycle_relation_lower_bound.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K]
+  [Fintype.{u_2} Alph] [Fintype.{u_3} Z] [Fintype.{u_4} RuleIdx] [inst_4 : DecidableEq.{u_2 + 1} Alph]
+  [inst_5 : DecidableEq.{u_3 + 1} Z] [DecidableEq.{u_4 + 1} RuleIdx] {r : ℕ},
+  LT.lt.{0} 0 r →
+    ∀ (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r),
+      WeightedRewriteSystem.outdegLeOne.{u_1, u_2, u_3, u_4} W →
+        ∀
+          (S₀ :
+            Finset.{max u_2 u_4}
+              (List.{max u_2 u_4}
+                (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))))),
+          (∀
+              (c :
+                List.{max u_2 u_4}
+                  (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))),
+              Membership.mem.{max u_2 u_4, max u_2 u_4} S₀ c →
+                WeightedRewriteSystem.IsCoreCycle.{u_1, u_2, u_3, u_4} W c) →
+            (Set.Pairwise.{max u_2 u_4} ↑S₀
+                fun
+                  (c₁ c₂ :
+                    List.{max u_2 u_4}
+                      (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))) =>
+                Disjoint.{max u_2 u_3}
+                  (List.toFinset.{max u_2 u_3}
+                    (List.map.{max u_2 u_4, max u_2 u_3} (WeightedRewriteSystem.source.{u_1, u_2, u_3, u_4} W) c₁))
+                  (List.toFinset.{max u_2 u_3}
+                    (List.map.{max u_2 u_4, max u_2 u_3} (WeightedRewriteSystem.source.{u_1, u_2, u_3, u_4} W) c₂))) →
+              ∀
+                (G :
+                  Finset.{max (max u_4 u_2) u_1}
+                    (FreeAlgebra.{u_1, max u_4 u_2} K (Sum.{u_2, u_4} Alph (Prod.{u_4, 0} RuleIdx (Fin r))))),
+                Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1)}
+                    (TwoSidedIdeal.ker.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_3, max (max (max u_1 u_2) u_3) u_4}
+                      (AlgHom.toRingHom.{u_1, max (max u_1 u_2) u_4, max (max u_1 u_2) u_3}
+                        (WeightedRewriteSystem.evalHom.{u_1, u_2, u_3, u_4} W)))
+                    (TwoSidedIdeal.span.{max (max u_1 u_2) u_4} ↑G) →
+                  LE.le.{0}
+                    (∑ c ∈ S₀,
+                      Module.finrank.{u_1, u_1} K
+                        ↥(LinearMap.ker.{u_1, u_1, u_1, u_1}
+                            (HSub.hSub.{u_1, u_1, u_1} 1
+                              (Matrix.toLin'.{u_1, 0, 0}
+                                (WeightedRewriteSystem.cycleProduct.{u_1, u_2, u_3, u_4} W
+                                  (List.map.{max u_2 u_4, u_4}
+                                    (fun
+                                        (e :
+                                          Prod.{u_2, max u_2 u_4} (List.{u_2} Alph)
+                                            (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) =>
+                                      e.2.1)
+                                    c))))))
+                    (Finset.card.{max (max u_1 u_2) u_4} G)
+'DecidingAbstractFreenessFull.weighted_cycle_relation_lower_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@weighted_cycle_minimal_relations_realization.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K]
+  [inst_1 : Fintype.{u_2} Alph] [inst_2 : Fintype.{u_3} Z] [Fintype.{u_4} RuleIdx] [DecidableEq.{u_2 + 1} Alph]
+  [DecidableEq.{u_3 + 1} Z] [DecidableEq.{u_4 + 1} RuleIdx] {r : ℕ},
+  LT.lt.{0} 0 r →
+    ∀ (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r),
+      WeightedRewriteSystem.outdegLeOne.{u_1, u_2, u_3, u_4} W →
+        ∀
+          (S₀ :
+            Finset.{max u_2 u_4}
+              (List.{max u_2 u_4}
+                (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))))),
+          (∀
+              (c :
+                List.{max u_2 u_4}
+                  (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))),
+              Membership.mem.{max u_2 u_4, max u_2 u_4} S₀ c ↔
+                WeightedRewriteSystem.IsCanonCore.{u_1, u_2, u_3, u_4} W c ∧
+                  Eq.{u_1 + 1}
+                    (Matrix.det.{u_1, 0}
+                      (HSub.hSub.{u_1, u_1, u_1} 1
+                        (WeightedRewriteSystem.cycleProduct.{u_1, u_2, u_3, u_4} W
+                          (List.map.{max u_2 u_4, u_4}
+                            (fun
+                                (e :
+                                  Prod.{u_2, max u_2 u_4} (List.{u_2} Alph)
+                                    (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) =>
+                              e.2.1)
+                            c))))
+                    0) →
+            ∃ (G :
+              Finset.{max (max u_4 u_2) u_1}
+                (FreeAlgebra.{u_1, max u_4 u_2} K (Sum.{u_2, u_4} Alph (Prod.{u_4, 0} RuleIdx (Fin r))))),
+              Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1)}
+                  (TwoSidedIdeal.ker.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_3, max (max (max u_1 u_2) u_3) u_4}
+                    (AlgHom.toRingHom.{u_1, max (max u_1 u_2) u_4, max (max u_1 u_2) u_3}
+                      (WeightedRewriteSystem.evalHom.{u_1, u_2, u_3, u_4} W)))
+                  (TwoSidedIdeal.span.{max (max u_1 u_2) u_4} ↑G) ∧
+                Eq.{1} (Finset.card.{max (max u_1 u_2) u_4} G)
+                  (∑ c ∈ S₀,
+                    Module.finrank.{u_1, u_1} K
+                      ↥(LinearMap.ker.{u_1, u_1, u_1, u_1}
+                          (HSub.hSub.{u_1, u_1, u_1} 1
+                            (Matrix.toLin'.{u_1, 0, 0}
+                              (WeightedRewriteSystem.cycleProduct.{u_1, u_2, u_3, u_4} W
+                                (List.map.{max u_2 u_4, u_4}
+                                  (fun
+                                      (e :
+                                        Prod.{u_2, max u_2 u_4} (List.{u_2} Alph)
+                                          (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) =>
+                                    e.2.1)
+                                  c))))))
+'DecidingAbstractFreenessFull.weighted_cycle_minimal_relations_realization' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@weighted_fp_iff_finite_nonzero_cycles.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K]
+  [Fintype.{u_2} Alph] [Fintype.{u_3} Z] [Fintype.{u_4} RuleIdx] [DecidableEq.{u_2 + 1} Alph] [DecidableEq.{u_3 + 1} Z]
+  [DecidableEq.{u_4 + 1} RuleIdx] {r : ℕ},
+  LT.lt.{0} 0 r →
+    ∀ (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r),
+      WeightedRewriteSystem.outdegLeOne.{u_1, u_2, u_3, u_4} W →
+        (IsFinitelyPresentedAlg.{u_1, max (max u_1 u_2) u_3} K
+            ↥(WeightedRewriteSystem.subalgebra.{u_1, u_2, u_3, u_4} W) ↔
+          Set.Finite.{max u_2 u_4}
+            (Set.ofPred.{max u_2 u_4}
+              fun
+                (c :
+                  List.{max u_2 u_4}
+                    (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))) =>
+              WeightedRewriteSystem.IsCoreCycle.{u_1, u_2, u_3, u_4} W c ∧
+                Eq.{u_1 + 1}
+                  (Matrix.det.{u_1, 0}
+                    (HSub.hSub.{u_1, u_1, u_1} 1
+                      (WeightedRewriteSystem.cycleProduct.{u_1, u_2, u_3, u_4} W
+                        (List.map.{max u_2 u_4, u_4}
+                          (fun
+                              (e :
+                                Prod.{u_2, max u_2 u_4} (List.{u_2} Alph)
+                                  (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) =>
+                            e.2.1)
+                          c))))
+                  0))
+'DecidingAbstractFreenessFull.weighted_fp_iff_finite_nonzero_cycles' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@weighted_reciprocal_hilbertSeries.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K]
+  [inst_1 : Fintype.{u_2} Alph] [inst_2 : Fintype.{u_3} Z] [inst_3 : Fintype.{u_4} RuleIdx] [DecidableEq.{u_2 + 1} Alph]
+  [DecidableEq.{u_3 + 1} Z] [DecidableEq.{u_4 + 1} RuleIdx] {r : ℕ},
+  LT.lt.{0} 0 r →
+    ∀ (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r),
+      WeightedRewriteSystem.outdegLeOne.{u_1, u_2, u_3, u_4} W →
+        Eq.{1}
+          (HMul.hMul.{0, 0, 0}
+            (hilbertSeries.{u_1, max u_2 u_3} (WeightedRewriteSystem.subalgebra.{u_1, u_2, u_3, u_4} W))
+            (HAdd.hAdd.{0, 0, 0}
+              (HSub.hSub.{0, 0, 0}
+                (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_2} Alph)) PowerSeries.X.{0}))
+                (HMul.hMul.{0, 0, 0} (↑(HMul.hMul.{0, 0, 0} (Fintype.card.{u_4} RuleIdx) r))
+                  (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+              (coreCycleSeries.{u_1, u_2, u_3, u_4} W)))
+          1
+'DecidingAbstractFreenessFull.weighted_reciprocal_hilbertSeries' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+fourRuleExample_properties.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K],
+  ¬IsFreeAlgSubalgebra.{u_1, 0, 0} (WeightedRewriteSystem.subalgebra.{u_1, 0, 0, 0} (fourRuleSystem.{u_1} K 1)) ∧
+    IsFinitelyPresentedAlg.{u_1, u_1} K ↥(WeightedRewriteSystem.subalgebra.{u_1, 0, 0, 0} (fourRuleSystem.{u_1} K 1)) ∧
+      (∀ (G : Finset.{u_1} (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) (Prod.{0, 0} (Fin 4) (Fin 1))))),
+          Eq.{u_1 + 1}
+              (TwoSidedIdeal.ker.{u_1, u_1, u_1}
+                (AlgHom.toRingHom.{u_1, u_1, u_1}
+                  (WeightedRewriteSystem.evalHom.{u_1, 0, 0, 0} (fourRuleSystem.{u_1} K 1))))
+              (TwoSidedIdeal.span.{u_1} ↑G) →
+            LE.le.{0} 1 (Finset.card.{u_1} G)) ∧
+        (∃ (G : Finset.{u_1} (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) (Prod.{0, 0} (Fin 4) (Fin 1))))),
+            Eq.{1} (Finset.card.{u_1} G) 1 ∧
+              Eq.{u_1 + 1}
+                (TwoSidedIdeal.ker.{u_1, u_1, u_1}
+                  (AlgHom.toRingHom.{u_1, u_1, u_1}
+                    (WeightedRewriteSystem.evalHom.{u_1, 0, 0, 0} (fourRuleSystem.{u_1} K 1))))
+                (TwoSidedIdeal.span.{u_1} ↑G)) ∧
+          Eq.{1}
+            (HMul.hMul.{0, 0, 0}
+              (hilbertSeries.{u_1, 0} (WeightedRewriteSystem.subalgebra.{u_1, 0, 0, 0} (fourRuleSystem.{u_1} K 1)))
+              (HAdd.hAdd.{0, 0, 0}
+                (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 PowerSeries.X.{0}))
+                  (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+                (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 3)))
+            1
+'DecidingAbstractFreenessFull.fourRuleExample_properties' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+transcendental_of_infinite_support_arbitrarily_long_zero_gaps : ∀ (F : PowerSeries.{0} ℚ),
+  Set.Infinite.{0} (Set.ofPred.{0} fun (n : ℕ) => Ne.{1} ((PowerSeries.coeff.{0} n) F) 0) →
+    (∀ (L N : ℕ),
+        ∃ (M : ℕ),
+          GE.ge.{0} M N ∧ ∀ (k : ℕ), LT.lt.{0} k L → Eq.{1} ((PowerSeries.coeff.{0} (HAdd.hAdd.{0, 0, 0} M k)) F) 0) →
+      ¬IsAlgebraicSeries F
+'DecidingAbstractFreenessFull.transcendental_of_infinite_support_arbitrarily_long_zero_gaps' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+finCodeDomain_sigma02_complete : IsSigma02Complete.{0} FinCodeDomain
+'DecidingAbstractFreenessFull.finCodeDomain_sigma02_complete' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+fp_varAlph_homog_isSigma02 : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K] [inst_2 : Primcodable.{0} K]
+  [EffectiveField.{0} K],
+  ∃ (R : HomogVarAlphInput.{0} K → ℕ → ℕ → Prop),
+    (ComputablePred.{0} fun (p : Prod.{0, 0} (HomogVarAlphInput.{0} K) (Prod.{0, 0} ℕ ℕ)) => R p.1 p.2.1 p.2.2) ∧
+      ∀ (x : HomogVarAlphInput.{0} K), FPVarAlphHomogPred.{0} K x ↔ ∃ (b : ℕ), ∀ (n : ℕ), R x b n
+'DecidingAbstractFreenessFull.fp_varAlph_homog_isSigma02' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ratHilbert_varAlph_homog_isSigma02 : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  ∃ (R : HomogVarAlphInput.{0} K → ℕ → ℕ → Prop),
+    (ComputablePred.{0} fun (p : Prod.{0, 0} (HomogVarAlphInput.{0} K) (Prod.{0, 0} ℕ ℕ)) => R p.1 p.2.1 p.2.2) ∧
+      ∀ (x : HomogVarAlphInput.{0} K),
+        IsRationalSeries (hilbertSeries.{0, 0} (adjoinHomogVarAlph.{0} x)) ↔ ∃ (a : ℕ), ∀ (n : ℕ), R x a n
+'DecidingAbstractFreenessFull.ratHilbert_varAlph_homog_isSigma02' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+algHilbert_varAlph_homog_isSigma02 : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  ∃ (R : HomogVarAlphInput.{0} K → ℕ → ℕ → Prop),
+    (ComputablePred.{0} fun (p : Prod.{0, 0} (HomogVarAlphInput.{0} K) (Prod.{0, 0} ℕ ℕ)) => R p.1 p.2.1 p.2.2) ∧
+      ∀ (x : HomogVarAlphInput.{0} K),
+        IsAlgebraicSeries (hilbertSeries.{0, 0} (adjoinHomogVarAlph.{0} x)) ↔ ∃ (a : ℕ), ∀ (n : ℕ), R x a n
+'DecidingAbstractFreenessFull.algHilbert_varAlph_homog_isSigma02' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_fp_varAlph_homog : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K], IsSigma02Complete.{0} (FPVarAlphHomogPred.{0} K)
+'DecidingAbstractFreenessFull.sigma02_complete_fp_varAlph_homog' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_ratHilbert_varAlph_homog : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  IsSigma02Complete.{0} fun (x : HomogVarAlphInput.{0} K) =>
+    IsRationalSeries (hilbertSeries.{0, 0} (adjoinHomogVarAlph.{0} x))
+'DecidingAbstractFreenessFull.sigma02_complete_ratHilbert_varAlph_homog' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_algHilbert_varAlph_homog : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  IsSigma02Complete.{0} fun (x : HomogVarAlphInput.{0} K) =>
+    IsAlgebraicSeries (hilbertSeries.{0, 0} (adjoinHomogVarAlph.{0} x))
+'DecidingAbstractFreenessFull.sigma02_complete_algHilbert_varAlph_homog' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_fp_varAlph_quadBinom : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  IsSigma02Complete.{0} fun (x : QuadBinomInput) => IsFinitelyPresentedAlg.{0, 0} K ↥(adjoinQuadBinom.{0} K x)
+'DecidingAbstractFreenessFull.sigma02_complete_fp_varAlph_quadBinom' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_ratHilbert_varAlph_quadBinom : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K], IsSigma02Complete.{0} (RatHilbertQuadBinomPred.{0} K)
+'DecidingAbstractFreenessFull.sigma02_complete_ratHilbert_varAlph_quadBinom' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_algHilbert_varAlph_quadBinom : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K], IsSigma02Complete.{0} (AlgHilbertQuadBinomPred.{0} K)
+'DecidingAbstractFreenessFull.sigma02_complete_algHilbert_varAlph_quadBinom' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_sep_varAlph_quadBinom_nonfree_promised : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  ∃ (red : Nat.Partrec.Code → QuadBinomInput),
+    Computable.{0, 0} red ∧
+      (∀ (c : Nat.Partrec.Code), ¬IsFreeFinAlgSubalgebra.{0, 0} (adjoinQuadBinom.{0} K (red c))) ∧
+        (∀ (c : Nat.Partrec.Code),
+            FinCodeDomain c →
+              IsFinitelyPresentedAlg.{0, 0} K ↥(adjoinQuadBinom.{0} K (red c)) ∧
+                IsRationalSeries (hilbertSeries.{0, 0} (adjoinQuadBinom.{0} K (red c)))) ∧
+          ∀ (c : Nat.Partrec.Code),
+            ¬FinCodeDomain c →
+              ¬IsFinitelyPresentedAlg.{0, 0} K ↥(adjoinQuadBinom.{0} K (red c)) ∧
+                ¬IsAlgebraicSeries (hilbertSeries.{0, 0} (adjoinQuadBinom.{0} K (red c)))
+'DecidingAbstractFreenessFull.sigma02_sep_varAlph_quadBinom_nonfree_promised' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_hard_fp_varAlph_quadBinom_nonfree_promised : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  ∃ (red : Nat.Partrec.Code → QuadBinomInput),
+    Computable.{0, 0} red ∧
+      (∀ (c : Nat.Partrec.Code), ¬IsFreeFinAlgSubalgebra.{0, 0} (adjoinQuadBinom.{0} K (red c))) ∧
+        ∀ (c : Nat.Partrec.Code), FinCodeDomain c ↔ IsFinitelyPresentedAlg.{0, 0} K ↥(adjoinQuadBinom.{0} K (red c))
+'DecidingAbstractFreenessFull.sigma02_hard_fp_varAlph_quadBinom_nonfree_promised' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_fp_two_letter_homog : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K], IsSigma02Complete.{0} (FPTwoLetterHomogPred.{0} K)
+'DecidingAbstractFreenessFull.sigma02_complete_fp_two_letter_homog' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_ratHilbert_two_letter_homog : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K], IsSigma02Complete.{0} (RatHilbertTwoLetterHomogPred.{0} K)
+'DecidingAbstractFreenessFull.sigma02_complete_ratHilbert_two_letter_homog' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_algHilbert_two_letter_homog : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K], IsSigma02Complete.{0} (AlgHilbertTwoLetterHomogPred.{0} K)
+'DecidingAbstractFreenessFull.sigma02_complete_algHilbert_two_letter_homog' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_sep_two_letter_homog_nonfree_promised : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  ∃ (red : Nat.Partrec.Code → HomogTwoLetterInput.{0} K),
+    Computable.{0, 0} red ∧
+      (∀ (c : Nat.Partrec.Code), ¬FreeTwoLetterPred.{0} K ↑(red c)) ∧
+        (∀ (c : Nat.Partrec.Code),
+            FinCodeDomain c →
+              FPTwoLetterHomogPred.{0} K (red c) ∧
+                IsRationalSeries (hilbertSeries.{0, 0} (adjoinRawPolyList.{0, 0} ↑(red c)))) ∧
+          ∀ (c : Nat.Partrec.Code),
+            ¬FinCodeDomain c →
+              ¬FPTwoLetterHomogPred.{0} K (red c) ∧
+                ¬IsAlgebraicSeries (hilbertSeries.{0, 0} (adjoinRawPolyList.{0, 0} ↑(red c)))
+'DecidingAbstractFreenessFull.sigma02_sep_two_letter_homog_nonfree_promised' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_hard_fp_two_letter_homog_nonfree_promised : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  ∃ (red : Nat.Partrec.Code → HomogTwoLetterInput.{0} K),
+    Computable.{0, 0} red ∧
+      (∀ (c : Nat.Partrec.Code), ¬FreeTwoLetterPred.{0} K ↑(red c)) ∧
+        ∀ (c : Nat.Partrec.Code), FinCodeDomain c ↔ FPTwoLetterHomogPred.{0} K (red c)
+'DecidingAbstractFreenessFull.sigma02_hard_fp_two_letter_homog_nonfree_promised' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+full_theorem_two_bounded_deg_infinite : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] [Infinite.{1} K],
+  ∃ (d : ℕ),
+    IsSigma02Complete.{0} (FPBoundedDegHomogPred.{0} K d) ∧
+      IsSigma02Complete.{0} (RatHilbertBoundedDegHomogPred.{0} K d) ∧
+        IsSigma02Complete.{0} (AlgHilbertBoundedDegHomogPred.{0} K d) ∧
+          ∃ (red : Nat.Partrec.Code → HomogBoundedDegInput.{0} K d),
+            Computable.{0, 0} red ∧
+              (∀ (c : Nat.Partrec.Code), ¬FreeTwoLetterPred.{0} K ↑(red c)) ∧
+                (∀ (c : Nat.Partrec.Code),
+                    FinCodeDomain c →
+                      FPBoundedDegHomogPred.{0} K d (red c) ∧
+                        IsRationalSeries (hilbertSeries.{0, 0} (adjoinRawPolyList.{0, 0} ↑(red c)))) ∧
+                  ∀ (c : Nat.Partrec.Code),
+                    ¬FinCodeDomain c →
+                      ¬FPBoundedDegHomogPred.{0} K d (red c) ∧
+                        ¬IsAlgebraicSeries (hilbertSeries.{0, 0} (adjoinRawPolyList.{0, 0} ↑(red c)))
+'DecidingAbstractFreenessFull.full_theorem_two_bounded_deg_infinite' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_fp_bounded_deg_infinite : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] [Infinite.{1} K],
+  ∃ (d : ℕ), IsSigma02Complete.{0} (FPBoundedDegHomogPred.{0} K d)
+'DecidingAbstractFreenessFull.sigma02_complete_fp_bounded_deg_infinite' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_ratHilbert_bounded_deg_infinite : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] [Infinite.{1} K],
+  ∃ (d : ℕ), IsSigma02Complete.{0} (RatHilbertBoundedDegHomogPred.{0} K d)
+'DecidingAbstractFreenessFull.sigma02_complete_ratHilbert_bounded_deg_infinite' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_algHilbert_bounded_deg_infinite : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] [Infinite.{1} K],
+  ∃ (d : ℕ), IsSigma02Complete.{0} (AlgHilbertBoundedDegHomogPred.{0} K d)
+'DecidingAbstractFreenessFull.sigma02_complete_algHilbert_bounded_deg_infinite' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_sep_bounded_deg_infinite_nonfree_promised : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] [Infinite.{1} K],
+  ∃ (d : ℕ) (red : Nat.Partrec.Code → HomogBoundedDegInput.{0} K d),
+    Computable.{0, 0} red ∧
+      (∀ (c : Nat.Partrec.Code), ¬FreeTwoLetterPred.{0} K ↑(red c)) ∧
+        (∀ (c : Nat.Partrec.Code),
+            FinCodeDomain c →
+              FPBoundedDegHomogPred.{0} K d (red c) ∧
+                IsRationalSeries (hilbertSeries.{0, 0} (adjoinRawPolyList.{0, 0} ↑(red c)))) ∧
+          ∀ (c : Nat.Partrec.Code),
+            ¬FinCodeDomain c →
+              ¬FPBoundedDegHomogPred.{0} K d (red c) ∧
+                ¬IsAlgebraicSeries (hilbertSeries.{0, 0} (adjoinRawPolyList.{0, 0} ↑(red c)))
+'DecidingAbstractFreenessFull.sigma02_sep_bounded_deg_infinite_nonfree_promised' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_hard_fp_bounded_deg_infinite_nonfree_promised : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] [Infinite.{1} K],
+  ∃ (d : ℕ) (red : Nat.Partrec.Code → HomogBoundedDegInput.{0} K d),
+    Computable.{0, 0} red ∧
+      (∀ (c : Nat.Partrec.Code), ¬FreeTwoLetterPred.{0} K ↑(red c)) ∧
+        ∀ (c : Nat.Partrec.Code), FinCodeDomain c ↔ FPBoundedDegHomogPred.{0} K d (red c)
+'DecidingAbstractFreenessFull.sigma02_hard_fp_bounded_deg_infinite_nonfree_promised' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+full_theorem_two_uniform_finExt : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  ∃ (d : ℕ),
+    IsSigma02Complete.{0} (FPFinExtHomogBoundedDegPred p d) ∧
+      IsSigma02Complete.{0} (RatHilbertFinExtHomogBoundedDegPred p d) ∧
+        IsSigma02Complete.{0} (AlgHilbertFinExtHomogBoundedDegPred p d) ∧
+          ∃ (red : Nat.Partrec.Code → HomogBoundedFinExtInput p d),
+            Computable.{0, 0} red ∧
+              (∀ (c : Nat.Partrec.Code), ValidFinExtPoly (↑(red c)).1) ∧
+                (∀ (c : Nat.Partrec.Code), ¬FreeFinExtBoundedDegPred p d (Subtype.mk.{1} ↑(red c) ⋯)) ∧
+                  (∀ (c : Nat.Partrec.Code),
+                      FinCodeDomain c →
+                        FPFinExtHomogBoundedDegPred p d (red c) ∧ RatHilbertFinExtHomogBoundedDegPred p d (red c)) ∧
+                    ∀ (c : Nat.Partrec.Code),
+                      ¬FinCodeDomain c →
+                        ¬FPFinExtHomogBoundedDegPred p d (red c) ∧ ¬AlgHilbertFinExtHomogBoundedDegPred p d (red c)
+'DecidingAbstractFreenessFull.full_theorem_two_uniform_finExt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_fp_uniform_finExt : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  ∃ (d : ℕ), IsSigma02Complete.{0} (FPFinExtHomogBoundedDegPred p d)
+'DecidingAbstractFreenessFull.sigma02_complete_fp_uniform_finExt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_ratHilbert_uniform_finExt : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  ∃ (d : ℕ), IsSigma02Complete.{0} (RatHilbertFinExtHomogBoundedDegPred p d)
+'DecidingAbstractFreenessFull.sigma02_complete_ratHilbert_uniform_finExt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_algHilbert_uniform_finExt : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  ∃ (d : ℕ), IsSigma02Complete.{0} (AlgHilbertFinExtHomogBoundedDegPred p d)
+'DecidingAbstractFreenessFull.sigma02_complete_algHilbert_uniform_finExt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_sep_uniform_finExt_nonfree_promised : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  ∃ (d : ℕ) (red : Nat.Partrec.Code → HomogBoundedFinExtInput p d),
+    Computable.{0, 0} red ∧
+      (∀ (c : Nat.Partrec.Code), ValidFinExtPoly (↑(red c)).1) ∧
+        (∀ (c : Nat.Partrec.Code), ¬FreeFinExtBoundedDegPred p d (Subtype.mk.{1} ↑(red c) ⋯)) ∧
+          (∀ (c : Nat.Partrec.Code),
+              FinCodeDomain c →
+                FPFinExtHomogBoundedDegPred p d (red c) ∧
+                  ∀ (h_val : ValidFinExtPoly (↑(red c)).1),
+                    have this := ⋯;
+                    IsRationalSeries (hilbertSeries.{0, 0} (adjoinFinExt (listToPoly.{0} (↑(red c)).1) (↑(red c)).2))) ∧
+            ∀ (c : Nat.Partrec.Code),
+              ¬FinCodeDomain c →
+                ¬FPFinExtHomogBoundedDegPred p d (red c) ∧
+                  ∀ (h_val : ValidFinExtPoly (↑(red c)).1),
+                    have this := ⋯;
+                    ¬IsAlgebraicSeries (hilbertSeries.{0, 0} (adjoinFinExt (listToPoly.{0} (↑(red c)).1) (↑(red c)).2))
+'DecidingAbstractFreenessFull.sigma02_sep_uniform_finExt_nonfree_promised' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_hard_fp_uniform_finExt_nonfree_promised : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  ∃ (d : ℕ) (red : Nat.Partrec.Code → HomogBoundedFinExtInput p d),
+    Computable.{0, 0} red ∧
+      (∀ (c : Nat.Partrec.Code), ValidFinExtPoly (↑(red c)).1) ∧
+        (∀ (c : Nat.Partrec.Code), ¬FreeFinExtBoundedDegPred p d (Subtype.mk.{1} ↑(red c) ⋯)) ∧
+          ∀ (c : Nat.Partrec.Code), FinCodeDomain c ↔ FPFinExtHomogBoundedDegPred p d (red c)
+'DecidingAbstractFreenessFull.sigma02_hard_fp_uniform_finExt_nonfree_promised' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@weighted_cycle_canonical_relations.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K]
+  [inst_1 : Fintype.{u_2} Alph] [inst_2 : Fintype.{u_3} Z] [Fintype.{u_4} RuleIdx] [DecidableEq.{u_2 + 1} Alph]
+  [DecidableEq.{u_3 + 1} Z] [DecidableEq.{u_4 + 1} RuleIdx] {r : ℕ}
+  (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r),
+  WeightedRewriteSystem.outdegLeOne.{u_1, u_2, u_3, u_4} W →
+    Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1)}
+      (TwoSidedIdeal.ker.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_3, max (max (max u_1 u_2) u_3) u_4}
+        (AlgHom.toRingHom.{u_1, max (max u_1 u_2) u_4, max (max u_1 u_2) u_3}
+          (WeightedRewriteSystem.evalHom.{u_1, u_2, u_3, u_4} W)))
+      (TwoSidedIdeal.span.{max (max u_1 u_2) u_4}
+        (Set.ofPred.{max (max u_1 u_2) u_4}
+          fun (g : FreeAlgebra.{u_1, max u_4 u_2} K (Sum.{u_2, u_4} Alph (Prod.{u_4, 0} RuleIdx (Fin r)))) =>
+          ∃ (c :
+            List.{max u_2 u_4} (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))),
+            WeightedRewriteSystem.IsCanonCore.{u_1, u_2, u_3, u_4} W c ∧
+              Membership.mem.{max (max u_1 u_2) u_4, max (max u_4 u_2) u_1}
+                (canonCoreBasisFinset.{u_1, u_2, u_3, u_4} W c) g))
+'DecidingAbstractFreenessFull.weighted_cycle_canonical_relations' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pcp12RelationInput_lift_injective_iff.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K] (P : BinaryPCPInstance),
+  let x := pcp12RelationInput P;
+  Function.Injective.{u_1 + 1, u_1 + 1}
+      ⇑((FreeAlgebra.lift.{u_1, 0, u_1} K) fun (i : Fin (List.length.{0} (↑x).2)) =>
+          evalRawPolyFin.{u_1} (↑x).1 (RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1} (getElem.{0, 0, 0} (↑x).2 i ⋯))) ↔
+    ¬HasBinaryPCPSolution P
+'DecidingAbstractFreenessFull.pcp12RelationInput_lift_injective_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+no_computable_relation_degree_bound_pcp12 : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] (B : ℕ → ℕ),
+  Computable.{0, 0} B →
+    ¬∀ (P : BinaryPCPInstance),
+        HasBinaryPCPSolution P →
+          let x := pcp12RelationInput P;
+          ∃ (r : FreeAlgebra.{0, 0} K (Fin (List.length.{0} (↑x).2))),
+            Ne.{1} r 0 ∧
+              LE.le.{0} (polyDeg.{0, 0} r) (B (Encodable.encode.{0} x)) ∧
+                Eq.{1}
+                  (((FreeAlgebra.lift.{0, 0, 0} K) fun (i : Fin (List.length.{0} (↑x).2)) =>
+                      evalRawPolyFin.{0} (↑x).1
+                        (RawPoly.mapCoeff.{0, 0, 0} Int.cast.{0} (getElem.{0, 0, 0} (↑x).2 i ⋯)))
+                    r)
+                  0
+'DecidingAbstractFreenessFull.no_computable_relation_degree_bound_pcp12' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+no_computable_relation_degree_bound_pcp12_binary : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] (B : ℕ → ℕ),
+  Computable.{0, 0} B →
+    ¬∀ (P : BinaryPCPInstance),
+        HasBinaryPCPSolution P →
+          let x := pcp12RelationInput P;
+          ∃ (r : FreeAlgebra.{0, 0} K (Fin (List.length.{0} (↑x).2))),
+            Ne.{1} r 0 ∧
+              LE.le.{0} (polyDeg.{0, 0} r) (B (Encodable.encode.{0} (encodeQuadBinomToSignedTwoLetter x))) ∧
+                Eq.{1}
+                  (((FreeAlgebra.lift.{0, 0, 0} K) fun (i : Fin (List.length.{0} (↑x).2)) =>
+                      evalRawPoly.{0, 0}
+                        (encodeRawPolyToBinary.{0} (↑x).1
+                          (RawPoly.mapCoeff.{0, 0, 0} Int.cast.{0} (getElem.{0, 0, 0} (↑x).2 i ⋯))))
+                    r)
+                  0
+'DecidingAbstractFreenessFull.no_computable_relation_degree_bound_pcp12_binary' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@kolotov_anti_ideal.{u_1, u_2,
+    u_3} : ∀ {K : Type u_1} {A : Type u_2} [inst : Field.{u_1} K]
+  (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A)),
+  IsFreeAlgSubalgebra.{u_1, u_2, u_3} R →
+    ∀ {v t : FreeAlgebra.{u_1, u_2} K A},
+      Membership.mem.{max u_1 u_2, max u_1 u_2} R v →
+        Membership.mem.{max u_1 u_2, max u_1 u_2} R t →
+          Ne.{max (u_1 + 1) (u_2 + 1)} v 0 →
+            Ne.{max (u_1 + 1) (u_2 + 1)} t 0 →
+              ∀ (x : FreeAlgebra.{u_1, u_2} K A),
+                Membership.mem.{max u_1 u_2, max u_1 u_2} R (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} v x) →
+                  Membership.mem.{max u_1 u_2, max u_1 u_2} R (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} x t) →
+                    Membership.mem.{max u_1 u_2, max u_1 u_2} R x
+'DecidingAbstractFreenessFull.kolotov_anti_ideal' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+least_undecidable_degree_ge_three : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  (∀ (d : ℕ), LE.le.{0} d 2 → ComputablePred.{0} (FreeBoundedDegPred.{0} K d)) ∧
+    (Infinite.{1} K → ∃ (d : ℕ), LE.le.{0} 3 d ∧ ¬ComputablePred.{0} (FreeBoundedDegPred.{0} K d))
+'DecidingAbstractFreenessFull.least_undecidable_degree_ge_three' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pi01_complete_free_varAlph_homog : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  IsPi01Complete.{0} fun (x : HomogVarAlphInput.{0} K) => IsFreeFinAlgSubalgebra.{0, 0} (adjoinHomogVarAlph.{0} x)
+'DecidingAbstractFreenessFull.pi01_complete_free_varAlph_homog' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+HomogVarAlphBoundedDegInput.{u_1} : Type u_1 → ℕ → Type u_1
+'DecidingAbstractFreenessFull.HomogVarAlphBoundedDegInput' does not depend on any axioms
+@adjoinHomogVarAlphBoundedDeg.{u_1} : {K : Type u_1} →
+  [inst : CommRing.{u_1} K] →
+    {d : ℕ} →
+      (x : HomogVarAlphBoundedDegInput.{u_1} K d) → Subalgebra.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin (↑x).1))
+'DecidingAbstractFreenessFull.adjoinHomogVarAlphBoundedDeg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_fp_varAlph_homog_deg2 : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  IsSigma02Complete.{0} fun (x : HomogVarAlphBoundedDegInput.{0} K 2) =>
+    IsFinitelyPresentedAlg.{0, 0} K ↥(adjoinHomogVarAlphBoundedDeg.{0} x)
+'DecidingAbstractFreenessFull.sigma02_complete_fp_varAlph_homog_deg2' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_ratHilbert_varAlph_homog_deg2 : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  IsSigma02Complete.{0} fun (x : HomogVarAlphBoundedDegInput.{0} K 2) =>
+    IsRationalSeries (hilbertSeries.{0, 0} (adjoinHomogVarAlphBoundedDeg.{0} x))
+'DecidingAbstractFreenessFull.sigma02_complete_ratHilbert_varAlph_homog_deg2' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+sigma02_complete_algHilbert_varAlph_homog_deg2 : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K],
+  IsSigma02Complete.{0} fun (x : HomogVarAlphBoundedDegInput.{0} K 2) =>
+    IsAlgebraicSeries (hilbertSeries.{0, 0} (adjoinHomogVarAlphBoundedDeg.{0} x))
+'DecidingAbstractFreenessFull.sigma02_complete_algHilbert_varAlph_homog_deg2' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pcp12WRS_cycle_ge_three_cells.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K] (P : BinaryPCPInstance)
+  {edges : List.{0} (Prod.{0, 0} (List.{0} (PCPTape P)) (Prod.{0, 0} (RuleIdx12 P) (List.{0} (PCPTape P))))},
+  WeightedRewriteSystem.IsCycle.{u_1, 0, 0, 0} (pcp12WRS.{u_1} K P) edges →
+    ∀ (e : Prod.{0, 0} (List.{0} (PCPTape P)) (Prod.{0, 0} (RuleIdx12 P) (List.{0} (PCPTape P)))),
+      Membership.mem.{0, 0} edges e →
+        LE.le.{0} 3 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (List.length.{0} e.1) 1) (List.length.{0} e.2.2))
+'DecidingAbstractFreenessFull.pcp12WRS_cycle_ge_three_cells' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pcp12ToSignedTwoLetter_deg_homog.{u_1} : ∀ (P : BinaryPCPInstance),
+  have k := pcp12NumVars P;
+  ∀ (p : RawPoly.{0, 0} (Fin 2) ℤ),
+    Membership.mem.{0, 0} (↑(pcp12ToSignedTwoLetter P)) p →
+      ((∃ (w : List.{0} (Fin 2)),
+            Eq.{1} (List.length.{0} w) k ∧ Eq.{1} p (List.cons.{0} (Prod.mk.{0, 0} w 1) List.nil.{0})) ∨
+          ∃ (w₁ : List.{0} (Fin 2)) (w₂ : List.{0} (Fin 2)),
+            Eq.{1} (List.length.{0} w₁) (HMul.hMul.{0, 0, 0} 2 k) ∧
+              Eq.{1} (List.length.{0} w₂) (HMul.hMul.{0, 0, 0} 2 k) ∧
+                Eq.{1} p (List.cons.{0} (Prod.mk.{0, 0} w₁ 1) (List.cons.{0} (Prod.mk.{0, 0} w₂ (-1)) List.nil.{0}))) ∧
+        IsSyntacticHomog.{0, 0} p ∧
+          ∀ (K : Type u_1) [inst : Field.{u_1} K],
+            IsSyntacticHomog.{0, u_1} (RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1} p) ∧
+              IsHomogeneous.{u_1, 0} (evalRawPoly.{u_1, 0} (RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1} p))
+'DecidingAbstractFreenessFull.pcp12ToSignedTwoLetter_deg_homog' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+computable_pcp12ToSignedTwoLetter : Computable.{0, 0} pcp12ToSignedTwoLetter
+'DecidingAbstractFreenessFull.computable_pcp12ToSignedTwoLetter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pcp12ToSignedTwoLetter_free_iff.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K] (P : BinaryPCPInstance),
+  IsFreeFinAlgSubalgebra.{u_1, 0}
+      (adjoinRawPolyList.{u_1, 0}
+        (List.map.{0, u_1} (RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1}) ↑(pcp12ToSignedTwoLetter P))) ↔
+    ¬HasBinaryPCPSolution P
+'DecidingAbstractFreenessFull.pcp12ToSignedTwoLetter_free_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@prop6_oneMarker_presentations.{u_1, u_2,
+    u_3} : ∀ {K : Type u_1} {X : Type u_2} [inst : Field.{u_1} K] [inst_1 : Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+  (W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))),
+  LE.le.{max u_1 u_2} W (leftMarkerSpace.{u_1, u_2} K X ⊔ rightMarkerSpace.{u_1, u_2} K X) →
+    ∀ (lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K),
+      let R := oneMarkerSubalgebra.{u_1, u_2} W lam;
+      have s := Fintype.card.{u_2} X;
+      have a := Module.finrank.{u_1, max u_1 u_2} K ↥(W ⊓ leftMarkerSpace.{u_1, u_2} K X);
+      have b := Module.finrank.{u_1, max u_1 u_2} K ↥(W ⊓ rightMarkerSpace.{u_1, u_2} K X);
+      have q := Module.finrank.{u_1, max u_1 u_2} K ↥W;
+      have m := HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} q a) b;
+      (IsFreeAlgSubalgebra.{u_1, u_2, u_3} R ↔ Eq.{1} (HMul.hMul.{0, 0, 0} a b) 0) ∧
+        (IsFreeRingSubalgebra.{u_1, u_2, u_3} R ↔ Eq.{1} (HMul.hMul.{0, 0, 0} a b) 0) ∧
+          (IsFreeFinAlgSubalgebra.{u_1, u_2} R ↔ Eq.{1} (HMul.hMul.{0, 0, 0} a b) 0) ∧
+            (IsFinitelyPresentedAlg.{u_1, max u_1 u_2} K ↥R ↔ Eq.{1} (HMul.hMul.{0, 0, 0} a b) 0 ∨ Eq.{1} m 0) ∧
+              (∀ (bW : Module.Basis.{0, u_1, max u_1 u_2} (Fin q) K ↥W),
+                  Function.Surjective.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1)}
+                      ⇑(oneMarkerDisplayedEval.{u_1, u_2, 0} W lam bW) ∧
+                    ∃ (coreRel :
+                      Prod.{0, 0} (Fin a) (Prod.{0, 0} (List.{0} (Fin m)) (Fin b)) →
+                        FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X (Fin q))),
+                      Function.Injective.{1, max (u_1 + 1) (u_2 + 1)} coreRel ∧
+                        Eq.{max (u_1 + 1) (u_2 + 1)}
+                            (TwoSidedIdeal.ker.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+                              (AlgHom.toRingHom.{u_1, max u_1 u_2, max u_1 u_2}
+                                (oneMarkerDisplayedEval.{u_1, u_2, 0} W lam bW)))
+                            (TwoSidedIdeal.span.{max u_1 u_2} (Set.range.{max u_1 u_2, 1} coreRel)) ∧
+                          (∀ (α : Fin a) (seq : List.{0} (Fin m)) (β : Fin b),
+                              Eq.{1}
+                                (wtDeg.{u_1, u_2} (wtA.{u_2, 0} 1) (coreRel (Prod.mk.{0, 0} α (Prod.mk.{0, 0} seq β))))
+                                (HAdd.hAdd.{0, 0, 0} (List.length.{0} seq) 3)) ∧
+                            (∀ (c : Prod.{0, 0} (Fin a) (Prod.{0, 0} (List.{0} (Fin m)) (Fin b))),
+                                Eq.{max (u_1 + 1) (u_2 + 1)} ((gradeProj.{u_1, u_2} inrCount.{u_2, 0} 1) (coreRel c))
+                                  (coreRel c)) ∧
+                              (Eq.{max (u_1 + 1) (u_2 + 1)} lam 0 →
+                                  ∀ (α : Fin a) (seq : List.{0} (Fin m)) (β : Fin b),
+                                    Eq.{max (u_1 + 1) (u_2 + 1)}
+                                      ((wtPart.{u_1, u_2} (wtA.{u_2, 0} 1)
+                                          (HAdd.hAdd.{0, 0, 0} (List.length.{0} seq) 3))
+                                        (coreRel (Prod.mk.{0, 0} α (Prod.mk.{0, 0} seq β))))
+                                      (coreRel (Prod.mk.{0, 0} α (Prod.mk.{0, 0} seq β)))) ∧
+                                (∀ (k : ℕ),
+                                    Eq.{1}
+                                      (Nat.card.{0}
+                                        ↑(Set.ofPred.{0}
+                                            fun (c : Prod.{0, 0} (Fin a) (Prod.{0, 0} (List.{0} (Fin m)) (Fin b))) =>
+                                            Eq.{1} (List.length.{0} c.2.1) k))
+                                      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} a b) (HPow.hPow.{0, 0, 0} m k))) ∧
+                                  Nonempty.{max (u_1 + 1) ((max u_1 u_2) + 1)}
+                                      (LinearEquiv.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K)
+                                        (HasQuotient.Quotient.{max u_1 u_2, max u_1 u_2}
+                                          (↥(oneMarkerDisplayedJ.{u_1, u_2, 0} W lam bW))
+                                          (oneMarkerDisplayedBimod.{u_1, u_2, 0} W lam bW))
+                                        (Finsupp.{0, u_1} (Prod.{0, 0} (Fin a) (Prod.{0, 0} (List.{0} (Fin m)) (Fin b)))
+                                          K)) ∧
+                                    (∀ (G : Finset.{max u_2 u_1} (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X (Fin q)))),
+                                        Eq.{max (u_1 + 1) (u_2 + 1)}
+                                            (TwoSidedIdeal.ker.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+                                              (AlgHom.toRingHom.{u_1, max u_1 u_2, max u_1 u_2}
+                                                (oneMarkerDisplayedEval.{u_1, u_2, 0} W lam bW)))
+                                            (TwoSidedIdeal.span.{max u_1 u_2} ↑G) →
+                                          (Eq.{1} m 0 →
+                                              LE.le.{0} (HMul.hMul.{0, 0, 0} a b) (Finset.card.{max u_1 u_2} G)) ∧
+                                            ¬(LT.lt.{0} 0 (HMul.hMul.{0, 0, 0} a b) ∧ LT.lt.{0} 0 m)) ∧
+                                      ∀ (G : Set.{max u_2 u_1} (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X (Fin q)))),
+                                        Eq.{max (u_1 + 1) (u_2 + 1)}
+                                            (TwoSidedIdeal.ker.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+                                              (AlgHom.toRingHom.{u_1, max u_1 u_2, max u_1 u_2}
+                                                (oneMarkerDisplayedEval.{u_1, u_2, 0} W lam bW)))
+                                            (TwoSidedIdeal.span.{max u_1 u_2} G) →
+                                          (Eq.{1} m 0 →
+                                              Set.Finite.{max u_1 u_2} G →
+                                                LE.le.{0} (HMul.hMul.{0, 0, 0} a b) (Set.ncard.{max u_1 u_2} G)) ∧
+                                            (LT.lt.{0} 0 (HMul.hMul.{0, 0, 0} a b) →
+                                              LT.lt.{0} 0 m → Set.Infinite.{max u_1 u_2} G)) ∧
+                Eq.{1}
+                    (HMul.hMul.{0, 0, 0} (filteredHilbertSeries.{u_1, u_2} R)
+                      (HAdd.hAdd.{0, 0, 0}
+                        (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (↑s) PowerSeries.X.{0}))
+                          (HMul.hMul.{0, 0, 0} (↑q) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+                        (HMul.hMul.{0, 0, 0}
+                          (HMul.hMul.{0, 0, 0} (↑(HMul.hMul.{0, 0, 0} a b)) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 3))
+                          (PowerSeries.mk.{0} fun (k : ℕ) => HPow.hPow.{0, 0, 0} (↑m) k))))
+                    1 ∧
+                  Eq.{1}
+                    (HMul.hMul.{0, 0, 0} (filteredHilbertSeries.{u_1, u_2} R)
+                      (HAdd.hAdd.{0, 0, 0}
+                        (HMul.hMul.{0, 0, 0}
+                          (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (↑s) PowerSeries.X.{0}))
+                            (HMul.hMul.{0, 0, 0} (↑q) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+                          (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (↑m) PowerSeries.X.{0})))
+                        (HMul.hMul.{0, 0, 0} (↑(HMul.hMul.{0, 0, 0} a b)) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 3))))
+                    (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (↑m) PowerSeries.X.{0}))
+'DecidingAbstractFreenessFull.prop6_oneMarker_presentations' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@oneMarker_isFreeAlg_iff.{u_1, u_2,
+    u_3} : ∀ {K : Type u_1} {X : Type u_2} [inst : Field.{u_1} K] [inst_1 : Fintype.{u_2} X]
+  [inst_2 : DecidableEq.{u_2 + 1} X]
+  {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+  {hW : LE.le.{max u_1 u_2} W (leftMarkerSpace.{u_1, u_2} K X ⊔ rightMarkerSpace.{u_1, u_2} K X)}
+  {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, u_2} W hW lam),
+  IsFreeAlgSubalgebra.{u_1, u_2, u_3} (oneMarkerSubalgebra.{u_1, u_2} W lam) ↔
+    Eq.{1} (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, u_2} D) (OneMarkerDecomp.b.{u_1, u_2} D)) 0
+'DecidingAbstractFreenessFull.oneMarker_isFreeAlg_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@oneMarker_isFreeRing_iff.{u_1, u_2,
+    u_3} : ∀ {K : Type u_1} {X : Type u_2} [inst : Field.{u_1} K] [inst_1 : Fintype.{u_2} X]
+  [inst_2 : DecidableEq.{u_2 + 1} X]
+  {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+  {hW : LE.le.{max u_1 u_2} W (leftMarkerSpace.{u_1, u_2} K X ⊔ rightMarkerSpace.{u_1, u_2} K X)}
+  {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, u_2} W hW lam),
+  IsFreeRingSubalgebra.{u_1, u_2, u_3} (oneMarkerSubalgebra.{u_1, u_2} W lam) ↔
+    Eq.{1} (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, u_2} D) (OneMarkerDecomp.b.{u_1, u_2} D)) 0
+'DecidingAbstractFreenessFull.oneMarker_isFreeRing_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@oneMarker_isFree_iff.{u_1,
+    u_2} : ∀ {K : Type u_1} {X : Type u_2} [inst : Field.{u_1} K] [inst_1 : Fintype.{u_2} X]
+  [inst_2 : DecidableEq.{u_2 + 1} X]
+  {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+  {hW : LE.le.{max u_1 u_2} W (leftMarkerSpace.{u_1, u_2} K X ⊔ rightMarkerSpace.{u_1, u_2} K X)}
+  {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, u_2} W hW lam),
+  IsFreeFinAlgSubalgebra.{u_1, u_2} (oneMarkerSubalgebra.{u_1, u_2} W lam) ↔
+    Eq.{1} (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, u_2} D) (OneMarkerDecomp.b.{u_1, u_2} D)) 0
+'DecidingAbstractFreenessFull.oneMarker_isFree_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@oneMarker_isFinitelyPresented_iff.{u_1,
+    u_2} : ∀ {K : Type u_1} {X : Type u_2} [inst : Field.{u_1} K] [inst_1 : Fintype.{u_2} X]
+  [inst_2 : DecidableEq.{u_2 + 1} X]
+  {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+  {hW : LE.le.{max u_1 u_2} W (leftMarkerSpace.{u_1, u_2} K X ⊔ rightMarkerSpace.{u_1, u_2} K X)}
+  {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, u_2} W hW lam),
+  IsFinitelyPresentedAlg.{u_1, max u_1 u_2} K ↥(oneMarkerSubalgebra.{u_1, u_2} W lam) ↔
+    Eq.{1} (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, u_2} D) (OneMarkerDecomp.b.{u_1, u_2} D)) 0 ∨
+      Eq.{1} (OneMarkerDecomp.m.{u_1, u_2} D) 0
+'DecidingAbstractFreenessFull.oneMarker_isFinitelyPresented_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@oneMarkerDisplayedEval_surjective.{u_1, u_2,
+    u_3} : ∀ {K : Type u_1} {X : Type u_2} {ι : Type u_3} [inst : Field.{u_1} K]
+  (W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit)))
+  (lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K)
+  (bW : Module.Basis.{u_3, u_1, max u_1 u_2} ι K ↥W),
+  Function.Surjective.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1), max (u_1 + 1) (u_2 + 1)}
+    ⇑(oneMarkerDisplayedEval.{u_1, u_2, u_3} W lam bW)
+'DecidingAbstractFreenessFull.oneMarkerDisplayedEval_surjective' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@oneMarker_minimal_presentation.{u_1,
+    u_2} : ∀ {K : Type u_1} {X : Type u_2} [inst : Field.{u_1} K] [inst_1 : Fintype.{u_2} X]
+  [inst_2 : DecidableEq.{u_2 + 1} X]
+  {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+  {hW : LE.le.{max u_1 u_2} W (leftMarkerSpace.{u_1, u_2} K X ⊔ rightMarkerSpace.{u_1, u_2} K X)}
+  {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, u_2} W hW lam)
+  {q : ℕ} (bW : Module.Basis.{0, u_1, max u_1 u_2} (Fin q) K ↥W),
+  ∃ (coreRel :
+    Prod.{0, 0} (Fin (OneMarkerDecomp.a.{u_1, u_2} D))
+        (Prod.{0, 0} (List.{0} (Fin (OneMarkerDecomp.m.{u_1, u_2} D))) (Fin (OneMarkerDecomp.b.{u_1, u_2} D))) →
+      FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X (Fin q))),
+    Function.Injective.{1, max (u_1 + 1) (u_2 + 1)} coreRel ∧
+      Eq.{max (u_1 + 1) (u_2 + 1)}
+          (TwoSidedIdeal.ker.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+            (AlgHom.toRingHom.{u_1, max u_1 u_2, max u_1 u_2} (oneMarkerDisplayedEval.{u_1, u_2, 0} W lam bW)))
+          (TwoSidedIdeal.span.{max u_1 u_2} (Set.range.{max u_1 u_2, 1} coreRel)) ∧
+        (∀ (α : Fin (OneMarkerDecomp.a.{u_1, u_2} D)) (seq : List.{0} (Fin (OneMarkerDecomp.m.{u_1, u_2} D)))
+            (β : Fin (OneMarkerDecomp.b.{u_1, u_2} D)),
+            Eq.{1} (wtDeg.{u_1, u_2} (wtA.{u_2, 0} 1) (coreRel (Prod.mk.{0, 0} α (Prod.mk.{0, 0} seq β))))
+              (HAdd.hAdd.{0, 0, 0} (List.length.{0} seq) 3)) ∧
+          (∀
+              (c :
+                Prod.{0, 0} (Fin (OneMarkerDecomp.a.{u_1, u_2} D))
+                  (Prod.{0, 0} (List.{0} (Fin (OneMarkerDecomp.m.{u_1, u_2} D)))
+                    (Fin (OneMarkerDecomp.b.{u_1, u_2} D)))),
+              Eq.{max (u_1 + 1) (u_2 + 1)} ((gradeProj.{u_1, u_2} inrCount.{u_2, 0} 1) (coreRel c)) (coreRel c)) ∧
+            (Eq.{max (u_1 + 1) (u_2 + 1)} lam 0 →
+                ∀ (α : Fin (OneMarkerDecomp.a.{u_1, u_2} D)) (seq : List.{0} (Fin (OneMarkerDecomp.m.{u_1, u_2} D)))
+                  (β : Fin (OneMarkerDecomp.b.{u_1, u_2} D)),
+                  Eq.{max (u_1 + 1) (u_2 + 1)}
+                    ((wtPart.{u_1, u_2} (wtA.{u_2, 0} 1) (HAdd.hAdd.{0, 0, 0} (List.length.{0} seq) 3))
+                      (coreRel (Prod.mk.{0, 0} α (Prod.mk.{0, 0} seq β))))
+                    (coreRel (Prod.mk.{0, 0} α (Prod.mk.{0, 0} seq β)))) ∧
+              (∀ (k : ℕ),
+                  Eq.{1}
+                    (Nat.card.{0}
+                      ↑(Set.ofPred.{0}
+                          fun
+                            (c :
+                              Prod.{0, 0} (Fin (OneMarkerDecomp.a.{u_1, u_2} D))
+                                (Prod.{0, 0} (List.{0} (Fin (OneMarkerDecomp.m.{u_1, u_2} D)))
+                                  (Fin (OneMarkerDecomp.b.{u_1, u_2} D)))) =>
+                          Eq.{1} (List.length.{0} c.2.1) k))
+                    (HMul.hMul.{0, 0, 0}
+                      (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, u_2} D) (OneMarkerDecomp.b.{u_1, u_2} D))
+                      (HPow.hPow.{0, 0, 0} (OneMarkerDecomp.m.{u_1, u_2} D) k))) ∧
+                Nonempty.{max (u_1 + 1) ((max u_1 u_2) + 1)}
+                    (LinearEquiv.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K)
+                      (HasQuotient.Quotient.{max u_1 u_2, max u_1 u_2} (↥(oneMarkerDisplayedJ.{u_1, u_2, 0} W lam bW))
+                        (oneMarkerDisplayedBimod.{u_1, u_2, 0} W lam bW))
+                      (Finsupp.{0, u_1}
+                        (Prod.{0, 0} (Fin (OneMarkerDecomp.a.{u_1, u_2} D))
+                          (Prod.{0, 0} (List.{0} (Fin (OneMarkerDecomp.m.{u_1, u_2} D)))
+                            (Fin (OneMarkerDecomp.b.{u_1, u_2} D))))
+                        K)) ∧
+                  (∀ (G : Finset.{max u_2 u_1} (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X (Fin q)))),
+                      Eq.{max (u_1 + 1) (u_2 + 1)}
+                          (TwoSidedIdeal.ker.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+                            (AlgHom.toRingHom.{u_1, max u_1 u_2, max u_1 u_2}
+                              (oneMarkerDisplayedEval.{u_1, u_2, 0} W lam bW)))
+                          (TwoSidedIdeal.span.{max u_1 u_2} ↑G) →
+                        (Eq.{1} (OneMarkerDecomp.m.{u_1, u_2} D) 0 →
+                            LE.le.{0}
+                              (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, u_2} D) (OneMarkerDecomp.b.{u_1, u_2} D))
+                              (Finset.card.{max u_1 u_2} G)) ∧
+                          ¬(LT.lt.{0} 0
+                                (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, u_2} D)
+                                  (OneMarkerDecomp.b.{u_1, u_2} D)) ∧
+                              LT.lt.{0} 0 (OneMarkerDecomp.m.{u_1, u_2} D))) ∧
+                    ∀ (G : Set.{max u_2 u_1} (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X (Fin q)))),
+                      Eq.{max (u_1 + 1) (u_2 + 1)}
+                          (TwoSidedIdeal.ker.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+                            (AlgHom.toRingHom.{u_1, max u_1 u_2, max u_1 u_2}
+                              (oneMarkerDisplayedEval.{u_1, u_2, 0} W lam bW)))
+                          (TwoSidedIdeal.span.{max u_1 u_2} G) →
+                        (Eq.{1} (OneMarkerDecomp.m.{u_1, u_2} D) 0 →
+                            Set.Finite.{max u_1 u_2} G →
+                              LE.le.{0}
+                                (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, u_2} D) (OneMarkerDecomp.b.{u_1, u_2} D))
+                                (Set.ncard.{max u_1 u_2} G)) ∧
+                          (LT.lt.{0} 0
+                              (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, u_2} D) (OneMarkerDecomp.b.{u_1, u_2} D)) →
+                            LT.lt.{0} 0 (OneMarkerDecomp.m.{u_1, u_2} D) → Set.Infinite.{max u_1 u_2} G)
+'DecidingAbstractFreenessFull.oneMarker_minimal_presentation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@OneMarkerDecomp.basisJ_apply.{u_1,
+    u_2} : ∀ {K : Type u_1} {X : Type u_2} [inst : Field.{u_1} K] [inst_1 : Fintype.{u_2} X]
+  [inst_2 : DecidableEq.{u_2 + 1} X]
+  {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+  {hW : LE.le.{max u_1 u_2} W (leftMarkerSpace.{u_1, u_2} K X ⊔ rightMarkerSpace.{u_1, u_2} K X)}
+  {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, u_2} W hW lam)
+  (extL : List.{0} (OneMarkerDecomp.LIdx.{u_1, u_2} D)) (c : OneMarkerDecomp.CoreIdx.{u_1, u_2} D)
+  (extR : List.{0} (OneMarkerDecomp.RIdx.{u_1, u_2} D)),
+  Eq.{max (u_1 + 1) (u_2 + 1)} (↑↑((OneMarkerDecomp.basisJ.{u_1, u_2} D) (Prod.mk.{0, 0} extL (Prod.mk.{0, 0} c extR))))
+    (OneMarkerDecomp.coreBasisEl.{u_1, u_2} D extL c extR)
+'DecidingAbstractFreenessFull.OneMarkerDecomp.basisJ_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@OneMarkerDecomp.coreQuotMap_basisJ.{u_1,
+    u_2} : ∀ {K : Type u_1} {X : Type u_2} [inst : Field.{u_1} K] [inst_1 : Fintype.{u_2} X]
+  [inst_2 : DecidableEq.{u_2 + 1} X]
+  {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+  {hW : LE.le.{max u_1 u_2} W (leftMarkerSpace.{u_1, u_2} K X ⊔ rightMarkerSpace.{u_1, u_2} K X)}
+  {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, u_2} W hW lam)
+  (extL : List.{0} (OneMarkerDecomp.LIdx.{u_1, u_2} D)) (c : OneMarkerDecomp.CoreIdx.{u_1, u_2} D)
+  (extR : List.{0} (OneMarkerDecomp.RIdx.{u_1, u_2} D)),
+  Eq.{u_1 + 1}
+    ((OneMarkerDecomp.coreQuotMap.{u_1, u_2} D)
+      ((OneMarkerDecomp.basisJ.{u_1, u_2} D) (Prod.mk.{0, 0} extL (Prod.mk.{0, 0} c extR))))
+    (Finsupp.single.{0, u_1} c
+      (HMul.hMul.{u_1, u_1, u_1}
+        ((augHom.{u_1, u_2} K X) ((OneMarkerDecomp.equivL.{u_1, u_2} D) (evalWord.{u_1, 0} extL)))
+        ((augHom.{u_1, u_2} K X) ((OneMarkerDecomp.equivR.{u_1, u_2} D) (evalWord.{u_1, 0} extR)))))
+'DecidingAbstractFreenessFull.OneMarkerDecomp.coreQuotMap_basisJ' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@OneMarkerDecomp.bimoduleQuotientEquiv_mkQ.{u_1,
+    u_2} : ∀ {K : Type u_1} {X : Type u_2} [inst : Field.{u_1} K] [inst_1 : Fintype.{u_2} X]
+  [inst_2 : DecidableEq.{u_2 + 1} X]
+  {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+  {hW : LE.le.{max u_1 u_2} W (leftMarkerSpace.{u_1, u_2} K X ⊔ rightMarkerSpace.{u_1, u_2} K X)}
+  {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, u_2} W hW lam)
+  (j : ↥(OneMarkerDecomp.J_sub.{u_1, u_2} D)),
+  Eq.{u_1 + 1} ((OneMarkerDecomp.bimoduleQuotientEquiv.{u_1, u_2} D) ((OneMarkerDecomp.bimodQuotMk.{u_1, u_2} D) j))
+    ((OneMarkerDecomp.coreQuotMap.{u_1, u_2} D) j)
+'DecidingAbstractFreenessFull.OneMarkerDecomp.bimoduleQuotientEquiv_mkQ' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@oneMarker_wtFilteredHilbertSeries.{u_1,
+    u_2} : ∀ {K : Type u_1} {X : Type u_2} [inst : Field.{u_1} K] [inst_1 : Fintype.{u_2} X]
+  [inst_2 : DecidableEq.{u_2 + 1} X]
+  {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+  {hW : LE.le.{max u_1 u_2} W (leftMarkerSpace.{u_1, u_2} K X ⊔ rightMarkerSpace.{u_1, u_2} K X)}
+  {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, u_2} W hW lam)
+  {d_tape : ℕ},
+  LT.lt.{0} 0 d_tape →
+    Eq.{1}
+        (HMul.hMul.{0, 0, 0}
+          (wtFilteredHilbertSeries.{u_1, u_2} (wtB.{u_2} d_tape) (oneMarkerSubalgebra.{u_1, u_2} W lam))
+          (HAdd.hAdd.{0, 0, 0}
+            (HSub.hSub.{0, 0, 0}
+              (HSub.hSub.{0, 0, 0} 1
+                (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_2} X)) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} d_tape)))
+              (HMul.hMul.{0, 0, 0} (↑(OneMarkerDecomp.q.{u_1, u_2} D))
+                (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} (HAdd.hAdd.{0, 0, 0} d_tape 1))))
+            (HMul.hMul.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0}
+                (↑(HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, u_2} D) (OneMarkerDecomp.b.{u_1, u_2} D)))
+                (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 d_tape) 1)))
+              (geomSeries (OneMarkerDecomp.m.{u_1, u_2} D) d_tape))))
+        1 ∧
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0}
+          (wtFilteredHilbertSeries.{u_1, u_2} (wtB.{u_2} d_tape) (oneMarkerSubalgebra.{u_1, u_2} W lam))
+          (HAdd.hAdd.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0}
+              (HSub.hSub.{0, 0, 0}
+                (HSub.hSub.{0, 0, 0} 1
+                  (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_2} X)) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} d_tape)))
+                (HMul.hMul.{0, 0, 0} (↑(OneMarkerDecomp.q.{u_1, u_2} D))
+                  (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} (HAdd.hAdd.{0, 0, 0} d_tape 1))))
+              (HSub.hSub.{0, 0, 0} 1
+                (HMul.hMul.{0, 0, 0} (↑(OneMarkerDecomp.m.{u_1, u_2} D))
+                  (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} d_tape))))
+            (HMul.hMul.{0, 0, 0}
+              (↑(HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, u_2} D) (OneMarkerDecomp.b.{u_1, u_2} D)))
+              (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 d_tape) 1)))))
+        (HSub.hSub.{0, 0, 0} 1
+          (HMul.hMul.{0, 0, 0} (↑(OneMarkerDecomp.m.{u_1, u_2} D)) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} d_tape)))
+'DecidingAbstractFreenessFull.oneMarker_wtFilteredHilbertSeries' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@oneMarker_filteredHilbertSeries.{u_1,
+    u_2} : ∀ {K : Type u_1} {X : Type u_2} [inst : Field.{u_1} K] [inst_1 : Fintype.{u_2} X]
+  [inst_2 : DecidableEq.{u_2 + 1} X]
+  {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+  {hW : LE.le.{max u_1 u_2} W (leftMarkerSpace.{u_1, u_2} K X ⊔ rightMarkerSpace.{u_1, u_2} K X)}
+  {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, u_2} W hW lam),
+  Eq.{1}
+      (HMul.hMul.{0, 0, 0} (filteredHilbertSeries.{u_1, u_2} (oneMarkerSubalgebra.{u_1, u_2} W lam))
+        (HAdd.hAdd.{0, 0, 0}
+          (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_2} X)) PowerSeries.X.{0}))
+            (HMul.hMul.{0, 0, 0} (↑(OneMarkerDecomp.q.{u_1, u_2} D)) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+          (HMul.hMul.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0}
+              (↑(HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, u_2} D) (OneMarkerDecomp.b.{u_1, u_2} D)))
+              (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 3))
+            (PowerSeries.mk.{0} fun (k : ℕ) => HPow.hPow.{0, 0, 0} (↑(OneMarkerDecomp.m.{u_1, u_2} D)) k))))
+      1 ∧
+    Eq.{1}
+      (HMul.hMul.{0, 0, 0} (filteredHilbertSeries.{u_1, u_2} (oneMarkerSubalgebra.{u_1, u_2} W lam))
+        (HAdd.hAdd.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0}
+            (HSub.hSub.{0, 0, 0}
+              (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_2} X)) PowerSeries.X.{0}))
+              (HMul.hMul.{0, 0, 0} (↑(OneMarkerDecomp.q.{u_1, u_2} D)) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+            (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (↑(OneMarkerDecomp.m.{u_1, u_2} D)) PowerSeries.X.{0})))
+          (HMul.hMul.{0, 0, 0}
+            (↑(HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, u_2} D) (OneMarkerDecomp.b.{u_1, u_2} D)))
+            (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 3))))
+      (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (↑(OneMarkerDecomp.m.{u_1, u_2} D)) PowerSeries.X.{0}))
+'DecidingAbstractFreenessFull.oneMarker_filteredHilbertSeries' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@oneMarker_filteredHilbertSeries_threeGen_case.{u_1,
+    u_2} : ∀ {K : Type u_1} {X : Type u_2} [inst : Field.{u_1} K] [inst_1 : Fintype.{u_2} X]
+  [inst_2 : DecidableEq.{u_2 + 1} X]
+  {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+  {hW : LE.le.{max u_1 u_2} W (leftMarkerSpace.{u_1, u_2} K X ⊔ rightMarkerSpace.{u_1, u_2} K X)}
+  {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, u_2} W hW lam),
+  Eq.{1} (Fintype.card.{u_2} X) 1 →
+    Eq.{1} (OneMarkerDecomp.a.{u_1, u_2} D) 1 →
+      Eq.{1} (OneMarkerDecomp.b.{u_1, u_2} D) 1 →
+        Eq.{1} (OneMarkerDecomp.m.{u_1, u_2} D) 0 →
+          Eq.{1}
+            (HMul.hMul.{0, 0, 0} (filteredHilbertSeries.{u_1, u_2} (oneMarkerSubalgebra.{u_1, u_2} W lam))
+              (HAdd.hAdd.{0, 0, 0}
+                (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 PowerSeries.X.{0})
+                  (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+                (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 3)))
+            1
+'DecidingAbstractFreenessFull.oneMarker_filteredHilbertSeries_threeGen_case' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@prop6_binaryCubic_specialization.{u_1,
+    u_2} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  (W : Submodule.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) Unit))),
+  LE.le.{u_1} W (leftMarkerSpace.{u_1, 0} K (Fin 2) ⊔ rightMarkerSpace.{u_1, 0} K (Fin 2)) →
+    ∀ (lam : LinearMap.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} K) (↥W) K),
+      let R_bin := Subalgebra.map.{u_1, u_1, u_1} (binaryCubicEmbed.{u_1} K) (oneMarkerSubalgebra.{u_1, 0} W lam);
+      have a := Module.finrank.{u_1, u_1} K ↥(W ⊓ leftMarkerSpace.{u_1, 0} K (Fin 2));
+      have b := Module.finrank.{u_1, u_1} K ↥(W ⊓ rightMarkerSpace.{u_1, 0} K (Fin 2));
+      have q := Module.finrank.{u_1, u_1} K ↥W;
+      have m := HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} q a) b;
+      Function.Injective.{u_1 + 1, u_1 + 1} ⇑(binaryCubicEmbed.{u_1} K) ∧
+        (∀ (x : Fin 2),
+            LE.le.{0} (polyDeg.{u_1, 0} ((binaryCubicEmbed.{u_1} K) (FreeAlgebra.ι.{u_1, 0} K (Sum.inl.{0, 0} x)))) 3) ∧
+          (∀ (y : ↥W),
+              LE.le.{0}
+                (polyDeg.{u_1, 0}
+                  ((binaryCubicEmbed.{u_1} K)
+                    (HAdd.hAdd.{u_1, u_1, u_1} (↑y)
+                      (HSMul.hSMul.{u_1, u_1, u_1} (lam y) (markerZ.{u_1, 0} K (Fin 2))))))
+                3) ∧
+            (IsFreeAlgSubalgebra.{u_1, 0, u_2} R_bin ↔ Eq.{1} (HMul.hMul.{0, 0, 0} a b) 0) ∧
+              (IsFreeRingSubalgebra.{u_1, 0, u_2} R_bin ↔ Eq.{1} (HMul.hMul.{0, 0, 0} a b) 0) ∧
+                (IsFreeFinAlgSubalgebra.{u_1, 0} R_bin ↔ Eq.{1} (HMul.hMul.{0, 0, 0} a b) 0) ∧
+                  (IsFinitelyPresentedAlg.{u_1, u_1} K ↥R_bin ↔ Eq.{1} (HMul.hMul.{0, 0, 0} a b) 0 ∨ Eq.{1} m 0) ∧
+                    (∀ (bW : Module.Basis.{0, u_1, u_1} (Fin q) K ↥W),
+                        Function.Surjective.{u_1 + 1, u_1 + 1} ⇑(binaryCubicDisplayedEval.{u_1, 0} W lam bW) ∧
+                          ∃ (coreRel :
+                            Prod.{0, 0} (Fin a) (Prod.{0, 0} (List.{0} (Fin m)) (Fin b)) →
+                              FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) (Fin q))),
+                            Function.Injective.{1, u_1 + 1} coreRel ∧
+                              Eq.{u_1 + 1}
+                                  (TwoSidedIdeal.ker.{u_1, u_1, u_1}
+                                    (AlgHom.toRingHom.{u_1, u_1, u_1} (binaryCubicDisplayedEval.{u_1, 0} W lam bW)))
+                                  (TwoSidedIdeal.span.{u_1} (Set.range.{u_1, 1} coreRel)) ∧
+                                (∀ (α : Fin a) (seq : List.{0} (Fin m)) (β : Fin b),
+                                    Eq.{1}
+                                      (wtDeg.{u_1, 0} (wtA.{0, 0} 2)
+                                        (coreRel (Prod.mk.{0, 0} α (Prod.mk.{0, 0} seq β))))
+                                      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (List.length.{0} seq)) 5)) ∧
+                                  (∀ (c : Prod.{0, 0} (Fin a) (Prod.{0, 0} (List.{0} (Fin m)) (Fin b))),
+                                      Eq.{u_1 + 1} ((gradeProj.{u_1, 0} inrCount.{0, 0} 1) (coreRel c)) (coreRel c)) ∧
+                                    (Eq.{u_1 + 1} lam 0 →
+                                        ∀ (α : Fin a) (seq : List.{0} (Fin m)) (β : Fin b),
+                                          Eq.{u_1 + 1}
+                                            ((wtPart.{u_1, 0} (wtA.{0, 0} 2)
+                                                (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (List.length.{0} seq)) 5))
+                                              (coreRel (Prod.mk.{0, 0} α (Prod.mk.{0, 0} seq β))))
+                                            (coreRel (Prod.mk.{0, 0} α (Prod.mk.{0, 0} seq β)))) ∧
+                                      (∀ (k : ℕ),
+                                          Eq.{1}
+                                            (Nat.card.{0}
+                                              ↑(Set.ofPred.{0}
+                                                  fun
+                                                    (c :
+                                                      Prod.{0, 0} (Fin a) (Prod.{0, 0} (List.{0} (Fin m)) (Fin b))) =>
+                                                  Eq.{1} (List.length.{0} c.2.1) k))
+                                            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} a b) (HPow.hPow.{0, 0, 0} m k))) ∧
+                                        Nonempty.{u_1 + 1}
+                                            (LinearEquiv.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} K)
+                                              (HasQuotient.Quotient.{u_1, u_1}
+                                                (↥(oneMarkerDisplayedJ.{u_1, 0, 0} W lam bW))
+                                                (oneMarkerDisplayedBimod.{u_1, 0, 0} W lam bW))
+                                              (Finsupp.{0, u_1}
+                                                (Prod.{0, 0} (Fin a) (Prod.{0, 0} (List.{0} (Fin m)) (Fin b))) K)) ∧
+                                          (∀ (G : Finset.{u_1} (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) (Fin q)))),
+                                              Eq.{u_1 + 1}
+                                                  (TwoSidedIdeal.ker.{u_1, u_1, u_1}
+                                                    (AlgHom.toRingHom.{u_1, u_1, u_1}
+                                                      (binaryCubicDisplayedEval.{u_1, 0} W lam bW)))
+                                                  (TwoSidedIdeal.span.{u_1} ↑G) →
+                                                (Eq.{1} m 0 →
+                                                    LE.le.{0} (HMul.hMul.{0, 0, 0} a b) (Finset.card.{u_1} G)) ∧
+                                                  ¬(LT.lt.{0} 0 (HMul.hMul.{0, 0, 0} a b) ∧ LT.lt.{0} 0 m)) ∧
+                                            ∀ (G : Set.{u_1} (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) (Fin q)))),
+                                              Eq.{u_1 + 1}
+                                                  (TwoSidedIdeal.ker.{u_1, u_1, u_1}
+                                                    (AlgHom.toRingHom.{u_1, u_1, u_1}
+                                                      (binaryCubicDisplayedEval.{u_1, 0} W lam bW)))
+                                                  (TwoSidedIdeal.span.{u_1} G) →
+                                                (Eq.{1} m 0 →
+                                                    Set.Finite.{u_1} G →
+                                                      LE.le.{0} (HMul.hMul.{0, 0, 0} a b) (Set.ncard.{u_1} G)) ∧
+                                                  (LT.lt.{0} 0 (HMul.hMul.{0, 0, 0} a b) →
+                                                    LT.lt.{0} 0 m → Set.Infinite.{u_1} G)) ∧
+                      Eq.{1}
+                          (HMul.hMul.{0, 0, 0} (filteredHilbertSeries.{u_1, 0} R_bin)
+                            (HAdd.hAdd.{0, 0, 0}
+                              (HSub.hSub.{0, 0, 0}
+                                (HSub.hSub.{0, 0, 0} 1
+                                  (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+                                (HMul.hMul.{0, 0, 0} (↑q) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 3)))
+                              (HMul.hMul.{0, 0, 0}
+                                (HMul.hMul.{0, 0, 0} (↑(HMul.hMul.{0, 0, 0} a b))
+                                  (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 5))
+                                (PowerSeries.mk.{0} fun (k : ℕ) =>
+                                  ite.{1} (Eq.{1} (HMod.hMod.{0, 0, 0} k 2) 0)
+                                    (HPow.hPow.{0, 0, 0} (↑m) (HDiv.hDiv.{0, 0, 0} k 2)) 0))))
+                          1 ∧
+                        Eq.{1}
+                          (HMul.hMul.{0, 0, 0} (filteredHilbertSeries.{u_1, 0} R_bin)
+                            (HAdd.hAdd.{0, 0, 0}
+                              (HMul.hMul.{0, 0, 0}
+                                (HSub.hSub.{0, 0, 0}
+                                  (HSub.hSub.{0, 0, 0} 1
+                                    (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+                                  (HMul.hMul.{0, 0, 0} (↑q) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 3)))
+                                (HSub.hSub.{0, 0, 0} 1
+                                  (HMul.hMul.{0, 0, 0} (↑m) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2))))
+                              (HMul.hMul.{0, 0, 0} (↑(HMul.hMul.{0, 0, 0} a b))
+                                (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 5))))
+                          (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (↑m) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+'DecidingAbstractFreenessFull.prop6_binaryCubic_specialization' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+binaryCubicEmbed.{u_1} : (K : Type u_1) →
+  [inst : CommSemiring.{u_1} K] →
+    AlgHom.{u_1, u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) Unit)) (FreeAlgebra.{u_1, 0} K (Fin 2))
+'DecidingAbstractFreenessFull.binaryCubicEmbed' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+binaryCubicEmbed_inl_zero.{u_1} : ∀ (K : Type u_1) [inst : CommSemiring.{u_1} K],
+  Eq.{u_1 + 1} ((binaryCubicEmbed.{u_1} K) (FreeAlgebra.ι.{u_1, 0} K (Sum.inl.{0, 0} 0)))
+    (HMul.hMul.{u_1, u_1, u_1} (FreeAlgebra.ι.{u_1, 0} K 0) (FreeAlgebra.ι.{u_1, 0} K 0))
+'DecidingAbstractFreenessFull.binaryCubicEmbed_inl_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+binaryCubicEmbed_inl_one.{u_1} : ∀ (K : Type u_1) [inst : CommSemiring.{u_1} K],
+  Eq.{u_1 + 1} ((binaryCubicEmbed.{u_1} K) (FreeAlgebra.ι.{u_1, 0} K (Sum.inl.{0, 0} 1)))
+    (HMul.hMul.{u_1, u_1, u_1} (FreeAlgebra.ι.{u_1, 0} K 0) (FreeAlgebra.ι.{u_1, 0} K 1))
+'DecidingAbstractFreenessFull.binaryCubicEmbed_inl_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+binaryCubicEmbed_inr.{u_1} : ∀ (K : Type u_1) [inst : CommSemiring.{u_1} K],
+  Eq.{u_1 + 1} ((binaryCubicEmbed.{u_1} K) (FreeAlgebra.ι.{u_1, 0} K (Sum.inr.{0, 0} ()))) (FreeAlgebra.ι.{u_1, 0} K 1)
+'DecidingAbstractFreenessFull.binaryCubicEmbed_inr' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+binaryCubicEmbed_injective.{u_1} : ∀ (K : Type u_1) [inst : CommSemiring.{u_1} K],
+  Function.Injective.{u_1 + 1, u_1 + 1} ⇑(binaryCubicEmbed.{u_1} K)
+'DecidingAbstractFreenessFull.binaryCubicEmbed_injective' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@binaryCubic_mem_polyDeg_le_three.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  {W : Submodule.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) Unit))},
+  LE.le.{u_1} W (leftMarkerSpace.{u_1, 0} K (Fin 2) ⊔ rightMarkerSpace.{u_1, 0} K (Fin 2)) →
+    ∀ (lam : LinearMap.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} K) (↥W) K),
+      (∀ (x : Fin 2),
+          LE.le.{0} (polyDeg.{u_1, 0} ((binaryCubicEmbed.{u_1} K) (FreeAlgebra.ι.{u_1, 0} K (Sum.inl.{0, 0} x)))) 3) ∧
+        (∀ (w : ↥W),
+            LE.le.{0}
+              (polyDeg.{u_1, 0}
+                ((binaryCubicEmbed.{u_1} K)
+                  (HAdd.hAdd.{u_1, u_1, u_1} (↑w) (HSMul.hSMul.{u_1, u_1, u_1} (lam w) (markerZ.{u_1, 0} K (Fin 2))))))
+              3) ∧
+          (∀ (x : Fin 2),
+              Membership.mem.{u_1, u_1}
+                (Subalgebra.map.{u_1, u_1, u_1} (binaryCubicEmbed.{u_1} K) (oneMarkerSubalgebra.{u_1, 0} W lam))
+                ((binaryCubicEmbed.{u_1} K) (FreeAlgebra.ι.{u_1, 0} K (Sum.inl.{0, 0} x)))) ∧
+            (∀ (w : ↥W),
+                Membership.mem.{u_1, u_1}
+                  (Subalgebra.map.{u_1, u_1, u_1} (binaryCubicEmbed.{u_1} K) (oneMarkerSubalgebra.{u_1, 0} W lam))
+                  ((binaryCubicEmbed.{u_1} K)
+                    (HAdd.hAdd.{u_1, u_1, u_1} (↑w)
+                      (HSMul.hSMul.{u_1, u_1, u_1} (lam w) (markerZ.{u_1, 0} K (Fin 2)))))) ∧
+              Eq.{u_1 + 1}
+                (Subalgebra.map.{u_1, u_1, u_1} (binaryCubicEmbed.{u_1} K) (oneMarkerSubalgebra.{u_1, 0} W lam))
+                (Algebra.adjoin.{u_1, u_1} K
+                  (Union.union.{u_1}
+                    (Set.range.{u_1, 1} fun (x : Fin 2) =>
+                      (binaryCubicEmbed.{u_1} K) (FreeAlgebra.ι.{u_1, 0} K (Sum.inl.{0, 0} x)))
+                    (Set.range.{u_1, u_1 + 1} fun (w : ↥W) =>
+                      (binaryCubicEmbed.{u_1} K)
+                        (HAdd.hAdd.{u_1, u_1, u_1} (↑w)
+                          (HSMul.hSMul.{u_1, u_1, u_1} (lam w) (markerZ.{u_1, 0} K (Fin 2)))))))
+'DecidingAbstractFreenessFull.binaryCubic_mem_polyDeg_le_three' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@binaryCubic_isFreeAlg_iff.{u_1,
+    u_2} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  {W : Submodule.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) Unit))}
+  {hW : LE.le.{u_1} W (leftMarkerSpace.{u_1, 0} K (Fin 2) ⊔ rightMarkerSpace.{u_1, 0} K (Fin 2))}
+  {lam : LinearMap.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, 0} W hW lam),
+  IsFreeAlgSubalgebra.{u_1, 0, u_2}
+      (Subalgebra.map.{u_1, u_1, u_1} (binaryCubicEmbed.{u_1} K) (oneMarkerSubalgebra.{u_1, 0} W lam)) ↔
+    Eq.{1} (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, 0} D) (OneMarkerDecomp.b.{u_1, 0} D)) 0
+'DecidingAbstractFreenessFull.binaryCubic_isFreeAlg_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@binaryCubic_isFreeRing_iff.{u_1,
+    u_2} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  {W : Submodule.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) Unit))}
+  {hW : LE.le.{u_1} W (leftMarkerSpace.{u_1, 0} K (Fin 2) ⊔ rightMarkerSpace.{u_1, 0} K (Fin 2))}
+  {lam : LinearMap.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, 0} W hW lam),
+  IsFreeRingSubalgebra.{u_1, 0, u_2}
+      (Subalgebra.map.{u_1, u_1, u_1} (binaryCubicEmbed.{u_1} K) (oneMarkerSubalgebra.{u_1, 0} W lam)) ↔
+    Eq.{1} (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, 0} D) (OneMarkerDecomp.b.{u_1, 0} D)) 0
+'DecidingAbstractFreenessFull.binaryCubic_isFreeRing_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@binaryCubic_isFree_iff.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  {W : Submodule.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) Unit))}
+  {hW : LE.le.{u_1} W (leftMarkerSpace.{u_1, 0} K (Fin 2) ⊔ rightMarkerSpace.{u_1, 0} K (Fin 2))}
+  {lam : LinearMap.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, 0} W hW lam),
+  IsFreeFinAlgSubalgebra.{u_1, 0}
+      (Subalgebra.map.{u_1, u_1, u_1} (binaryCubicEmbed.{u_1} K) (oneMarkerSubalgebra.{u_1, 0} W lam)) ↔
+    Eq.{1} (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, 0} D) (OneMarkerDecomp.b.{u_1, 0} D)) 0
+'DecidingAbstractFreenessFull.binaryCubic_isFree_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@binaryCubic_isFinitelyPresented_iff.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  {W : Submodule.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) Unit))}
+  {hW : LE.le.{u_1} W (leftMarkerSpace.{u_1, 0} K (Fin 2) ⊔ rightMarkerSpace.{u_1, 0} K (Fin 2))}
+  {lam : LinearMap.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, 0} W hW lam),
+  IsFinitelyPresentedAlg.{u_1, u_1} K
+      ↥(Subalgebra.map.{u_1, u_1, u_1} (binaryCubicEmbed.{u_1} K) (oneMarkerSubalgebra.{u_1, 0} W lam)) ↔
+    Eq.{1} (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, 0} D) (OneMarkerDecomp.b.{u_1, 0} D)) 0 ∨
+      Eq.{1} (OneMarkerDecomp.m.{u_1, 0} D) 0
+'DecidingAbstractFreenessFull.binaryCubic_isFinitelyPresented_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@binaryCubicDisplayedEval_surjective.{u_1,
+    u_2} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  (W : Submodule.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) Unit)))
+  (lam : LinearMap.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} K) (↥W) K) {ι : Type u_2}
+  (bW : Module.Basis.{u_2, u_1, u_1} ι K ↥W),
+  Function.Surjective.{max (u_1 + 1) (u_2 + 1), u_1 + 1} ⇑(binaryCubicDisplayedEval.{u_1, u_2} W lam bW)
+'DecidingAbstractFreenessFull.binaryCubicDisplayedEval_surjective' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@binaryCubic_minimal_presentation.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  {W : Submodule.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) Unit))}
+  {hW : LE.le.{u_1} W (leftMarkerSpace.{u_1, 0} K (Fin 2) ⊔ rightMarkerSpace.{u_1, 0} K (Fin 2))}
+  {lam : LinearMap.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, 0} W hW lam) {q : ℕ}
+  (bW : Module.Basis.{0, u_1, u_1} (Fin q) K ↥W),
+  ∃ (coreRel :
+    Prod.{0, 0} (Fin (OneMarkerDecomp.a.{u_1, 0} D))
+        (Prod.{0, 0} (List.{0} (Fin (OneMarkerDecomp.m.{u_1, 0} D))) (Fin (OneMarkerDecomp.b.{u_1, 0} D))) →
+      FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) (Fin q))),
+    Function.Injective.{1, u_1 + 1} coreRel ∧
+      Eq.{u_1 + 1}
+          (TwoSidedIdeal.ker.{u_1, u_1, u_1}
+            (AlgHom.toRingHom.{u_1, u_1, u_1} (binaryCubicDisplayedEval.{u_1, 0} W lam bW)))
+          (TwoSidedIdeal.span.{u_1} (Set.range.{u_1, 1} coreRel)) ∧
+        (∀ (α : Fin (OneMarkerDecomp.a.{u_1, 0} D)) (seq : List.{0} (Fin (OneMarkerDecomp.m.{u_1, 0} D)))
+            (β : Fin (OneMarkerDecomp.b.{u_1, 0} D)),
+            Eq.{1} (wtDeg.{u_1, 0} (wtA.{0, 0} 2) (coreRel (Prod.mk.{0, 0} α (Prod.mk.{0, 0} seq β))))
+              (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (List.length.{0} seq)) 5)) ∧
+          (∀
+              (c :
+                Prod.{0, 0} (Fin (OneMarkerDecomp.a.{u_1, 0} D))
+                  (Prod.{0, 0} (List.{0} (Fin (OneMarkerDecomp.m.{u_1, 0} D))) (Fin (OneMarkerDecomp.b.{u_1, 0} D)))),
+              Eq.{u_1 + 1} ((gradeProj.{u_1, 0} inrCount.{0, 0} 1) (coreRel c)) (coreRel c)) ∧
+            (Eq.{u_1 + 1} lam 0 →
+                ∀ (α : Fin (OneMarkerDecomp.a.{u_1, 0} D)) (seq : List.{0} (Fin (OneMarkerDecomp.m.{u_1, 0} D)))
+                  (β : Fin (OneMarkerDecomp.b.{u_1, 0} D)),
+                  Eq.{u_1 + 1}
+                    ((wtPart.{u_1, 0} (wtA.{0, 0} 2)
+                        (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (List.length.{0} seq)) 5))
+                      (coreRel (Prod.mk.{0, 0} α (Prod.mk.{0, 0} seq β))))
+                    (coreRel (Prod.mk.{0, 0} α (Prod.mk.{0, 0} seq β)))) ∧
+              (∀ (k : ℕ),
+                  Eq.{1}
+                    (Nat.card.{0}
+                      ↑(Set.ofPred.{0}
+                          fun
+                            (c :
+                              Prod.{0, 0} (Fin (OneMarkerDecomp.a.{u_1, 0} D))
+                                (Prod.{0, 0} (List.{0} (Fin (OneMarkerDecomp.m.{u_1, 0} D)))
+                                  (Fin (OneMarkerDecomp.b.{u_1, 0} D)))) =>
+                          Eq.{1} (List.length.{0} c.2.1) k))
+                    (HMul.hMul.{0, 0, 0}
+                      (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, 0} D) (OneMarkerDecomp.b.{u_1, 0} D))
+                      (HPow.hPow.{0, 0, 0} (OneMarkerDecomp.m.{u_1, 0} D) k))) ∧
+                Nonempty.{u_1 + 1}
+                    (LinearEquiv.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} K)
+                      (HasQuotient.Quotient.{u_1, u_1} (↥(oneMarkerDisplayedJ.{u_1, 0, 0} W lam bW))
+                        (oneMarkerDisplayedBimod.{u_1, 0, 0} W lam bW))
+                      (Finsupp.{0, u_1}
+                        (Prod.{0, 0} (Fin (OneMarkerDecomp.a.{u_1, 0} D))
+                          (Prod.{0, 0} (List.{0} (Fin (OneMarkerDecomp.m.{u_1, 0} D)))
+                            (Fin (OneMarkerDecomp.b.{u_1, 0} D))))
+                        K)) ∧
+                  (∀ (G : Finset.{u_1} (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) (Fin q)))),
+                      Eq.{u_1 + 1}
+                          (TwoSidedIdeal.ker.{u_1, u_1, u_1}
+                            (AlgHom.toRingHom.{u_1, u_1, u_1} (binaryCubicDisplayedEval.{u_1, 0} W lam bW)))
+                          (TwoSidedIdeal.span.{u_1} ↑G) →
+                        (Eq.{1} (OneMarkerDecomp.m.{u_1, 0} D) 0 →
+                            LE.le.{0}
+                              (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, 0} D) (OneMarkerDecomp.b.{u_1, 0} D))
+                              (Finset.card.{u_1} G)) ∧
+                          ¬(LT.lt.{0} 0
+                                (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, 0} D) (OneMarkerDecomp.b.{u_1, 0} D)) ∧
+                              LT.lt.{0} 0 (OneMarkerDecomp.m.{u_1, 0} D))) ∧
+                    ∀ (G : Set.{u_1} (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) (Fin q)))),
+                      Eq.{u_1 + 1}
+                          (TwoSidedIdeal.ker.{u_1, u_1, u_1}
+                            (AlgHom.toRingHom.{u_1, u_1, u_1} (binaryCubicDisplayedEval.{u_1, 0} W lam bW)))
+                          (TwoSidedIdeal.span.{u_1} G) →
+                        (Eq.{1} (OneMarkerDecomp.m.{u_1, 0} D) 0 →
+                            Set.Finite.{u_1} G →
+                              LE.le.{0}
+                                (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, 0} D) (OneMarkerDecomp.b.{u_1, 0} D))
+                                (Set.ncard.{u_1} G)) ∧
+                          (LT.lt.{0} 0
+                              (HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, 0} D) (OneMarkerDecomp.b.{u_1, 0} D)) →
+                            LT.lt.{0} 0 (OneMarkerDecomp.m.{u_1, 0} D) → Set.Infinite.{u_1} G)
+'DecidingAbstractFreenessFull.binaryCubic_minimal_presentation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@binaryCubic_filteredHilbertSeries.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  {W : Submodule.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) Unit))}
+  {hW : LE.le.{u_1} W (leftMarkerSpace.{u_1, 0} K (Fin 2) ⊔ rightMarkerSpace.{u_1, 0} K (Fin 2))}
+  {lam : LinearMap.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} K) (↥W) K} (D : OneMarkerDecomp.{u_1, 0} W hW lam),
+  Eq.{1}
+      (HMul.hMul.{0, 0, 0}
+        (filteredHilbertSeries.{u_1, 0}
+          (Subalgebra.map.{u_1, u_1, u_1} (binaryCubicEmbed.{u_1} K) (oneMarkerSubalgebra.{u_1, 0} W lam)))
+        (HAdd.hAdd.{0, 0, 0}
+          (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+            (HMul.hMul.{0, 0, 0} (↑(OneMarkerDecomp.q.{u_1, 0} D)) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 3)))
+          (HMul.hMul.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (↑(HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, 0} D) (OneMarkerDecomp.b.{u_1, 0} D)))
+              (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 5))
+            (PowerSeries.mk.{0} fun (k : ℕ) =>
+              ite.{1} (Eq.{1} (HMod.hMod.{0, 0, 0} k 2) 0)
+                (HPow.hPow.{0, 0, 0} (↑(OneMarkerDecomp.m.{u_1, 0} D)) (HDiv.hDiv.{0, 0, 0} k 2)) 0))))
+      1 ∧
+    Eq.{1}
+      (HMul.hMul.{0, 0, 0}
+        (filteredHilbertSeries.{u_1, 0}
+          (Subalgebra.map.{u_1, u_1, u_1} (binaryCubicEmbed.{u_1} K) (oneMarkerSubalgebra.{u_1, 0} W lam)))
+        (HAdd.hAdd.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0}
+            (HSub.hSub.{0, 0, 0}
+              (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+              (HMul.hMul.{0, 0, 0} (↑(OneMarkerDecomp.q.{u_1, 0} D)) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 3)))
+            (HSub.hSub.{0, 0, 0} 1
+              (HMul.hMul.{0, 0, 0} (↑(OneMarkerDecomp.m.{u_1, 0} D)) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2))))
+          (HMul.hMul.{0, 0, 0} (↑(HMul.hMul.{0, 0, 0} (OneMarkerDecomp.a.{u_1, 0} D) (OneMarkerDecomp.b.{u_1, 0} D)))
+            (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 5))))
+      (HSub.hSub.{0, 0, 0} 1
+        (HMul.hMul.{0, 0, 0} (↑(OneMarkerDecomp.m.{u_1, 0} D)) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+'DecidingAbstractFreenessFull.binaryCubic_filteredHilbertSeries' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pcp12WRS_coreCycle_of_machine.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K] (P : BinaryPCPInstance)
+  {cs : List.{0} (FTMCfg (PCPTape P) PCPState)},
+  FiniteTapeMachine.IsCoreCycle.{u_1} (pcpMachine.{u_1} K P) cs →
+    ∃ (edges : List.{0} (Prod.{0, 0} (List.{0} (PCPTape P)) (Prod.{0, 0} (RuleIdx12 P) (List.{0} (PCPTape P))))),
+      WeightedRewriteSystem.IsCoreCycle.{u_1, 0, 0, 0} (pcp12WRS.{u_1} K P) edges ∧
+        Eq.{1} (List.map.{0, 0} pcpEdge12ToCfg edges) cs
+'DecidingAbstractFreenessFull.pcp12WRS_coreCycle_of_machine' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pcp12WRS_infinite_core_cycles.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K] {P : BinaryPCPInstance},
+  HasBinaryPCPSolution P →
+    Set.Infinite.{0}
+      (Set.ofPred.{0}
+        fun (c : List.{0} (Prod.{0, 0} (List.{0} (PCPTape P)) (Prod.{0, 0} (RuleIdx12 P) (List.{0} (PCPTape P))))) =>
+        WeightedRewriteSystem.IsCoreCycle.{u_1, 0, 0, 0} (pcp12WRS.{u_1} K P) c ∧
+          Eq.{u_1 + 1}
+            (Matrix.det.{u_1, 0}
+              (HSub.hSub.{u_1, u_1, u_1} 1
+                (WeightedRewriteSystem.cycleProduct.{u_1, 0, 0, 0} (pcp12WRS.{u_1} K P)
+                  (List.map.{0, 0}
+                    (fun (e : Prod.{0, 0} (List.{0} (PCPTape P)) (Prod.{0, 0} (RuleIdx12 P) (List.{0} (PCPTape P)))) =>
+                      e.2.1)
+                    c))))
+            0)
+'DecidingAbstractFreenessFull.pcp12WRS_infinite_core_cycles' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pcp12ToQuadBinom_fp_iff.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K] (P : BinaryPCPInstance),
+  IsFinitelyPresentedAlg.{u_1, u_1} K ↥(adjoinQuadBinom.{u_1} K (pcp12ToQuadBinom P)) ↔ ¬HasBinaryPCPSolution P
+'DecidingAbstractFreenessFull.pcp12ToQuadBinom_fp_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pcp12ToSignedTwoLetter_fp_iff.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K] (P : BinaryPCPInstance),
+  IsFinitelyPresentedAlg.{u_1, u_1} K
+      ↥(adjoinRawPolyList.{u_1, 0}
+          (List.map.{0, u_1} (RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1}) ↑(pcp12ToSignedTwoLetter P))) ↔
+    ¬HasBinaryPCPSolution P
+'DecidingAbstractFreenessFull.pcp12ToSignedTwoLetter_fp_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@exceptional_three_gen_props.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] (α β : K),
+  have x := FreeAlgebra.ι.{u_1, 0} K 0;
+  have y := FreeAlgebra.ι.{u_1, 0} K 1;
+  let R :=
+    K[x, HMul.hMul.{u_1, u_1, u_1} (HAdd.hAdd.{u_1, u_1, u_1} x (HSMul.hSMul.{u_1, u_1, u_1} α 1)) y,
+      HMul.hMul.{u_1, u_1, u_1} y (HAdd.hAdd.{u_1, u_1, u_1} x (HSMul.hSMul.{u_1, u_1, u_1} β 1))];
+  ¬IsFreeFinAlgSubalgebra.{u_1, 0} R ∧
+    (∃ (f : AlgHom.{u_1, u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin 3)) ↥R) (rel : FreeAlgebra.{u_1, 0} K (Fin 3)),
+        Function.Surjective.{u_1 + 1, u_1 + 1} ⇑f ∧
+          Eq.{u_1 + 1} (TwoSidedIdeal.ker.{u_1, u_1, u_1} (AlgHom.toRingHom.{u_1, u_1, u_1} f))
+            (TwoSidedIdeal.span.{u_1} (singleton.{u_1, u_1} rel))) ∧
+      IsFinitelyPresentedAlg.{u_1, u_1} K ↥R ∧
+        Eq.{1}
+          (HMul.hMul.{0, 0, 0} (filteredHilbertSeries.{u_1, 0} R)
+            (HAdd.hAdd.{0, 0, 0}
+              (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 PowerSeries.X.{0})
+                (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+              (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 3)))
+          1
+'DecidingAbstractFreenessFull.exceptional_three_gen_props' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@exceptional_four_gen_props.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] (α β γ : K),
+  have x := FreeAlgebra.ι.{u_1, 0} K 0;
+  have y := FreeAlgebra.ι.{u_1, 0} K 1;
+  let R :=
+    K[x, HMul.hMul.{u_1, u_1, u_1} (HAdd.hAdd.{u_1, u_1, u_1} x (HSMul.hSMul.{u_1, u_1, u_1} α 1)) y,
+      HMul.hMul.{u_1, u_1, u_1} y (HAdd.hAdd.{u_1, u_1, u_1} x (HSMul.hSMul.{u_1, u_1, u_1} β 1)),
+      HAdd.hAdd.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} y y) (HSMul.hSMul.{u_1, u_1, u_1} γ y)];
+  ¬IsFreeFinAlgSubalgebra.{u_1, 0} R ∧
+    ¬IsFinitelyPresentedAlg.{u_1, u_1} K ↥R ∧
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0} (filteredHilbertSeries.{u_1, 0} R)
+          (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 PowerSeries.X.{0}))
+            (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))))
+        (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2)))
+          (HMul.hMul.{0, 0, 0} PowerSeries.X.{0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 PowerSeries.X.{0}))))
+'DecidingAbstractFreenessFull.exceptional_four_gen_props' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@clockedWeight.{u_1} : {Digit Q Γ : Type} →
+  {K : Type u_1} →
+    [Field.{u_1} K] →
+      {r : ℕ} →
+        (Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K) →
+          Matrix.{0, 0, u_1} (Fin r) (Fin r) K → ClockState Q → ClockAlph Digit Γ → Matrix.{0, 0, u_1} (Fin r) (Fin r) K
+'DecidingAbstractFreenessFull.clockedWeight' depends on axioms: [propext, Quot.sound.{u}]
+@clockedWeight_ne_resetRewind_L.{u_1} : ∀ {Digit Q Γ : Type} {K : Type u_1} [inst : Field.{u_1} K] {r : ℕ}
+  (idxWeight₁ idxWeight₂ : Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+  (closeWeight₁ closeWeight₂ : Matrix.{0, 0, u_1} (Fin r) (Fin r) K),
+  Eq.{u_1 + 1} idxWeight₁ idxWeight₂ →
+    ∀ (q : ClockState Q) (a : ClockAlph Digit Γ),
+      Ne.{1} (Prod.mk.{0, 0} q a) (Prod.mk.{0, 0} ClockState.resetRewind ClockAlph.L) →
+        Eq.{u_1 + 1} (clockedWeight.{u_1} idxWeight₁ closeWeight₁ q a) (clockedWeight.{u_1} idxWeight₂ closeWeight₂ q a)
+'DecidingAbstractFreenessFull.clockedWeight_ne_resetRewind_L' depends on axioms: [propext, Quot.sound.{u}]
+@clockWeightRaw.{u_1} : {Digit : Type} →
+  [inst : Fintype.{0} Digit] →
+    [inst_1 : DecidableEq.{1} Digit] →
+      (M : OneSidedTM (Option.{0} Digit)) →
+        {K : Type u_1} →
+          [Field.{u_1} K] →
+            {r : ℕ} →
+              (Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K) →
+                Matrix.{0, 0, u_1} (Fin r) (Fin r) K → ClockRuleIdx M → Matrix.{0, 0, u_1} (Fin r) (Fin r) K
+'DecidingAbstractFreenessFull.clockWeightRaw' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@clockRuleRaw.{u_1} : {Digit : Type} →
+  [inst : Fintype.{0} Digit] →
+    [inst_1 : DecidableEq.{1} Digit] →
+      (M : OneSidedTM (Option.{0} Digit)) →
+        (r : ℕ) →
+          {C : Type u_1} →
+            C → (ClockRuleIdx M → Fin r → Fin r → C) → ClockRuleIdx M → Fin r → RawPoly.{0, u_1} (Fin 2) C
+'DecidingAbstractFreenessFull.clockRuleRaw' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@clockAllRawPolys_length.{u_1} : ∀ {Digit : Type} [inst : Fintype.{0} Digit] [inst_1 : DecidableEq.{1} Digit]
+  (M : OneSidedTM (Option.{0} Digit)) (r : ℕ) {C : Type u_1} (c1 : C) (negW : ClockRuleIdx M → Fin r → Fin r → C),
+  Eq.{1} (List.length.{u_1} (clockAllRawPolys.{u_1} M r c1 negW))
+    (HAdd.hAdd.{0, 0, 0} (Fintype.card.{0} (ClockAlph Digit M.Γ))
+      (Fintype.card.{0} (Prod.{0, 0} (ClockRuleIdx M) (Fin r))))
+'DecidingAbstractFreenessFull.clockAllRawPolys_length' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@clockAllRawPolys_getElem_lt.{u_1} : ∀ {Digit : Type} [inst : Fintype.{0} Digit] [inst_1 : DecidableEq.{1} Digit]
+  (M : OneSidedTM (Option.{0} Digit)) (r : ℕ) {C : Type u_1} (c1 : C) (negW : ClockRuleIdx M → Fin r → Fin r → C)
+  (i : ℕ) (hi : LT.lt.{0} i (List.length.{u_1} (clockAllRawPolys.{u_1} M r c1 negW)))
+  (hlt : LT.lt.{0} i (Fintype.card.{0} (ClockAlph Digit M.Γ))),
+  Eq.{u_1 + 1} (getElem.{u_1, 0, u_1} (clockAllRawPolys.{u_1} M r c1 negW) i hi)
+    (clockTapeRaw.{u_1} M r c1 ((Equiv.symm.{1, 1} (Fintype.equivFin.{0} (ClockAlph Digit M.Γ))) ⟨i, hlt⟩))
+'DecidingAbstractFreenessFull.clockAllRawPolys_getElem_lt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@clockAllRawPolys_getElem_ge.{u_1} : ∀ {Digit : Type} [inst : Fintype.{0} Digit] [inst_1 : DecidableEq.{1} Digit]
+  (M : OneSidedTM (Option.{0} Digit)) (r : ℕ) {C : Type u_1} (c1 : C) (negW : ClockRuleIdx M → Fin r → Fin r → C)
+  (i : ℕ) (hi : LT.lt.{0} i (List.length.{u_1} (clockAllRawPolys.{u_1} M r c1 negW))),
+  LE.le.{0} (Fintype.card.{0} (ClockAlph Digit M.Γ)) i →
+    ∀
+      (hsub :
+        LT.lt.{0} (HSub.hSub.{0, 0, 0} i (Fintype.card.{0} (ClockAlph Digit M.Γ)))
+          (Fintype.card.{0} (Prod.{0, 0} (ClockRuleIdx M) (Fin r)))),
+      Eq.{u_1 + 1} (getElem.{u_1, 0, u_1} (clockAllRawPolys.{u_1} M r c1 negW) i hi)
+        (clockRuleRaw.{u_1} M r c1 negW
+          ((Equiv.symm.{1, 1} (Fintype.equivFin.{0} (Prod.{0, 0} (ClockRuleIdx M) (Fin r))))
+              ⟨HSub.hSub.{0, 0, 0} i (Fintype.card.{0} (ClockAlph Digit M.Γ)), hsub⟩).1
+          ((Equiv.symm.{1, 1} (Fintype.equivFin.{0} (Prod.{0, 0} (ClockRuleIdx M) (Fin r))))
+              ⟨HSub.hSub.{0, 0, 0} i (Fintype.card.{0} (ClockAlph Digit M.Γ)), hsub⟩).2)
+'DecidingAbstractFreenessFull.clockAllRawPolys_getElem_ge' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@clockAllRawPolys_homog.{u_1} : ∀ {Digit : Type} [inst : Fintype.{0} Digit] [inst_1 : DecidableEq.{1} Digit]
+  (M : OneSidedTM (Option.{0} Digit)) (r : ℕ) {C : Type u_1} (c1 : C) (negW : ClockRuleIdx M → Fin r → Fin r → C)
+  (g : RawPoly.{0, u_1} (Fin 2) C),
+  Membership.mem.{u_1, u_1} (clockAllRawPolys.{u_1} M r c1 negW) g →
+    IsSyntacticHomog.{0, u_1} g ∧
+      ∀ (t : Prod.{0, u_1} (List.{0} (Fin 2)) C),
+        Membership.mem.{u_1, u_1} g t → LE.le.{0} (List.length.{0} t.1) (HMul.hMul.{0, 0, 0} 2 (clockVarCard M r))
+'DecidingAbstractFreenessFull.clockAllRawPolys_homog' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@clockAllRawPolys_algEquiv : ∀ {Digit : Type} [inst : Fintype.{0} Digit] [inst_1 : DecidableEq.{1} Digit]
+  (M : OneSidedTM (Option.{0} Digit)) {K : Type} [inst_2 : Field.{0} K] {r : ℕ}
+  (idxWeight : Digit → Matrix.{0, 0, 0} (Fin r) (Fin r) K)
+  (h_idx_inv : ∀ (d : Digit), IsUnit.{0} (Matrix.det.{0, 0} (idxWeight d)))
+  (closeWeight : Matrix.{0, 0, 0} (Fin r) (Fin r) K) (h_close_inv : IsUnit.{0} (Matrix.det.{0, 0} closeWeight)),
+  have V := clockedVerifier.{0} M idxWeight h_idx_inv closeWeight h_close_inv;
+  have gens :=
+    clockAllRawPolys.{0} M r 1 fun (ρ : ClockRuleIdx M) (i j : Fin r) =>
+      Neg.neg.{0} (clockWeightRaw.{0} M idxWeight closeWeight ρ i j);
+  Nonempty.{1}
+    (AlgEquiv.{0, 0, 0} K ↥(WeightedRewriteSystem.subalgebra.{0, 0, 0, 0} (FiniteTapeMachine.toWRS.{0} V))
+      ↥(adjoinRawPolyList.{0, 0} gens))
+'DecidingAbstractFreenessFull.clockAllRawPolys_algEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@clockedVerifier_cycle_sound.{u_1} : ∀ {Digit : Type} [inst : Fintype.{0} Digit] [inst_1 : DecidableEq.{1} Digit]
+  (M : OneSidedTM (Option.{0} Digit)) {K : Type u_1} [inst_2 : Field.{u_1} K] {r : ℕ}
+  (idxWeight : Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+  (h_idx_inv : ∀ (d : Digit), IsUnit.{u_1} (Matrix.det.{u_1, 0} (idxWeight d)))
+  (closeWeight : Matrix.{0, 0, u_1} (Fin r) (Fin r) K) (h_close_inv : IsUnit.{u_1} (Matrix.det.{u_1, 0} closeWeight))
+  {cs : List.{0} (FTMCfg (ClockAlph Digit M.Γ) (ClockState M.State))},
+  FiniteTapeMachine.IsSimpleCycle.{u_1} (clockedVerifier.{u_1} M idxWeight h_idx_inv closeWeight h_close_inv) cs →
+    ∃ (w_e : List.{0} Digit) (n : ℕ),
+      M.Accepts (clockInputWord w_e n) ∧
+        (Eq.{u_1 + 1}
+            (Matrix.det.{u_1, 0}
+              (HSub.hSub.{u_1, u_1, u_1} 1
+                (FiniteTapeMachine.cycleProduct.{u_1}
+                  (clockedVerifier.{u_1} M idxWeight h_idx_inv closeWeight h_close_inv) cs)))
+            0 ↔
+          Eq.{u_1 + 1}
+            (Matrix.det.{u_1, 0} (HSub.hSub.{u_1, u_1, u_1} 1 (clockedHornerProd.{u_1} idxWeight closeWeight w_e))) 0)
+'DecidingAbstractFreenessFull.clockedVerifier_cycle_sound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@clockedVerifier_cycle_complete.{u_1} : ∀ {Digit : Type} [inst : Fintype.{0} Digit] [inst_1 : DecidableEq.{1} Digit]
+  (M : OneSidedTM (Option.{0} Digit)) {K : Type u_1} [inst_2 : Field.{u_1} K] {r : ℕ}
+  (idxWeight : Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+  (h_idx_inv : ∀ (d : Digit), IsUnit.{u_1} (Matrix.det.{u_1, 0} (idxWeight d)))
+  (closeWeight : Matrix.{0, 0, u_1} (Fin r) (Fin r) K) (h_close_inv : IsUnit.{u_1} (Matrix.det.{u_1, 0} closeWeight))
+  {w_e : List.{0} Digit} {n : ℕ},
+  M.Accepts (clockInputWord w_e n) →
+    ∃ (base : ℕ),
+      ∀ (k : ℕ),
+        ∃ (cs : List.{0} (FTMCfg (ClockAlph Digit M.Γ) (ClockState M.State))),
+          FiniteTapeMachine.IsCoreCycle.{u_1} (clockedVerifier.{u_1} M idxWeight h_idx_inv closeWeight h_close_inv) cs ∧
+            (∀ (h : Ne.{1} cs List.nil.{0}),
+                Eq.{1} (List.length.{0} (List.head.{0} cs h).right) (HAdd.hAdd.{0, 0, 0} base k)) ∧
+              Eq.{u_1 + 1}
+                (FiniteTapeMachine.cycleProduct.{u_1}
+                  (clockedVerifier.{u_1} M idxWeight h_idx_inv closeWeight h_close_inv) cs)
+                (clockedHornerProd.{u_1} idxWeight closeWeight w_e)
+'DecidingAbstractFreenessFull.clockedVerifier_cycle_complete' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@clockedVerifier_not_fp_of_witness.{u_1} : ∀ {Digit : Type} [inst : Fintype.{0} Digit] [inst_1 : DecidableEq.{1} Digit]
+  (M : OneSidedTM (Option.{0} Digit)) {K : Type u_1} [inst_2 : Field.{u_1} K] {r : ℕ},
+  LT.lt.{0} 0 r →
+    ∀ (idxWeight : Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+      (h_idx_inv : ∀ (d : Digit), IsUnit.{u_1} (Matrix.det.{u_1, 0} (idxWeight d)))
+      (closeWeight : Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+      (h_close_inv : IsUnit.{u_1} (Matrix.det.{u_1, 0} closeWeight)) {w_e : List.{0} Digit} {n : ℕ},
+      M.Accepts (clockInputWord w_e n) →
+        Eq.{u_1 + 1}
+            (Matrix.det.{u_1, 0} (HSub.hSub.{u_1, u_1, u_1} 1 (clockedHornerProd.{u_1} idxWeight closeWeight w_e))) 0 →
+          ¬IsFinitelyPresentedAlg.{u_1, u_1} K
+              ↥(WeightedRewriteSystem.subalgebra.{u_1, 0, 0, 0}
+                  (FiniteTapeMachine.toWRS.{u_1} (clockedVerifier.{u_1} M idxWeight h_idx_inv closeWeight h_close_inv)))
+'DecidingAbstractFreenessFull.clockedVerifier_not_fp_of_witness' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+undecidable_bounded_deg_infinite_order_homog : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] (g : K),
+  Ne.{1} g 0 →
+    (∀ (n : ℕ), LT.lt.{0} 0 n → Ne.{1} (HPow.hPow.{0, 0, 0} g n) 1) →
+      ∃ (d : ℕ) (red : ℕ → HomogBoundedDegInput.{0} K d),
+        Computable.{0, 0} red ∧
+          (∀ (m : ℕ),
+              ∃ (hlen : Eq.{1} (List.length.{0} ↑(red m)) (List.length.{0} ↑(red 0))) (idx :
+                Fin (List.length.{0} ↑(red 0))),
+                ∀ (j : Fin (List.length.{0} ↑(red 0))),
+                  Ne.{1} j idx → Eq.{1} (getElem.{0, 0, 0} ↑(red m) ↑j ⋯) (getElem.{0, 0, 0} (↑(red 0)) j ⋯)) ∧
+            (∀ (m : ℕ), FreeTwoLetterPred.{0} K ↑(red m) ↔ ¬HaltingCode m) ∧
+              ∀ (m : ℕ), HaltingCode m → ¬IsFinitelyPresentedAlg.{0, 0} K ↥(adjoinRawPolyList.{0, 0} ↑(red m))
+'DecidingAbstractFreenessFull.undecidable_bounded_deg_infinite_order_homog' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+undecidable_bounded_deg_charZero_affine_homog : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] [CharZero.{0} K],
+  ∃ (d : ℕ) (red : ℕ → HomogBoundedDegInput.{0} K d),
+    Computable.{0, 0} red ∧
+      (∀ (m : ℕ),
+          ∃ (hlen : Eq.{1} (List.length.{0} ↑(red m)) (List.length.{0} ↑(red 0))) (idx :
+            Fin (List.length.{0} ↑(red 0))),
+            ∀ (j : Fin (List.length.{0} ↑(red 0))),
+              Ne.{1} j idx → Eq.{1} (getElem.{0, 0, 0} ↑(red m) ↑j ⋯) (getElem.{0, 0, 0} (↑(red 0)) j ⋯)) ∧
+        (∀ (m : ℕ), FreeTwoLetterPred.{0} K ↑(red m) ↔ ¬HaltingCode m) ∧
+          ∀ (m : ℕ), HaltingCode m → ¬IsFinitelyPresentedAlg.{0, 0} K ↥(adjoinRawPolyList.{0, 0} ↑(red m))
+'DecidingAbstractFreenessFull.undecidable_bounded_deg_charZero_affine_homog' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+homog_bounded_deg_of_infinite : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] [Infinite.{1} K],
+  ∃ (d : ℕ) (red : ℕ → HomogBoundedDegInput.{0} K d),
+    Computable.{0, 0} red ∧
+      (∀ (m : ℕ), FreeTwoLetterPred.{0} K ↑(red m) ↔ ¬HaltingCode m) ∧
+        ∀ (m : ℕ), HaltingCode m → ¬IsFinitelyPresentedAlg.{0, 0} K ↥(adjoinRawPolyList.{0, 0} ↑(red m))
+'DecidingAbstractFreenessFull.homog_bounded_deg_of_infinite' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+uniform_finExt_core : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  ∃ (d : ℕ) (red : ℕ → HomogBoundedFinExtInput p d),
+    Computable.{0, 0} red ∧
+      (∀ (m : ℕ), Eq.{1} (↑(red m)).1 (monicIrredSeq p m)) ∧
+        (∀ (m : ℕ), FreeFinExtBoundedDegPred p d (Subtype.mk.{1} ↑(red m) ⋯) ↔ ¬HaltingCode m) ∧
+          ∀ (m : ℕ),
+            HaltingCode m →
+              ∀ (h_val : ValidFinExtPoly (↑(red m)).1),
+                ¬IsFinitelyPresentedAlg.{0, 0} (AdjoinRoot.{0} (listToPoly.{0} (↑(red m)).1))
+                    ↥(adjoinFinExt (listToPoly.{0} (↑(red m)).1) (↑(red m)).2)
+'DecidingAbstractFreenessFull.uniform_finExt_core' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@evalHom_edgeSum_eq_zero_iff.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K] {r : ℕ}
+  (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r)
+  (x :
+    Finsupp.{max u_2 u_4, u_1} (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))
+      (Fin r → K)),
+  Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)}
+      ((WeightedRewriteSystem.evalHom.{u_1, u_2, u_3, u_4} W) (edgeSum.{u_1, u_2, u_4} x)) 0 ↔
+    ∀ (cfg : OneMarkerCfg.{u_2, u_3} Alph Z) (i : Fin r),
+      Eq.{u_1 + 1}
+        (∑ e ∈ Finsupp.support.{max u_2 u_4, u_1} x with
+          Eq.{max (u_2 + 1) (u_3 + 1)} (WeightedRewriteSystem.source.{u_1, u_2, u_3, u_4} W e) cfg, x e i)
+        (∑ e ∈ Finsupp.support.{max u_2 u_4, u_1} x with
+          Eq.{max (u_2 + 1) (u_3 + 1)} (WeightedRewriteSystem.target.{u_1, u_2, u_3, u_4} W e) cfg,
+          Matrix.mulVec.{u_1, 0, 0} (WeightedRewriteSystem.weight.{u_1, u_2, u_3, u_4} W e.2.1) (x e) i)
+'DecidingAbstractFreenessFull.evalHom_edgeSum_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@cycleFinsupp_getElem_of_mem_coreEigenspace.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K] {r : ℕ}
+  (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r)
+  {c : List.{max u_2 u_4} (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))},
+  WeightedRewriteSystem.IsSimpleCycle.{u_1, u_2, u_3, u_4} W c →
+    ∀ {v : Fin r → K},
+      Membership.mem.{u_1, u_1} (coreEigenspace.{u_1, u_2, u_3, u_4} W c) v →
+        ∀ (t : ℕ) (ht : LT.lt.{0} t (List.length.{max u_2 u_4} c)),
+          Eq.{u_1 + 1} ((cycleFinsupp.{u_1, u_2, u_3, u_4} W c v) (getElem.{max u_2 u_4, 0, max u_2 u_4} c t ht))
+            (Matrix.mulVec.{u_1, 0, 0}
+              (WeightedRewriteSystem.cycleProduct.{u_1, u_2, u_3, u_4} W
+                (List.map.{max u_2 u_4, u_4}
+                  (fun (e : Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) =>
+                    e.2.1)
+                  (List.take.{max u_2 u_4} t c)))
+              v)
+'DecidingAbstractFreenessFull.cycleFinsupp_getElem_of_mem_coreEigenspace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@exists_coreCycle_of_isSimpleCycle.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K] {r : ℕ}
+  (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r)
+  {c : List.{max u_2 u_4} (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))},
+  WeightedRewriteSystem.IsSimpleCycle.{u_1, u_2, u_3, u_4} W c →
+    ∃ (p : List.{u_2} Alph) (s : List.{u_2} Alph) (c₀ :
+      List.{max u_2 u_4} (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))),
+      WeightedRewriteSystem.IsCoreCycle.{u_1, u_2, u_3, u_4} W c₀ ∧
+        Eq.{max (u_2 + 1) (u_4 + 1)} c (List.map.{max u_4 u_2, max u_4 u_2} (wrapEdge.{u_2, u_4} p s) c₀)
+'DecidingAbstractFreenessFull.exists_coreCycle_of_isSimpleCycle' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@cycleElement_map_wrapEdge.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K] {r : ℕ}
+  (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r) (p s : List.{u_2} Alph)
+  {c : List.{max u_2 u_4} (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))},
+  WeightedRewriteSystem.IsSimpleCycle.{u_1, u_2, u_3, u_4} W c →
+    ∀ {v : Fin r → K},
+      Membership.mem.{u_1, u_1} (coreEigenspace.{u_1, u_2, u_3, u_4} W c) v →
+        Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1)}
+          (cycleElement.{u_1, u_2, u_3, u_4} W (List.map.{max u_4 u_2, max u_2 u_4} (wrapEdge.{u_2, u_4} p s) c) v)
+          (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_2 u_4) u_1, max (max u_1 u_2) u_4}
+            (HMul.hMul.{max (max u_2 u_4) u_1, max (max u_1 u_2) u_4, max (max u_1 u_2) u_4}
+              (embedTapeA.{u_1, u_2, u_4} (evalWord.{u_1, u_2} p)) (cycleElement.{u_1, u_2, u_3, u_4} W c v))
+            (embedTapeA.{u_1, u_2, u_4} (evalWord.{u_1, u_2} s)))
+'DecidingAbstractFreenessFull.cycleElement_map_wrapEdge' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@coeff_coreCycleSeries.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K]
+  [inst_1 : Fintype.{u_2} Alph] [inst_2 : Fintype.{u_3} Z] [inst_3 : Fintype.{u_4} RuleIdx] {r : ℕ}
+  (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r) (d : ℕ),
+  Eq.{1} ((PowerSeries.coeff.{0} d) (coreCycleSeries.{u_1, u_2, u_3, u_4} W)) ↑(coreCycleCoeff.{u_1, u_2, u_3, u_4} W d)
+'DecidingAbstractFreenessFull.coeff_coreCycleSeries' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

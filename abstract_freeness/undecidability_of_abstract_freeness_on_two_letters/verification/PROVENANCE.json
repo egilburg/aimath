@@ -1,0 +1,151 @@
+{
+  "publication_id": "undecidability_of_abstract_freeness_on_two_letters",
+  "proof_status": "standalone checks and correspondence passed",
+  "verification_timestamp": "2026-12-12T11:32:09+00:00",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lake": "Lake version 5.0.0-src+819816b (Lean version 4.33.1)",
+  "mathlib": {
+    "version": "v4.33.1",
+    "commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "reproduction": {
+    "directory": "lean",
+    "commands": [
+      "LAKE_ARTIFACT_CACHE=false lake build DecidingAbstractFreenessFull",
+      "lake env lean -DwarningAsError=true Audit.lean",
+      "lake env lean -DwarningAsError=true StatementCheck.lean"
+    ],
+    "build": {
+      "exit_code": 0,
+      "jobs": 3095,
+      "library_modules_compiled": 23,
+      "warnings": 0,
+      "errors": 0,
+      "project_build_artifacts_at_start": 0,
+      "lake_artifact_cache": false,
+      "used_existing_pinned_public_dependency_artifacts": true,
+      "initial_phase": {
+        "command": "LAKE_ARTIFACT_CACHE=false lake build +DecidingAbstractFreenessFull.PresentationAndGrowth +DecidingAbstractFreenessFull.HomogeneousUpperBounds +DecidingAbstractFreenessFull.OneMarkerPaths",
+        "outcome": "Started with empty project artifacts. Interrupted the prior-scope one-marker task after the affected closure expanded. Moved aside its products and the older CodimensionOne products.",
+        "retained_results": "Only successfully compiled byte-identical proof-library, build-configuration and dependency inputs."
+      },
+      "initial_byte_identical_modules_retained": [
+        "DecidingAbstractFreenessFull.BinaryQuadraticDecision",
+        "DecidingAbstractFreenessFull.Computability",
+        "DecidingAbstractFreenessFull.CyclePresentation",
+        "DecidingAbstractFreenessFull.Definitions",
+        "DecidingAbstractFreenessFull.FiniteTapeVerifier",
+        "DecidingAbstractFreenessFull.FixedDegreeFreeness",
+        "DecidingAbstractFreenessFull.FixedDegreeMachines",
+        "DecidingAbstractFreenessFull.FreeAlgebraBasics",
+        "DecidingAbstractFreenessFull.HilbertSeries",
+        "DecidingAbstractFreenessFull.HomogeneousUpperBounds",
+        "DecidingAbstractFreenessFull.Kolotov",
+        "DecidingAbstractFreenessFull.PostCorrespondence",
+        "DecidingAbstractFreenessFull.PowerOfTwoClock",
+        "DecidingAbstractFreenessFull.PresentationAndGrowth",
+        "DecidingAbstractFreenessFull.RewriteCriterion",
+        "DecidingAbstractFreenessFull.TwelveMarkerPCP",
+        "DecidingAbstractFreenessFull.UnaryAlgorithm"
+      ],
+      "final_phase_command": "LAKE_ARTIFACT_CACHE=false lake build DecidingAbstractFreenessFull",
+      "final_modules_compiled": [
+        "DecidingAbstractFreenessFull",
+        "DecidingAbstractFreenessFull.BinaryQuadraticClassification",
+        "DecidingAbstractFreenessFull.CodimensionOne",
+        "DecidingAbstractFreenessFull.OneMarkerPaths",
+        "DecidingAbstractFreenessFull.OneMarkerPathsCore",
+        "DecidingAbstractFreenessFull.TwelveMarkerPresentation"
+      ]
+    },
+    "audits": {
+      "Audit.lean": {
+        "count": 174,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "exit_code": 0
+      },
+      "StatementCheck.lean": {
+        "count": 18,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "exit_code": 0
+      }
+    },
+    "forbidden_tokens": 0,
+    "non_mathlib_external_imports": 0,
+    "compiler_artifacts_in_package": 0,
+    "private_locators_in_package": 0
+  },
+  "lean_inputs": {
+    "lean/.gitignore": "fde850d24186b6e99c8c0debd641fb3ab85198b109eb66f71a1fea02bd6ea1b3",
+    "lean/Audit.lean": "e06792bbc4370144de4b22e7dc6f06cc2b4904db1fd91b4fca41f2fd9d4c994a",
+    "lean/DecidingAbstractFreenessFull/BinaryQuadraticClassification.lean": "4e8e99c7287a8549057e24004d913e7503222a305a769fa46feb6bd2b3465e58",
+    "lean/DecidingAbstractFreenessFull/BinaryQuadraticDecision.lean": "6d69e0739e0da8f6672c2bda09da6f01512f974d11a9cda9b3313615dcaa51b7",
+    "lean/DecidingAbstractFreenessFull/CodimensionOne.lean": "55004bca59cfdfe87392f22fd23efbb85f1883551575b6632c8459706e8cc2cd",
+    "lean/DecidingAbstractFreenessFull/Computability.lean": "83c17705762d75a2c80e9b29dc8184f31948159470aef11dcbf70d355d9e417d",
+    "lean/DecidingAbstractFreenessFull/CyclePresentation.lean": "bea2d0b64dfaed3b0af3214bd28979403be798e24954eef3e8c87d5f0c4b4836",
+    "lean/DecidingAbstractFreenessFull/Definitions.lean": "f904b73f6943897125489999ca761c12436316bc631ee7f9c7fa2675fecd02d6",
+    "lean/DecidingAbstractFreenessFull/FiniteTapeVerifier.lean": "b7a5406be0a514ca94d911779cb84c1bf8a82729a1b10920c9c2622733f52f2f",
+    "lean/DecidingAbstractFreenessFull/FixedDegreeFreeness.lean": "9313ca9265011b7afb1693129ea5048a2dffd471fc640647cb23f2a3cdce9ef1",
+    "lean/DecidingAbstractFreenessFull/FixedDegreeMachines.lean": "1bc330a102f95af46edac0520ed5f25e3cac46f3942e73689810d175622b27b7",
+    "lean/DecidingAbstractFreenessFull/FreeAlgebraBasics.lean": "5c383f1d7b29ebcb8fcbcbcffc42c536cc6d7ddd3cf5d82a54a53a520e39e4f7",
+    "lean/DecidingAbstractFreenessFull/HilbertSeries.lean": "92c5e02f88118d0684d48b38feb39f99029cdca6cf4dc7ed96381497e4dc6a13",
+    "lean/DecidingAbstractFreenessFull/HomogeneousUpperBounds.lean": "23307814b48418138b812e3e3cade1d13d5a664ddf49aee1b2598247087733fa",
+    "lean/DecidingAbstractFreenessFull/Kolotov.lean": "ebe8d87cf61dfa65fd9ea6df7ac07817d93009b04d515121d9b479a829ec3a2d",
+    "lean/DecidingAbstractFreenessFull/OneMarkerPaths.lean": "66a59d8952b6db47d719af09bdbb6de27e2f2623ff82ffc88361fdecc0dc2ca6",
+    "lean/DecidingAbstractFreenessFull/OneMarkerPathsCore.lean": "d624a024e07941ed73ed3ea969c76783120868866060437e1234abb61aaaefcf",
+    "lean/DecidingAbstractFreenessFull/PostCorrespondence.lean": "54d714d978441f2fe45ef9c6a599603fd5136248ed9b5479e9164a3507977820",
+    "lean/DecidingAbstractFreenessFull/PowerOfTwoClock.lean": "6e8d506d46604a6364f09f4243e627edd83a511ec4a8178fea6edca4460655fc",
+    "lean/DecidingAbstractFreenessFull/PresentationAndGrowth.lean": "1b8352af8de13f33d8debd0a4873261a74e9e8b938dabd733ff6f0cc45803031",
+    "lean/DecidingAbstractFreenessFull/RewriteCriterion.lean": "ac204594379dbffabbe2e4a50f8bd867f3d1ab15e6d0f925bfc808037e27005b",
+    "lean/DecidingAbstractFreenessFull/TwelveMarkerPCP.lean": "fb03c4d5752b45989d0be9d093780c75fd8d469fc17714c473d203ce034a8bd6",
+    "lean/DecidingAbstractFreenessFull/TwelveMarkerPresentation.lean": "dfe3c29fcdc52ed7ea6f80d9598ebd04f77a3dc620daf1419ff4998a93036481",
+    "lean/DecidingAbstractFreenessFull/UnaryAlgorithm.lean": "cbce8a04529fa3b4baa13a0519d439099e56097881a77fbb7ed24679de706055",
+    "lean/DecidingAbstractFreenessFull.lean": "95a732a2cb37f2d44fbdf5b7be42fbc2095e56427d41272aa0b091d583393439",
+    "lean/StatementCheck.lean": "1c86a3bdb4c6560613b34f7289299f6648aae5fb23af221556fd47fddf6957f2",
+    "lean/lake-manifest.json": "45a366734c20aa315f47228b140d90dece0048038e04c54fa9a65e8b8e7aede9",
+    "lean/lakefile.toml": "69058b28a75f5a12ed854f66a392de07300179f2010d68e728fd5477d3ad5913",
+    "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "verification_outputs": {
+    "verification/CLAIM_MAP.txt": "09e6913c623618387f121465067614928e7aee79fccf85b3a4164d5d26d17350",
+    "verification/DECLARATIONS.txt": "2e7f70a31854f9d188e82811ed439f8e09e54d1d1ca6a22d1a2e01778fe9c0e3",
+    "verification/ENDPOINTS.txt": "c260e87d42606abba03549941e5bf457f369534c5273f7cfa28be6e028644131",
+    "verification/DEFINITIONS.txt": "6460cca224dbfbf7aefc5855cb1de1ee16cbcef03f5e7e03a6bf8c05617c64eb"
+  },
+  "formal_correspondence": {
+    "status": "passed",
+    "date": "2026-12-12",
+    "method": "Independent blind Lean read-back and adversarial comparison with the written report"
+  },
+  "coverage_maintenance": {
+    "scope": "Claim-map alignment and a filtered free-basis certificate for the binary quadratic classification",
+    "correspondence_basis": "The existing independent manuscript review covers the written claims. The new certificate is bound to current compiler output by the updated audit and the independent rational-field endpoint.",
+    "independent_basis_delta_review": {
+      "model": "GPT 6.3 Astra",
+      "date_utc": "2026-12-12",
+      "method": "Blind Lean read-back and adversarial comparison with the unchanged §4 prose",
+      "status": "passed",
+      "blocking_gaps": 0
+    },
+    "declaration_checks": 174,
+    "independent_endpoint_checks": 18,
+    "mapped_declarations": 192,
+    "exact_bidirectional_coverage": true
+  },
+  "revision": "r2",
+  "artifact_status": "public edition",
+  "report_date": "2026-12-12",
+  "report_archive": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters",
+  "publication_check": {
+    "scope": "Rebuilt only the report presentation with the public edition and verification links. Formal sources, pins and executable Lean checks retain their exact bytes and recorded check dates.",
+    "date": "2026-12-12"
+  }
+}

@@ -1,0 +1,77 @@
+main_theorem_endpoint.{u_1} : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] (A : Type) [inst_4 : Fintype.{0} A] [DecidableEq.{1} A]
+  [inst_6 : Primcodable.{0} A],
+  (Eq.{1} (Fintype.card.{0} A) 1 →
+      (ComputablePred.{0} fun (Y : RawPolyList.{0, 0} A K) =>
+          IsFreeAlgSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} Y)) ∧
+        ComputablePred.{0} fun (Y : RawPolyList.{0, 0} A K) =>
+          IsFreeRingSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} Y)) ∧
+    (LE.le.{0} 2 (Fintype.card.{0} A) →
+      (¬ComputablePred.{0} fun (Y : HomogInput.{0, 0} A K) =>
+            IsFreeAlgSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} ↑Y)) ∧
+        (¬ComputablePred.{0} fun (Y : HomogInput.{0, 0} A K) =>
+              IsFreeRingSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} ↑Y)) ∧
+          (¬ComputablePred.{0} fun (Y : RawPolyList.{0, 0} A K) =>
+                IsFreeAlgSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} Y)) ∧
+            ¬ComputablePred.{0} fun (Y : RawPolyList.{0, 0} A K) =>
+                IsFreeRingSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} Y))
+'FocusedStatementCheck.main_theorem_endpoint' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+main_f2_concrete : (ComputablePred.{0} fun (Y : RawPolyList.{0, 0} (Fin 1) (ZMod 2)) =>
+    IsFreeAlgSubalgebra.{0, 0, 0} (adjoinRawPolyList.{0, 0} Y)) ∧
+  (ComputablePred.{0} fun (Y : RawPolyList.{0, 0} (Fin 1) (ZMod 2)) =>
+      IsFreeRingSubalgebra.{0, 0, 0} (adjoinRawPolyList.{0, 0} Y)) ∧
+    (¬ComputablePred.{0} fun (Y : HomogInput.{0, 0} (Fin 2) (ZMod 2)) =>
+          IsFreeAlgSubalgebra.{0, 0, 0} (adjoinRawPolyList.{0, 0} ↑Y)) ∧
+      (¬ComputablePred.{0} fun (Y : HomogInput.{0, 0} (Fin 2) (ZMod 2)) =>
+            IsFreeRingSubalgebra.{0, 0, 0} (adjoinRawPolyList.{0, 0} ↑Y)) ∧
+        (¬ComputablePred.{0} fun (Y : HomogInput.{0, 0} (Fin 3) (ZMod 2)) =>
+              IsFreeAlgSubalgebra.{0, 0, 0} (adjoinRawPolyList.{0, 0} ↑Y)) ∧
+          ¬ComputablePred.{0} fun (Y : HomogInput.{0, 0} (Fin 3) (ZMod 2)) =>
+              IsFreeRingSubalgebra.{0, 0, 0} (adjoinRawPolyList.{0, 0} ↑Y)
+'FocusedStatementCheck.main_f2_concrete' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+main_rat_concrete : (ComputablePred.{0} fun (Y : RawPolyList.{0, 0} (Fin 1) ℚ) =>
+    IsFreeAlgSubalgebra.{0, 0, 0} (adjoinRawPolyList.{0, 0} Y)) ∧
+  (ComputablePred.{0} fun (Y : RawPolyList.{0, 0} (Fin 1) ℚ) =>
+      IsFreeRingSubalgebra.{0, 0, 0} (adjoinRawPolyList.{0, 0} Y)) ∧
+    (¬ComputablePred.{0} fun (Y : HomogInput.{0, 0} (Fin 2) ℚ) =>
+          IsFreeAlgSubalgebra.{0, 0, 0} (adjoinRawPolyList.{0, 0} ↑Y)) ∧
+      ¬ComputablePred.{0} fun (Y : HomogInput.{0, 0} (Fin 3) ℚ) =>
+          IsFreeRingSubalgebra.{0, 0, 0} (adjoinRawPolyList.{0, 0} ↑Y)
+'FocusedStatementCheck.main_rat_concrete' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+x_xSq_example.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K],
+  have x := FreeAlgebra.ι.{u_1, 0} K 0;
+  Eq.{u_1 + 1} K[x, HMul.hMul.{u_1, u_1, u_1} x x] Top.top.{u_1} ∧
+    IsFreeFinAlgSubalgebra.{u_1, 0} K[x, HMul.hMul.{u_1, u_1, u_1} x x]
+'FocusedStatementCheck.x_xSq_example' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@cycle_lemma_endpoint.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K]
+  [Fintype.{u_2} Alph] [Fintype.{u_3} Z] [Fintype.{u_4} RuleIdx] [DecidableEq.{u_2 + 1} Alph] [DecidableEq.{u_3 + 1} Z]
+  [DecidableEq.{u_4 + 1} RuleIdx] (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx 1),
+  (∀ (ρ : RuleIdx), Eq.{u_1 + 1} (WeightedRewriteSystem.weight.{u_1, u_2, u_3, u_4} W ρ) 1) →
+    WeightedRewriteSystem.outdegLeOne.{u_1, u_2, u_3, u_4} W →
+      WeightedRewriteSystem.OneCellAcyclic.{u_1, u_2, u_3, u_4} W →
+        (IsFreeAlgSubalgebra.{u_1, max u_2 u_3, 0} (WeightedRewriteSystem.subalgebra.{u_1, u_2, u_3, u_4} W) ↔
+            Function.Injective.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1), max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)}
+              ⇑(WeightedRewriteSystem.evalHom.{u_1, u_2, u_3, u_4} W)) ∧
+          (Function.Injective.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1), max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)}
+              ⇑(WeightedRewriteSystem.evalHom.{u_1, u_2, u_3, u_4} W) ↔
+            ¬WeightedRewriteSystem.HasCycle.{u_1, u_2, u_3, u_4} W)
+'FocusedStatementCheck.cycle_lemma_endpoint' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+pcp12_reduction_endpoint.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K] (P : BinaryPCPInstance),
+  WeightedRewriteSystem.outdegLeOne.{u_1, 0, 0, 0} (pcp12WRS.{u_1} K P) ∧
+    WeightedRewriteSystem.OneCellAcyclic.{u_1, 0, 0, 0} (pcp12WRS.{u_1} K P) ∧
+      (∀ (edges : List.{0} (Prod.{0, 0} (List.{0} (PCPTape P)) (Prod.{0, 0} (RuleIdx12 P) (List.{0} (PCPTape P))))),
+          WeightedRewriteSystem.IsCycle.{u_1, 0, 0, 0} (pcp12WRS.{u_1} K P) edges →
+            ∀ (e : Prod.{0, 0} (List.{0} (PCPTape P)) (Prod.{0, 0} (RuleIdx12 P) (List.{0} (PCPTape P)))),
+              Membership.mem.{0, 0} edges e →
+                LE.le.{0} 3
+                  (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (List.length.{0} e.1) 1) (List.length.{0} e.2.2))) ∧
+        (WeightedRewriteSystem.HasCycle.{u_1, 0, 0, 0} (pcp12WRS.{u_1} K P) ↔ HasBinaryPCPSolution P) ∧
+          (IsFreeFinAlgSubalgebra.{u_1, 0}
+                (adjoinRawPolyList.{u_1, 0}
+                  (List.map.{0, u_1} (RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1}) ↑(pcp12ToSignedTwoLetter P))) ↔
+              ¬HasBinaryPCPSolution P) ∧
+            ∀ (p : RawPoly.{0, 0} (Fin 2) ℤ),
+              Membership.mem.{0, 0} (↑(pcp12ToSignedTwoLetter P)) p →
+                IsHomogeneous.{u_1, 0} (evalRawPoly.{u_1, 0} (RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1} p))
+'FocusedStatementCheck.pcp12_reduction_endpoint' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

@@ -310,3 +310,12 @@ for each prescribed letter. The standalone Lean supplement checks
 the lower bound, both substitution regimes, the unary case and
 uniqueness of the normalized binary witness factors.
 Edition archive: https://github.com/egilburg/aimath/tree/defelice_factorizing_codes_with_a_letter-r5/defelice_factorizing_codes_with_a_letter
+
+2026-12-12-r2 — Two editions on abstract freeness
+
+First public editions of the focused and full reports on Question 9 of Codes
+and Automata. They retain the reviewed mathematical arguments, with an
+updated title-block revision and links for the public archive. The standalone
+Lean libraries and audits are carried over from the verified packages.
+Focused archive: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness
+Full archive: https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters

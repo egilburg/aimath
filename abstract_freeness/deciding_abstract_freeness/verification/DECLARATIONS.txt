@@ -1,0 +1,320 @@
+focused_main_theorem.{u_1} : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K] [inst_2 : Primcodable.{0} K]
+  [EffectiveField.{0} K] (A : Type) [inst_4 : Fintype.{0} A] [DecidableEq.{1} A] [inst_6 : Primcodable.{0} A],
+  (Eq.{1} (Fintype.card.{0} A) 1 →
+      (ComputablePred.{0} fun (Y : RawPolyList.{0, 0} A K) =>
+          IsFreeAlgSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} Y)) ∧
+        ComputablePred.{0} fun (Y : RawPolyList.{0, 0} A K) =>
+          IsFreeRingSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} Y)) ∧
+    (LE.le.{0} 2 (Fintype.card.{0} A) →
+      (¬ComputablePred.{0} fun (Y : HomogInput.{0, 0} A K) =>
+            IsFreeAlgSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} ↑Y)) ∧
+        (¬ComputablePred.{0} fun (Y : HomogInput.{0, 0} A K) =>
+              IsFreeRingSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} ↑Y)) ∧
+          (¬ComputablePred.{0} fun (Y : RawPolyList.{0, 0} A K) =>
+                IsFreeAlgSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} Y)) ∧
+            ¬ComputablePred.{0} fun (Y : RawPolyList.{0, 0} A K) =>
+                IsFreeRingSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} Y))
+'DecidingAbstractFreeness.focused_main_theorem' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@isFreeRingSubalgebra_iff_isFreeAlgSubalgebra.{u_1, u_2,
+    u_3} : ∀ {K : Type u_1} {A : Type u_2} [inst : Field.{u_1} K]
+  (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A)),
+  IsFreeRingSubalgebra.{u_1, u_2, u_3} R ↔ IsFreeAlgSubalgebra.{u_1, u_2, u_3} R
+'DecidingAbstractFreeness.isFreeRingSubalgebra_iff_isFreeAlgSubalgebra' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@isFreeAlgSubalgebra_iff_exists_fin_basis.{u_1, u_2,
+    u_3} : ∀ {K : Type u_1} {A : Type u_2} [inst : Field.{u_1} K] (Y : Set.{max u_2 u_1} (FreeAlgebra.{u_1, u_2} K A)),
+  Set.Finite.{max u_1 u_2} Y →
+    (IsFreeAlgSubalgebra.{u_1, u_2, u_3} (Algebra.adjoin.{u_1, max u_1 u_2} K Y) ↔
+      IsFreeFinAlgSubalgebra.{u_1, u_2} (Algebra.adjoin.{u_1, max u_1 u_2} K Y))
+'DecidingAbstractFreeness.isFreeAlgSubalgebra_iff_exists_fin_basis' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+example_x_xSq_free.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K],
+  have x := FreeAlgebra.ι.{u_1, 0} K 0;
+  Eq.{u_1 + 1} K[x, HMul.hMul.{u_1, u_1, u_1} x x] Top.top.{u_1} ∧
+    IsFreeFinAlgSubalgebra.{u_1, 0} K[x, HMul.hMul.{u_1, u_1, u_1} x x]
+'DecidingAbstractFreeness.example_x_xSq_free' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+instEffectiveFieldRat : EffectiveField.{0} ℚ
+'DecidingAbstractFreeness.instEffectiveFieldRat' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+instEffectiveFieldFintype : ∀ (F : Type) [inst : Field.{0} F] [Fintype.{0} F] [inst_2 : DecidableEq.{1} F]
+  [inst_3 : Primcodable.{0} F], EffectiveField.{0} F
+'DecidingAbstractFreeness.instEffectiveFieldFintype' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@quadratic_rewrite_criterion.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K]
+  [Fintype.{u_2} Alph] [Fintype.{u_3} Z] [Fintype.{u_4} RuleIdx] [DecidableEq.{u_2 + 1} Alph] [DecidableEq.{u_3 + 1} Z]
+  [DecidableEq.{u_4 + 1} RuleIdx] (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx 1),
+  (∀ (ρ : RuleIdx), Eq.{u_1 + 1} (WeightedRewriteSystem.weight.{u_1, u_2, u_3, u_4} W ρ) 1) →
+    WeightedRewriteSystem.outdegLeOne.{u_1, u_2, u_3, u_4} W →
+      WeightedRewriteSystem.OneCellAcyclic.{u_1, u_2, u_3, u_4} W →
+        (IsFreeAlgSubalgebra.{u_1, max u_2 u_3, 0} (WeightedRewriteSystem.subalgebra.{u_1, u_2, u_3, u_4} W) ↔
+          ¬WeightedRewriteSystem.HasCycle.{u_1, u_2, u_3, u_4} W)
+'DecidingAbstractFreeness.quadratic_rewrite_criterion' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@quadratic_rewrite_displayed_freeBasis.{u_1, u_2, u_3,
+    u_4} : ∀ {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [inst : Field.{u_1} K]
+  [Fintype.{u_2} Alph] [Fintype.{u_3} Z] [Fintype.{u_4} RuleIdx] [DecidableEq.{u_2 + 1} Alph] [DecidableEq.{u_3 + 1} Z]
+  [DecidableEq.{u_4 + 1} RuleIdx] (W : WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx 1),
+  (∀ (ρ : RuleIdx), Eq.{u_1 + 1} (WeightedRewriteSystem.weight.{u_1, u_2, u_3, u_4} W ρ) 1) →
+    WeightedRewriteSystem.outdegLeOne.{u_1, u_2, u_3, u_4} W →
+      WeightedRewriteSystem.OneCellAcyclic.{u_1, u_2, u_3, u_4} W →
+        (IsFreeAlgSubalgebra.{u_1, max u_2 u_3, 0} (WeightedRewriteSystem.subalgebra.{u_1, u_2, u_3, u_4} W) ↔
+            Function.Injective.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1), max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)}
+              ⇑(WeightedRewriteSystem.evalHom.{u_1, u_2, u_3, u_4} W)) ∧
+          (Function.Injective.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1), max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)}
+              ⇑(WeightedRewriteSystem.evalHom.{u_1, u_2, u_3, u_4} W) ↔
+            ¬WeightedRewriteSystem.HasCycle.{u_1, u_2, u_3, u_4} W)
+'DecidingAbstractFreeness.quadratic_rewrite_displayed_freeBasis' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+oneCell_acyclic_necessary.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K],
+  ∃ (Alph : Type) (Z : Type) (RuleIdx : Type) (x : Fintype.{0} Alph) (x : Fintype.{0} Z) (x : Fintype.{0} RuleIdx) (x :
+    DecidableEq.{1} Alph) (x : DecidableEq.{1} Z) (x : DecidableEq.{1} RuleIdx) (W :
+    WeightedRewriteSystem.{u_1, 0, 0, 0} K Alph Z RuleIdx 1),
+    (∀ (ρ : RuleIdx), Eq.{u_1 + 1} (WeightedRewriteSystem.weight.{u_1, 0, 0, 0} W ρ) 1) ∧
+      WeightedRewriteSystem.outdegLeOne.{u_1, 0, 0, 0} W ∧
+        WeightedRewriteSystem.HasCycle.{u_1, 0, 0, 0} W ∧
+          ¬WeightedRewriteSystem.OneCellAcyclic.{u_1, 0, 0, 0} W ∧
+            IsFreeAlgSubalgebra.{u_1, 0, 0} (WeightedRewriteSystem.subalgebra.{u_1, 0, 0, 0} W)
+'DecidingAbstractFreeness.oneCell_acyclic_necessary' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+not_computablePred_hasBinaryPCPSolution : ¬ComputablePred.{0} HasBinaryPCPSolution
+'DecidingAbstractFreeness.not_computablePred_hasBinaryPCPSolution' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pcp12WRS_outdegLeOne.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K] (P : BinaryPCPInstance),
+  WeightedRewriteSystem.outdegLeOne.{u_1, 0, 0, 0} (pcp12WRS.{u_1} K P)
+'DecidingAbstractFreeness.pcp12WRS_outdegLeOne' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+pcp12WRS_oneCellAcyclic.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K] (P : BinaryPCPInstance),
+  WeightedRewriteSystem.OneCellAcyclic.{u_1, 0, 0, 0} (pcp12WRS.{u_1} K P)
+'DecidingAbstractFreeness.pcp12WRS_oneCellAcyclic' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+pcp12WRS_cycle_ge_three_cells.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K] (P : BinaryPCPInstance)
+  {edges : List.{0} (Prod.{0, 0} (List.{0} (PCPTape P)) (Prod.{0, 0} (RuleIdx12 P) (List.{0} (PCPTape P))))},
+  WeightedRewriteSystem.IsCycle.{u_1, 0, 0, 0} (pcp12WRS.{u_1} K P) edges →
+    ∀ (e : Prod.{0, 0} (List.{0} (PCPTape P)) (Prod.{0, 0} (RuleIdx12 P) (List.{0} (PCPTape P)))),
+      Membership.mem.{0, 0} edges e →
+        LE.le.{0} 3 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (List.length.{0} e.1) 1) (List.length.{0} e.2.2))
+'DecidingAbstractFreeness.pcp12WRS_cycle_ge_three_cells' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pcp12WRS_hasCycle_iff.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K] (P : BinaryPCPInstance),
+  WeightedRewriteSystem.HasCycle.{u_1, 0, 0, 0} (pcp12WRS.{u_1} K P) ↔ HasBinaryPCPSolution P
+'DecidingAbstractFreeness.pcp12WRS_hasCycle_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+pcp12WRS_isFreeAlg_iff.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K] (P : BinaryPCPInstance),
+  IsFreeAlgSubalgebra.{u_1, 0, 0} (WeightedRewriteSystem.subalgebra.{u_1, 0, 0, 0} (pcp12WRS.{u_1} K P)) ↔
+    ¬HasBinaryPCPSolution P
+'DecidingAbstractFreeness.pcp12WRS_isFreeAlg_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+computable_pcp12ToSignedTwoLetter : Computable.{0, 0} pcp12ToSignedTwoLetter
+'DecidingAbstractFreeness.computable_pcp12ToSignedTwoLetter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pcp12ToSignedTwoLetter_free_iff.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K] (P : BinaryPCPInstance),
+  IsFreeFinAlgSubalgebra.{u_1, 0}
+      (adjoinRawPolyList.{u_1, 0}
+        (List.map.{0, u_1} (RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1}) ↑(pcp12ToSignedTwoLetter P))) ↔
+    ¬HasBinaryPCPSolution P
+'DecidingAbstractFreeness.pcp12ToSignedTwoLetter_free_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pcp12ToSignedTwoLetter_deg_homog.{u_1} : ∀ (P : BinaryPCPInstance),
+  have k := pcp12NumVars P;
+  ∀ (p : RawPoly.{0, 0} (Fin 2) ℤ),
+    Membership.mem.{0, 0} (↑(pcp12ToSignedTwoLetter P)) p →
+      ((∃ (w : List.{0} (Fin 2)),
+            Eq.{1} (List.length.{0} w) k ∧ Eq.{1} p (List.cons.{0} (Prod.mk.{0, 0} w 1) List.nil.{0})) ∨
+          ∃ (w₁ : List.{0} (Fin 2)) (w₂ : List.{0} (Fin 2)),
+            Eq.{1} (List.length.{0} w₁) (HMul.hMul.{0, 0, 0} 2 k) ∧
+              Eq.{1} (List.length.{0} w₂) (HMul.hMul.{0, 0, 0} 2 k) ∧
+                Eq.{1} p (List.cons.{0} (Prod.mk.{0, 0} w₁ 1) (List.cons.{0} (Prod.mk.{0, 0} w₂ (-1)) List.nil.{0}))) ∧
+        IsSyntacticHomog.{0, 0} p ∧
+          ∀ (K : Type u_1) [inst : Field.{u_1} K],
+            IsSyntacticHomog.{0, u_1} (RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1} p) ∧
+              IsHomogeneous.{u_1, 0} (evalRawPoly.{u_1, 0} (RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1} p))
+'DecidingAbstractFreeness.pcp12ToSignedTwoLetter_deg_homog' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+pcp12_homog_reduction_of_two_le_card.{u_1} : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] (A : Type) [inst_4 : Fintype.{0} A] [DecidableEq.{1} A]
+  [inst_6 : Primcodable.{0} A],
+  LE.le.{0} 2 (Fintype.card.{0} A) →
+    ∃ (red : BinaryPCPInstance → HomogInput.{0, 0} A K),
+      Computable.{0, 0} red ∧
+        (∀ (P : BinaryPCPInstance) (p : RawPoly.{0, 0} A K),
+            Membership.mem.{0, 0} (↑(red P)) p → IsHomogeneous.{0, 0} (evalRawPoly.{0, 0} p)) ∧
+          (∀ (P : BinaryPCPInstance),
+              IsFreeAlgSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} ↑(red P)) ↔ ¬HasBinaryPCPSolution P) ∧
+            ∀ (P : BinaryPCPInstance),
+              IsFreeRingSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} ↑(red P)) ↔ ¬HasBinaryPCPSolution P
+'DecidingAbstractFreeness.pcp12_homog_reduction_of_two_le_card' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+undecidable_free_homog_of_two_le_card.{u_1} : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] (A : Type) [inst_4 : Fintype.{0} A] [DecidableEq.{1} A]
+  [inst_6 : Primcodable.{0} A],
+  LE.le.{0} 2 (Fintype.card.{0} A) →
+    ¬ComputablePred.{0} fun (Y : HomogInput.{0, 0} A K) => IsFreeAlgSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} ↑Y)
+'DecidingAbstractFreeness.undecidable_free_homog_of_two_le_card' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+undecidable_free_ring_homog_of_two_le_card.{u_1} : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] (A : Type) [inst_4 : Fintype.{0} A] [DecidableEq.{1} A]
+  [inst_6 : Primcodable.{0} A],
+  LE.le.{0} 2 (Fintype.card.{0} A) →
+    ¬ComputablePred.{0} fun (Y : HomogInput.{0, 0} A K) =>
+        IsFreeRingSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} ↑Y)
+'DecidingAbstractFreeness.undecidable_free_ring_homog_of_two_le_card' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+undecidable_free_of_two_le_card.{u_1} : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] (A : Type) [inst_4 : Fintype.{0} A] [DecidableEq.{1} A]
+  [inst_6 : Primcodable.{0} A],
+  LE.le.{0} 2 (Fintype.card.{0} A) →
+    ¬ComputablePred.{0} fun (Y : RawPolyList.{0, 0} A K) => IsFreeAlgSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} Y)
+'DecidingAbstractFreeness.undecidable_free_of_two_le_card' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+undecidable_free_ring_of_two_le_card.{u_1} : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] (A : Type) [inst_4 : Fintype.{0} A] [DecidableEq.{1} A]
+  [inst_6 : Primcodable.{0} A],
+  LE.le.{0} 2 (Fintype.card.{0} A) →
+    ¬ComputablePred.{0} fun (Y : RawPolyList.{0, 0} A K) =>
+        IsFreeRingSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} Y)
+'DecidingAbstractFreeness.undecidable_free_ring_of_two_le_card' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+decidable_free_one_letter : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K] [inst_2 : Primcodable.{0} K]
+  [EffectiveField.{0} K],
+  ComputablePred.{0} fun (Y : RawPolyList.{0, 0} (Fin 1) K) =>
+    IsFreeFinAlgSubalgebra.{0, 0} (adjoinRawPolyList.{0, 0} Y)
+'DecidingAbstractFreeness.decidable_free_one_letter' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+decidable_free_of_card_eq_one.{u_1} : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] (A : Type) [inst_4 : Fintype.{0} A] [DecidableEq.{1} A]
+  [inst_6 : Primcodable.{0} A],
+  Eq.{1} (Fintype.card.{0} A) 1 →
+    ComputablePred.{0} fun (Y : RawPolyList.{0, 0} A K) => IsFreeAlgSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} Y)
+'DecidingAbstractFreeness.decidable_free_of_card_eq_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+decidable_free_ring_of_card_eq_one.{u_1} : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [EffectiveField.{0} K] (A : Type) [inst_4 : Fintype.{0} A] [DecidableEq.{1} A]
+  [inst_6 : Primcodable.{0} A],
+  Eq.{1} (Fintype.card.{0} A) 1 →
+    ComputablePred.{0} fun (Y : RawPolyList.{0, 0} A K) => IsFreeRingSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} Y)
+'DecidingAbstractFreeness.decidable_free_ring_of_card_eq_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+binaryHomogEmbed_injective.{u_1} : ∀ (K : Type u_1) [inst : CommSemiring.{u_1} K] (n : ℕ),
+  Function.Injective.{u_1 + 1, u_1 + 1} ⇑(binaryHomogEmbed.{u_1} K n)
+'DecidingAbstractFreeness.binaryHomogEmbed_injective' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@RawPoly.mapAlph.{u_1, u_2,
+    u_3} : {A : Type u_1} → {B : Type u_2} → {K : Type u_3} → (A → B) → RawPoly.{u_1, u_3} A K → RawPoly.{u_2, u_3} B K
+'DecidingAbstractFreeness.RawPoly.mapAlph' does not depend on any axioms
+adjoinRawPolyList_encodeQuadBinomToSignedTwoLetter_eq.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K]
+  (x : QuadBinomInput),
+  Eq.{u_1 + 1}
+    (adjoinRawPolyList.{u_1, 0}
+      (List.map.{0, u_1} (RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1}) ↑(encodeQuadBinomToSignedTwoLetter x)))
+    (Subalgebra.map.{u_1, u_1, u_1} (binaryHomogEmbed.{u_1} K (↑x).1) (adjoinQuadBinom.{u_1} K x))
+'DecidingAbstractFreeness.adjoinRawPolyList_encodeQuadBinomToSignedTwoLetter_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@stabHNF.{u_1} : {K : Type u_1} →
+  [Field.{u_1} K] →
+    [DecidableEq.{u_1 + 1} K] →
+      List.{u_1} K → List.{u_1} (List.{u_1} K) → List.{u_1} (Prod.{0, u_1} ℕ (List.{u_1} (List.{u_1} K)))
+'DecidingAbstractFreeness.stabHNF' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@stabHNF_coord_mem_iff.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : DecidableEq.{u_1 + 1} K]
+  (f : List.{u_1} K) (gs : List.{u_1} (List.{u_1} K)) (hf : Polynomial.Monic.{u_1} (listToPoly.{u_1} f)),
+  LE.le.{0} 1 (Polynomial.natDegree.{u_1} (listToPoly.{u_1} f)) →
+    Membership.mem.{u_1, u_1}
+        (Algebra.adjoin.{u_1, u_1} K
+          (Set.image.{u_1, u_1} listToPoly.{u_1}
+            (Set.ofPred.{u_1} fun (g : List.{u_1} K) => Membership.mem.{u_1, u_1} gs g)))
+        (listToPoly.{u_1} f) →
+      ∀ (p : Polynomial.{u_1} K),
+        (Membership.mem.{u_1, u_1}
+            (hnfSpan.{u_1} (HSub.hSub.{0, 0, 0} (List.length.{u_1} (trimPoly.{u_1} f)) 1) (stabHNF.{u_1} f gs))
+            fun (i : Fin (HSub.hSub.{0, 0, 0} (List.length.{u_1} (trimPoly.{u_1} f)) 1)) =>
+            coordVec.{u_1} (listToPoly.{u_1} f) p ⟨↑i, ⋯⟩) ↔
+          Membership.mem.{u_1, u_1}
+            (Algebra.adjoin.{u_1, u_1} K
+              (Set.image.{u_1, u_1} listToPoly.{u_1}
+                (Set.ofPred.{u_1} fun (g : List.{u_1} K) => Membership.mem.{u_1, u_1} gs g)))
+            p
+'DecidingAbstractFreeness.stabHNF_coord_mem_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@stabHNF_list_mem_iff.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : DecidableEq.{u_1 + 1} K]
+  (f : List.{u_1} K) (gs : List.{u_1} (List.{u_1} K)),
+  Polynomial.Monic.{u_1} (listToPoly.{u_1} f) →
+    LE.le.{0} 1 (Polynomial.natDegree.{u_1} (listToPoly.{u_1} f)) →
+      Membership.mem.{u_1, u_1}
+          (Algebra.adjoin.{u_1, u_1} K
+            (Set.image.{u_1, u_1} listToPoly.{u_1}
+              (Set.ofPred.{u_1} fun (g : List.{u_1} K) => Membership.mem.{u_1, u_1} gs g)))
+          (listToPoly.{u_1} f) →
+        ∀ (p : List.{u_1} K),
+          Membership.mem.{u_1, u_1}
+              (hnfSpan.{u_1} (HSub.hSub.{0, 0, 0} (List.length.{u_1} (trimPoly.{u_1} f)) 1) (stabHNF.{u_1} f gs))
+              (rowVec.{u_1} (HSub.hSub.{0, 0, 0} (List.length.{u_1} (trimPoly.{u_1} f)) 1)
+                (polyToCoordList.{u_1} f p)) ↔
+            Membership.mem.{u_1, u_1}
+              (Algebra.adjoin.{u_1, u_1} K
+                (Set.image.{u_1, u_1} listToPoly.{u_1}
+                  (Set.ofPred.{u_1} fun (g : List.{u_1} K) => Membership.mem.{u_1, u_1} gs g)))
+              (listToPoly.{u_1} p)
+'DecidingAbstractFreeness.stabHNF_list_mem_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@minMonicRel.{u_1} : {K : Type u_1} →
+  [Field.{u_1} K] →
+    [DecidableEq.{u_1 + 1} K] →
+      [Primcodable.{u_1} K] → List.{u_1} K → List.{u_1} (Prod.{0, u_1} ℕ (List.{u_1} (List.{u_1} K))) → List.{u_1} K
+'DecidingAbstractFreeness.minMonicRel' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@minMonicRel_spec.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : DecidableEq.{u_1 + 1} K]
+  [inst_2 : Primcodable.{u_1} K] (f : List.{u_1} K) (gs : List.{u_1} (List.{u_1} K)),
+  Polynomial.Monic.{u_1} (listToPoly.{u_1} f) →
+    LE.le.{0} 1 (Polynomial.natDegree.{u_1} (listToPoly.{u_1} f)) →
+      Membership.mem.{u_1, u_1}
+          (Algebra.adjoin.{u_1, u_1} K
+            (Set.image.{u_1, u_1} listToPoly.{u_1}
+              (Set.ofPred.{u_1} fun (g : List.{u_1} K) => Membership.mem.{u_1, u_1} gs g)))
+          (listToPoly.{u_1} f) →
+        have h := listToPoly.{u_1} (minMonicRel.{u_1} f (stabHNF.{u_1} f gs));
+        Polynomial.Monic.{u_1} h ∧
+          LE.le.{0} 1 (Polynomial.natDegree.{u_1} h) ∧
+            LE.le.{0} (Polynomial.natDegree.{u_1} h) (Polynomial.natDegree.{u_1} (listToPoly.{u_1} f)) ∧
+              Membership.mem.{u_1, u_1}
+                  (Algebra.adjoin.{u_1, u_1} K
+                    (Set.image.{u_1, u_1} listToPoly.{u_1}
+                      (Set.ofPred.{u_1} fun (g : List.{u_1} K) => Membership.mem.{u_1, u_1} gs g)))
+                  h ∧
+                ∀ (q : Polynomial.{u_1} K),
+                  Membership.mem.{u_1, u_1}
+                      (Algebra.adjoin.{u_1, u_1} K
+                        (Set.image.{u_1, u_1} listToPoly.{u_1}
+                          (Set.ofPred.{u_1} fun (g : List.{u_1} K) => Membership.mem.{u_1, u_1} gs g)))
+                      q →
+                    LT.lt.{0} 0 (Polynomial.natDegree.{u_1} q) →
+                      LE.le.{0} (Polynomial.natDegree.{u_1} h) (Polynomial.natDegree.{u_1} q)
+'DecidingAbstractFreeness.minMonicRel_spec' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@inAdjoinPoly.{u_1} : {K : Type u_1} → [Field.{u_1} K] → [DecidableEq.{u_1 + 1} K] → List.{u_1} K → List.{u_1} K → Bool
+'DecidingAbstractFreeness.inAdjoinPoly' depends on axioms: [propext, Quot.sound.{u}]
+@inAdjoinPoly_eq_true_iff.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : DecidableEq.{u_1 + 1} K]
+  {h : List.{u_1} K},
+  Polynomial.Monic.{u_1} (listToPoly.{u_1} h) →
+    LE.le.{0} 1 (Polynomial.natDegree.{u_1} (listToPoly.{u_1} h)) →
+      ∀ (p : List.{u_1} K),
+        Eq.{1} (inAdjoinPoly.{u_1} h p) true ↔ Membership.mem.{u_1, u_1} K[listToPoly.{u_1} h] (listToPoly.{u_1} p)
+'DecidingAbstractFreeness.inAdjoinPoly_eq_true_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@unaryFreeDecider.{u_1} : {K : Type u_1} →
+  [Field.{u_1} K] → [DecidableEq.{u_1 + 1} K] → [Primcodable.{u_1} K] → RawPolyList.{0, u_1} (Fin 1) K → Bool
+'DecidingAbstractFreeness.unaryFreeDecider' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@unaryFreeDeciderSome.{u_1} : {K : Type u_1} →
+  [Field.{u_1} K] → [DecidableEq.{u_1 + 1} K] → [Primcodable.{u_1} K] → List.{u_1} (List.{u_1} K) → List.{u_1} K → Bool
+'DecidingAbstractFreeness.unaryFreeDeciderSome' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@computable_unaryFreeDecider.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : DecidableEq.{u_1 + 1} K]
+  [inst_2 : Primcodable.{u_1} K] [EffectiveField.{u_1} K], Computable.{u_1, 0} unaryFreeDecider.{u_1}
+'DecidingAbstractFreeness.computable_unaryFreeDecider' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@unaryFreeDecider_iff.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : DecidableEq.{u_1 + 1} K]
+  [inst_2 : Primcodable.{u_1} K] (Y : RawPolyList.{0, u_1} (Fin 1) K),
+  Eq.{1} (unaryFreeDecider.{u_1} Y) true ↔ IsFreeFinAlgSubalgebra.{u_1, 0} (adjoinRawPolyList.{u_1, 0} Y)
+'DecidingAbstractFreeness.unaryFreeDecider_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

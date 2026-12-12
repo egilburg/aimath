@@ -1,0 +1,87 @@
+Deciding abstract freeness in free associative algebras
+Lean claim map
+
+Section numbers follow the mathematical manuscript. The reader report's
+opening disclosure shifts numbered mathematical sections by one.
+
+The declarations below are printed with their types and transitive axioms
+by Audit.lean or StatementCheck.lean. The statements of implementation
+helpers specify the relevant constructions and checks.
+
+§1 • Main theorem and decision problem
+
+The alphabet cutoff and the algebra and ring formulations are proved over
+every effective field. The concrete field instances and dependent list example
+check the stated conventions.
+
+  - DecidingAbstractFreeness.focused_main_theorem
+  - DecidingAbstractFreeness.isFreeRingSubalgebra_iff_isFreeAlgSubalgebra
+  - DecidingAbstractFreeness.isFreeAlgSubalgebra_iff_exists_fin_basis
+  - DecidingAbstractFreeness.example_x_xSq_free
+  - DecidingAbstractFreeness.instEffectiveFieldRat
+  - DecidingAbstractFreeness.instEffectiveFieldFintype
+  - FocusedStatementCheck.main_theorem_endpoint
+  - FocusedStatementCheck.main_f2_concrete
+  - FocusedStatementCheck.main_rat_concrete
+  - FocusedStatementCheck.x_xSq_example
+
+§2 • Cycle criterion
+
+For unit weights, out-degree at most one and one-cell acyclicity, abstract
+freeness, injectivity on the displayed generators and absence of directed
+cycles agree. The counterexample shows the role of the one-cell hypothesis.
+
+  - DecidingAbstractFreeness.quadratic_rewrite_criterion
+  - DecidingAbstractFreeness.quadratic_rewrite_displayed_freeBasis
+  - DecidingAbstractFreeness.oneCell_acyclic_necessary
+  - FocusedStatementCheck.cycle_lemma_endpoint
+
+§3 and Appendix • Post correspondence
+
+The checked results connect the twelve-marker verifier to nonempty binary Post
+correspondence, including determinism, the three-cell lower bound, and
+freeness. The fixed-length encoding preserves the generated algebra and gives
+degrees k and 2k. Relabeling the two letters gives homogeneous undecidability
+on every fixed alphabet with at least two letters.
+
+  - DecidingAbstractFreeness.not_computablePred_hasBinaryPCPSolution
+  - DecidingAbstractFreeness.pcp12WRS_outdegLeOne
+  - DecidingAbstractFreeness.pcp12WRS_oneCellAcyclic
+  - DecidingAbstractFreeness.pcp12WRS_cycle_ge_three_cells
+  - DecidingAbstractFreeness.pcp12WRS_hasCycle_iff
+  - DecidingAbstractFreeness.pcp12WRS_isFreeAlg_iff
+  - DecidingAbstractFreeness.computable_pcp12ToSignedTwoLetter
+  - DecidingAbstractFreeness.pcp12ToSignedTwoLetter_free_iff
+  - DecidingAbstractFreeness.pcp12ToSignedTwoLetter_deg_homog
+  - DecidingAbstractFreeness.pcp12_homog_reduction_of_two_le_card
+  - DecidingAbstractFreeness.undecidable_free_homog_of_two_le_card
+  - DecidingAbstractFreeness.undecidable_free_ring_homog_of_two_le_card
+  - DecidingAbstractFreeness.undecidable_free_of_two_le_card
+  - DecidingAbstractFreeness.undecidable_free_ring_of_two_le_card
+  - DecidingAbstractFreeness.binaryHomogEmbed_injective
+  - DecidingAbstractFreeness.RawPoly.mapAlph
+  - DecidingAbstractFreeness.adjoinRawPolyList_encodeQuadBinomToSignedTwoLetter_eq
+  - FocusedStatementCheck.pcp12_reduction_endpoint
+
+§4 • Decision on one ambient letter
+
+The manuscript describes quotient coordinates via Smith normal form. Lean
+represents the stabilized module with Hermite normal form, finds a monic
+element h of least positive degree and tests membership in K[h]. The
+declarations check these operations, computability, correctness and transport
+to singleton alphabets.
+
+  - DecidingAbstractFreeness.decidable_free_one_letter
+  - DecidingAbstractFreeness.decidable_free_of_card_eq_one
+  - DecidingAbstractFreeness.decidable_free_ring_of_card_eq_one
+  - DecidingAbstractFreeness.unaryFreeDecider
+  - DecidingAbstractFreeness.unaryFreeDeciderSome
+  - DecidingAbstractFreeness.computable_unaryFreeDecider
+  - DecidingAbstractFreeness.unaryFreeDecider_iff
+  - DecidingAbstractFreeness.stabHNF
+  - DecidingAbstractFreeness.stabHNF_coord_mem_iff
+  - DecidingAbstractFreeness.stabHNF_list_mem_iff
+  - DecidingAbstractFreeness.minMonicRel
+  - DecidingAbstractFreeness.minMonicRel_spec
+  - DecidingAbstractFreeness.inAdjoinPoly
+  - DecidingAbstractFreeness.inAdjoinPoly_eq_true_iff

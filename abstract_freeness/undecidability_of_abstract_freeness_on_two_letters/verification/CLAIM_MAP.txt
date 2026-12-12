@@ -1,0 +1,280 @@
+Undecidability of abstract freeness in free associative algebras on two letters
+Lean claim map
+
+Section numbers follow the mathematical manuscript. The reader report's
+opening disclosure shifts numbered mathematical sections by one.
+
+The declarations below are printed with their types and transitive axioms
+by Audit.lean or StatementCheck.lean. The statements of implementation
+helpers specify the relevant constructions and checks.
+
+§1 • Theorem 1 and the freeness formulation
+
+These statements check the freeness equivalences and effective-field
+instances, the example of dependent displayed generators, the unary and binary
+dichotomy, and the degree and field quantifiers of Theorem 1.
+
+  - DecidingAbstractFreenessFull.isFreeRingSubalgebra_iff_isFreeAlgSubalgebra
+  - DecidingAbstractFreenessFull.isFreeAlgSubalgebra_iff_exists_fin_basis
+  - DecidingAbstractFreenessFull.instEffectiveFieldRat
+  - DecidingAbstractFreenessFull.instEffectiveFieldFintype
+  - DecidingAbstractFreenessFull.example_x_xSq_free
+  - DecidingAbstractFreenessFull.free_of_deg_le_one
+  - DecidingAbstractFreenessFull.decidable_free_one_letter
+  - DecidingAbstractFreenessFull.decidable_free_ring_one_letter
+  - DecidingAbstractFreenessFull.undecidable_free_two_letter
+  - DecidingAbstractFreenessFull.undecidable_free_ring_two_letter
+  - DecidingAbstractFreenessFull.undecidable_free_varAlph_quadBinom_codim12
+  - DecidingAbstractFreenessFull.undecidable_free_varAlph_quadBinom
+  - DecidingAbstractFreenessFull.computable_decider_deg_two_two_letter
+  - DecidingAbstractFreenessFull.decidable_deg_two_two_letter
+  - DecidingAbstractFreenessFull.computable_decider_quad_codim_le_one
+  - DecidingAbstractFreenessFull.undecidable_bounded_deg_of_infinite
+  - DecidingAbstractFreenessFull.decidable_bounded_deg_of_fintype
+  - DecidingAbstractFreenessFull.undecidable_uniform_finExt_bounded_deg
+  - DecidingAbstractFreenessFull.least_undecidable_degree_ge_three
+  - FullStatementCheck.freeness_endpoint
+  - FullStatementCheck.fixed_and_varying_fields
+
+§2 • Proposition 3 and weighted rewrite cycles
+
+The weighted and unit-weight criteria compare abstract freeness with the
+displayed free basis. The cycle-flow equation and the counterexample check the
+proof ingredients.
+
+  - DecidingAbstractFreenessFull.quadratic_rewrite_criterion
+  - DecidingAbstractFreenessFull.quadratic_rewrite_displayed_freeBasis
+  - DecidingAbstractFreenessFull.weighted_rewrite_criterion
+  - DecidingAbstractFreenessFull.weighted_rewrite_displayed_freeBasis
+  - DecidingAbstractFreenessFull.oneCell_acyclic_necessary
+  - DecidingAbstractFreenessFull.evalHom_edgeSum_eq_zero_iff
+  - DecidingAbstractFreenessFull.cycleFinsupp_getElem_of_mem_coreEigenspace
+  - FullStatementCheck.weighted_cycle_endpoint
+
+§3 and Appendix A • Post correspondence and Corollary 4
+
+The verifier and homogeneous binary encoding implement the Post-correspondence
+reduction. The relation-degree declarations include the actual twelve-marker
+variable-alphabet and binary lists. The counter-machine result supports the
+computability proof.
+
+  - DecidingAbstractFreenessFull.not_computablePred_hasBinaryPCPSolution
+  - DecidingAbstractFreenessFull.exists_undecidable_counterMachine
+  - DecidingAbstractFreenessFull.pcpVerifier_cycle_iff_pcp
+  - DecidingAbstractFreenessFull.pcp12ToQuadBinom_spec
+  - DecidingAbstractFreenessFull.undecidable_free_two_letter_signedWordPairs
+  - DecidingAbstractFreenessFull.no_computable_relation_degree_bound_binary
+  - DecidingAbstractFreenessFull.no_computable_relation_degree_bound_quad
+  - DecidingAbstractFreenessFull.pcp12RelationInput_lift_injective_iff
+  - DecidingAbstractFreenessFull.no_computable_relation_degree_bound_pcp12
+  - DecidingAbstractFreenessFull.no_computable_relation_degree_bound_pcp12_binary
+  - DecidingAbstractFreenessFull.pcp12WRS_cycle_ge_three_cells
+  - DecidingAbstractFreenessFull.pcp12ToSignedTwoLetter_deg_homog
+  - DecidingAbstractFreenessFull.computable_pcp12ToSignedTwoLetter
+  - DecidingAbstractFreenessFull.pcp12ToSignedTwoLetter_free_iff
+  - FullStatementCheck.relation_degree_endpoint
+
+§4 • Quadratic classification and filtered growth
+
+The audited Kolotov anti-ideal condition supplies the obstruction used in the
+codimension-one proof. The binary classification covers the free and two
+exceptional forms. In the free case the certificate supplies actual free
+generators whose degree-one and degree-two counts are the coefficients of the
+reciprocal series.
+
+  - DecidingAbstractFreenessFull.codimOne_free_filteredHilbertSeries
+  - DecidingAbstractFreenessFull.kolotov_anti_ideal
+  - DecidingAbstractFreenessFull.binary_quad_classification
+  - DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis
+  - DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.generator_counts
+  - DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.adjoin_eq
+  - DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.lift_injective
+  - DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.generator_degree
+  - DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.filtration
+  - DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.hilbert_series
+  - DecidingAbstractFreenessFull.binary_quad_classification_with_free_basis
+  - DecidingAbstractFreenessFull.polyDeg_lift_le_iff_of_leadWord_flatten_injective
+  - DecidingAbstractFreenessFull.exceptional_three_gen_props
+  - DecidingAbstractFreenessFull.exceptional_four_gen_props
+  - DecidingAbstractFreenessFull.rational_filteredHilbert_deg_two_two_letter
+  - DecidingAbstractFreenessFull.computable_decider_fp_deg_two_two_letter
+  - DecidingAbstractFreenessFull.decidable_fp_deg_two_two_letter
+  - DecidingAbstractFreenessFull.monomial_four_gen_nonfp_rational
+  - DecidingAbstractFreenessFull.filteredHilbertSeries_eq_hilbertSeries_of_homog
+  - FullStatementCheck.binary_quadratic_growth_f2
+  - FullStatementCheck.binary_quadratic_free_basis_rat
+
+§5 • Fixed degree and homogeneous freeness
+
+The field cases check the fixed-degree lower bounds, the effective minimal-
+polynomial sequence and the homogeneous completeness results. The
+characteristic-zero fixture exposes the fixed closing slot, coefficients 1, 1
+and m − 2, and the bound on the signed bit length.
+
+  - DecidingAbstractFreenessFull.undecidable_bounded_deg_infinite_order
+  - DecidingAbstractFreenessFull.undecidable_bounded_deg_charZero_affine
+  - DecidingAbstractFreenessFull.effective_minpoly_seq
+  - DecidingAbstractFreenessFull.undecidable_bounded_deg_algebraic_charP
+  - DecidingAbstractFreenessFull.free_varAlph_homog_isPi01
+  - DecidingAbstractFreenessFull.pi01_complete_free_varAlph_quadBinom_codim12
+  - DecidingAbstractFreenessFull.pi01_complete_free_varAlph_homog
+  - DecidingAbstractFreenessFull.pi01_complete_free_two_letter_homog
+  - DecidingAbstractFreenessFull.pi01_complete_free_bounded_deg_infinite
+  - DecidingAbstractFreenessFull.pi01_complete_free_uniform_finExt
+  - DecidingAbstractFreenessFull.undecidable_bounded_deg_infinite_order_homog
+  - DecidingAbstractFreenessFull.undecidable_bounded_deg_charZero_affine_homog
+  - DecidingAbstractFreenessFull.homog_bounded_deg_of_infinite
+  - DecidingAbstractFreenessFull.uniform_finExt_core
+  - FullStatementCheck.affine_closing_slot
+  - FullStatementCheck.affine_coefficient_bit_length
+
+Appendix B • Clocked finite-tape verifier
+
+These checks cover clocked-machine soundness and completeness, the nonfinite-
+presentation witness, the fixed weight table and the translation to bounded
+homogeneous raw inputs. The raw lists, lookup rules and algebra equivalence
+are supporting formal declarations.
+
+  - DecidingAbstractFreenessFull.clockedWeight
+  - DecidingAbstractFreenessFull.clockedWeight_ne_resetRewind_L
+  - DecidingAbstractFreenessFull.clockWeightRaw
+  - DecidingAbstractFreenessFull.clockRuleRaw
+  - DecidingAbstractFreenessFull.clockAllRawPolys_length
+  - DecidingAbstractFreenessFull.clockAllRawPolys_getElem_lt
+  - DecidingAbstractFreenessFull.clockAllRawPolys_getElem_ge
+  - DecidingAbstractFreenessFull.clockAllRawPolys_homog
+  - DecidingAbstractFreenessFull.clockAllRawPolys_algEquiv
+  - DecidingAbstractFreenessFull.clockedVerifier_cycle_sound
+  - DecidingAbstractFreenessFull.clockedVerifier_cycle_complete
+  - DecidingAbstractFreenessFull.clockedVerifier_not_fp_of_witness
+
+§6 • Proposition 5 and the finite-presentation reductions
+
+The cycle and exterior-context lemmas connect canonical core cycles, their
+coefficients, the minimal relations, and the reciprocal series. For both
+actual twelve-marker PCP outputs, finite presentability and abstract freeness
+are equivalent to absence of a PCP solution.
+
+  - DecidingAbstractFreenessFull.weighted_cycle_relation_lower_bound
+  - DecidingAbstractFreenessFull.weighted_cycle_minimal_relations_realization
+  - DecidingAbstractFreenessFull.weighted_fp_iff_finite_nonzero_cycles
+  - DecidingAbstractFreenessFull.weighted_reciprocal_hilbertSeries
+  - DecidingAbstractFreenessFull.fourRuleExample_properties
+  - DecidingAbstractFreenessFull.weighted_cycle_canonical_relations
+  - DecidingAbstractFreenessFull.exists_coreCycle_of_isSimpleCycle
+  - DecidingAbstractFreenessFull.cycleElement_map_wrapEdge
+  - DecidingAbstractFreenessFull.coeff_coreCycleSeries
+  - DecidingAbstractFreenessFull.pcp_nonfree_not_fp
+  - DecidingAbstractFreenessFull.bounded_deg_nonfree_not_fp
+  - DecidingAbstractFreenessFull.uniform_finExt_nonfree_not_fp
+  - DecidingAbstractFreenessFull.pcp12WRS_coreCycle_of_machine
+  - DecidingAbstractFreenessFull.pcp12WRS_infinite_core_cycles
+  - DecidingAbstractFreenessFull.pcp12ToQuadBinom_fp_iff
+  - DecidingAbstractFreenessFull.pcp12ToSignedTwoLetter_fp_iff
+  - FullStatementCheck.weighted_presentation_endpoint
+  - FullStatementCheck.four_rule_presentation_f2
+  - FullStatementCheck.pcp12_presentation_endpoint
+
+§6 • Proposition 6 and the binary cubic specialization
+
+These checks cover the one-marker presentation, its quotient coordinates, the
+exact relation counts and the filtered growth formula. The binary prefix
+substitution transports the presentation and gives the stated weight and
+degree bounds.
+
+  - DecidingAbstractFreenessFull.prop6_oneMarker_presentations
+  - DecidingAbstractFreenessFull.oneMarker_isFreeAlg_iff
+  - DecidingAbstractFreenessFull.oneMarker_isFreeRing_iff
+  - DecidingAbstractFreenessFull.oneMarker_isFree_iff
+  - DecidingAbstractFreenessFull.oneMarker_isFinitelyPresented_iff
+  - DecidingAbstractFreenessFull.oneMarkerDisplayedEval_surjective
+  - DecidingAbstractFreenessFull.oneMarker_minimal_presentation
+  - DecidingAbstractFreenessFull.OneMarkerDecomp.basisJ_apply
+  - DecidingAbstractFreenessFull.OneMarkerDecomp.coreQuotMap_basisJ
+  - DecidingAbstractFreenessFull.OneMarkerDecomp.bimoduleQuotientEquiv_mkQ
+  - DecidingAbstractFreenessFull.oneMarker_wtFilteredHilbertSeries
+  - DecidingAbstractFreenessFull.oneMarker_filteredHilbertSeries
+  - DecidingAbstractFreenessFull.oneMarker_filteredHilbertSeries_threeGen_case
+  - DecidingAbstractFreenessFull.prop6_binaryCubic_specialization
+  - DecidingAbstractFreenessFull.binaryCubicEmbed
+  - DecidingAbstractFreenessFull.binaryCubicEmbed_inl_zero
+  - DecidingAbstractFreenessFull.binaryCubicEmbed_inl_one
+  - DecidingAbstractFreenessFull.binaryCubicEmbed_inr
+  - DecidingAbstractFreenessFull.binaryCubicEmbed_injective
+  - DecidingAbstractFreenessFull.binaryCubic_mem_polyDeg_le_three
+  - DecidingAbstractFreenessFull.binaryCubic_isFreeAlg_iff
+  - DecidingAbstractFreenessFull.binaryCubic_isFreeRing_iff
+  - DecidingAbstractFreenessFull.binaryCubic_isFree_iff
+  - DecidingAbstractFreenessFull.binaryCubic_isFinitelyPresented_iff
+  - DecidingAbstractFreenessFull.binaryCubicDisplayedEval_surjective
+  - DecidingAbstractFreenessFull.binaryCubic_minimal_presentation
+  - DecidingAbstractFreenessFull.binaryCubic_filteredHilbertSeries
+  - FullStatementCheck.core_path_coordinate
+  - FullStatementCheck.one_marker_endpoint
+  - FullStatementCheck.binary_cubic_endpoint
+
+§1 and §7 • Theorem 2 and presentation and growth complexity
+
+These checks give upper bounds, completeness, and separating reductions for
+finite presentability, rationality and algebraicity in the advertised regimes.
+The degree-bounded input and adjoin definitions specify the scope of the
+quadratic homogeneous results.
+
+  - DecidingAbstractFreenessFull.transcendental_of_infinite_support_arbitrarily_long_zero_gaps
+  - DecidingAbstractFreenessFull.finCodeDomain_sigma02_complete
+  - DecidingAbstractFreenessFull.fp_varAlph_homog_isSigma02
+  - DecidingAbstractFreenessFull.ratHilbert_varAlph_homog_isSigma02
+  - DecidingAbstractFreenessFull.algHilbert_varAlph_homog_isSigma02
+  - DecidingAbstractFreenessFull.sigma02_complete_fp_varAlph_homog
+  - DecidingAbstractFreenessFull.sigma02_complete_ratHilbert_varAlph_homog
+  - DecidingAbstractFreenessFull.sigma02_complete_algHilbert_varAlph_homog
+  - DecidingAbstractFreenessFull.sigma02_complete_fp_varAlph_quadBinom
+  - DecidingAbstractFreenessFull.sigma02_complete_ratHilbert_varAlph_quadBinom
+  - DecidingAbstractFreenessFull.sigma02_complete_algHilbert_varAlph_quadBinom
+  - DecidingAbstractFreenessFull.sigma02_sep_varAlph_quadBinom_nonfree_promised
+  - DecidingAbstractFreenessFull.sigma02_hard_fp_varAlph_quadBinom_nonfree_promised
+  - DecidingAbstractFreenessFull.sigma02_complete_fp_two_letter_homog
+  - DecidingAbstractFreenessFull.sigma02_complete_ratHilbert_two_letter_homog
+  - DecidingAbstractFreenessFull.sigma02_complete_algHilbert_two_letter_homog
+  - DecidingAbstractFreenessFull.sigma02_sep_two_letter_homog_nonfree_promised
+  - DecidingAbstractFreenessFull.sigma02_hard_fp_two_letter_homog_nonfree_promised
+  - DecidingAbstractFreenessFull.full_theorem_two_bounded_deg_infinite
+  - DecidingAbstractFreenessFull.sigma02_complete_fp_bounded_deg_infinite
+  - DecidingAbstractFreenessFull.sigma02_complete_ratHilbert_bounded_deg_infinite
+  - DecidingAbstractFreenessFull.sigma02_complete_algHilbert_bounded_deg_infinite
+  - DecidingAbstractFreenessFull.sigma02_sep_bounded_deg_infinite_nonfree_promised
+  - DecidingAbstractFreenessFull.sigma02_hard_fp_bounded_deg_infinite_nonfree_promised
+  - DecidingAbstractFreenessFull.full_theorem_two_uniform_finExt
+  - DecidingAbstractFreenessFull.sigma02_complete_fp_uniform_finExt
+  - DecidingAbstractFreenessFull.sigma02_complete_ratHilbert_uniform_finExt
+  - DecidingAbstractFreenessFull.sigma02_complete_algHilbert_uniform_finExt
+  - DecidingAbstractFreenessFull.sigma02_sep_uniform_finExt_nonfree_promised
+  - DecidingAbstractFreenessFull.sigma02_hard_fp_uniform_finExt_nonfree_promised
+  - DecidingAbstractFreenessFull.HomogVarAlphBoundedDegInput
+  - DecidingAbstractFreenessFull.adjoinHomogVarAlphBoundedDeg
+  - DecidingAbstractFreenessFull.sigma02_complete_fp_varAlph_homog_deg2
+  - DecidingAbstractFreenessFull.sigma02_complete_ratHilbert_varAlph_homog_deg2
+  - DecidingAbstractFreenessFull.sigma02_complete_algHilbert_varAlph_homog_deg2
+  - FullStatementCheck.quadratic_growth_endpoint
+  - FullStatementCheck.binary_growth_f2
+  - FullStatementCheck.bounded_growth_rat
+  - FullStatementCheck.bounded_growth_varying_extensions
+
+Appendix C • Unary decision procedure
+
+The manuscript uses Smith normal form for the quotient coordinates. Lean
+computes the same stabilized module using Hermite normal form, solves the
+finite linear systems for a monic h of least positive degree, and checks
+membership in K[h] by leading-term cancellation.
+
+  - DecidingAbstractFreenessFull.stabHNF
+  - DecidingAbstractFreenessFull.stabHNF_list_mem_iff
+  - DecidingAbstractFreenessFull.stabHNF_coord_mem_iff
+  - DecidingAbstractFreenessFull.minMonicRel
+  - DecidingAbstractFreenessFull.minMonicRel_spec
+  - DecidingAbstractFreenessFull.inAdjoinPoly
+  - DecidingAbstractFreenessFull.inAdjoinPoly_eq_true_iff
+  - DecidingAbstractFreenessFull.unaryFreeDecider
+  - DecidingAbstractFreenessFull.unaryFreeDeciderSome
+  - DecidingAbstractFreenessFull.computable_unaryFreeDecider
+  - DecidingAbstractFreenessFull.unaryFreeDecider_iff

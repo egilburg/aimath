@@ -1,0 +1,135 @@
+{
+  "id": "deciding_abstract_freeness",
+  "title": "Deciding abstract freeness in free associative algebras",
+  "edition": "r2",
+  "date": "2026-12-12",
+  "license": "CC-BY-4.0",
+  "archive_url": "https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness",
+  "verification": "verification/PROVENANCE.json",
+  "claim_map": "https://github.com/egilburg/aimath/blob/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness/verification/CLAIM_MAP.txt",
+  "review": "verification/REVIEW.txt",
+  "corrections": "https://github.com/egilburg/aimath/issues",
+  "manuscript": "deciding_abstract_freeness_in_free_associative_algebras.pdf",
+  "inventory": [
+    {
+      "path": "CORRECTIONS.txt",
+      "classification": "reader instructions"
+    },
+    {
+      "path": "LICENSE.txt",
+      "classification": "license/citation"
+    },
+    {
+      "path": "README.txt",
+      "classification": "reader instructions"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "classification": "license/citation"
+    },
+    {
+      "path": "build_report.sh",
+      "classification": "reader instructions"
+    },
+    {
+      "path": "citation.bib",
+      "classification": "license/citation"
+    },
+    {
+      "path": "deciding_abstract_freeness_in_free_associative_algebras.pdf",
+      "classification": "manuscript/source"
+    },
+    {
+      "path": "deciding_abstract_freeness_in_free_associative_algebras.tex",
+      "classification": "manuscript/source"
+    },
+    {
+      "path": "disclosure.tex",
+      "classification": "manuscript/source"
+    },
+    {
+      "path": "lean/.gitignore",
+      "classification": "proof/dependency"
+    },
+    {
+      "path": "lean/Audit.lean",
+      "classification": "proof/dependency"
+    },
+    {
+      "path": "lean/DecidingAbstractFreeness.lean",
+      "classification": "proof/dependency"
+    },
+    {
+      "path": "lean/DecidingAbstractFreeness/BinaryPCP.lean",
+      "classification": "proof/dependency"
+    },
+    {
+      "path": "lean/DecidingAbstractFreeness/Computability.lean",
+      "classification": "proof/dependency"
+    },
+    {
+      "path": "lean/DecidingAbstractFreeness/Defs.lean",
+      "classification": "proof/dependency"
+    },
+    {
+      "path": "lean/DecidingAbstractFreeness/FreeAlgBasics.lean",
+      "classification": "proof/dependency"
+    },
+    {
+      "path": "lean/DecidingAbstractFreeness/GaussianElimination.lean",
+      "classification": "proof/dependency"
+    },
+    {
+      "path": "lean/DecidingAbstractFreeness/PCPVerifierMachine.lean",
+      "classification": "proof/dependency"
+    },
+    {
+      "path": "lean/DecidingAbstractFreeness/RewriteCriterion.lean",
+      "classification": "proof/dependency"
+    },
+    {
+      "path": "lean/DecidingAbstractFreeness/TwelveMarkerPCP.lean",
+      "classification": "proof/dependency"
+    },
+    {
+      "path": "lean/DecidingAbstractFreeness/UnaryAlgorithm.lean",
+      "classification": "proof/dependency"
+    },
+    {
+      "path": "lean/StatementCheck.lean",
+      "classification": "proof/dependency"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "classification": "proof/dependency"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "classification": "proof/dependency"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "classification": "proof/dependency"
+    },
+    {
+      "path": "verification/CLAIM_MAP.txt",
+      "classification": "artifact verification"
+    },
+    {
+      "path": "verification/DECLARATIONS.txt",
+      "classification": "artifact verification"
+    },
+    {
+      "path": "verification/ENDPOINTS.txt",
+      "classification": "artifact verification"
+    },
+    {
+      "path": "verification/PROVENANCE.json",
+      "classification": "artifact verification"
+    },
+    {
+      "path": "verification/REVIEW.txt",
+      "classification": "artifact verification"
+    }
+  ]
+}

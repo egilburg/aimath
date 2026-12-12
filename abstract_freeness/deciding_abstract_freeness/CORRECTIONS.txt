@@ -1,0 +1,8 @@
+Current report edition: r2
+
+Report possible corrections at https://github.com/egilburg/aimath/issues.
+Please include the report title, edition, page or declaration, and any
+counterexample, reproducible check or source that supports the report.
+Substantive corrections use forward revisions with the archived editions preserved.
+
+Archived edition: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness

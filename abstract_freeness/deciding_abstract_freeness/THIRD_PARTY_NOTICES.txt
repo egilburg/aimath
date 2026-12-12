@@ -1,0 +1,25 @@
+License and dependencies
+========================
+
+LICENSE.txt contains the full Creative Commons Attribution 4.0
+International legal code for the project-controlled report, companion
+Lean sources and accompanying materials, subject to third-party rights.
+
+The build fetches third-party sources separately. Their upstream licenses
+and notices apply to those sources and are carried in the respective
+checkouts. Lean and Mathlib use the Apache License 2.0.
+
+Lean v4.33.1
+https://github.com/leanprover/lean4/blob/v4.33.1/LICENSE
+
+Mathlib at 0df444a360eaa60ab8c11dca51a86af692955474
+https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/LICENSE
+
+The other fetched repository URLs and revisions appear in
+lean/lake-manifest.json. The report cites third-party mathematical results
+at their uses and reproduces no third-party articles.
+
+The PDF embeds subsets of Latin Modern under the GUST Font License
+(https://www.gust.org.pl/projects/e-foundry/latin-modern) and a symbol
+from the AMSFonts collection (https://ctan.org/pkg/amsfonts). Full font
+files and their notices are supplied by the TeX distribution.

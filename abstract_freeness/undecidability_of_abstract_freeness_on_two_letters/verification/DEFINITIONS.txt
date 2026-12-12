@@ -1,0 +1,2608 @@
+class DecidingAbstractFreenessFull.EffectiveField.{u_1} (K : Type u_1) [Field.{u_1} K] [DecidableEq.{u_1 + 1} K]
+  [Primcodable.{u_1} K] : Prop
+number of parameters: 4
+fields:
+  DecidingAbstractFreenessFull.EffectiveField.computable_add.{u_1} : Computable₂.{u_1, u_1, u_1} fun (x1 x2 : K) =>
+      HAdd.hAdd.{u_1, u_1, u_1} x1 x2
+  DecidingAbstractFreenessFull.EffectiveField.computable_neg.{u_1} : Computable.{u_1, u_1} Neg.neg.{u_1}
+  DecidingAbstractFreenessFull.EffectiveField.computable_mul.{u_1} : Computable₂.{u_1, u_1, u_1} fun (x1 x2 : K) =>
+      HMul.hMul.{u_1, u_1, u_1} x1 x2
+  DecidingAbstractFreenessFull.EffectiveField.computable_inv.{u_1} : Computable.{u_1, u_1} Inv.inv.{u_1}
+constructor:
+  DecidingAbstractFreenessFull.EffectiveField.mk.{u_1} {K : Type u_1} [Field.{u_1} K] [DecidableEq.{u_1 + 1} K]
+    [Primcodable.{u_1} K]
+    (computable_add : Computable₂.{u_1, u_1, u_1} fun (x1 x2 : K) => HAdd.hAdd.{u_1, u_1, u_1} x1 x2)
+    (computable_neg : Computable.{u_1, u_1} Neg.neg.{u_1})
+    (computable_mul : Computable₂.{u_1, u_1, u_1} fun (x1 x2 : K) => HMul.hMul.{u_1, u_1, u_1} x1 x2)
+    (computable_inv : Computable.{u_1, u_1} Inv.inv.{u_1}) : DecidingAbstractFreenessFull.EffectiveField.{u_1} K
+@[reducible] def DecidingAbstractFreenessFull.RawPoly.{u_1, u_2} : Type u_1 → Type u_2 → Type (max u_2 u_1) :=
+fun (A : Type u_1) (K : Type u_2) => List.{max u_2 u_1} (Prod.{u_1, u_2} (List.{u_1} A) K)
+@[reducible] def DecidingAbstractFreenessFull.RawPolyList.{u_1, u_2} : Type u_1 → Type u_2 → Type (max u_2 u_1) :=
+fun (A : Type u_1) (K : Type u_2) => List.{max u_2 u_1} (DecidingAbstractFreenessFull.RawPoly.{u_1, u_2} A K)
+def DecidingAbstractFreenessFull.RawPoly.mapCoeff.{u_1, u_2, u_3} : {A : Type u_1} →
+  {K₁ : Type u_2} →
+    {K₂ : Type u_3} →
+      (K₁ → K₂) →
+        DecidingAbstractFreenessFull.RawPoly.{u_1, u_2} A K₁ → DecidingAbstractFreenessFull.RawPoly.{u_1, u_3} A K₂ :=
+fun {A : Type u_1} {K₁ : Type u_2} {K₂ : Type u_3} (φ : K₁ → K₂)
+    (p : DecidingAbstractFreenessFull.RawPoly.{u_1, u_2} A K₁) =>
+  List.map.{max u_1 u_2, max u_1 u_3}
+    (fun (x : Prod.{u_1, u_2} (List.{u_1} A) K₁) =>
+      match x with
+      | Prod.mk.{u_1, u_2} w c => Prod.mk.{u_1, u_3} w (φ c))
+    p
+def DecidingAbstractFreenessFull.evalWord.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} → [inst : CommSemiring.{u_1} K] → List.{u_2} A → FreeAlgebra.{u_1, u_2} K A :=
+fun {K : Type u_1} {A : Type u_2} [CommSemiring.{u_1} K] (w : List.{u_2} A) =>
+  List.prod.{max u_1 u_2} (List.map.{u_2, max u_1 u_2} (FreeAlgebra.ι.{u_1, u_2} K) w)
+def DecidingAbstractFreenessFull.evalRawPoly.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} →
+    [inst : CommSemiring.{u_1} K] → DecidingAbstractFreenessFull.RawPoly.{u_2, u_1} A K → FreeAlgebra.{u_1, u_2} K A :=
+fun {K : Type u_1} {A : Type u_2} [CommSemiring.{u_1} K] (p : DecidingAbstractFreenessFull.RawPoly.{u_2, u_1} A K) =>
+  List.sum.{max u_1 u_2}
+    (List.map.{max u_1 u_2, max u_1 u_2}
+      (fun (x : Prod.{u_2, u_1} (List.{u_2} A) K) =>
+        match x with
+        | Prod.mk.{u_2, u_1} w c =>
+          HSMul.hSMul.{u_1, max u_2 u_1, max u_1 u_2} c (DecidingAbstractFreenessFull.evalWord.{u_1, u_2} w))
+      p)
+def DecidingAbstractFreenessFull.adjoinRawPolyList.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} →
+    [inst : CommSemiring.{u_1} K] →
+      DecidingAbstractFreenessFull.RawPolyList.{u_2, u_1} A K →
+        Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A) :=
+fun {K : Type u_1} {A : Type u_2} [CommSemiring.{u_1} K]
+    (Y : DecidingAbstractFreenessFull.RawPolyList.{u_2, u_1} A K) =>
+  Algebra.adjoin.{u_1, max u_1 u_2} K
+    (Set.image.{max u_2 u_1, max u_1 u_2} DecidingAbstractFreenessFull.evalRawPoly.{u_1, u_2}
+      (Set.ofPred.{max u_1 u_2} fun (p : DecidingAbstractFreenessFull.RawPoly.{u_2, u_1} A K) =>
+        Membership.mem.{max u_1 u_2, max u_1 u_2} Y p))
+def DecidingAbstractFreenessFull.polyDeg.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} → [inst : CommSemiring.{u_1} K] → FreeAlgebra.{u_1, u_2} K A → ℕ :=
+fun {K : Type u_1} {A : Type u_2} [CommSemiring.{u_1} K] (f : FreeAlgebra.{u_1, u_2} K A) =>
+  Finset.sup.{0, u_2}
+    (Finsupp.support.{u_2, u_1}
+      (MonoidAlgebra.coeff.{u_1, u_2} (FreeAlgebra.equivMonoidAlgebraFreeMonoid.{u_1, u_2} f)))
+    fun (w : FreeMonoid.{u_2} A) => List.length.{u_2} (FreeMonoid.toList.{u_2} w)
+def DecidingAbstractFreenessFull.IsHomogeneous.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} → [inst : CommSemiring.{u_1} K] → FreeAlgebra.{u_1, u_2} K A → Prop :=
+fun {K : Type u_1} {A : Type u_2} [CommSemiring.{u_1} K] (f : FreeAlgebra.{u_1, u_2} K A) =>
+  ∃ (d : ℕ),
+    ∀ (w : FreeMonoid.{u_2} A),
+      Membership.mem.{u_2, u_2}
+          (Finsupp.support.{u_2, u_1}
+            (MonoidAlgebra.coeff.{u_1, u_2} (FreeAlgebra.equivMonoidAlgebraFreeMonoid.{u_1, u_2} f)))
+          w →
+        Eq.{1} (List.length.{u_2} (FreeMonoid.toList.{u_2} w)) d
+def DecidingAbstractFreenessFull.IsSyntacticHomog.{u_1, u_2} : {A : Type u_1} →
+  {K : Type u_2} → DecidingAbstractFreenessFull.RawPoly.{u_1, u_2} A K → Prop :=
+fun {A : Type u_1} {K : Type u_2} (p : DecidingAbstractFreenessFull.RawPoly.{u_1, u_2} A K) =>
+  ∃ (d : ℕ),
+    ∀ (t : Prod.{u_1, u_2} (List.{u_1} A) K),
+      Membership.mem.{max u_1 u_2, max u_1 u_2} p t → Eq.{1} (List.length.{u_1} t.1) d
+def DecidingAbstractFreenessFull.IsFreeRingSubalgebra.{u, v, w} : {K : Type u} →
+  {A : Type v} → [inst : Field.{u} K] → Subalgebra.{u, max v u} K (FreeAlgebra.{u, v} K A) → Prop :=
+fun {K : Type u} {A : Type v} [Field.{u} K] (R : Subalgebra.{u, max v u} K (FreeAlgebra.{u, v} K A)) =>
+  ∃ (B : Type w),
+    Nonempty.{max ((max w u) + 1) ((max u v) + 1)} (RingEquiv.{max u v, max w u} (↥R) (FreeAlgebra.{u, w} K B))
+def DecidingAbstractFreenessFull.IsFreeAlgSubalgebra.{u, v, w} : {K : Type u} →
+  {A : Type v} → [inst : CommSemiring.{u} K] → Subalgebra.{u, max v u} K (FreeAlgebra.{u, v} K A) → Prop :=
+fun {K : Type u} {A : Type v} [CommSemiring.{u} K] (R : Subalgebra.{u, max v u} K (FreeAlgebra.{u, v} K A)) =>
+  ∃ (B : Type w),
+    Nonempty.{max ((max w u) + 1) ((max u v) + 1)} (AlgEquiv.{u, max u v, max w u} K (↥R) (FreeAlgebra.{u, w} K B))
+def DecidingAbstractFreenessFull.IsFreeFinAlgSubalgebra.{u, v} : {K : Type u} →
+  {A : Type v} → [inst : CommSemiring.{u} K] → Subalgebra.{u, max v u} K (FreeAlgebra.{u, v} K A) → Prop :=
+fun {K : Type u} {A : Type v} [CommSemiring.{u} K] (R : Subalgebra.{u, max v u} K (FreeAlgebra.{u, v} K A)) =>
+  ∃ (n : ℕ), Nonempty.{max (u + 1) ((max u v) + 1)} (AlgEquiv.{u, max u v, u} K (↥R) (FreeAlgebra.{u, 0} K (Fin n)))
+def DecidingAbstractFreenessFull.IsFinitelyPresentedAlg.{u, v} : (K : Type u) →
+  (R : Type v) → [inst : Field.{u} K] → [inst_1 : Ring.{v} R] → [Algebra.{u, v} K R] → Prop :=
+fun (K : Type u) (R : Type v) [Field.{u} K] [Ring.{v} R] [Algebra.{u, v} K R] =>
+  ∃ (n : ℕ) (f : AlgHom.{u, u, v} K (FreeAlgebra.{u, 0} K (Fin n)) R),
+    Function.Surjective.{u + 1, v + 1} ⇑f ∧
+      ∃ (G : Finset.{u} (FreeAlgebra.{u, 0} K (Fin n))),
+        Eq.{u + 1} (TwoSidedIdeal.ker.{u, v, max u v} (AlgHom.toRingHom.{u, u, v} f)) (TwoSidedIdeal.span.{u} ↑G)
+def DecidingAbstractFreenessFull.IsSignedWordPairPoly.{u_1} : {A : Type u_1} →
+  DecidingAbstractFreenessFull.RawPoly.{u_1, 0} A ℤ → Prop :=
+fun {A : Type u_1} (p : DecidingAbstractFreenessFull.RawPoly.{u_1, 0} A ℤ) =>
+  (∃ (w : List.{u_1} A), Eq.{u_1 + 1} p (List.cons.{u_1} (Prod.mk.{u_1, 0} w 1) List.nil.{u_1})) ∨
+    ∃ (w₁ : List.{u_1} A) (w₂ : List.{u_1} A),
+      Eq.{1} (List.length.{u_1} w₁) (List.length.{u_1} w₂) ∧
+        Eq.{u_1 + 1} p
+          (List.cons.{u_1} (Prod.mk.{u_1, 0} w₁ 1) (List.cons.{u_1} (Prod.mk.{u_1, 0} w₂ (-1)) List.nil.{u_1}))
+def DecidingAbstractFreenessFull.IsLetterOrQuadBinom : ℕ → DecidingAbstractFreenessFull.RawPoly.{0, 0} ℕ ℤ → Prop :=
+fun (n : ℕ) (p : DecidingAbstractFreenessFull.RawPoly.{0, 0} ℕ ℤ) =>
+  (∃ (x : ℕ), LT.lt.{0} x n ∧ Eq.{1} p (List.cons.{0} (Prod.mk.{0, 0} (List.cons.{0} x List.nil.{0}) 1) List.nil.{0})) ∨
+    ∃ (x₁ : ℕ) (y₁ : ℕ) (x₂ : ℕ) (y₂ : ℕ),
+      LT.lt.{0} x₁ n ∧
+        LT.lt.{0} y₁ n ∧
+          LT.lt.{0} x₂ n ∧
+            LT.lt.{0} y₂ n ∧
+              Eq.{1} p
+                (List.cons.{0} (Prod.mk.{0, 0} (List.cons.{0} x₁ (List.cons.{0} y₁ List.nil.{0})) 1)
+                  (List.cons.{0} (Prod.mk.{0, 0} (List.cons.{0} x₂ (List.cons.{0} y₂ List.nil.{0})) (-1)) List.nil.{0}))
+def DecidingAbstractFreenessFull.VarAlphInput.{u_1} : Type u_1 → Type (max 0 u_1) :=
+fun (K : Type u_1) =>
+  Subtype.{u_1 + 1} fun (p : Prod.{0, u_1} ℕ (DecidingAbstractFreenessFull.RawPolyList.{0, u_1} ℕ K)) =>
+    ∀ (g : DecidingAbstractFreenessFull.RawPoly.{0, u_1} ℕ K),
+      Membership.mem.{u_1, u_1} p.2 g →
+        ∀ (t : Prod.{0, u_1} (List.{0} ℕ) K),
+          Membership.mem.{u_1, u_1} g t → ∀ (x : ℕ), Membership.mem.{0, 0} t.1 x → LT.lt.{0} x p.1
+def DecidingAbstractFreenessFull.HomogVarAlphInput.{u_1} : Type u_1 → Type (max 0 u_1) :=
+fun (K : Type u_1) =>
+  Subtype.{u_1 + 1} fun (p : Prod.{0, u_1} ℕ (DecidingAbstractFreenessFull.RawPolyList.{0, u_1} ℕ K)) =>
+    ∀ (g : DecidingAbstractFreenessFull.RawPoly.{0, u_1} ℕ K),
+      Membership.mem.{u_1, u_1} p.2 g →
+        DecidingAbstractFreenessFull.IsSyntacticHomog.{0, u_1} g ∧
+          ∀ (t : Prod.{0, u_1} (List.{0} ℕ) K),
+            Membership.mem.{u_1, u_1} g t → ∀ (x : ℕ), Membership.mem.{0, 0} t.1 x → LT.lt.{0} x p.1
+def DecidingAbstractFreenessFull.HomogVarAlphBoundedDegInput.{u_1} : Type u_1 → ℕ → Type (max 0 u_1) :=
+fun (K : Type u_1) (d : ℕ) =>
+  Subtype.{u_1 + 1} fun (p : Prod.{0, u_1} ℕ (DecidingAbstractFreenessFull.RawPolyList.{0, u_1} ℕ K)) =>
+    ∀ (g : DecidingAbstractFreenessFull.RawPoly.{0, u_1} ℕ K),
+      Membership.mem.{u_1, u_1} p.2 g →
+        DecidingAbstractFreenessFull.IsSyntacticHomog.{0, u_1} g ∧
+          ∀ (t : Prod.{0, u_1} (List.{0} ℕ) K),
+            Membership.mem.{u_1, u_1} g t →
+              (∀ (x : ℕ), Membership.mem.{0, 0} t.1 x → LT.lt.{0} x p.1) ∧ LE.le.{0} (List.length.{0} t.1) d
+def DecidingAbstractFreenessFull.SignedTwoLetterInput : Type :=
+Subtype.{1} fun (Y : DecidingAbstractFreenessFull.RawPolyList.{0, 0} (Fin 2) ℤ) =>
+  ∀ (p : DecidingAbstractFreenessFull.RawPoly.{0, 0} (Fin 2) ℤ),
+    Membership.mem.{0, 0} Y p → DecidingAbstractFreenessFull.IsSignedWordPairPoly.{0} p
+def DecidingAbstractFreenessFull.QuadBinomInput : Type :=
+Subtype.{1} fun (p : Prod.{0, 0} ℕ (DecidingAbstractFreenessFull.RawPolyList.{0, 0} ℕ ℤ)) =>
+  ∀ (g : DecidingAbstractFreenessFull.RawPoly.{0, 0} ℕ ℤ),
+    Membership.mem.{0, 0} p.2 g → DecidingAbstractFreenessFull.IsLetterOrQuadBinom p.1 g
+def DecidingAbstractFreenessFull.MissingLinearDirCount.{u_1} : (K : Type u_1) →
+  [Field.{u_1} K] → DecidingAbstractFreenessFull.QuadBinomInput → ℕ → Prop :=
+fun (K : Type u_1) [Field.{u_1} K] (x : DecidingAbstractFreenessFull.QuadBinomInput) (k : ℕ) =>
+  have U :=
+    Submodule.span.{u_1, u_1} K
+      (Set.image.{u_1, u_1} (DecidingAbstractFreenessFull.evalRawPolyFin.{u_1} (↑x).1)
+        (Set.image.{0, u_1}
+          (fun (g : DecidingAbstractFreenessFull.RawPoly.{0, 0} ℕ ℤ) =>
+            DecidingAbstractFreenessFull.RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1} g)
+          (Set.ofPred.{0} fun (g : DecidingAbstractFreenessFull.RawPoly.{0, 0} ℕ ℤ) =>
+            Membership.mem.{0, 0} (↑x).2 g)));
+  have V := Submodule.span.{u_1, u_1} K (Set.range.{u_1, 1} (FreeAlgebra.ι.{u_1, 0} K));
+  Eq.{1} (HAdd.hAdd.{0, 0, 0} (Module.finrank.{u_1, u_1} K ↥(U ⊓ V)) k) (↑x).1
+def DecidingAbstractFreenessFull.QuadBinomCodim12Input : Type :=
+Subtype.{1} fun (x : DecidingAbstractFreenessFull.QuadBinomInput) =>
+  Eq.{1}
+    (HAdd.hAdd.{0, 0, 0}
+      (List.length.{0}
+        (List.dedup.{0}
+          (List.filterMap.{0, 0}
+            (fun (p : DecidingAbstractFreenessFull.RawPoly.{0, 0} ℕ ℤ) =>
+              match p with
+              | List.cons.{0} (Prod.mk.{0, 0} (List.cons.{0} a List.nil.{0}) 1) List.nil.{0} => some.{0} a
+              | x => none.{0})
+            (↑x).2)))
+      12)
+    (↑x).1
+def DecidingAbstractFreenessFull.HomogTwoLetterInput.{u_1} : Type u_1 → Type (max 0 u_1) :=
+fun (K : Type u_1) =>
+  Subtype.{u_1 + 1} fun (Y : DecidingAbstractFreenessFull.RawPolyList.{0, u_1} (Fin 2) K) =>
+    ∀ (p : DecidingAbstractFreenessFull.RawPoly.{0, u_1} (Fin 2) K),
+      Membership.mem.{u_1, u_1} Y p → DecidingAbstractFreenessFull.IsSyntacticHomog.{0, u_1} p
+def DecidingAbstractFreenessFull.BoundedDegInput.{u_1} : Type u_1 → ℕ → Type (max 0 u_1) :=
+fun (K : Type u_1) (d : ℕ) =>
+  Subtype.{u_1 + 1} fun (Y : DecidingAbstractFreenessFull.RawPolyList.{0, u_1} (Fin 2) K) =>
+    ∀ (p : DecidingAbstractFreenessFull.RawPoly.{0, u_1} (Fin 2) K),
+      Membership.mem.{u_1, u_1} Y p →
+        ∀ (t : Prod.{0, u_1} (List.{0} (Fin 2)) K), Membership.mem.{u_1, u_1} p t → LE.le.{0} (List.length.{0} t.1) d
+def DecidingAbstractFreenessFull.HomogBoundedDegInput.{u_1} : Type u_1 → ℕ → Type (max 0 u_1) :=
+fun (K : Type u_1) (d : ℕ) =>
+  Subtype.{u_1 + 1} fun (Y : DecidingAbstractFreenessFull.RawPolyList.{0, u_1} (Fin 2) K) =>
+    ∀ (p : DecidingAbstractFreenessFull.RawPoly.{0, u_1} (Fin 2) K),
+      Membership.mem.{u_1, u_1} Y p →
+        DecidingAbstractFreenessFull.IsSyntacticHomog.{0, u_1} p ∧
+          ∀ (t : Prod.{0, u_1} (List.{0} (Fin 2)) K), Membership.mem.{u_1, u_1} p t → LE.le.{0} (List.length.{0} t.1) d
+def DecidingAbstractFreenessFull.ValidFinExtPoly : {p : ℕ} → [Fact (Nat.Prime p)] → List.{0} (ZMod p) → Prop :=
+fun {p : ℕ} [Fact (Nat.Prime p)] (q : List.{0} (ZMod p)) =>
+  have P := DecidingAbstractFreenessFull.listToPoly.{0} q;
+  Polynomial.Monic.{0} P ∧ LE.le.{0} 1 (Polynomial.natDegree.{0} P) ∧ Irreducible.{0} P
+def DecidingAbstractFreenessFull.BoundedFinExtInput : ℕ → ℕ → Type :=
+fun (p d : ℕ) =>
+  Subtype.{1} fun (x : DecidingAbstractFreenessFull.FinExtInput p) =>
+    ∀ (g : DecidingAbstractFreenessFull.RawPoly.{0, 0} (Fin 2) (List.{0} (ZMod p))),
+      Membership.mem.{0, 0} x.2 g →
+        ∀ (t : Prod.{0, 0} (List.{0} (Fin 2)) (List.{0} (ZMod p))),
+          Membership.mem.{0, 0} g t → LE.le.{0} (List.length.{0} t.1) d
+def DecidingAbstractFreenessFull.HomogBoundedFinExtInput : ℕ → ℕ → Type :=
+fun (p d : ℕ) =>
+  Subtype.{1} fun (x : DecidingAbstractFreenessFull.FinExtInput p) =>
+    ∀ (g : DecidingAbstractFreenessFull.RawPoly.{0, 0} (Fin 2) (List.{0} (ZMod p))),
+      Membership.mem.{0, 0} x.2 g →
+        DecidingAbstractFreenessFull.IsSyntacticHomog.{0, 0} g ∧
+          ∀ (t : Prod.{0, 0} (List.{0} (Fin 2)) (List.{0} (ZMod p))),
+            Membership.mem.{0, 0} g t → LE.le.{0} (List.length.{0} t.1) d
+def DecidingAbstractFreenessFull.evalRawPolyFin.{u_1} : {K : Type u_1} →
+  [inst : CommSemiring.{u_1} K] →
+    (n : ℕ) → DecidingAbstractFreenessFull.RawPoly.{0, u_1} ℕ K → FreeAlgebra.{u_1, 0} K (Fin n) :=
+fun {K : Type u_1} [CommSemiring.{u_1} K] (n : ℕ) (p : DecidingAbstractFreenessFull.RawPoly.{0, u_1} ℕ K) =>
+  List.sum.{u_1}
+    (List.map.{u_1, u_1}
+      (fun (x : Prod.{0, u_1} (List.{0} ℕ) K) =>
+        match x with
+        | Prod.mk.{0, u_1} w c => HSMul.hSMul.{u_1, u_1, u_1} c (DecidingAbstractFreenessFull.liftWordFin.{u_1} n w))
+      p)
+def DecidingAbstractFreenessFull.adjoinVarAlph.{u_1} : {K : Type u_1} →
+  [inst : CommSemiring.{u_1} K] →
+    (x : DecidingAbstractFreenessFull.VarAlphInput.{u_1} K) →
+      Subalgebra.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin (↑x).1)) :=
+fun {K : Type u_1} [CommSemiring.{u_1} K] (x : DecidingAbstractFreenessFull.VarAlphInput.{u_1} K) =>
+  Algebra.adjoin.{u_1, u_1} K
+    (Set.image.{u_1, u_1} (DecidingAbstractFreenessFull.evalRawPolyFin.{u_1} (↑x).1)
+      (Set.ofPred.{u_1} fun (g : DecidingAbstractFreenessFull.RawPoly.{0, u_1} ℕ K) =>
+        Membership.mem.{u_1, u_1} (↑x).2 g))
+def DecidingAbstractFreenessFull.adjoinHomogVarAlph.{u_1} : {K : Type u_1} →
+  [inst : CommSemiring.{u_1} K] →
+    (x : DecidingAbstractFreenessFull.HomogVarAlphInput.{u_1} K) →
+      Subalgebra.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin (↑x).1)) :=
+fun {K : Type u_1} [CommSemiring.{u_1} K] (x : DecidingAbstractFreenessFull.HomogVarAlphInput.{u_1} K) =>
+  Algebra.adjoin.{u_1, u_1} K
+    (Set.image.{u_1, u_1} (DecidingAbstractFreenessFull.evalRawPolyFin.{u_1} (↑x).1)
+      (Set.ofPred.{u_1} fun (g : DecidingAbstractFreenessFull.RawPoly.{0, u_1} ℕ K) =>
+        Membership.mem.{u_1, u_1} (↑x).2 g))
+def DecidingAbstractFreenessFull.adjoinHomogVarAlphBoundedDeg.{u_1} : {K : Type u_1} →
+  [inst : CommRing.{u_1} K] →
+    {d : ℕ} →
+      (x : DecidingAbstractFreenessFull.HomogVarAlphBoundedDegInput.{u_1} K d) →
+        Subalgebra.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin (↑x).1)) :=
+fun {K : Type u_1} [CommRing.{u_1} K] {d : ℕ}
+    (x : DecidingAbstractFreenessFull.HomogVarAlphBoundedDegInput.{u_1} K d) =>
+  Algebra.adjoin.{u_1, u_1} K
+    (Set.image.{u_1, u_1} (DecidingAbstractFreenessFull.evalRawPolyFin.{u_1} (↑x).1)
+      (Set.ofPred.{u_1} fun (g : DecidingAbstractFreenessFull.RawPoly.{0, u_1} ℕ K) =>
+        Membership.mem.{u_1, u_1} (↑x).2 g))
+def DecidingAbstractFreenessFull.adjoinQuadBinom.{u_1} : (K : Type u_1) →
+  [inst : CommRing.{u_1} K] →
+    (x : DecidingAbstractFreenessFull.QuadBinomInput) → Subalgebra.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin (↑x).1)) :=
+fun (K : Type u_1) [CommRing.{u_1} K] (x : DecidingAbstractFreenessFull.QuadBinomInput) =>
+  Algebra.adjoin.{u_1, u_1} K
+    (Set.image.{0, u_1}
+      (fun (g : DecidingAbstractFreenessFull.RawPoly.{0, 0} ℕ ℤ) =>
+        DecidingAbstractFreenessFull.evalRawPolyFin.{u_1} (↑x).1
+          (DecidingAbstractFreenessFull.RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1} g))
+      (Set.ofPred.{0} fun (g : DecidingAbstractFreenessFull.RawPoly.{0, 0} ℕ ℤ) => Membership.mem.{0, 0} (↑x).2 g))
+def DecidingAbstractFreenessFull.adjoinFinExt : {p : ℕ} →
+  [inst : Fact (Nat.Prime p)] →
+    (q : Polynomial.{0} (ZMod p)) →
+      DecidingAbstractFreenessFull.RawPolyList.{0, 0} (Fin 2) (List.{0} (ZMod p)) →
+        Subalgebra.{0, 0} (AdjoinRoot.{0} q) (FreeAlgebra.{0, 0} (AdjoinRoot.{0} q) (Fin 2)) :=
+fun {p : ℕ} [Fact (Nat.Prime p)] (q : Polynomial.{0} (ZMod p))
+    (Y : DecidingAbstractFreenessFull.RawPolyList.{0, 0} (Fin 2) (List.{0} (ZMod p))) =>
+  Algebra.adjoin.{0, 0} (AdjoinRoot.{0} q)
+    (Set.image.{0, 0}
+      (fun (g : DecidingAbstractFreenessFull.RawPoly.{0, 0} (Fin 2) (List.{0} (ZMod p))) =>
+        DecidingAbstractFreenessFull.evalRawPoly.{0, 0}
+          (DecidingAbstractFreenessFull.RawPoly.mapCoeff.{0, 0, 0}
+            (fun (cs : List.{0} (ZMod p)) => (AdjoinRoot.mk.{0} q) (DecidingAbstractFreenessFull.listToPoly.{0} cs)) g))
+      (Set.ofPred.{0} fun (g : DecidingAbstractFreenessFull.RawPoly.{0, 0} (Fin 2) (List.{0} (ZMod p))) =>
+        Membership.mem.{0, 0} Y g))
+def DecidingAbstractFreenessFull.FreeTwoLetterPred.{u_1} : (K : Type u_1) →
+  [Field.{u_1} K] → DecidingAbstractFreenessFull.RawPolyList.{0, u_1} (Fin 2) K → Prop :=
+fun (K : Type u_1) [Field.{u_1} K] (Y : DecidingAbstractFreenessFull.RawPolyList.{0, u_1} (Fin 2) K) =>
+  DecidingAbstractFreenessFull.IsFreeAlgSubalgebra.{u_1, 0, 0}
+    (DecidingAbstractFreenessFull.adjoinRawPolyList.{u_1, 0} Y)
+def DecidingAbstractFreenessFull.FreeTwoLetterRingPred.{u_1} : (K : Type u_1) →
+  [Field.{u_1} K] → DecidingAbstractFreenessFull.RawPolyList.{0, u_1} (Fin 2) K → Prop :=
+fun (K : Type u_1) [Field.{u_1} K] (Y : DecidingAbstractFreenessFull.RawPolyList.{0, u_1} (Fin 2) K) =>
+  DecidingAbstractFreenessFull.IsFreeRingSubalgebra.{u_1, 0, 0}
+    (DecidingAbstractFreenessFull.adjoinRawPolyList.{u_1, 0} Y)
+def DecidingAbstractFreenessFull.FreeBoundedDegPred.{u_1} : (K : Type u_1) →
+  [Field.{u_1} K] → (d : ℕ) → DecidingAbstractFreenessFull.BoundedDegInput.{u_1} K d → Prop :=
+fun (K : Type u_1) [Field.{u_1} K] (d : ℕ) (Y : DecidingAbstractFreenessFull.BoundedDegInput.{u_1} K d) =>
+  DecidingAbstractFreenessFull.IsFreeAlgSubalgebra.{u_1, 0, 0}
+    (DecidingAbstractFreenessFull.adjoinRawPolyList.{u_1, 0} ↑Y)
+def DecidingAbstractFreenessFull.FreeFinExtBoundedDegPred : (p d : ℕ) →
+  [Fact (Nat.Prime p)] → DecidingAbstractFreenessFull.BoundedFinExtInput p d → Prop :=
+fun (p d : ℕ) [Fact (Nat.Prime p)] (x : DecidingAbstractFreenessFull.BoundedFinExtInput p d) =>
+  DecidingAbstractFreenessFull.ValidFinExtPoly (↑x).1 ∧
+    DecidingAbstractFreenessFull.IsFreeFinAlgSubalgebra.{0, 0}
+      (DecidingAbstractFreenessFull.adjoinFinExt (DecidingAbstractFreenessFull.listToPoly.{0} (↑x).1) (↑x).2)
+def DecidingAbstractFreenessFull.FPTwoLetterHomogPred.{u_1} : (K : Type u_1) →
+  [Field.{u_1} K] → DecidingAbstractFreenessFull.HomogTwoLetterInput.{u_1} K → Prop :=
+fun (K : Type u_1) [Field.{u_1} K] (Y : DecidingAbstractFreenessFull.HomogTwoLetterInput.{u_1} K) =>
+  DecidingAbstractFreenessFull.IsFinitelyPresentedAlg.{u_1, u_1} K
+    ↥(DecidingAbstractFreenessFull.adjoinRawPolyList.{u_1, 0} ↑Y)
+def DecidingAbstractFreenessFull.FPVarAlphHomogPred.{u_1} : (K : Type u_1) →
+  [Field.{u_1} K] → DecidingAbstractFreenessFull.HomogVarAlphInput.{u_1} K → Prop :=
+fun (K : Type u_1) [Field.{u_1} K] (x : DecidingAbstractFreenessFull.HomogVarAlphInput.{u_1} K) =>
+  DecidingAbstractFreenessFull.IsFinitelyPresentedAlg.{u_1, u_1} K
+    ↥(DecidingAbstractFreenessFull.adjoinHomogVarAlph.{u_1} x)
+def DecidingAbstractFreenessFull.FPBoundedDegHomogPred.{u_1} : (K : Type u_1) →
+  [Field.{u_1} K] → (d : ℕ) → DecidingAbstractFreenessFull.HomogBoundedDegInput.{u_1} K d → Prop :=
+fun (K : Type u_1) [Field.{u_1} K] (d : ℕ) (Y : DecidingAbstractFreenessFull.HomogBoundedDegInput.{u_1} K d) =>
+  DecidingAbstractFreenessFull.IsFinitelyPresentedAlg.{u_1, u_1} K
+    ↥(DecidingAbstractFreenessFull.adjoinRawPolyList.{u_1, 0} ↑Y)
+def DecidingAbstractFreenessFull.FPFinExtHomogBoundedDegPred : (p d : ℕ) →
+  [Fact (Nat.Prime p)] → DecidingAbstractFreenessFull.HomogBoundedFinExtInput p d → Prop :=
+fun (p d : ℕ) [Fact (Nat.Prime p)] (x : DecidingAbstractFreenessFull.HomogBoundedFinExtInput p d) =>
+  ∃ (h : DecidingAbstractFreenessFull.ValidFinExtPoly (↑x).1),
+    DecidingAbstractFreenessFull.IsFinitelyPresentedAlg.{0, 0}
+      (AdjoinRoot.{0} (DecidingAbstractFreenessFull.listToPoly.{0} (↑x).1))
+      ↥(DecidingAbstractFreenessFull.adjoinFinExt (DecidingAbstractFreenessFull.listToPoly.{0} (↑x).1) (↑x).2)
+def DecidingAbstractFreenessFull.IsPi01.{u_1} : {α : Type u_1} → [Primcodable.{u_1} α] → (α → Prop) → Prop :=
+fun {α : Type u_1} [Primcodable.{u_1} α] (P : α → Prop) =>
+  ∃ (R : α → ℕ → Prop),
+    (ComputablePred.{u_1} fun (p : Prod.{u_1, 0} α ℕ) => R p.1 p.2) ∧ ∀ (x : α), P x ↔ ∀ (n : ℕ), R x n
+def DecidingAbstractFreenessFull.IsPi01Hard.{u_1} : {α : Type u_1} → [Primcodable.{u_1} α] → (α → Prop) → Prop :=
+fun {α : Type u_1} [Primcodable.{u_1} α] (P : α → Prop) =>
+  ∀ {β : Type} [inst_1 : Primcodable.{0} β] (Q : β → Prop),
+    DecidingAbstractFreenessFull.IsPi01.{0} Q → ManyOneReducible.{0, u_1} Q P
+def DecidingAbstractFreenessFull.IsPi01Complete.{u_1} : {α : Type u_1} → [Primcodable.{u_1} α] → (α → Prop) → Prop :=
+fun {α : Type u_1} [Primcodable.{u_1} α] (P : α → Prop) =>
+  DecidingAbstractFreenessFull.IsPi01.{u_1} P ∧ DecidingAbstractFreenessFull.IsPi01Hard.{u_1} P
+def DecidingAbstractFreenessFull.IsSigma02.{u_1} : {α : Type u_1} → [Primcodable.{u_1} α] → (α → Prop) → Prop :=
+fun {α : Type u_1} [Primcodable.{u_1} α] (P : α → Prop) =>
+  ∃ (R : α → ℕ → ℕ → Prop),
+    (ComputablePred.{u_1} fun (t : Prod.{u_1, 0} α (Prod.{0, 0} ℕ ℕ)) => R t.1 t.2.1 t.2.2) ∧
+      ∀ (x : α), P x ↔ ∃ (a : ℕ), ∀ (b : ℕ), R x a b
+def DecidingAbstractFreenessFull.IsSigma02Hard.{u_1} : {α : Type u_1} → [Primcodable.{u_1} α] → (α → Prop) → Prop :=
+fun {α : Type u_1} [Primcodable.{u_1} α] (P : α → Prop) =>
+  ∀ {β : Type} [inst_1 : Primcodable.{0} β] (Q : β → Prop),
+    DecidingAbstractFreenessFull.IsSigma02.{0} Q → ManyOneReducible.{0, u_1} Q P
+def DecidingAbstractFreenessFull.IsSigma02Complete.{u_1} : {α : Type u_1} → [Primcodable.{u_1} α] → (α → Prop) → Prop :=
+fun {α : Type u_1} [Primcodable.{u_1} α] (P : α → Prop) =>
+  DecidingAbstractFreenessFull.IsSigma02.{u_1} P ∧ DecidingAbstractFreenessFull.IsSigma02Hard.{u_1} P
+def DecidingAbstractFreenessFull.EmptyCodeDomain : Nat.Partrec.Code → Prop :=
+fun (c : Nat.Partrec.Code) => ∀ (n : ℕ), ¬Part.Dom.{0} (c.eval n)
+def DecidingAbstractFreenessFull.FinCodeDomain : Nat.Partrec.Code → Prop :=
+fun (c : Nat.Partrec.Code) => Set.Finite.{0} (Set.ofPred.{0} fun (n : ℕ) => Part.Dom.{0} (c.eval n))
+def DecidingAbstractFreenessFull.IsRationalSeries : PowerSeries.{0} ℚ → Prop :=
+fun (F : PowerSeries.{0} ℚ) =>
+  ∃ (P : Polynomial.{0} ℚ) (Q : Polynomial.{0} ℚ),
+    Ne.{1} (Polynomial.coeff.{0} Q 0) 0 ∧ Eq.{1} (HMul.hMul.{0, 0, 0} (↑Q) F) ↑P
+def DecidingAbstractFreenessFull.IsAlgebraicSeries : PowerSeries.{0} ℚ → Prop :=
+fun (F : PowerSeries.{0} ℚ) =>
+  ∃ (A : Polynomial.{0} (Polynomial.{0} ℚ)),
+    Ne.{1} A 0 ∧
+      Eq.{1} ((Polynomial.aeval.{0, 0} F) (Polynomial.map.{0, 0} Polynomial.coeToPowerSeries.ringHom.{0} A)) 0
+def DecidingAbstractFreenessFull.RatHilbertQuadBinomPred.{u_1} : (K : Type u_1) →
+  [Field.{u_1} K] → DecidingAbstractFreenessFull.QuadBinomInput → Prop :=
+fun (K : Type u_1) [Field.{u_1} K] (x : DecidingAbstractFreenessFull.QuadBinomInput) =>
+  DecidingAbstractFreenessFull.IsRationalSeries
+    (DecidingAbstractFreenessFull.hilbertSeries.{u_1, 0} (DecidingAbstractFreenessFull.adjoinQuadBinom.{u_1} K x))
+def DecidingAbstractFreenessFull.AlgHilbertQuadBinomPred.{u_1} : (K : Type u_1) →
+  [Field.{u_1} K] → DecidingAbstractFreenessFull.QuadBinomInput → Prop :=
+fun (K : Type u_1) [Field.{u_1} K] (x : DecidingAbstractFreenessFull.QuadBinomInput) =>
+  DecidingAbstractFreenessFull.IsAlgebraicSeries
+    (DecidingAbstractFreenessFull.hilbertSeries.{u_1, 0} (DecidingAbstractFreenessFull.adjoinQuadBinom.{u_1} K x))
+def DecidingAbstractFreenessFull.RatHilbertTwoLetterHomogPred.{u_1} : (K : Type u_1) →
+  [Field.{u_1} K] → DecidingAbstractFreenessFull.HomogTwoLetterInput.{u_1} K → Prop :=
+fun (K : Type u_1) [Field.{u_1} K] (Y : DecidingAbstractFreenessFull.HomogTwoLetterInput.{u_1} K) =>
+  DecidingAbstractFreenessFull.IsRationalSeries
+    (DecidingAbstractFreenessFull.hilbertSeries.{u_1, 0} (DecidingAbstractFreenessFull.adjoinRawPolyList.{u_1, 0} ↑Y))
+def DecidingAbstractFreenessFull.AlgHilbertTwoLetterHomogPred.{u_1} : (K : Type u_1) →
+  [Field.{u_1} K] → DecidingAbstractFreenessFull.HomogTwoLetterInput.{u_1} K → Prop :=
+fun (K : Type u_1) [Field.{u_1} K] (Y : DecidingAbstractFreenessFull.HomogTwoLetterInput.{u_1} K) =>
+  DecidingAbstractFreenessFull.IsAlgebraicSeries
+    (DecidingAbstractFreenessFull.hilbertSeries.{u_1, 0} (DecidingAbstractFreenessFull.adjoinRawPolyList.{u_1, 0} ↑Y))
+def DecidingAbstractFreenessFull.RatHilbertBoundedDegHomogPred.{u_1} : (K : Type u_1) →
+  [Field.{u_1} K] → (d : ℕ) → DecidingAbstractFreenessFull.HomogBoundedDegInput.{u_1} K d → Prop :=
+fun (K : Type u_1) [Field.{u_1} K] (d : ℕ) (Y : DecidingAbstractFreenessFull.HomogBoundedDegInput.{u_1} K d) =>
+  DecidingAbstractFreenessFull.IsRationalSeries
+    (DecidingAbstractFreenessFull.hilbertSeries.{u_1, 0} (DecidingAbstractFreenessFull.adjoinRawPolyList.{u_1, 0} ↑Y))
+def DecidingAbstractFreenessFull.AlgHilbertBoundedDegHomogPred.{u_1} : (K : Type u_1) →
+  [Field.{u_1} K] → (d : ℕ) → DecidingAbstractFreenessFull.HomogBoundedDegInput.{u_1} K d → Prop :=
+fun (K : Type u_1) [Field.{u_1} K] (d : ℕ) (Y : DecidingAbstractFreenessFull.HomogBoundedDegInput.{u_1} K d) =>
+  DecidingAbstractFreenessFull.IsAlgebraicSeries
+    (DecidingAbstractFreenessFull.hilbertSeries.{u_1, 0} (DecidingAbstractFreenessFull.adjoinRawPolyList.{u_1, 0} ↑Y))
+def DecidingAbstractFreenessFull.RatHilbertFinExtHomogBoundedDegPred : (p d : ℕ) →
+  [Fact (Nat.Prime p)] → DecidingAbstractFreenessFull.HomogBoundedFinExtInput p d → Prop :=
+fun (p d : ℕ) [Fact (Nat.Prime p)] (x : DecidingAbstractFreenessFull.HomogBoundedFinExtInput p d) =>
+  ∃ (h : DecidingAbstractFreenessFull.ValidFinExtPoly (↑x).1),
+    DecidingAbstractFreenessFull.IsRationalSeries
+      (DecidingAbstractFreenessFull.hilbertSeries.{0, 0}
+        (DecidingAbstractFreenessFull.adjoinFinExt (DecidingAbstractFreenessFull.listToPoly.{0} (↑x).1) (↑x).2))
+def DecidingAbstractFreenessFull.AlgHilbertFinExtHomogBoundedDegPred : (p d : ℕ) →
+  [Fact (Nat.Prime p)] → DecidingAbstractFreenessFull.HomogBoundedFinExtInput p d → Prop :=
+fun (p d : ℕ) [Fact (Nat.Prime p)] (x : DecidingAbstractFreenessFull.HomogBoundedFinExtInput p d) =>
+  ∃ (h : DecidingAbstractFreenessFull.ValidFinExtPoly (↑x).1),
+    DecidingAbstractFreenessFull.IsAlgebraicSeries
+      (DecidingAbstractFreenessFull.hilbertSeries.{0, 0}
+        (DecidingAbstractFreenessFull.adjoinFinExt (DecidingAbstractFreenessFull.listToPoly.{0} (↑x).1) (↑x).2))
+def DecidingAbstractFreenessFull.homogSubmodule.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} →
+    [inst : Field.{u_1} K] →
+      (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A)) → ℕ → Submodule.{u_1, max u_1 u_2} K ↥R :=
+fun {K : Type u_1} {A : Type u_2} [Field.{u_1} K] (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A))
+    (n : ℕ) =>
+  Submodule.mk.{u_1, max u_1 u_2}
+    (AddSubmonoid.mk.{max u_1 u_2}
+      (AddSubsemigroup.mk.{max u_1 u_2}
+        (Set.ofPred.{max u_1 u_2} fun (r : ↥R) =>
+          ∀ (w : List.{u_2} A),
+            Ne.{u_1 + 1} (DecidingAbstractFreenessFull.coeff.{u_1, u_2} w ↑r) 0 → Eq.{1} (List.length.{u_2} w) n)
+        ⋯)
+      ⋯)
+    ⋯
+def DecidingAbstractFreenessFull.hilbertCoeff.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} → [inst : Field.{u_1} K] → Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A) → ℕ → ℕ :=
+fun {K : Type u_1} {A : Type u_2} [Field.{u_1} K] (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A))
+    (n : ℕ) =>
+  Module.finrank.{u_1, max u_1 u_2} K ↥(DecidingAbstractFreenessFull.homogSubmodule.{u_1, u_2} R n)
+def DecidingAbstractFreenessFull.hilbertSeriesInt.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} →
+    [inst : Field.{u_1} K] → Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A) → PowerSeries.{0} ℤ :=
+fun {K : Type u_1} {A : Type u_2} [Field.{u_1} K] (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A)) =>
+  PowerSeries.mk.{0} fun (n : ℕ) => ↑(DecidingAbstractFreenessFull.hilbertCoeff.{u_1, u_2} R n)
+def DecidingAbstractFreenessFull.hilbertSeries.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} →
+    [inst : Field.{u_1} K] → Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A) → PowerSeries.{0} ℚ :=
+fun {K : Type u_1} {A : Type u_2} [Field.{u_1} K] (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A)) =>
+  PowerSeries.mk.{0} fun (n : ℕ) => ↑(DecidingAbstractFreenessFull.hilbertCoeff.{u_1, u_2} R n)
+def DecidingAbstractFreenessFull.filteredSubmodule.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} →
+    [inst : Field.{u_1} K] →
+      (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A)) → ℕ → Submodule.{u_1, max u_1 u_2} K ↥R :=
+fun {K : Type u_1} {A : Type u_2} [Field.{u_1} K] (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A))
+    (n : ℕ) =>
+  Submodule.mk.{u_1, max u_1 u_2}
+    (AddSubmonoid.mk.{max u_1 u_2}
+      (AddSubsemigroup.mk.{max u_1 u_2}
+        (Set.ofPred.{max u_1 u_2} fun (r : ↥R) => LE.le.{0} (DecidingAbstractFreenessFull.polyDeg.{u_1, u_2} ↑r) n) ⋯)
+      ⋯)
+    ⋯
+def DecidingAbstractFreenessFull.filteredHilbertCoeff.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} → [inst : Field.{u_1} K] → Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A) → ℕ → ℕ :=
+fun {K : Type u_1} {A : Type u_2} [Field.{u_1} K] (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A))
+    (x : ℕ) =>
+  match x with
+  | 0 => Module.finrank.{u_1, max u_1 u_2} K ↥(DecidingAbstractFreenessFull.filteredSubmodule.{u_1, u_2} R 0)
+  | n.succ =>
+    HSub.hSub.{0, 0, 0}
+      (Module.finrank.{u_1, max u_1 u_2} K
+        ↥(DecidingAbstractFreenessFull.filteredSubmodule.{u_1, u_2} R (HAdd.hAdd.{0, 0, 0} n 1)))
+      (Module.finrank.{u_1, max u_1 u_2} K ↥(DecidingAbstractFreenessFull.filteredSubmodule.{u_1, u_2} R n))
+def DecidingAbstractFreenessFull.filteredHilbertSeries.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} →
+    [inst : Field.{u_1} K] → Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A) → PowerSeries.{0} ℚ :=
+fun {K : Type u_1} {A : Type u_2} [Field.{u_1} K] (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A)) =>
+  PowerSeries.mk.{0} fun (n : ℕ) => ↑(DecidingAbstractFreenessFull.filteredHilbertCoeff.{u_1, u_2} R n)
+def DecidingAbstractFreenessFull.HasQuadDegAndLinearCodimLeOne.{u_1} : {K : Type u_1} →
+  [Field.{u_1} K] → ℕ → DecidingAbstractFreenessFull.RawPolyList.{0, u_1} ℕ K → Prop :=
+fun {K : Type u_1} [Field.{u_1} K] (n : ℕ) (Y : DecidingAbstractFreenessFull.RawPolyList.{0, u_1} ℕ K) =>
+  (∀ (g : DecidingAbstractFreenessFull.RawPoly.{0, u_1} ℕ K),
+      Membership.mem.{u_1, u_1} Y g →
+        LE.le.{0}
+          (DecidingAbstractFreenessFull.polyDeg.{u_1, 0} (DecidingAbstractFreenessFull.evalRawPolyFin.{u_1} n g)) 2) ∧
+    have U :=
+      Submodule.span.{u_1, u_1} K
+        (Set.image.{u_1, u_1}
+          (fun (g : DecidingAbstractFreenessFull.RawPoly.{0, u_1} ℕ K) =>
+            HSub.hSub.{u_1, u_1, u_1} (DecidingAbstractFreenessFull.evalRawPolyFin.{u_1} n g)
+              ((algebraMap.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin n)))
+                (DecidingAbstractFreenessFull.coeff.{u_1, 0} List.nil.{0}
+                  (DecidingAbstractFreenessFull.evalRawPolyFin.{u_1} n g))))
+          (Set.ofPred.{u_1} fun (g : DecidingAbstractFreenessFull.RawPoly.{0, u_1} ℕ K) =>
+            Membership.mem.{u_1, u_1} Y g));
+    have V := Submodule.span.{u_1, u_1} K (Set.range.{u_1, 1} (FreeAlgebra.ι.{u_1, 0} K));
+    LE.le.{0} n (HAdd.hAdd.{0, 0, 0} (Module.finrank.{u_1, u_1} K ↥(U ⊓ V)) 1)
+@[reducible] def DecidingAbstractFreenessFull.BinaryPCPInstance : Type :=
+List.{0} (Prod.{0, 0} (List.{0} Bool) (List.{0} Bool))
+def DecidingAbstractFreenessFull.HasBinaryPCPSolution : DecidingAbstractFreenessFull.BinaryPCPInstance → Prop :=
+fun (inst : DecidingAbstractFreenessFull.BinaryPCPInstance) =>
+  ∃ (idxs : List.{0} (Fin (List.length.{0} inst))),
+    Ne.{1} idxs List.nil.{0} ∧
+      Eq.{1} (List.flatMap.{0, 0} (fun (i : Fin (List.length.{0} inst)) => (getElem.{0, 0, 0} inst i ⋯).1) idxs)
+          (List.flatMap.{0, 0} (fun (i : Fin (List.length.{0} inst)) => (getElem.{0, 0, 0} inst i ⋯).2) idxs) ∧
+        ∀ (p : Prod.{0, 0} (List.{0} Bool) (List.{0} Bool)),
+          Membership.mem.{0, 0} inst p → Ne.{1} p.1 List.nil.{0} ∧ Ne.{1} p.2 List.nil.{0}
+structure DecidingAbstractFreenessFull.OneMarkerPattern.{u_1, u_2} (Alph : Type u_1) (Z : Type u_2) : Type (max u_1 u_2)
+number of parameters: 2
+fields:
+  DecidingAbstractFreenessFull.OneMarkerPattern.markerRight.{u_1, u_2} : Bool
+  DecidingAbstractFreenessFull.OneMarkerPattern.tape.{u_1, u_2} : Alph
+  DecidingAbstractFreenessFull.OneMarkerPattern.marker.{u_1, u_2} : Z
+constructor:
+  DecidingAbstractFreenessFull.OneMarkerPattern.mk.{u_1, u_2} {Alph : Type u_1} {Z : Type u_2} (markerRight : Bool)
+    (tape : Alph) (marker : Z) : DecidingAbstractFreenessFull.OneMarkerPattern.{u_1, u_2} Alph Z
+structure DecidingAbstractFreenessFull.OneMarkerCfg.{u_1, u_2} (Alph : Type u_1) (Z : Type u_2) : Type (max u_1 u_2)
+number of parameters: 2
+fields:
+  DecidingAbstractFreenessFull.OneMarkerCfg.left.{u_1, u_2} : List.{u_1} Alph
+  DecidingAbstractFreenessFull.OneMarkerCfg.marker.{u_1, u_2} : Z
+  DecidingAbstractFreenessFull.OneMarkerCfg.right.{u_1, u_2} : List.{u_1} Alph
+constructor:
+  DecidingAbstractFreenessFull.OneMarkerCfg.mk.{u_1, u_2} {Alph : Type u_1} {Z : Type u_2} (left : List.{u_1} Alph)
+    (marker : Z) (right : List.{u_1} Alph) : DecidingAbstractFreenessFull.OneMarkerCfg.{u_1, u_2} Alph Z
+structure DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} (K : Type u_1) [Field.{u_1} K]
+  (Alph : Type u_2) (Z : Type u_3) (RuleIdx : Type u_4) (r : ℕ) : Type (max (max (max u_1 u_2) u_3) u_4)
+number of parameters: 6
+fields:
+  DecidingAbstractFreenessFull.WeightedRewriteSystem.lhs.{u_1, u_2, u_3,
+    u_4} : RuleIdx → DecidingAbstractFreenessFull.OneMarkerPattern.{u_2, u_3} Alph Z
+  DecidingAbstractFreenessFull.WeightedRewriteSystem.rhs.{u_1, u_2, u_3,
+    u_4} : RuleIdx → DecidingAbstractFreenessFull.OneMarkerPattern.{u_2, u_3} Alph Z
+  DecidingAbstractFreenessFull.WeightedRewriteSystem.weight.{u_1, u_2, u_3,
+    u_4} : RuleIdx → Matrix.{0, 0, u_1} (Fin r) (Fin r) K
+  DecidingAbstractFreenessFull.WeightedRewriteSystem.weight_invertible.{u_1, u_2, u_3,
+    u_4} : ∀ (ρ : RuleIdx),
+      IsUnit.{u_1}
+        (Matrix.det.{u_1, 0} (DecidingAbstractFreenessFull.WeightedRewriteSystem.weight.{u_1, u_2, u_3, u_4} self ρ))
+constructor:
+  DecidingAbstractFreenessFull.WeightedRewriteSystem.mk.{u_1, u_2, u_3, u_4} {K : Type u_1} [Field.{u_1} K]
+    {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} {r : ℕ}
+    (lhs rhs : RuleIdx → DecidingAbstractFreenessFull.OneMarkerPattern.{u_2, u_3} Alph Z)
+    (weight : RuleIdx → Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+    (weight_invertible : ∀ (ρ : RuleIdx), IsUnit.{u_1} (Matrix.det.{u_1, 0} (weight ρ))) :
+    DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r
+def DecidingAbstractFreenessFull.WeightedRewriteSystem.source.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    {Alph : Type u_2} →
+      {Z : Type u_3} →
+        {RuleIdx : Type u_4} →
+          {r : ℕ} →
+            DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r →
+              Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)) →
+                DecidingAbstractFreenessFull.OneMarkerCfg.{u_2, u_3} Alph Z :=
+fun {K : Type u_1} [Field.{u_1} K] {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r)
+    (e : Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) =>
+  have pat := DecidingAbstractFreenessFull.WeightedRewriteSystem.lhs.{u_1, u_2, u_3, u_4} W e.2.1;
+  ite.{max (u_2 + 1) (u_3 + 1)} (Eq.{1} (DecidingAbstractFreenessFull.OneMarkerPattern.markerRight.{u_2, u_3} pat) true)
+    (DecidingAbstractFreenessFull.OneMarkerCfg.mk.{u_2, u_3}
+      (HAppend.hAppend.{u_2, u_2, u_2} e.1
+        (List.cons.{u_2} (DecidingAbstractFreenessFull.OneMarkerPattern.tape.{u_2, u_3} pat) List.nil.{u_2}))
+      (DecidingAbstractFreenessFull.OneMarkerPattern.marker.{u_2, u_3} pat) e.2.2)
+    (DecidingAbstractFreenessFull.OneMarkerCfg.mk.{u_2, u_3} e.1
+      (DecidingAbstractFreenessFull.OneMarkerPattern.marker.{u_2, u_3} pat)
+      (List.cons.{u_2} (DecidingAbstractFreenessFull.OneMarkerPattern.tape.{u_2, u_3} pat) e.2.2))
+def DecidingAbstractFreenessFull.WeightedRewriteSystem.target.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    {Alph : Type u_2} →
+      {Z : Type u_3} →
+        {RuleIdx : Type u_4} →
+          {r : ℕ} →
+            DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r →
+              Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)) →
+                DecidingAbstractFreenessFull.OneMarkerCfg.{u_2, u_3} Alph Z :=
+fun {K : Type u_1} [Field.{u_1} K] {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r)
+    (e : Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) =>
+  have pat := DecidingAbstractFreenessFull.WeightedRewriteSystem.rhs.{u_1, u_2, u_3, u_4} W e.2.1;
+  ite.{max (u_2 + 1) (u_3 + 1)} (Eq.{1} (DecidingAbstractFreenessFull.OneMarkerPattern.markerRight.{u_2, u_3} pat) true)
+    (DecidingAbstractFreenessFull.OneMarkerCfg.mk.{u_2, u_3}
+      (HAppend.hAppend.{u_2, u_2, u_2} e.1
+        (List.cons.{u_2} (DecidingAbstractFreenessFull.OneMarkerPattern.tape.{u_2, u_3} pat) List.nil.{u_2}))
+      (DecidingAbstractFreenessFull.OneMarkerPattern.marker.{u_2, u_3} pat) e.2.2)
+    (DecidingAbstractFreenessFull.OneMarkerCfg.mk.{u_2, u_3} e.1
+      (DecidingAbstractFreenessFull.OneMarkerPattern.marker.{u_2, u_3} pat)
+      (List.cons.{u_2} (DecidingAbstractFreenessFull.OneMarkerPattern.tape.{u_2, u_3} pat) e.2.2))
+def DecidingAbstractFreenessFull.WeightedRewriteSystem.outdegLeOne.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    {Alph : Type u_2} →
+      {Z : Type u_3} →
+        {RuleIdx : Type u_4} →
+          {r : ℕ} → DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r → Prop :=
+fun {K : Type u_1} [Field.{u_1} K] {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r) =>
+  Function.Injective.{max (u_2 + 1) (u_4 + 1), max (u_2 + 1) (u_3 + 1)}
+    (DecidingAbstractFreenessFull.WeightedRewriteSystem.source.{u_1, u_2, u_3, u_4} W)
+def DecidingAbstractFreenessFull.WeightedRewriteSystem.IsCycle.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    {Alph : Type u_2} →
+      {Z : Type u_3} →
+        {RuleIdx : Type u_4} →
+          {r : ℕ} →
+            DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r →
+              List.{max u_2 u_4}
+                  (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) →
+                Prop :=
+fun {K : Type u_1} [Field.{u_1} K] {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r)
+    (edges :
+      List.{max u_2 u_4} (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))) =>
+  ∃ (h : Ne.{max (u_2 + 1) (u_4 + 1)} edges List.nil.{max u_2 u_4}),
+    List.Forall.{max u_2 u_4}
+      (fun
+          (p :
+            Prod.{max u_2 u_4, max u_2 u_4}
+              (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))
+              (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))) =>
+        Eq.{max (u_2 + 1) (u_3 + 1)}
+          (DecidingAbstractFreenessFull.WeightedRewriteSystem.target.{u_1, u_2, u_3, u_4} W p.1)
+          (DecidingAbstractFreenessFull.WeightedRewriteSystem.source.{u_1, u_2, u_3, u_4} W p.2))
+      (List.zip.{max u_2 u_4, max u_2 u_4} edges
+        (HAppend.hAppend.{max u_2 u_4, max u_2 u_4, max u_2 u_4} (List.tail.{max u_2 u_4} edges)
+          (List.cons.{max u_2 u_4} (List.head.{max u_2 u_4} edges h) List.nil.{max u_2 u_4})))
+def DecidingAbstractFreenessFull.WeightedRewriteSystem.HasCycle.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    {Alph : Type u_2} →
+      {Z : Type u_3} →
+        {RuleIdx : Type u_4} →
+          {r : ℕ} → DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r → Prop :=
+fun {K : Type u_1} [Field.{u_1} K] {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r) =>
+  ∃ (edges :
+    List.{max u_2 u_4} (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))),
+    DecidingAbstractFreenessFull.WeightedRewriteSystem.IsCycle.{u_1, u_2, u_3, u_4} W edges
+def DecidingAbstractFreenessFull.WeightedRewriteSystem.IsSimpleCycle.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    {Alph : Type u_2} →
+      {Z : Type u_3} →
+        {RuleIdx : Type u_4} →
+          {r : ℕ} →
+            DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r →
+              List.{max u_2 u_4}
+                  (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) →
+                Prop :=
+fun {K : Type u_1} [Field.{u_1} K] {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r)
+    (edges :
+      List.{max u_2 u_4} (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))) =>
+  DecidingAbstractFreenessFull.WeightedRewriteSystem.IsCycle.{u_1, u_2, u_3, u_4} W edges ∧
+    List.Nodup.{max u_2 u_3}
+      (List.map.{max u_2 u_4, max u_2 u_3}
+        (DecidingAbstractFreenessFull.WeightedRewriteSystem.source.{u_1, u_2, u_3, u_4} W) edges)
+def DecidingAbstractFreenessFull.WeightedRewriteSystem.IsCoreCycle.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    {Alph : Type u_2} →
+      {Z : Type u_3} →
+        {RuleIdx : Type u_4} →
+          {r : ℕ} →
+            DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r →
+              List.{max u_2 u_4}
+                  (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) →
+                Prop :=
+fun {K : Type u_1} [Field.{u_1} K] {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r)
+    (edges :
+      List.{max u_2 u_4} (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))) =>
+  DecidingAbstractFreenessFull.WeightedRewriteSystem.IsSimpleCycle.{u_1, u_2, u_3, u_4} W edges ∧
+    (∃ (e : Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))),
+        Membership.mem.{max u_2 u_4, max u_2 u_4} edges e ∧ Eq.{u_2 + 1} e.1 List.nil.{u_2}) ∧
+      ∃ (e : Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))),
+        Membership.mem.{max u_2 u_4, max u_2 u_4} edges e ∧ Eq.{u_2 + 1} e.2.2 List.nil.{u_2}
+def DecidingAbstractFreenessFull.WeightedRewriteSystem.OneCellAcyclic.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    {Alph : Type u_2} →
+      {Z : Type u_3} →
+        {RuleIdx : Type u_4} →
+          {r : ℕ} → DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r → Prop :=
+fun {K : Type u_1} [Field.{u_1} K] {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r) =>
+  ¬∃ (edges : List.{u_4} RuleIdx) (h : Ne.{u_4 + 1} edges List.nil.{u_4}),
+      List.Forall.{u_4}
+        (fun (p : Prod.{u_4, u_4} RuleIdx RuleIdx) =>
+          Eq.{max (u_2 + 1) (u_3 + 1)}
+            (DecidingAbstractFreenessFull.WeightedRewriteSystem.target.{u_1, u_2, u_3, u_4} W
+              (Prod.mk.{u_2, max u_2 u_4} List.nil.{u_2} (Prod.mk.{u_4, u_2} p.1 List.nil.{u_2})))
+            (DecidingAbstractFreenessFull.WeightedRewriteSystem.source.{u_1, u_2, u_3, u_4} W
+              (Prod.mk.{u_2, max u_2 u_4} List.nil.{u_2} (Prod.mk.{u_4, u_2} p.2 List.nil.{u_2}))))
+        (List.zip.{u_4, u_4} edges
+          (HAppend.hAppend.{u_4, u_4, u_4} (List.tail.{u_4} edges)
+            (List.cons.{u_4} (List.head.{u_4} edges h) List.nil.{u_4})))
+def DecidingAbstractFreenessFull.WeightedRewriteSystem.cycleProduct.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    {Alph : Type u_2} →
+      {Z : Type u_3} →
+        {RuleIdx : Type u_4} →
+          {r : ℕ} →
+            DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r →
+              List.{u_4} RuleIdx → Matrix.{0, 0, u_1} (Fin r) (Fin r) K :=
+fun {K : Type u_1} [Field.{u_1} K] {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r)
+    (edges : List.{u_4} RuleIdx) =>
+  List.foldl.{u_1, u_4}
+    (fun (acc : Matrix.{0, 0, u_1} (Fin r) (Fin r) K) (ρ : RuleIdx) =>
+      HMul.hMul.{u_1, u_1, u_1} (DecidingAbstractFreenessFull.WeightedRewriteSystem.weight.{u_1, u_2, u_3, u_4} W ρ)
+        acc)
+    1 edges
+def DecidingAbstractFreenessFull.WeightedRewriteSystem.diffPoly.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    {Alph : Type u_2} →
+      {Z : Type u_3} →
+        {RuleIdx : Type u_4} →
+          {r : ℕ} →
+            DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r →
+              RuleIdx → Fin r → FreeAlgebra.{u_1, max u_3 u_2} K (Sum.{u_2, u_3} Alph (Prod.{u_3, 0} Z (Fin r))) :=
+fun {K : Type u_1} [Field.{u_1} K] {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r) (ρ : RuleIdx)
+    (j : Fin r) =>
+  have patWord := fun (pat : DecidingAbstractFreenessFull.OneMarkerPattern.{u_2, u_3} Alph Z) (i : Fin r) =>
+    ite.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)}
+      (Eq.{1} (DecidingAbstractFreenessFull.OneMarkerPattern.markerRight.{u_2, u_3} pat) true)
+      (HMul.hMul.{max (max u_1 u_2) u_3, max (max u_1 u_3) u_2, max (max u_1 u_2) u_3}
+        (FreeAlgebra.ι.{u_1, max u_3 u_2} K
+          (Sum.inl.{u_2, u_3} (DecidingAbstractFreenessFull.OneMarkerPattern.tape.{u_2, u_3} pat)))
+        (FreeAlgebra.ι.{u_1, max u_3 u_2} K
+          (Sum.inr.{u_2, u_3}
+            (Prod.mk.{u_3, 0} (DecidingAbstractFreenessFull.OneMarkerPattern.marker.{u_2, u_3} pat) i))))
+      (HMul.hMul.{max (max u_1 u_3) u_2, max (max u_1 u_2) u_3, max (max u_1 u_2) u_3}
+        (FreeAlgebra.ι.{u_1, max u_3 u_2} K
+          (Sum.inr.{u_2, u_3}
+            (Prod.mk.{u_3, 0} (DecidingAbstractFreenessFull.OneMarkerPattern.marker.{u_2, u_3} pat) i)))
+        (FreeAlgebra.ι.{u_1, max u_3 u_2} K
+          (Sum.inl.{u_2, u_3} (DecidingAbstractFreenessFull.OneMarkerPattern.tape.{u_2, u_3} pat))));
+  HSub.hSub.{max (max u_1 u_2) u_3, max (max u_1 u_2) u_3, max (max u_1 u_2) u_3}
+    (patWord (DecidingAbstractFreenessFull.WeightedRewriteSystem.lhs.{u_1, u_2, u_3, u_4} W ρ) j)
+    (∑ i : Fin r,
+      HSMul.hSMul.{u_1, max (max u_1 u_2) u_3, max (max u_1 u_2) u_3}
+        (DecidingAbstractFreenessFull.WeightedRewriteSystem.weight.{u_1, u_2, u_3, u_4} W ρ i j)
+        (patWord (DecidingAbstractFreenessFull.WeightedRewriteSystem.rhs.{u_1, u_2, u_3, u_4} W ρ) i))
+def DecidingAbstractFreenessFull.WeightedRewriteSystem.evalHom.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    {Alph : Type u_2} →
+      {Z : Type u_3} →
+        {RuleIdx : Type u_4} →
+          {r : ℕ} →
+            DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r →
+              AlgHom.{u_1, max (max u_4 u_2) u_1, max (max u_3 u_2) u_1} K
+                (FreeAlgebra.{u_1, max u_4 u_2} K (Sum.{u_2, u_4} Alph (Prod.{u_4, 0} RuleIdx (Fin r))))
+                (FreeAlgebra.{u_1, max u_3 u_2} K (Sum.{u_2, u_3} Alph (Prod.{u_3, 0} Z (Fin r)))) :=
+fun {K : Type u_1} [Field.{u_1} K] {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r) =>
+  (FreeAlgebra.lift.{u_1, max u_2 u_4, max (max u_1 u_2) u_3} K)
+    fun (x : Sum.{u_2, u_4} Alph (Prod.{u_4, 0} RuleIdx (Fin r))) =>
+    match x with
+    | Sum.inl.{u_2, u_4} a => FreeAlgebra.ι.{u_1, max u_2 u_3} K (Sum.inl.{u_2, u_3} a)
+    | Sum.inr.{u_2, u_4} (Prod.mk.{u_4, 0} ρ j) =>
+      DecidingAbstractFreenessFull.WeightedRewriteSystem.diffPoly.{u_1, u_2, u_3, u_4} W ρ j
+def DecidingAbstractFreenessFull.WeightedRewriteSystem.subalgebra.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    {Alph : Type u_2} →
+      {Z : Type u_3} →
+        {RuleIdx : Type u_4} →
+          {r : ℕ} →
+            DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r →
+              Subalgebra.{u_1, max (max u_3 u_2) u_1} K
+                (FreeAlgebra.{u_1, max u_3 u_2} K (Sum.{u_2, u_3} Alph (Prod.{u_3, 0} Z (Fin r)))) :=
+fun {K : Type u_1} [Field.{u_1} K] {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r) =>
+  Algebra.adjoin.{u_1, max (max u_1 u_2) u_3} K
+    (Union.union.{max (max u_1 u_2) u_3}
+      (Set.range.{max (max u_1 u_2) u_3, u_2 + 1} fun (a : Alph) =>
+        FreeAlgebra.ι.{u_1, max u_2 u_3} K (Sum.inl.{u_2, u_3} a))
+      (Set.range.{max (max u_1 u_2) u_3, u_4 + 1} fun (p : Prod.{u_4, 0} RuleIdx (Fin r)) =>
+        DecidingAbstractFreenessFull.WeightedRewriteSystem.diffPoly.{u_1, u_2, u_3, u_4} W p.1 p.2))
+def DecidingAbstractFreenessFull.WeightedRewriteSystem.IsCanonCore.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  {Alph : Type u_2} →
+    {Z : Type u_3} →
+      {RuleIdx : Type u_4} →
+        [inst : Field.{u_1} K] →
+          [Fintype.{u_2} Alph] →
+            [Fintype.{u_3} Z] →
+              {r : ℕ} →
+                DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r →
+                  List.{max u_2 u_4}
+                      (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) →
+                    Prop :=
+fun {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [Field.{u_1} K] [Fintype.{u_2} Alph]
+    [Fintype.{u_3} Z] {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r)
+    (c : List.{max u_2 u_4} (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))) =>
+  DecidingAbstractFreenessFull.WeightedRewriteSystem.IsCoreCycle.{u_1, u_2, u_3, u_4} W c ∧
+    DecidingAbstractFreenessFull.WeightedRewriteSystem.IsMinStart.{u_1, u_2, u_3, u_4} W c
+def DecidingAbstractFreenessFull.coreEigenspace.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  {Alph : Type u_2} →
+    {Z : Type u_3} →
+      {RuleIdx : Type u_4} →
+        [inst : Field.{u_1} K] →
+          {r : ℕ} →
+            DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r →
+              List.{max u_2 u_4}
+                  (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) →
+                Submodule.{u_1, u_1} K (Fin r → K) :=
+fun {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [Field.{u_1} K] {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r)
+    (c : List.{max u_2 u_4} (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))) =>
+  LinearMap.ker.{u_1, u_1, u_1, u_1}
+    (HSub.hSub.{u_1, u_1, u_1} 1
+      (Matrix.toLin'.{u_1, 0, 0}
+        (DecidingAbstractFreenessFull.WeightedRewriteSystem.cycleProduct.{u_1, u_2, u_3, u_4} W
+          (List.map.{max u_2 u_4, u_4}
+            (fun (e : Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) => e.2.1)
+            c))))
+def DecidingAbstractFreenessFull.edgeTapeLen.{u_1, u_2} : {Alph : Type u_1} →
+  {RuleIdx : Type u_2} → Prod.{u_1, max u_1 u_2} (List.{u_1} Alph) (Prod.{u_2, u_1} RuleIdx (List.{u_1} Alph)) → ℕ :=
+fun {Alph : Type u_1} {RuleIdx : Type u_2}
+    (e : Prod.{u_1, max u_1 u_2} (List.{u_1} Alph) (Prod.{u_2, u_1} RuleIdx (List.{u_1} Alph))) =>
+  HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (List.length.{u_1} e.1) 1) (List.length.{u_1} e.2.2)
+def DecidingAbstractFreenessFull.coreTapeLen.{u_1, u_2} : {Alph : Type u_1} →
+  {RuleIdx : Type u_2} →
+    List.{max u_1 u_2} (Prod.{u_1, max u_1 u_2} (List.{u_1} Alph) (Prod.{u_2, u_1} RuleIdx (List.{u_1} Alph))) → ℕ :=
+fun {Alph : Type u_1} {RuleIdx : Type u_2}
+    (c : List.{max u_1 u_2} (Prod.{u_1, max u_1 u_2} (List.{u_1} Alph) (Prod.{u_2, u_1} RuleIdx (List.{u_1} Alph)))) =>
+  Option.getD.{0}
+    (Option.map.{max u_2 u_1, 0} DecidingAbstractFreenessFull.edgeTapeLen.{u_1, u_2} (List.head?.{max u_1 u_2} c)) 0
+def DecidingAbstractFreenessFull.coreCycleCoeff.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  {Alph : Type u_2} →
+    {Z : Type u_3} →
+      {RuleIdx : Type u_4} →
+        [inst : Field.{u_1} K] →
+          [Fintype.{u_2} Alph] →
+            [Fintype.{u_3} Z] →
+              [Fintype.{u_4} RuleIdx] →
+                {r : ℕ} →
+                  DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r → ℕ → ℕ :=
+fun {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [Field.{u_1} K] [Fintype.{u_2} Alph]
+    [Fintype.{u_3} Z] [Fintype.{u_4} RuleIdx] {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r) (d : ℕ) =>
+  ∑ c ∈ Set.Finite.toFinset.{max u_2 u_4} ⋯,
+    Module.finrank.{u_1, u_1} K ↥(DecidingAbstractFreenessFull.coreEigenspace.{u_1, u_2, u_3, u_4} W c)
+def DecidingAbstractFreenessFull.coreCycleSeries.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  {Alph : Type u_2} →
+    {Z : Type u_3} →
+      {RuleIdx : Type u_4} →
+        [inst : Field.{u_1} K] →
+          [Fintype.{u_2} Alph] →
+            [Fintype.{u_3} Z] →
+              [Fintype.{u_4} RuleIdx] →
+                {r : ℕ} →
+                  DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r →
+                    PowerSeries.{0} ℚ :=
+fun {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [Field.{u_1} K] [Fintype.{u_2} Alph]
+    [Fintype.{u_3} Z] [Fintype.{u_4} RuleIdx] {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r) =>
+  PowerSeries.mk.{0} fun (d : ℕ) => ↑(DecidingAbstractFreenessFull.coreCycleCoeff.{u_1, u_2, u_3, u_4} W d)
+def DecidingAbstractFreenessFull.fourRuleSystem.{u_1} : (K : Type u_1) →
+  [inst : Field.{u_1} K] →
+    (r : ℕ) → DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, 0, 0, 0} K (Fin 2) (Fin 4) (Fin 4) r :=
+fun (K : Type u_1) [Field.{u_1} K] (r : ℕ) =>
+  DecidingAbstractFreenessFull.WeightedRewriteSystem.mk.{u_1, 0, 0, 0}
+    (fun (x : Fin 4) =>
+      match x with
+      | 0 => DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} false 0 0
+      | 1 => DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} false 1 1
+      | 2 => DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} true 0 2
+      | 3 => DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} false 0 3)
+    (fun (x : Fin 4) =>
+      match x with
+      | 0 => DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} true 0 1
+      | 1 => DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} false 1 2
+      | 2 => DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} false 0 3
+      | 3 => DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} false 0 0)
+    (fun (x : Fin 4) => 1) ⋯
+def DecidingAbstractFreenessFull.fourRuleCoreEdges : List.{0}
+  (Prod.{0, 0} (List.{0} (Fin 2)) (Prod.{0, 0} (Fin 4) (List.{0} (Fin 2)))) :=
+List.cons.{0} (Prod.mk.{0, 0} List.nil.{0} (Prod.mk.{0, 0} 0 (List.cons.{0} 1 List.nil.{0})))
+  (List.cons.{0} (Prod.mk.{0, 0} (List.cons.{0} 0 List.nil.{0}) (Prod.mk.{0, 0} 1 List.nil.{0}))
+    (List.cons.{0} (Prod.mk.{0, 0} List.nil.{0} (Prod.mk.{0, 0} 2 (List.cons.{0} 1 List.nil.{0})))
+      (List.cons.{0} (Prod.mk.{0, 0} List.nil.{0} (Prod.mk.{0, 0} 3 (List.cons.{0} 1 List.nil.{0}))) List.nil.{0})))
+inductive DecidingAbstractFreenessFull.TMDir : Type
+number of parameters: 0
+constructors:
+DecidingAbstractFreenessFull.TMDir.left : DecidingAbstractFreenessFull.TMDir
+DecidingAbstractFreenessFull.TMDir.stay : DecidingAbstractFreenessFull.TMDir
+DecidingAbstractFreenessFull.TMDir.right : DecidingAbstractFreenessFull.TMDir
+structure DecidingAbstractFreenessFull.FiniteTapeMachine.{u_1} (Alph Q : Type) [Fintype.{0} Alph] [Fintype.{0} Q]
+  [DecidableEq.{1} Alph] [DecidableEq.{1} Q] (K : Type u_1) [Field.{u_1} K] (r : ℕ) : Type u_1
+number of parameters: 9
+fields:
+  DecidingAbstractFreenessFull.FiniteTapeMachine.step.{u_1} : Q →
+      Alph → Option.{0} (Prod.{0, 0} Q (Prod.{0, 0} Alph DecidingAbstractFreenessFull.TMDir))
+  DecidingAbstractFreenessFull.FiniteTapeMachine.weight.{u_1} : Q → Alph → Matrix.{0, 0, u_1} (Fin r) (Fin r) K
+  DecidingAbstractFreenessFull.FiniteTapeMachine.weight_inv.{u_1} : ∀ (q : Q) (a : Alph),
+      IsUnit.{u_1} (Matrix.det.{u_1, 0} (DecidingAbstractFreenessFull.FiniteTapeMachine.weight.{u_1} self q a))
+constructor:
+  DecidingAbstractFreenessFull.FiniteTapeMachine.mk.{u_1} {Alph Q : Type} [Fintype.{0} Alph] [Fintype.{0} Q]
+    [DecidableEq.{1} Alph] [DecidableEq.{1} Q] {K : Type u_1} [Field.{u_1} K] {r : ℕ}
+    (step : Q → Alph → Option.{0} (Prod.{0, 0} Q (Prod.{0, 0} Alph DecidingAbstractFreenessFull.TMDir)))
+    (weight : Q → Alph → Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+    (weight_inv : ∀ (q : Q) (a : Alph), IsUnit.{u_1} (Matrix.det.{u_1, 0} (weight q a))) :
+    DecidingAbstractFreenessFull.FiniteTapeMachine.{u_1} Alph Q K r
+structure DecidingAbstractFreenessFull.FTMCfg (Alph Q : Type) : Type
+number of parameters: 2
+fields:
+  DecidingAbstractFreenessFull.FTMCfg.left : List.{0} Alph
+  DecidingAbstractFreenessFull.FTMCfg.state : Q
+  DecidingAbstractFreenessFull.FTMCfg.right : List.{0} Alph
+constructor:
+  DecidingAbstractFreenessFull.FTMCfg.mk {Alph Q : Type} (left : List.{0} Alph) (state : Q) (right : List.{0} Alph) :
+    DecidingAbstractFreenessFull.FTMCfg Alph Q
+def DecidingAbstractFreenessFull.FiniteTapeMachine.stepCfg.{u_1} : {Alph Q : Type} →
+  [inst : Fintype.{0} Alph] →
+    [inst_1 : Fintype.{0} Q] →
+      [inst_2 : DecidableEq.{1} Alph] →
+        [inst_3 : DecidableEq.{1} Q] →
+          {K : Type u_1} →
+            [inst_4 : Field.{u_1} K] →
+              {r : ℕ} →
+                DecidingAbstractFreenessFull.FiniteTapeMachine.{u_1} Alph Q K r →
+                  DecidingAbstractFreenessFull.FTMCfg Alph Q →
+                    Option.{0} (DecidingAbstractFreenessFull.FTMCfg Alph Q) :=
+fun {Alph Q : Type} [Fintype.{0} Alph] [Fintype.{0} Q] [DecidableEq.{1} Alph] [DecidableEq.{1} Q] {K : Type u_1}
+    [Field.{u_1} K] {r : ℕ} (M : DecidingAbstractFreenessFull.FiniteTapeMachine.{u_1} Alph Q K r)
+    (c : DecidingAbstractFreenessFull.FTMCfg Alph Q) =>
+  match c.right with
+  | List.nil.{0} => none.{0}
+  | List.cons.{0} β v =>
+    match DecidingAbstractFreenessFull.FiniteTapeMachine.step.{u_1} M c.state β with
+    | none.{0} => none.{0}
+    | some.{0} (Prod.mk.{0, 0} q' (Prod.mk.{0, 0} β' DecidingAbstractFreenessFull.TMDir.right)) =>
+      some.{0} { left := HAppend.hAppend.{0, 0, 0} c.left (List.cons.{0} β' List.nil.{0}), state := q', right := v }
+    | some.{0} (Prod.mk.{0, 0} q' (Prod.mk.{0, 0} β' DecidingAbstractFreenessFull.TMDir.stay)) =>
+      some.{0} { left := c.left, state := q', right := List.cons.{0} β' v }
+    | some.{0} (Prod.mk.{0, 0} q' (Prod.mk.{0, 0} β' DecidingAbstractFreenessFull.TMDir.left)) =>
+      if h : Eq.{1} c.left List.nil.{0} then none.{0}
+      else
+        some.{0}
+          { left := List.dropLast.{0} c.left, state := q',
+            right := List.cons.{0} (List.getLast.{0} c.left h) (List.cons.{0} β' v) }
+def DecidingAbstractFreenessFull.FiniteTapeMachine.toWRS.{u_1} : {Alph Q : Type} →
+  [inst : Fintype.{0} Alph] →
+    [inst_1 : Fintype.{0} Q] →
+      [inst_2 : DecidableEq.{1} Alph] →
+        [inst_3 : DecidableEq.{1} Q] →
+          {K : Type u_1} →
+            [inst_4 : Field.{u_1} K] →
+              {r : ℕ} →
+                (M : DecidingAbstractFreenessFull.FiniteTapeMachine.{u_1} Alph Q K r) →
+                  DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, 0, 0, 0} K Alph (Sum.{0, 0} Q Q)
+                    (DecidingAbstractFreenessFull.FTMRuleIdx.{u_1} M) r :=
+fun {Alph Q : Type} [Fintype.{0} Alph] [Fintype.{0} Q] [DecidableEq.{1} Alph] [DecidableEq.{1} Q] {K : Type u_1}
+    [Field.{u_1} K] {r : ℕ} (M : DecidingAbstractFreenessFull.FiniteTapeMachine.{u_1} Alph Q K r) =>
+  DecidingAbstractFreenessFull.WeightedRewriteSystem.mk.{u_1, 0, 0, 0}
+    (fun (x : DecidingAbstractFreenessFull.FTMRuleIdx.{u_1} M) =>
+      match x with
+      | Sum.inl.{0, 0} (Subtype.mk.{1} (Prod.mk.{0, 0} q β) property) =>
+        DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} false β (Sum.inl.{0, 0} q)
+      | Sum.inr.{0, 0} (Prod.mk.{0, 0} q' α) =>
+        DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} true α (Sum.inr.{0, 0} q'))
+    (fun (x : DecidingAbstractFreenessFull.FTMRuleIdx.{u_1} M) =>
+      match x with
+      | Sum.inl.{0, 0} (Subtype.mk.{1} (Prod.mk.{0, 0} q β) h) =>
+        have res := Option.get.{0} (DecidingAbstractFreenessFull.FiniteTapeMachine.step.{u_1} M q β) h;
+        match res.2.2 with
+        | DecidingAbstractFreenessFull.TMDir.right =>
+          DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} true res.2.1 (Sum.inl.{0, 0} res.1)
+        | DecidingAbstractFreenessFull.TMDir.stay =>
+          DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} false res.2.1 (Sum.inl.{0, 0} res.1)
+        | DecidingAbstractFreenessFull.TMDir.left =>
+          DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} false res.2.1 (Sum.inr.{0, 0} res.1)
+      | Sum.inr.{0, 0} (Prod.mk.{0, 0} q' α) =>
+        DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} false α (Sum.inl.{0, 0} q'))
+    (fun (x : DecidingAbstractFreenessFull.FTMRuleIdx.{u_1} M) =>
+      match x with
+      | Sum.inl.{0, 0} (Subtype.mk.{1} (Prod.mk.{0, 0} q β) property) =>
+        DecidingAbstractFreenessFull.FiniteTapeMachine.weight.{u_1} M q β
+      | Sum.inr.{0, 0} val => 1)
+    ⋯
+inductive DecidingAbstractFreenessFull.PCPTape : DecidingAbstractFreenessFull.BinaryPCPInstance → Type
+number of parameters: 1
+constructors:
+DecidingAbstractFreenessFull.PCPTape.L : {P : DecidingAbstractFreenessFull.BinaryPCPInstance} →
+  DecidingAbstractFreenessFull.PCPTape P
+DecidingAbstractFreenessFull.PCPTape.R : {P : DecidingAbstractFreenessFull.BinaryPCPInstance} →
+  DecidingAbstractFreenessFull.PCPTape P
+DecidingAbstractFreenessFull.PCPTape.tile : {P : DecidingAbstractFreenessFull.BinaryPCPInstance} →
+  (i : Fin (List.length.{0} P)) →
+    Fin (HAdd.hAdd.{0, 0, 0} (List.length.{0} (getElem.{0, 0, 0} P i ⋯).1) 1) →
+      Fin (HAdd.hAdd.{0, 0, 0} (List.length.{0} (getElem.{0, 0, 0} P i ⋯).2) 1) → DecidingAbstractFreenessFull.PCPTape P
+inductive DecidingAbstractFreenessFull.PCPState : Type
+number of parameters: 0
+constructors:
+DecidingAbstractFreenessFull.PCPState.start : DecidingAbstractFreenessFull.PCPState
+DecidingAbstractFreenessFull.PCPState.first : DecidingAbstractFreenessFull.PCPState
+DecidingAbstractFreenessFull.PCPState.validate : DecidingAbstractFreenessFull.PCPState
+DecidingAbstractFreenessFull.PCPState.rewindTop : DecidingAbstractFreenessFull.PCPState
+DecidingAbstractFreenessFull.PCPState.top : DecidingAbstractFreenessFull.PCPState
+DecidingAbstractFreenessFull.PCPState.rewindBottom : Bool → DecidingAbstractFreenessFull.PCPState
+DecidingAbstractFreenessFull.PCPState.bottom : Bool → DecidingAbstractFreenessFull.PCPState
+DecidingAbstractFreenessFull.PCPState.rewindEnd : DecidingAbstractFreenessFull.PCPState
+DecidingAbstractFreenessFull.PCPState.endState : DecidingAbstractFreenessFull.PCPState
+DecidingAbstractFreenessFull.PCPState.reset : DecidingAbstractFreenessFull.PCPState
+def DecidingAbstractFreenessFull.pcpStep : (P : DecidingAbstractFreenessFull.BinaryPCPInstance) →
+  DecidingAbstractFreenessFull.PCPState →
+    DecidingAbstractFreenessFull.PCPTape P →
+      Option.{0}
+        (Prod.{0, 0} DecidingAbstractFreenessFull.PCPState
+          (Prod.{0, 0} (DecidingAbstractFreenessFull.PCPTape P) DecidingAbstractFreenessFull.TMDir)) :=
+fun (P : DecidingAbstractFreenessFull.BinaryPCPInstance) (q : DecidingAbstractFreenessFull.PCPState)
+    (s : DecidingAbstractFreenessFull.PCPTape P) =>
+  ite.{1} (¬DecidingAbstractFreenessFull.pcpValid P) none.{0}
+    (match q, s with
+    | DecidingAbstractFreenessFull.PCPState.start, DecidingAbstractFreenessFull.PCPTape.L =>
+      some.{0}
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPState.first
+          (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPTape.L DecidingAbstractFreenessFull.TMDir.right))
+    | DecidingAbstractFreenessFull.PCPState.first, DecidingAbstractFreenessFull.PCPTape.tile i u v =>
+      ite.{1} (Eq.{1} (↑u) 0 ∧ Eq.{1} (↑v) 0)
+        (some.{0}
+          (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPState.validate
+            (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.PCPTape.tile i u v)
+              DecidingAbstractFreenessFull.TMDir.right)))
+        none.{0}
+    | DecidingAbstractFreenessFull.PCPState.validate, DecidingAbstractFreenessFull.PCPTape.tile i u v =>
+      ite.{1} (Eq.{1} (↑u) 0 ∧ Eq.{1} (↑v) 0)
+        (some.{0}
+          (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPState.validate
+            (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.PCPTape.tile i u v)
+              DecidingAbstractFreenessFull.TMDir.right)))
+        none.{0}
+    | DecidingAbstractFreenessFull.PCPState.validate, DecidingAbstractFreenessFull.PCPTape.R =>
+      some.{0}
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPState.rewindTop
+          (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPTape.R DecidingAbstractFreenessFull.TMDir.left))
+    | DecidingAbstractFreenessFull.PCPState.rewindTop, DecidingAbstractFreenessFull.PCPTape.tile i u v =>
+      some.{0}
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPState.rewindTop
+          (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.PCPTape.tile i u v) DecidingAbstractFreenessFull.TMDir.left))
+    | DecidingAbstractFreenessFull.PCPState.rewindTop, DecidingAbstractFreenessFull.PCPTape.L =>
+      some.{0}
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPState.top
+          (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPTape.L DecidingAbstractFreenessFull.TMDir.right))
+    | DecidingAbstractFreenessFull.PCPState.top, DecidingAbstractFreenessFull.PCPTape.tile i u v =>
+      if h : LT.lt.{0} (↑u) (List.length.{0} (getElem.{0, 0, 0} P i ⋯).1) then
+        some.{0}
+          (Prod.mk.{0, 0}
+            (DecidingAbstractFreenessFull.PCPState.rewindBottom (getElem.{0, 0, 0} (getElem.{0, 0, 0} P i ⋯).1 (↑u) h))
+            (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.PCPTape.tile i ⟨HAdd.hAdd.{0, 0, 0} (↑u) 1, ⋯⟩ v)
+              DecidingAbstractFreenessFull.TMDir.left))
+      else
+        some.{0}
+          (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPState.top
+            (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.PCPTape.tile i u v) DecidingAbstractFreenessFull.TMDir.right))
+    | DecidingAbstractFreenessFull.PCPState.top, DecidingAbstractFreenessFull.PCPTape.R =>
+      some.{0}
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPState.rewindEnd
+          (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPTape.R DecidingAbstractFreenessFull.TMDir.left))
+    | DecidingAbstractFreenessFull.PCPState.rewindBottom c, DecidingAbstractFreenessFull.PCPTape.tile i u v =>
+      some.{0}
+        (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.PCPState.rewindBottom c)
+          (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.PCPTape.tile i u v) DecidingAbstractFreenessFull.TMDir.left))
+    | DecidingAbstractFreenessFull.PCPState.rewindBottom c, DecidingAbstractFreenessFull.PCPTape.L =>
+      some.{0}
+        (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.PCPState.bottom c)
+          (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPTape.L DecidingAbstractFreenessFull.TMDir.right))
+    | DecidingAbstractFreenessFull.PCPState.bottom c, DecidingAbstractFreenessFull.PCPTape.tile i u v =>
+      if h : LT.lt.{0} (↑v) (List.length.{0} (getElem.{0, 0, 0} P i ⋯).2) then
+        ite.{1} (Eq.{1} (getElem.{0, 0, 0} (getElem.{0, 0, 0} P i ⋯).2 (↑v) h) c)
+          (some.{0}
+            (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPState.rewindTop
+              (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.PCPTape.tile i u ⟨HAdd.hAdd.{0, 0, 0} (↑v) 1, ⋯⟩)
+                DecidingAbstractFreenessFull.TMDir.left)))
+          none.{0}
+      else
+        some.{0}
+          (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.PCPState.bottom c)
+            (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.PCPTape.tile i u v) DecidingAbstractFreenessFull.TMDir.right))
+    | DecidingAbstractFreenessFull.PCPState.rewindEnd, DecidingAbstractFreenessFull.PCPTape.tile i u v =>
+      some.{0}
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPState.rewindEnd
+          (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.PCPTape.tile i u v) DecidingAbstractFreenessFull.TMDir.left))
+    | DecidingAbstractFreenessFull.PCPState.rewindEnd, DecidingAbstractFreenessFull.PCPTape.L =>
+      some.{0}
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPState.endState
+          (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPTape.L DecidingAbstractFreenessFull.TMDir.right))
+    | DecidingAbstractFreenessFull.PCPState.endState, DecidingAbstractFreenessFull.PCPTape.tile i u v =>
+      ite.{1} (Eq.{1} (↑v) (List.length.{0} (getElem.{0, 0, 0} P i ⋯).2))
+        (some.{0}
+          (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPState.endState
+            (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.PCPTape.tile i u v)
+              DecidingAbstractFreenessFull.TMDir.right)))
+        none.{0}
+    | DecidingAbstractFreenessFull.PCPState.endState, DecidingAbstractFreenessFull.PCPTape.R =>
+      some.{0}
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPState.reset
+          (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPTape.R DecidingAbstractFreenessFull.TMDir.left))
+    | DecidingAbstractFreenessFull.PCPState.reset, DecidingAbstractFreenessFull.PCPTape.tile i a a_1 =>
+      some.{0}
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPState.reset
+          (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.PCPTape.tile i 0 0) DecidingAbstractFreenessFull.TMDir.left))
+    | DecidingAbstractFreenessFull.PCPState.reset, DecidingAbstractFreenessFull.PCPTape.L =>
+      some.{0}
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPState.start
+          (Prod.mk.{0, 0} DecidingAbstractFreenessFull.PCPTape.L DecidingAbstractFreenessFull.TMDir.stay))
+    | x, x_1 => none.{0})
+def DecidingAbstractFreenessFull.pcpIsLeftReading : DecidingAbstractFreenessFull.PCPState → Bool :=
+fun (x : DecidingAbstractFreenessFull.PCPState) =>
+  match x with
+  | DecidingAbstractFreenessFull.PCPState.rewindTop => true
+  | DecidingAbstractFreenessFull.PCPState.rewindBottom c => true
+  | DecidingAbstractFreenessFull.PCPState.rewindEnd => true
+  | DecidingAbstractFreenessFull.PCPState.reset => true
+  | x => false
+def DecidingAbstractFreenessFull.pcp12WRS.{u_1} : (K : Type u_1) →
+  [inst : Field.{u_1} K] →
+    (P : DecidingAbstractFreenessFull.BinaryPCPInstance) →
+      DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, 0, 0, 0} K (DecidingAbstractFreenessFull.PCPTape P)
+        DecidingAbstractFreenessFull.PCPState (DecidingAbstractFreenessFull.RuleIdx12 P) 1 :=
+fun (K : Type u_1) [Field.{u_1} K] (P : DecidingAbstractFreenessFull.BinaryPCPInstance) =>
+  DecidingAbstractFreenessFull.WeightedRewriteSystem.mk.{u_1, 0, 0, 0}
+    (fun (x : DecidingAbstractFreenessFull.RuleIdx12 P) =>
+      match x with
+      | Subtype.mk.{1} (Prod.mk.{0, 0} q α) property =>
+        DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} (DecidingAbstractFreenessFull.pcpIsLeftReading q) α q)
+    (fun (x : DecidingAbstractFreenessFull.RuleIdx12 P) =>
+      match x with
+      | Subtype.mk.{1} (Prod.mk.{0, 0} q α) h =>
+        have res := Option.get.{0} (DecidingAbstractFreenessFull.pcpStep P q α) h;
+        match res.2.2 with
+        | DecidingAbstractFreenessFull.TMDir.right =>
+          DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} true res.2.1 res.1
+        | DecidingAbstractFreenessFull.TMDir.left =>
+          DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} false res.2.1 res.1
+        | DecidingAbstractFreenessFull.TMDir.stay =>
+          DecidingAbstractFreenessFull.OneMarkerPattern.mk.{0, 0} false res.2.1 res.1)
+    (fun (x : DecidingAbstractFreenessFull.RuleIdx12 P) => 1) ⋯
+def DecidingAbstractFreenessFull.pcp12StepRaw : DecidingAbstractFreenessFull.BinaryPCPInstance →
+  ℕ →
+    Prod.{0, 0} ℕ (Prod.{0, 0} ℕ (Prod.{0, 0} ℕ ℕ)) →
+      Option.{0} (Prod.{0, 0} ℕ (Prod.{0, 0} (Prod.{0, 0} ℕ (Prod.{0, 0} ℕ (Prod.{0, 0} ℕ ℕ))) ℕ)) :=
+fun (P : DecidingAbstractFreenessFull.BinaryPCPInstance) (q : ℕ)
+    (d : Prod.{0, 0} ℕ (Prod.{0, 0} ℕ (Prod.{0, 0} ℕ ℕ))) =>
+  ite.{1} (Eq.{1} (DecidingAbstractFreenessFull.pcp12ValidBool P) true)
+    (DecidingAbstractFreenessFull.pcp12StepRawArm✝ P q d) none.{0}
+def DecidingAbstractFreenessFull.pcp12ToQuadBinom : DecidingAbstractFreenessFull.BinaryPCPInstance →
+  DecidingAbstractFreenessFull.QuadBinomInput :=
+fun (P : DecidingAbstractFreenessFull.BinaryPCPInstance) =>
+  Subtype.mk.{1}
+    (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.pcp12NumVars P) (DecidingAbstractFreenessFull.pcp12QuadBinomGens P)) ⋯
+def DecidingAbstractFreenessFull.pcp12ToCodim12 : DecidingAbstractFreenessFull.BinaryPCPInstance →
+  DecidingAbstractFreenessFull.QuadBinomCodim12Input :=
+fun (P : DecidingAbstractFreenessFull.BinaryPCPInstance) =>
+  Subtype.mk.{1} (DecidingAbstractFreenessFull.pcp12ToQuadBinom P) ⋯
+def DecidingAbstractFreenessFull.pcp12ToSignedTwoLetter : DecidingAbstractFreenessFull.BinaryPCPInstance →
+  DecidingAbstractFreenessFull.SignedTwoLetterInput :=
+fun (P : DecidingAbstractFreenessFull.BinaryPCPInstance) =>
+  DecidingAbstractFreenessFull.encodeQuadBinomToSignedTwoLetter (DecidingAbstractFreenessFull.pcp12ToQuadBinom P)
+def DecidingAbstractFreenessFull.pcp12RelationInput : DecidingAbstractFreenessFull.BinaryPCPInstance →
+  DecidingAbstractFreenessFull.QuadBinomInput :=
+fun (P : DecidingAbstractFreenessFull.BinaryPCPInstance) =>
+  Subtype.mk.{1}
+    (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.pcp12NumVars P)
+      (List.dedup.{0} (DecidingAbstractFreenessFull.pcp12QuadBinomGens P)))
+    ⋯
+def DecidingAbstractFreenessFull.binaryFixedLenCode : (n : ℕ) → Fin n → List.{0} (Fin 2) :=
+fun (n : ℕ) (i : Fin n) =>
+  HAppend.hAppend.{0, 0, 0} (HAppend.hAppend.{0, 0, 0} (List.replicate.{0} (↑i) 0) (List.cons.{0} 1 List.nil.{0}))
+    (List.replicate.{0} (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} n 1) ↑i) 0)
+def DecidingAbstractFreenessFull.encodeWordToBinary : ℕ → List.{0} ℕ → Option.{0} (List.{0} (Fin 2)) :=
+fun (n : ℕ) (w : List.{0} ℕ) =>
+  ite.{1} (∀ (a : ℕ), Membership.mem.{0, 0} w a → LT.lt.{0} a n)
+    (some.{0}
+      (List.flatMap.{0, 0}
+        (fun (a : ℕ) =>
+          if ha : LT.lt.{0} a n then DecidingAbstractFreenessFull.binaryFixedLenCode n ⟨a, ha⟩ else List.nil.{0})
+        w))
+    none.{0}
+def DecidingAbstractFreenessFull.encodeQuadBinomToSignedTwoLetter : DecidingAbstractFreenessFull.QuadBinomInput →
+  DecidingAbstractFreenessFull.SignedTwoLetterInput :=
+fun (input : DecidingAbstractFreenessFull.QuadBinomInput) =>
+  Subtype.mk.{1} (List.map.{0, 0} (DecidingAbstractFreenessFull.encodeRawPolyToBinary.{0} (↑input).1) (↑input).2) ⋯
+inductive DecidingAbstractFreenessFull.ClockLabel : Type → Type
+number of parameters: 1
+constructors:
+DecidingAbstractFreenessFull.ClockLabel.indexDigit : {Digit : Type} →
+  Digit → DecidingAbstractFreenessFull.ClockLabel Digit
+DecidingAbstractFreenessFull.ClockLabel.sepHash : {Digit : Type} → DecidingAbstractFreenessFull.ClockLabel Digit
+DecidingAbstractFreenessFull.ClockLabel.tally1 : {Digit : Type} → DecidingAbstractFreenessFull.ClockLabel Digit
+DecidingAbstractFreenessFull.ClockLabel.bang : {Digit : Type} → DecidingAbstractFreenessFull.ClockLabel Digit
+DecidingAbstractFreenessFull.ClockLabel.pad : {Digit : Type} → DecidingAbstractFreenessFull.ClockLabel Digit
+structure DecidingAbstractFreenessFull.ClockCell (Digit Γ : Type) : Type
+number of parameters: 2
+fields:
+  DecidingAbstractFreenessFull.ClockCell.label : DecidingAbstractFreenessFull.ClockLabel Digit
+  DecidingAbstractFreenessFull.ClockCell.work : Γ
+  DecidingAbstractFreenessFull.ClockCell.hasHead : Bool
+  DecidingAbstractFreenessFull.ClockCell.clock : Bool
+constructor:
+  DecidingAbstractFreenessFull.ClockCell.mk {Digit Γ : Type} (label : DecidingAbstractFreenessFull.ClockLabel Digit)
+    (work : Γ) (hasHead clock : Bool) : DecidingAbstractFreenessFull.ClockCell Digit Γ
+inductive DecidingAbstractFreenessFull.ClockAlph : Type → Type → Type
+number of parameters: 2
+constructors:
+DecidingAbstractFreenessFull.ClockAlph.L : {Digit Γ : Type} → DecidingAbstractFreenessFull.ClockAlph Digit Γ
+DecidingAbstractFreenessFull.ClockAlph.R : {Digit Γ : Type} → DecidingAbstractFreenessFull.ClockAlph Digit Γ
+DecidingAbstractFreenessFull.ClockAlph.cell : {Digit Γ : Type} →
+  DecidingAbstractFreenessFull.ClockCell Digit Γ → DecidingAbstractFreenessFull.ClockAlph Digit Γ
+inductive DecidingAbstractFreenessFull.ClockState : Type → Type
+number of parameters: 1
+constructors:
+DecidingAbstractFreenessFull.ClockState.start : {Q : Type} → DecidingAbstractFreenessFull.ClockState Q
+DecidingAbstractFreenessFull.ClockState.valIndex : {Q : Type} → Bool → DecidingAbstractFreenessFull.ClockState Q
+DecidingAbstractFreenessFull.ClockState.valTally : {Q : Type} → DecidingAbstractFreenessFull.ClockState Q
+DecidingAbstractFreenessFull.ClockState.valPad : {Q : Type} → DecidingAbstractFreenessFull.ClockState Q
+DecidingAbstractFreenessFull.ClockState.valRewind : {Q : Type} → DecidingAbstractFreenessFull.ClockState Q
+DecidingAbstractFreenessFull.ClockState.clockSeek : {Q : Type} → Q → DecidingAbstractFreenessFull.ClockState Q
+DecidingAbstractFreenessFull.ClockState.clockRewind : {Q : Type} → Q → DecidingAbstractFreenessFull.ClockState Q
+DecidingAbstractFreenessFull.ClockState.headSeek : {Q : Type} → Q → Bool → DecidingAbstractFreenessFull.ClockState Q
+DecidingAbstractFreenessFull.ClockState.placeHeadRight : {Q : Type} → Q → DecidingAbstractFreenessFull.ClockState Q
+DecidingAbstractFreenessFull.ClockState.placeHeadLeft : {Q : Type} → Q → DecidingAbstractFreenessFull.ClockState Q
+DecidingAbstractFreenessFull.ClockState.simRewind : {Q : Type} → Q → DecidingAbstractFreenessFull.ClockState Q
+DecidingAbstractFreenessFull.ClockState.resetScan : {Q : Type} → Bool → DecidingAbstractFreenessFull.ClockState Q
+DecidingAbstractFreenessFull.ClockState.resetRewind : {Q : Type} → DecidingAbstractFreenessFull.ClockState Q
+def DecidingAbstractFreenessFull.clockedStep : {Digit : Type} →
+  [DecidableEq.{1} Digit] →
+    (M : DecidingAbstractFreenessFull.OneSidedTM (Option.{0} Digit)) →
+      DecidingAbstractFreenessFull.ClockState M.State →
+        DecidingAbstractFreenessFull.ClockAlph Digit M.Γ →
+          Option.{0}
+            (Prod.{0, 0} (DecidingAbstractFreenessFull.ClockState M.State)
+              (Prod.{0, 0} (DecidingAbstractFreenessFull.ClockAlph Digit M.Γ) DecidingAbstractFreenessFull.TMDir)) :=
+fun {Digit : Type} [DecidableEq.{1} Digit] (M : DecidingAbstractFreenessFull.OneSidedTM (Option.{0} Digit))
+    (q : DecidingAbstractFreenessFull.ClockState M.State) (a : DecidingAbstractFreenessFull.ClockAlph Digit M.Γ) =>
+  match q, a with
+  | DecidingAbstractFreenessFull.ClockState.start, DecidingAbstractFreenessFull.ClockAlph.L =>
+    some.{0}
+      (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockState.valIndex true)
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockAlph.L DecidingAbstractFreenessFull.TMDir.right))
+  | DecidingAbstractFreenessFull.ClockState.valIndex isFirst, DecidingAbstractFreenessFull.ClockAlph.cell c =>
+    ite.{1}
+      (Eq.{1} c.work (DecidingAbstractFreenessFull.ClockLabel.initWork M c.label) ∧
+        Eq.{1} c.hasHead isFirst ∧ Eq.{1} c.clock false)
+      (match c.label with
+      | DecidingAbstractFreenessFull.ClockLabel.indexDigit d =>
+        some.{0}
+          (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockState.valIndex false)
+            (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockAlph.cell c) DecidingAbstractFreenessFull.TMDir.right))
+      | DecidingAbstractFreenessFull.ClockLabel.sepHash =>
+        some.{0}
+          (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockState.valTally
+            (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockAlph.cell c) DecidingAbstractFreenessFull.TMDir.right))
+      | x => none.{0})
+      none.{0}
+  | DecidingAbstractFreenessFull.ClockState.valTally, DecidingAbstractFreenessFull.ClockAlph.cell c =>
+    ite.{1}
+      (Eq.{1} c.work (DecidingAbstractFreenessFull.ClockLabel.initWork M c.label) ∧
+        Eq.{1} c.hasHead false ∧ Eq.{1} c.clock false)
+      (match c.label with
+      | DecidingAbstractFreenessFull.ClockLabel.tally1 =>
+        some.{0}
+          (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockState.valTally
+            (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockAlph.cell c) DecidingAbstractFreenessFull.TMDir.right))
+      | DecidingAbstractFreenessFull.ClockLabel.bang =>
+        some.{0}
+          (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockState.valPad
+            (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockAlph.cell c) DecidingAbstractFreenessFull.TMDir.right))
+      | x => none.{0})
+      none.{0}
+  | DecidingAbstractFreenessFull.ClockState.valPad, DecidingAbstractFreenessFull.ClockAlph.cell c =>
+    ite.{1}
+      (Eq.{1} c.work (DecidingAbstractFreenessFull.ClockLabel.initWork M c.label) ∧
+        Eq.{1} c.hasHead false ∧ Eq.{1} c.clock false ∧ Eq.{1} c.label DecidingAbstractFreenessFull.ClockLabel.pad)
+      (some.{0}
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockState.valPad
+          (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockAlph.cell c) DecidingAbstractFreenessFull.TMDir.right)))
+      none.{0}
+  | DecidingAbstractFreenessFull.ClockState.valPad, DecidingAbstractFreenessFull.ClockAlph.R =>
+    some.{0}
+      (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockState.valRewind
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockAlph.R DecidingAbstractFreenessFull.TMDir.left))
+  | DecidingAbstractFreenessFull.ClockState.valRewind, DecidingAbstractFreenessFull.ClockAlph.cell c =>
+    some.{0}
+      (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockState.valRewind
+        (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockAlph.cell c) DecidingAbstractFreenessFull.TMDir.left))
+  | DecidingAbstractFreenessFull.ClockState.valRewind, DecidingAbstractFreenessFull.ClockAlph.L =>
+    some.{0}
+      (Prod.mk.{0, 0}
+        (ite.{1} (Eq.{1} M.start M.accept) (DecidingAbstractFreenessFull.ClockState.resetScan true)
+          (DecidingAbstractFreenessFull.ClockState.clockSeek M.start))
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockAlph.L DecidingAbstractFreenessFull.TMDir.right))
+  | DecidingAbstractFreenessFull.ClockState.clockSeek q₀, DecidingAbstractFreenessFull.ClockAlph.cell c =>
+    ite.{1} (Eq.{1} c.clock false)
+      (some.{0}
+        (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockState.clockRewind q₀)
+          (Prod.mk.{0, 0}
+            (DecidingAbstractFreenessFull.ClockAlph.cell
+              { label := c.label, work := c.work, hasHead := c.hasHead, clock := true })
+            DecidingAbstractFreenessFull.TMDir.left)))
+      (some.{0}
+        (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockState.clockSeek q₀)
+          (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockAlph.cell c) DecidingAbstractFreenessFull.TMDir.right)))
+  | DecidingAbstractFreenessFull.ClockState.clockRewind q₀, DecidingAbstractFreenessFull.ClockAlph.cell c =>
+    some.{0}
+      (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockState.clockRewind q₀)
+        (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockAlph.cell c) DecidingAbstractFreenessFull.TMDir.left))
+  | DecidingAbstractFreenessFull.ClockState.clockRewind q₀, DecidingAbstractFreenessFull.ClockAlph.L =>
+    some.{0}
+      (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockState.headSeek q₀ true)
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockAlph.L DecidingAbstractFreenessFull.TMDir.right))
+  | DecidingAbstractFreenessFull.ClockState.headSeek q₀ isZero, DecidingAbstractFreenessFull.ClockAlph.cell c =>
+    ite.{1} (Eq.{1} c.hasHead false)
+      (some.{0}
+        (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockState.headSeek q₀ false)
+          (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockAlph.cell c) DecidingAbstractFreenessFull.TMDir.right)))
+      (match M.step q₀ isZero c.work with
+      | none.{0} => none.{0}
+      | some.{0} (Prod.mk.{0, 0} q' (Prod.mk.{0, 0} a' DecidingAbstractFreenessFull.TMDir.stay)) =>
+        some.{0}
+          (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockState.simRewind q')
+            (Prod.mk.{0, 0}
+              (DecidingAbstractFreenessFull.ClockAlph.cell
+                { label := c.label, work := a', hasHead := true, clock := c.clock })
+              DecidingAbstractFreenessFull.TMDir.left))
+      | some.{0} (Prod.mk.{0, 0} q' (Prod.mk.{0, 0} a' DecidingAbstractFreenessFull.TMDir.right)) =>
+        some.{0}
+          (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockState.placeHeadRight q')
+            (Prod.mk.{0, 0}
+              (DecidingAbstractFreenessFull.ClockAlph.cell
+                { label := c.label, work := a', hasHead := false, clock := c.clock })
+              DecidingAbstractFreenessFull.TMDir.right))
+      | some.{0} (Prod.mk.{0, 0} q' (Prod.mk.{0, 0} a' DecidingAbstractFreenessFull.TMDir.left)) =>
+        ite.{1} (Eq.{1} isZero true) none.{0}
+          (some.{0}
+            (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockState.placeHeadLeft q')
+              (Prod.mk.{0, 0}
+                (DecidingAbstractFreenessFull.ClockAlph.cell
+                  { label := c.label, work := a', hasHead := false, clock := c.clock })
+                DecidingAbstractFreenessFull.TMDir.left))))
+  | DecidingAbstractFreenessFull.ClockState.placeHeadRight q', DecidingAbstractFreenessFull.ClockAlph.cell c =>
+    some.{0}
+      (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockState.simRewind q')
+        (Prod.mk.{0, 0}
+          (DecidingAbstractFreenessFull.ClockAlph.cell
+            { label := c.label, work := c.work, hasHead := true, clock := c.clock })
+          DecidingAbstractFreenessFull.TMDir.left))
+  | DecidingAbstractFreenessFull.ClockState.placeHeadLeft q', DecidingAbstractFreenessFull.ClockAlph.cell c =>
+    some.{0}
+      (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockState.simRewind q')
+        (Prod.mk.{0, 0}
+          (DecidingAbstractFreenessFull.ClockAlph.cell
+            { label := c.label, work := c.work, hasHead := true, clock := c.clock })
+          DecidingAbstractFreenessFull.TMDir.left))
+  | DecidingAbstractFreenessFull.ClockState.simRewind q₀, DecidingAbstractFreenessFull.ClockAlph.cell c =>
+    some.{0}
+      (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockState.simRewind q₀)
+        (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockAlph.cell c) DecidingAbstractFreenessFull.TMDir.left))
+  | DecidingAbstractFreenessFull.ClockState.simRewind q₀, DecidingAbstractFreenessFull.ClockAlph.L =>
+    some.{0}
+      (Prod.mk.{0, 0}
+        (ite.{1} (Eq.{1} q₀ M.accept) (DecidingAbstractFreenessFull.ClockState.resetScan true)
+          (DecidingAbstractFreenessFull.ClockState.clockSeek q₀))
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockAlph.L DecidingAbstractFreenessFull.TMDir.right))
+  | DecidingAbstractFreenessFull.ClockState.resetScan isFirst, DecidingAbstractFreenessFull.ClockAlph.cell c =>
+    some.{0}
+      (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockState.resetScan false)
+        (Prod.mk.{0, 0}
+          (DecidingAbstractFreenessFull.ClockAlph.cell
+            { label := c.label, work := DecidingAbstractFreenessFull.ClockLabel.initWork M c.label, hasHead := isFirst,
+              clock := false })
+          DecidingAbstractFreenessFull.TMDir.right))
+  | DecidingAbstractFreenessFull.ClockState.resetScan isFirst, DecidingAbstractFreenessFull.ClockAlph.R =>
+    some.{0}
+      (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockState.resetRewind
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockAlph.R DecidingAbstractFreenessFull.TMDir.left))
+  | DecidingAbstractFreenessFull.ClockState.resetRewind, DecidingAbstractFreenessFull.ClockAlph.cell c =>
+    some.{0}
+      (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockState.resetRewind
+        (Prod.mk.{0, 0} (DecidingAbstractFreenessFull.ClockAlph.cell c) DecidingAbstractFreenessFull.TMDir.left))
+  | DecidingAbstractFreenessFull.ClockState.resetRewind, DecidingAbstractFreenessFull.ClockAlph.L =>
+    some.{0}
+      (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockState.start
+        (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockAlph.L DecidingAbstractFreenessFull.TMDir.stay))
+  | x, x_1 => none.{0}
+def DecidingAbstractFreenessFull.clockedWeight.{u_1} : {Digit Q Γ : Type} →
+  {K : Type u_1} →
+    [Field.{u_1} K] →
+      {r : ℕ} →
+        (Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K) →
+          Matrix.{0, 0, u_1} (Fin r) (Fin r) K →
+            DecidingAbstractFreenessFull.ClockState Q →
+              DecidingAbstractFreenessFull.ClockAlph Digit Γ → Matrix.{0, 0, u_1} (Fin r) (Fin r) K :=
+fun {Digit Q Γ : Type} {K : Type u_1} [Field.{u_1} K] {r : ℕ} (idxWeight : Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+    (closeWeight : Matrix.{0, 0, u_1} (Fin r) (Fin r) K) (q : DecidingAbstractFreenessFull.ClockState Q)
+    (a : DecidingAbstractFreenessFull.ClockAlph Digit Γ) =>
+  match q, a with
+  | DecidingAbstractFreenessFull.ClockState.valIndex isFirst, DecidingAbstractFreenessFull.ClockAlph.cell c =>
+    match c.label with
+    | DecidingAbstractFreenessFull.ClockLabel.indexDigit d => idxWeight d
+    | x => 1
+  | DecidingAbstractFreenessFull.ClockState.resetRewind, DecidingAbstractFreenessFull.ClockAlph.L => closeWeight
+  | x, x_1 => 1
+def DecidingAbstractFreenessFull.clockedVerifier.{u_1} : {Digit : Type} →
+  [inst : Fintype.{0} Digit] →
+    [inst_1 : DecidableEq.{1} Digit] →
+      (M : DecidingAbstractFreenessFull.OneSidedTM (Option.{0} Digit)) →
+        {K : Type u_1} →
+          [inst_2 : Field.{u_1} K] →
+            {r : ℕ} →
+              (idxWeight : Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K) →
+                (∀ (d : Digit), IsUnit.{u_1} (Matrix.det.{u_1, 0} (idxWeight d))) →
+                  (closeWeight : Matrix.{0, 0, u_1} (Fin r) (Fin r) K) →
+                    IsUnit.{u_1} (Matrix.det.{u_1, 0} closeWeight) →
+                      DecidingAbstractFreenessFull.FiniteTapeMachine.{u_1}
+                        (DecidingAbstractFreenessFull.ClockAlph Digit M.Γ)
+                        (DecidingAbstractFreenessFull.ClockState M.State) K r :=
+fun {Digit : Type} [Fintype.{0} Digit] [DecidableEq.{1} Digit]
+    (M : DecidingAbstractFreenessFull.OneSidedTM (Option.{0} Digit)) {K : Type u_1} [Field.{u_1} K] {r : ℕ}
+    (idxWeight : Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+    (h_idx_inv : ∀ (d : Digit), IsUnit.{u_1} (Matrix.det.{u_1, 0} (idxWeight d)))
+    (closeWeight : Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+    (h_close_inv : IsUnit.{u_1} (Matrix.det.{u_1, 0} closeWeight)) =>
+  DecidingAbstractFreenessFull.FiniteTapeMachine.mk.{u_1} (DecidingAbstractFreenessFull.clockedStep M)
+    (DecidingAbstractFreenessFull.clockedWeight.{u_1} idxWeight closeWeight) ⋯
+def DecidingAbstractFreenessFull.clockedCloseRule.{u_1} : {Digit : Type} →
+  [inst : Fintype.{0} Digit] →
+    [inst_1 : DecidableEq.{1} Digit] →
+      (M : DecidingAbstractFreenessFull.OneSidedTM (Option.{0} Digit)) →
+        {K : Type u_1} →
+          [inst_2 : Field.{u_1} K] →
+            {r : ℕ} →
+              (idxWeight : Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K) →
+                (h_idx_inv : ∀ (d : Digit), IsUnit.{u_1} (Matrix.det.{u_1, 0} (idxWeight d))) →
+                  (closeWeight : Matrix.{0, 0, u_1} (Fin r) (Fin r) K) →
+                    (h_close_inv : IsUnit.{u_1} (Matrix.det.{u_1, 0} closeWeight)) →
+                      DecidingAbstractFreenessFull.FTMRuleIdx.{u_1}
+                        (DecidingAbstractFreenessFull.clockedVerifier.{u_1} M idxWeight h_idx_inv closeWeight
+                          h_close_inv) :=
+fun {Digit : Type} [Fintype.{0} Digit] [DecidableEq.{1} Digit]
+    (M : DecidingAbstractFreenessFull.OneSidedTM (Option.{0} Digit)) {K : Type u_1} [Field.{u_1} K] {r : ℕ}
+    (idxWeight : Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+    (h_idx_inv : ∀ (d : Digit), IsUnit.{u_1} (Matrix.det.{u_1, 0} (idxWeight d)))
+    (closeWeight : Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+    (h_close_inv : IsUnit.{u_1} (Matrix.det.{u_1, 0} closeWeight)) =>
+  Sum.inl.{0, 0}
+    (Subtype.mk.{1}
+      (Prod.mk.{0, 0} DecidingAbstractFreenessFull.ClockState.resetRewind DecidingAbstractFreenessFull.ClockAlph.L) ⋯)
+def DecidingAbstractFreenessFull.clockedHornerProd.{u_1} : {Digit : Type} →
+  {K : Type u_1} →
+    [Field.{u_1} K] →
+      {r : ℕ} →
+        (Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K) →
+          Matrix.{0, 0, u_1} (Fin r) (Fin r) K → List.{0} Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K :=
+fun {Digit : Type} {K : Type u_1} [Field.{u_1} K] {r : ℕ} (idxWeight : Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+    (closeWeight : Matrix.{0, 0, u_1} (Fin r) (Fin r) K) (w_e : List.{0} Digit) =>
+  HMul.hMul.{u_1, u_1, u_1} closeWeight
+    (List.foldl.{u_1, 0}
+      (fun (acc : Matrix.{0, 0, u_1} (Fin r) (Fin r) K) (d : Digit) => HMul.hMul.{u_1, u_1, u_1} (idxWeight d) acc) 1
+      w_e)
+def DecidingAbstractFreenessFull.pow2Verifier.{u_1} : {Digit : Type} →
+  [inst : Fintype.{0} Digit] →
+    [inst_1 : DecidableEq.{1} Digit] →
+      (M : DecidingAbstractFreenessFull.OneSidedTM (Option.{0} Digit)) →
+        {k : ℕ} →
+          Option.{0} (Subtype.{1} fun (t : List.{0} Digit) => Eq.{1} (List.length.{0} t) k) →
+            {K : Type u_1} →
+              [inst_2 : Field.{u_1} K] →
+                {r : ℕ} →
+                  (idxWeight : Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K) →
+                    (∀ (d : Digit), IsUnit.{u_1} (Matrix.det.{u_1, 0} (idxWeight d))) →
+                      (closeWeight : Matrix.{0, 0, u_1} (Fin r) (Fin r) K) →
+                        IsUnit.{u_1} (Matrix.det.{u_1, 0} closeWeight) →
+                          DecidingAbstractFreenessFull.FiniteTapeMachine.{u_1}
+                            (DecidingAbstractFreenessFull.Pow2Alph Digit M.Γ)
+                            (DecidingAbstractFreenessFull.Pow2State M.State k) K r :=
+fun {Digit : Type} [Fintype.{0} Digit] [DecidableEq.{1} Digit]
+    (M : DecidingAbstractFreenessFull.OneSidedTM (Option.{0} Digit)) {k : ℕ}
+    (exactTarget : Option.{0} (Subtype.{1} fun (t : List.{0} Digit) => Eq.{1} (List.length.{0} t) k)) {K : Type u_1}
+    [Field.{u_1} K] {r : ℕ} (idxWeight : Digit → Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+    (h_idx_inv : ∀ (d : Digit), IsUnit.{u_1} (Matrix.det.{u_1, 0} (idxWeight d)))
+    (closeWeight : Matrix.{0, 0, u_1} (Fin r) (Fin r) K)
+    (h_close_inv : IsUnit.{u_1} (Matrix.det.{u_1, 0} closeWeight)) =>
+  DecidingAbstractFreenessFull.FiniteTapeMachine.mk.{u_1} (DecidingAbstractFreenessFull.pow2Step M exactTarget)
+    (DecidingAbstractFreenessFull.pow2Weight.{u_1} idxWeight closeWeight) ⋯
+def DecidingAbstractFreenessFull.markerZ.{u_1, u_2} : (K : Type u_1) →
+  (X : Type u_2) → [inst : CommSemiring.{u_1} K] → FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit) :=
+fun (K : Type u_1) (X : Type u_2) [CommSemiring.{u_1} K] => FreeAlgebra.ι.{u_1, u_2} K (Sum.inr.{u_2, 0} ())
+def DecidingAbstractFreenessFull.embedTape.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : CommSemiring.{u_1} K] →
+      AlgHom.{u_1, max u_2 u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K X)
+        (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit)) :=
+fun {K : Type u_1} {X : Type u_2} [CommSemiring.{u_1} K] =>
+  (FreeAlgebra.lift.{u_1, u_2, max u_1 u_2} K) fun (x : X) => FreeAlgebra.ι.{u_1, u_2} K (Sum.inl.{u_2, 0} x)
+def DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} : (K : Type u_1) →
+  (X : Type u_2) →
+    [inst : Field.{u_1} K] → Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit)) :=
+fun (K : Type u_1) (X : Type u_2) [Field.{u_1} K] =>
+  Submodule.span.{u_1, max u_1 u_2} K
+    (Set.range.{max u_1 u_2, u_2 + 1} fun (x : X) =>
+      HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (FreeAlgebra.ι.{u_1, u_2} K (Sum.inl.{u_2, 0} x))
+        (DecidingAbstractFreenessFull.markerZ.{u_1, u_2} K X))
+def DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} : (K : Type u_1) →
+  (X : Type u_2) →
+    [inst : Field.{u_1} K] → Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit)) :=
+fun (K : Type u_1) (X : Type u_2) [Field.{u_1} K] =>
+  Submodule.span.{u_1, max u_1 u_2} K
+    (Set.range.{max u_1 u_2, u_2 + 1} fun (x : X) =>
+      HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (DecidingAbstractFreenessFull.markerZ.{u_1, u_2} K X)
+        (FreeAlgebra.ι.{u_1, u_2} K (Sum.inl.{u_2, 0} x)))
+def DecidingAbstractFreenessFull.oneMarkerSubalgebra.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : Field.{u_1} K] →
+      (W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))) →
+        LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K →
+          Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit)) :=
+fun {K : Type u_1} {X : Type u_2} [Field.{u_1} K]
+    (W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit)))
+    (lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K) =>
+  Algebra.adjoin.{u_1, max u_1 u_2} K
+    (Union.union.{max u_1 u_2}
+      (Set.range.{max u_1 u_2, u_2 + 1} fun (x : X) => FreeAlgebra.ι.{u_1, u_2} K (Sum.inl.{u_2, 0} x))
+      (Set.range.{max u_1 u_2, max (u_1 + 1) (u_2 + 1)} fun (w : ↥W) =>
+        HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (↑w)
+          (HSMul.hSMul.{u_1, max u_1 u_2, max u_1 u_2} (lam w) (DecidingAbstractFreenessFull.markerZ.{u_1, u_2} K X))))
+def DecidingAbstractFreenessFull.oneMarkerDisplayedEval.{u_1, u_2, u_3} : {K : Type u_1} →
+  {X : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field.{u_1} K] →
+        (W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))) →
+          (lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K) →
+            Module.Basis.{u_3, u_1, max u_1 u_2} ι K ↥W →
+              AlgHom.{u_1, max (max u_3 u_2) u_1, max u_1 u_2} K (FreeAlgebra.{u_1, max u_3 u_2} K (Sum.{u_2, u_3} X ι))
+                ↥(DecidingAbstractFreenessFull.oneMarkerSubalgebra.{u_1, u_2} W lam) :=
+fun {K : Type u_1} {X : Type u_2} {ι : Type u_3} [Field.{u_1} K]
+    (W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit)))
+    (lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K)
+    (bW : Module.Basis.{u_3, u_1, max u_1 u_2} ι K ↥W) =>
+  (FreeAlgebra.lift.{u_1, max u_2 u_3, max u_1 u_2} K) fun (g : Sum.{u_2, u_3} X ι) =>
+    match g with
+    | Sum.inl.{u_2, u_3} x => Subtype.mk.{max (u_1 + 1) (u_2 + 1)} (FreeAlgebra.ι.{u_1, u_2} K (Sum.inl.{u_2, 0} x)) ⋯
+    | Sum.inr.{u_2, u_3} j =>
+      Subtype.mk.{max (u_1 + 1) (u_2 + 1)}
+        (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (↑(bW j))
+          (HSMul.hSMul.{u_1, max u_1 u_2, max u_1 u_2} (lam (bW j))
+            (DecidingAbstractFreenessFull.markerZ.{u_1, u_2} K X)))
+        ⋯
+structure DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} {K : Type u_1} {X : Type u_2} [Field.{u_1} K]
+  [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+  (W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit)))
+  (hW :
+    LE.le.{max u_1 u_2} W
+      (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+        DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X))
+  (lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K) : Type (max u_1 u_2)
+number of parameters: 8
+fields:
+  DecidingAbstractFreenessFull.OneMarkerDecomp.W_mix.{u_1, u_2} : Submodule.{u_1, max u_1 u_2} K ↥W
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hWmix_compl.{u_1,
+    u_2} : IsCompl.{max u_1 u_2}
+      (Submodule.comap.{u_1, u_1, max u_1 u_2, max u_1 u_2} (Submodule.subtype.{u_1, max u_1 u_2} W)
+        (W ⊓ DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          W ⊓ DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X))
+      (DecidingAbstractFreenessFull.OneMarkerDecomp.W_mix.{u_1, u_2} self)
+  DecidingAbstractFreenessFull.OneMarkerDecomp.a.{u_1, u_2} : ℕ
+  DecidingAbstractFreenessFull.OneMarkerDecomp.b.{u_1, u_2} : ℕ
+  DecidingAbstractFreenessFull.OneMarkerDecomp.m.{u_1, u_2} : ℕ
+  DecidingAbstractFreenessFull.OneMarkerDecomp.q.{u_1, u_2} : ℕ
+  DecidingAbstractFreenessFull.OneMarkerDecomp.ha.{u_1,
+    u_2} : Eq.{1} (DecidingAbstractFreenessFull.OneMarkerDecomp.a.{u_1, u_2} self)
+      (Module.finrank.{u_1, max u_1 u_2} K ↥(W ⊓ DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X))
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hb.{u_1,
+    u_2} : Eq.{1} (DecidingAbstractFreenessFull.OneMarkerDecomp.b.{u_1, u_2} self)
+      (Module.finrank.{u_1, max u_1 u_2} K ↥(W ⊓ DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X))
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hm.{u_1,
+    u_2} : Eq.{1} (DecidingAbstractFreenessFull.OneMarkerDecomp.m.{u_1, u_2} self)
+      (Module.finrank.{u_1, max u_1 u_2} K ↥(DecidingAbstractFreenessFull.OneMarkerDecomp.W_mix.{u_1, u_2} self))
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hq.{u_1,
+    u_2} : Eq.{1} (DecidingAbstractFreenessFull.OneMarkerDecomp.q.{u_1, u_2} self)
+      (Module.finrank.{u_1, max u_1 u_2} K ↥W)
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hsum_dim.{u_1,
+    u_2} : Eq.{1}
+      (HAdd.hAdd.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0} (DecidingAbstractFreenessFull.OneMarkerDecomp.a.{u_1, u_2} self)
+          (DecidingAbstractFreenessFull.OneMarkerDecomp.b.{u_1, u_2} self))
+        (DecidingAbstractFreenessFull.OneMarkerDecomp.m.{u_1, u_2} self))
+      (DecidingAbstractFreenessFull.OneMarkerDecomp.q.{u_1, u_2} self)
+  DecidingAbstractFreenessFull.OneMarkerDecomp.bVL.{u_1,
+    u_2} : Module.Basis.{0, u_1, max u_1 u_2} (Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.a.{u_1, u_2} self)) K
+      ↥(W ⊓ DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X)
+  DecidingAbstractFreenessFull.OneMarkerDecomp.bVR.{u_1,
+    u_2} : Module.Basis.{0, u_1, max u_1 u_2} (Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.b.{u_1, u_2} self)) K
+      ↥(W ⊓ DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)
+  DecidingAbstractFreenessFull.OneMarkerDecomp.bWmix.{u_1,
+    u_2} : Module.Basis.{0, u_1, max u_1 u_2} (Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.m.{u_1, u_2} self)) K
+      ↥(DecidingAbstractFreenessFull.OneMarkerDecomp.W_mix.{u_1, u_2} self)
+  DecidingAbstractFreenessFull.OneMarkerDecomp.pVec.{u_1,
+    u_2} : Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.a.{u_1, u_2} self) → X → K
+  DecidingAbstractFreenessFull.OneMarkerDecomp.qVec.{u_1,
+    u_2} : Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.b.{u_1, u_2} self) → X → K
+  DecidingAbstractFreenessFull.OneMarkerDecomp.lVec.{u_1,
+    u_2} : Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.m.{u_1, u_2} self) → X → K
+  DecidingAbstractFreenessFull.OneMarkerDecomp.rVec.{u_1,
+    u_2} : Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.m.{u_1, u_2} self) → X → K
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hpVec.{u_1,
+    u_2} : ∀ (α : Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.a.{u_1, u_2} self)),
+      Eq.{max (u_1 + 1) (u_2 + 1)} (↑((DecidingAbstractFreenessFull.OneMarkerDecomp.bVL.{u_1, u_2} self) α))
+        (DecidingAbstractFreenessFull.mkLeft.{u_1, u_2}
+          (DecidingAbstractFreenessFull.OneMarkerDecomp.pVec.{u_1, u_2} self α))
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hqVec.{u_1,
+    u_2} : ∀ (β : Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.b.{u_1, u_2} self)),
+      Eq.{max (u_1 + 1) (u_2 + 1)} (↑((DecidingAbstractFreenessFull.OneMarkerDecomp.bVR.{u_1, u_2} self) β))
+        (DecidingAbstractFreenessFull.mkRight.{u_1, u_2}
+          (DecidingAbstractFreenessFull.OneMarkerDecomp.qVec.{u_1, u_2} self β))
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hWmixVec.{u_1,
+    u_2} : ∀ (i : Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.m.{u_1, u_2} self)),
+      Eq.{max (u_1 + 1) (u_2 + 1)} (↑↑((DecidingAbstractFreenessFull.OneMarkerDecomp.bWmix.{u_1, u_2} self) i))
+        (HSub.hSub.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+          (DecidingAbstractFreenessFull.mkLeft.{u_1, u_2}
+            (DecidingAbstractFreenessFull.OneMarkerDecomp.lVec.{u_1, u_2} self i))
+          (DecidingAbstractFreenessFull.mkRight.{u_1, u_2}
+            (DecidingAbstractFreenessFull.OneMarkerDecomp.rVec.{u_1, u_2} self i)))
+  DecidingAbstractFreenessFull.OneMarkerDecomp.L_comp.{u_1, u_2} : Submodule.{u_1, max u_1 u_2} K (X → K)
+  DecidingAbstractFreenessFull.OneMarkerDecomp.R_comp.{u_1, u_2} : Submodule.{u_1, max u_1 u_2} K (X → K)
+  DecidingAbstractFreenessFull.OneMarkerDecomp.bL.{u_1,
+    u_2} : Module.Basis.{0, u_1, max u_1 u_2}
+      (Sum.{0, 0} (Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.a.{u_1, u_2} self))
+        (Sum.{0, 0} (Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.m.{u_1, u_2} self))
+          (Fin
+            (Module.finrank.{u_1, max u_1 u_2} K
+              ↥(DecidingAbstractFreenessFull.OneMarkerDecomp.L_comp.{u_1, u_2} self)))))
+      K (X → K)
+  DecidingAbstractFreenessFull.OneMarkerDecomp.bR.{u_1,
+    u_2} : Module.Basis.{0, u_1, max u_1 u_2}
+      (Sum.{0, 0} (Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.b.{u_1, u_2} self))
+        (Sum.{0, 0} (Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.m.{u_1, u_2} self))
+          (Fin
+            (Module.finrank.{u_1, max u_1 u_2} K
+              ↥(DecidingAbstractFreenessFull.OneMarkerDecomp.R_comp.{u_1, u_2} self)))))
+      K (X → K)
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hbL_inl.{u_1,
+    u_2} : ∀ (α : Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.a.{u_1, u_2} self)),
+      Eq.{max (u_1 + 1) (u_2 + 1)}
+        ((DecidingAbstractFreenessFull.OneMarkerDecomp.bL.{u_1, u_2} self) (Sum.inl.{0, 0} α))
+        (DecidingAbstractFreenessFull.OneMarkerDecomp.pVec.{u_1, u_2} self α)
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hbL_mix.{u_1,
+    u_2} : ∀ (i : Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.m.{u_1, u_2} self)),
+      Eq.{max (u_1 + 1) (u_2 + 1)}
+        ((DecidingAbstractFreenessFull.OneMarkerDecomp.bL.{u_1, u_2} self) (Sum.inr.{0, 0} (Sum.inl.{0, 0} i)))
+        (DecidingAbstractFreenessFull.OneMarkerDecomp.lVec.{u_1, u_2} self i)
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hbR_inl.{u_1,
+    u_2} : ∀ (β : Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.b.{u_1, u_2} self)),
+      Eq.{max (u_1 + 1) (u_2 + 1)}
+        ((DecidingAbstractFreenessFull.OneMarkerDecomp.bR.{u_1, u_2} self) (Sum.inl.{0, 0} β))
+        (DecidingAbstractFreenessFull.OneMarkerDecomp.qVec.{u_1, u_2} self β)
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hbR_mix.{u_1,
+    u_2} : ∀ (i : Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.m.{u_1, u_2} self)),
+      Eq.{max (u_1 + 1) (u_2 + 1)}
+        ((DecidingAbstractFreenessFull.OneMarkerDecomp.bR.{u_1, u_2} self) (Sum.inr.{0, 0} (Sum.inl.{0, 0} i)))
+        (DecidingAbstractFreenessFull.OneMarkerDecomp.rVec.{u_1, u_2} self i)
+  DecidingAbstractFreenessFull.OneMarkerDecomp.cL.{u_1,
+    u_2} : Sum.{0, 0} (Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.a.{u_1, u_2} self))
+        (Sum.{0, 0} (Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.m.{u_1, u_2} self))
+          (Fin
+            (Module.finrank.{u_1, max u_1 u_2} K
+              ↥(DecidingAbstractFreenessFull.OneMarkerDecomp.L_comp.{u_1, u_2} self)))) →
+      K
+  DecidingAbstractFreenessFull.OneMarkerDecomp.cR.{u_1,
+    u_2} : Sum.{0, 0} (Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.b.{u_1, u_2} self))
+        (Sum.{0, 0} (Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.m.{u_1, u_2} self))
+          (Fin
+            (Module.finrank.{u_1, max u_1 u_2} K
+              ↥(DecidingAbstractFreenessFull.OneMarkerDecomp.R_comp.{u_1, u_2} self)))) →
+      K
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hcL_inl.{u_1,
+    u_2} : ∀ (α : Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.a.{u_1, u_2} self)),
+      Eq.{u_1 + 1} (DecidingAbstractFreenessFull.OneMarkerDecomp.cL.{u_1, u_2} self (Sum.inl.{0, 0} α))
+        (lam
+          (Subtype.mk.{max (u_1 + 1) (u_2 + 1)} ↑((DecidingAbstractFreenessFull.OneMarkerDecomp.bVL.{u_1, u_2} self) α)
+            ⋯))
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hcL_mix.{u_1,
+    u_2} : ∀ (i : Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.m.{u_1, u_2} self)),
+      Eq.{u_1 + 1} (DecidingAbstractFreenessFull.OneMarkerDecomp.cL.{u_1, u_2} self (Sum.inr.{0, 0} (Sum.inl.{0, 0} i)))
+        (lam ↑((DecidingAbstractFreenessFull.OneMarkerDecomp.bWmix.{u_1, u_2} self) i))
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hcL_ext.{u_1,
+    u_2} : ∀
+      (k :
+        Fin
+          (Module.finrank.{u_1, max u_1 u_2} K ↥(DecidingAbstractFreenessFull.OneMarkerDecomp.L_comp.{u_1, u_2} self))),
+      Eq.{u_1 + 1} (DecidingAbstractFreenessFull.OneMarkerDecomp.cL.{u_1, u_2} self (Sum.inr.{0, 0} (Sum.inr.{0, 0} k)))
+        0
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hcR_inl.{u_1,
+    u_2} : ∀ (β : Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.b.{u_1, u_2} self)),
+      Eq.{u_1 + 1} (DecidingAbstractFreenessFull.OneMarkerDecomp.cR.{u_1, u_2} self (Sum.inl.{0, 0} β))
+        (lam
+          (Subtype.mk.{max (u_1 + 1) (u_2 + 1)} ↑((DecidingAbstractFreenessFull.OneMarkerDecomp.bVR.{u_1, u_2} self) β)
+            ⋯))
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hcR_mix.{u_1,
+    u_2} : ∀ (i : Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.m.{u_1, u_2} self)),
+      Eq.{u_1 + 1} (DecidingAbstractFreenessFull.OneMarkerDecomp.cR.{u_1, u_2} self (Sum.inr.{0, 0} (Sum.inl.{0, 0} i)))
+        0
+  DecidingAbstractFreenessFull.OneMarkerDecomp.hcR_ext.{u_1,
+    u_2} : ∀
+      (k :
+        Fin
+          (Module.finrank.{u_1, max u_1 u_2} K ↥(DecidingAbstractFreenessFull.OneMarkerDecomp.R_comp.{u_1, u_2} self))),
+      Eq.{u_1 + 1} (DecidingAbstractFreenessFull.OneMarkerDecomp.cR.{u_1, u_2} self (Sum.inr.{0, 0} (Sum.inr.{0, 0} k)))
+        0
+constructor:
+  DecidingAbstractFreenessFull.OneMarkerDecomp.mk.{u_1, u_2} {K : Type u_1} {X : Type u_2} [Field.{u_1} K]
+    [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+    {hW :
+      LE.le.{max u_1 u_2} W
+        (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)}
+    {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K}
+    (W_mix : Submodule.{u_1, max u_1 u_2} K ↥W)
+    (hWmix_compl :
+      IsCompl.{max u_1 u_2}
+        (Submodule.comap.{u_1, u_1, max u_1 u_2, max u_1 u_2} (Submodule.subtype.{u_1, max u_1 u_2} W)
+          (W ⊓ DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+            W ⊓ DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X))
+        W_mix)
+    (a b m q : ℕ)
+    (ha :
+      Eq.{1} a (Module.finrank.{u_1, max u_1 u_2} K ↥(W ⊓ DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X)))
+    (hb :
+      Eq.{1} b
+        (Module.finrank.{u_1, max u_1 u_2} K ↥(W ⊓ DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)))
+    (hm : Eq.{1} m (Module.finrank.{u_1, max u_1 u_2} K ↥W_mix))
+    (hq : Eq.{1} q (Module.finrank.{u_1, max u_1 u_2} K ↥W))
+    (hsum_dim : Eq.{1} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a b) m) q)
+    (bVL :
+      Module.Basis.{0, u_1, max u_1 u_2} (Fin a) K ↥(W ⊓ DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X))
+    (bVR :
+      Module.Basis.{0, u_1, max u_1 u_2} (Fin b) K ↥(W ⊓ DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X))
+    (bWmix : Module.Basis.{0, u_1, max u_1 u_2} (Fin m) K ↥W_mix) (pVec : Fin a → X → K) (qVec : Fin b → X → K)
+    (lVec rVec : Fin m → X → K)
+    (hpVec :
+      ∀ (α : Fin a), Eq.{max (u_1 + 1) (u_2 + 1)} (↑(bVL α)) (DecidingAbstractFreenessFull.mkLeft.{u_1, u_2} (pVec α)))
+    (hqVec :
+      ∀ (β : Fin b), Eq.{max (u_1 + 1) (u_2 + 1)} (↑(bVR β)) (DecidingAbstractFreenessFull.mkRight.{u_1, u_2} (qVec β)))
+    (hWmixVec :
+      ∀ (i : Fin m),
+        Eq.{max (u_1 + 1) (u_2 + 1)} (↑↑(bWmix i))
+          (HSub.hSub.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (DecidingAbstractFreenessFull.mkLeft.{u_1, u_2} (lVec i))
+            (DecidingAbstractFreenessFull.mkRight.{u_1, u_2} (rVec i))))
+    (L_comp R_comp : Submodule.{u_1, max u_1 u_2} K (X → K))
+    (bL :
+      Module.Basis.{0, u_1, max u_1 u_2}
+        (Sum.{0, 0} (Fin a) (Sum.{0, 0} (Fin m) (Fin (Module.finrank.{u_1, max u_1 u_2} K ↥L_comp)))) K (X → K))
+    (bR :
+      Module.Basis.{0, u_1, max u_1 u_2}
+        (Sum.{0, 0} (Fin b) (Sum.{0, 0} (Fin m) (Fin (Module.finrank.{u_1, max u_1 u_2} K ↥R_comp)))) K (X → K))
+    (hbL_inl : ∀ (α : Fin a), Eq.{max (u_1 + 1) (u_2 + 1)} (bL (Sum.inl.{0, 0} α)) (pVec α))
+    (hbL_mix : ∀ (i : Fin m), Eq.{max (u_1 + 1) (u_2 + 1)} (bL (Sum.inr.{0, 0} (Sum.inl.{0, 0} i))) (lVec i))
+    (hbR_inl : ∀ (β : Fin b), Eq.{max (u_1 + 1) (u_2 + 1)} (bR (Sum.inl.{0, 0} β)) (qVec β))
+    (hbR_mix : ∀ (i : Fin m), Eq.{max (u_1 + 1) (u_2 + 1)} (bR (Sum.inr.{0, 0} (Sum.inl.{0, 0} i))) (rVec i))
+    (cL : Sum.{0, 0} (Fin a) (Sum.{0, 0} (Fin m) (Fin (Module.finrank.{u_1, max u_1 u_2} K ↥L_comp))) → K)
+    (cR : Sum.{0, 0} (Fin b) (Sum.{0, 0} (Fin m) (Fin (Module.finrank.{u_1, max u_1 u_2} K ↥R_comp))) → K)
+    (hcL_inl :
+      ∀ (α : Fin a), Eq.{u_1 + 1} (cL (Sum.inl.{0, 0} α)) (lam (Subtype.mk.{max (u_1 + 1) (u_2 + 1)} ↑(bVL α) ⋯)))
+    (hcL_mix : ∀ (i : Fin m), Eq.{u_1 + 1} (cL (Sum.inr.{0, 0} (Sum.inl.{0, 0} i))) (lam ↑(bWmix i)))
+    (hcL_ext :
+      ∀ (k : Fin (Module.finrank.{u_1, max u_1 u_2} K ↥L_comp)),
+        Eq.{u_1 + 1} (cL (Sum.inr.{0, 0} (Sum.inr.{0, 0} k))) 0)
+    (hcR_inl :
+      ∀ (β : Fin b), Eq.{u_1 + 1} (cR (Sum.inl.{0, 0} β)) (lam (Subtype.mk.{max (u_1 + 1) (u_2 + 1)} ↑(bVR β) ⋯)))
+    (hcR_mix : ∀ (i : Fin m), Eq.{u_1 + 1} (cR (Sum.inr.{0, 0} (Sum.inl.{0, 0} i))) 0)
+    (hcR_ext :
+      ∀ (k : Fin (Module.finrank.{u_1, max u_1 u_2} K ↥R_comp)),
+        Eq.{u_1 + 1} (cR (Sum.inr.{0, 0} (Sum.inr.{0, 0} k))) 0) :
+    DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam
+@[reducible] def DecidingAbstractFreenessFull.OneMarkerDecomp.CoreIdx.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Fintype.{u_2} X] →
+        [inst_2 : DecidableEq.{u_2 + 1} X] →
+          {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))} →
+            {hW :
+                LE.le.{max u_1 u_2} W
+                  (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+                    DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)} →
+              {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} →
+                DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam → Type :=
+fun {K : Type u_1} {X : Type u_2} [Field.{u_1} K] [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+    {hW :
+      LE.le.{max u_1 u_2} W
+        (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)}
+    {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K}
+    (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) =>
+  Prod.{0, 0} (Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.a.{u_1, u_2} D))
+    (Prod.{0, 0} (List.{0} (Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.m.{u_1, u_2} D)))
+      (Fin (DecidingAbstractFreenessFull.OneMarkerDecomp.b.{u_1, u_2} D)))
+def DecidingAbstractFreenessFull.OneMarkerDecomp.coreRel.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Fintype.{u_2} X] →
+        [inst_2 : DecidableEq.{u_2 + 1} X] →
+          {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))} →
+            {hW :
+                LE.le.{max u_1 u_2} W
+                  (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+                    DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)} →
+              {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} →
+                (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) →
+                  DecidingAbstractFreenessFull.OneMarkerDecomp.CoreIdx.{u_1, u_2} D →
+                    FreeAlgebra.{u_1, u_2} K
+                      (Sum.{u_2, 0} X (DecidingAbstractFreenessFull.OneMarkerDecomp.RuleIdx.{u_1, u_2} D)) :=
+fun {K : Type u_1} {X : Type u_2} [Field.{u_1} K] [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+    {hW :
+      LE.le.{max u_1 u_2} W
+        (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)}
+    {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K}
+    (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam)
+    (c : DecidingAbstractFreenessFull.OneMarkerDecomp.CoreIdx.{u_1, u_2} D) =>
+  match c with
+  | Prod.mk.{0, 0} α (Prod.mk.{0, 0} seq β) =>
+    HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+      (HSub.hSub.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+        (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+          (FreeAlgebra.ι.{u_1, u_2} K (Sum.inr.{u_2, 0} (Sum.inl.{0, 0} α)))
+          ((DecidingAbstractFreenessFull.OneMarkerDecomp.embedTapeA.{u_1, u_2} D)
+            ((DecidingAbstractFreenessFull.OneMarkerDecomp.equivR.{u_1, u_2} D)
+              (DecidingAbstractFreenessFull.evalWord.{u_1, 0}
+                (HAppend.hAppend.{0, 0, 0}
+                  (List.map.{0, 0} (DecidingAbstractFreenessFull.OneMarkerDecomp.mixR.{u_1, u_2} D) seq)
+                  (List.cons.{0} (DecidingAbstractFreenessFull.OneMarkerDecomp.pureR.{u_1, u_2} D β) List.nil.{0}))))))
+        (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+          ((DecidingAbstractFreenessFull.OneMarkerDecomp.embedTapeA.{u_1, u_2} D)
+            ((DecidingAbstractFreenessFull.OneMarkerDecomp.equivL.{u_1, u_2} D)
+              (DecidingAbstractFreenessFull.evalWord.{u_1, 0}
+                (HAppend.hAppend.{0, 0, 0}
+                  (List.cons.{0} (DecidingAbstractFreenessFull.OneMarkerDecomp.pureL.{u_1, u_2} D α) List.nil.{0})
+                  (List.map.{0, 0} (DecidingAbstractFreenessFull.OneMarkerDecomp.mixL.{u_1, u_2} D) seq)))))
+          (FreeAlgebra.ι.{u_1, u_2} K (Sum.inr.{u_2, 0} (Sum.inr.{0, 0} (Sum.inl.{0, 0} β))))))
+      (∑ j : Fin (List.length.{0} seq),
+        HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+          (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+            ((DecidingAbstractFreenessFull.OneMarkerDecomp.embedTapeA.{u_1, u_2} D)
+              ((DecidingAbstractFreenessFull.OneMarkerDecomp.equivL.{u_1, u_2} D)
+                (DecidingAbstractFreenessFull.evalWord.{u_1, 0}
+                  (HAppend.hAppend.{0, 0, 0}
+                    (List.cons.{0} (DecidingAbstractFreenessFull.OneMarkerDecomp.pureL.{u_1, u_2} D α) List.nil.{0})
+                    (List.map.{0, 0} (DecidingAbstractFreenessFull.OneMarkerDecomp.mixL.{u_1, u_2} D)
+                      (List.take.{0} (↑j) seq))))))
+            (FreeAlgebra.ι.{u_1, u_2} K
+              (Sum.inr.{u_2, 0} (Sum.inr.{0, 0} (Sum.inr.{0, 0} (getElem.{0, 0, 0} seq j ⋯))))))
+          ((DecidingAbstractFreenessFull.OneMarkerDecomp.embedTapeA.{u_1, u_2} D)
+            ((DecidingAbstractFreenessFull.OneMarkerDecomp.equivR.{u_1, u_2} D)
+              (DecidingAbstractFreenessFull.evalWord.{u_1, 0}
+                (HAppend.hAppend.{0, 0, 0}
+                  (List.map.{0, 0} (DecidingAbstractFreenessFull.OneMarkerDecomp.mixR.{u_1, u_2} D)
+                    (List.drop.{0} (HAdd.hAdd.{0, 0, 0} (↑j) 1) seq))
+                  (List.cons.{0} (DecidingAbstractFreenessFull.OneMarkerDecomp.pureR.{u_1, u_2} D β) List.nil.{0}))))))
+def DecidingAbstractFreenessFull.OneMarkerDecomp.J_sub.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Fintype.{u_2} X] →
+        [inst_2 : DecidableEq.{u_2 + 1} X] →
+          {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))} →
+            {hW :
+                LE.le.{max u_1 u_2} W
+                  (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+                    DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)} →
+              {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} →
+                (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) →
+                  Submodule.{u_1, max u_1 u_2} K
+                    ↥(DecidingAbstractFreenessFull.M_sub.{u_1, u_2, 0} K X
+                        (DecidingAbstractFreenessFull.OneMarkerDecomp.RuleIdx.{u_1, u_2} D)) :=
+fun {K : Type u_1} {X : Type u_2} [Field.{u_1} K] [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+    {hW :
+      LE.le.{max u_1 u_2} W
+        (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)}
+    {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K}
+    (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) =>
+  LinearMap.ker.{u_1, u_1, max u_1 u_2, max u_1 u_2}
+    (AlgHom.toLinearMap.{u_1, max u_1 u_2, max u_1 u_2}
+        (DecidingAbstractFreenessFull.OneMarkerDecomp.evalAdapted.{u_1, u_2} D) ∘ₗ
+      Submodule.subtype.{u_1, max u_1 u_2}
+        (DecidingAbstractFreenessFull.M_sub.{u_1, u_2, 0} K X
+          (DecidingAbstractFreenessFull.OneMarkerDecomp.RuleIdx.{u_1, u_2} D)))
+def DecidingAbstractFreenessFull.OneMarkerDecomp.bimodSubJ.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Fintype.{u_2} X] →
+        [inst_2 : DecidableEq.{u_2 + 1} X] →
+          {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))} →
+            {hW :
+                LE.le.{max u_1 u_2} W
+                  (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+                    DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)} →
+              {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} →
+                (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) →
+                  Submodule.{u_1, max u_1 u_2} K ↥(DecidingAbstractFreenessFull.OneMarkerDecomp.J_sub.{u_1, u_2} D) :=
+fun {K : Type u_1} {X : Type u_2} [Field.{u_1} K] [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+    {hW :
+      LE.le.{max u_1 u_2} W
+        (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)}
+    {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K}
+    (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) =>
+  Submodule.span.{u_1, max u_1 u_2} K
+    (Set.ofPred.{max u_1 u_2} fun (j : ↥(DecidingAbstractFreenessFull.OneMarkerDecomp.J_sub.{u_1, u_2} D)) =>
+      ∃ (s :
+        FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X (DecidingAbstractFreenessFull.OneMarkerDecomp.RuleIdx.{u_1, u_2} D))),
+        Membership.mem.{max u_1 u_2, max u_1 u_2}
+            (DecidingAbstractFreenessFull.OneMarkerDecomp.tapeAugSubmodule.{u_1, u_2, 0} K X
+              (DecidingAbstractFreenessFull.OneMarkerDecomp.RuleIdx.{u_1, u_2} D))
+            s ∧
+          ∃ (j₀ : ↥(DecidingAbstractFreenessFull.OneMarkerDecomp.J_sub.{u_1, u_2} D)),
+            Eq.{max (u_1 + 1) (u_2 + 1)} (↑↑j) (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} s ↑↑j₀) ∨
+              Eq.{max (u_1 + 1) (u_2 + 1)} (↑↑j) (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (↑↑j₀) s))
+def DecidingAbstractFreenessFull.OneMarkerDecomp.U₀_sub.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Fintype.{u_2} X] →
+        [inst_2 : DecidableEq.{u_2 + 1} X] →
+          {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))} →
+            {hW :
+                LE.le.{max u_1 u_2} W
+                  (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+                    DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)} →
+              {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} →
+                DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam →
+                  Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit)) :=
+fun {K : Type u_1} {X : Type u_2} [Field.{u_1} K] [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+    {hW :
+      LE.le.{max u_1 u_2} W
+        (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)}
+    {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K}
+    (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) =>
+  Submodule.map.{u_1, u_1, max u_1 u_2, max u_1 u_2}
+    (AlgHom.toLinearMap.{u_1, max u_1 u_2, max u_1 u_2}
+      (DecidingAbstractFreenessFull.OneMarkerDecomp.evalAdapted₀.{u_1, u_2} D))
+    (DecidingAbstractFreenessFull.M_sub.{u_1, u_2, 0} K X
+      (DecidingAbstractFreenessFull.OneMarkerDecomp.RuleIdx.{u_1, u_2} D))
+def DecidingAbstractFreenessFull.OneMarkerDecomp.U_sub.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Fintype.{u_2} X] →
+        [inst_2 : DecidableEq.{u_2 + 1} X] →
+          {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))} →
+            {hW :
+                LE.le.{max u_1 u_2} W
+                  (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+                    DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)} →
+              {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} →
+                DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam →
+                  Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit)) :=
+fun {K : Type u_1} {X : Type u_2} [Field.{u_1} K] [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+    {hW :
+      LE.le.{max u_1 u_2} W
+        (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)}
+    {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K}
+    (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) =>
+  Submodule.map.{u_1, u_1, max u_1 u_2, max u_1 u_2}
+    (AlgHom.toLinearMap.{u_1, max u_1 u_2, max u_1 u_2}
+      (DecidingAbstractFreenessFull.OneMarkerDecomp.evalAdapted.{u_1, u_2} D))
+    (DecidingAbstractFreenessFull.M_sub.{u_1, u_2, 0} K X
+      (DecidingAbstractFreenessFull.OneMarkerDecomp.RuleIdx.{u_1, u_2} D))
+def DecidingAbstractFreenessFull.wordWt.{u_1} : {A : Type u_1} → (A → ℕ) → List.{u_1} A → ℕ :=
+fun {A : Type u_1} (g : A → ℕ) (w : List.{u_1} A) => List.sum.{0} (List.map.{u_1, 0} g w)
+def DecidingAbstractFreenessFull.wtDeg.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} → [inst : CommSemiring.{u_1} K] → (List.{u_2} A → ℕ) → FreeAlgebra.{u_1, u_2} K A → ℕ :=
+fun {K : Type u_1} {A : Type u_2} [CommSemiring.{u_1} K] (wt : List.{u_2} A → ℕ) (f : FreeAlgebra.{u_1, u_2} K A) =>
+  Finset.sup.{0, u_2}
+    (Finsupp.support.{u_2, u_1} (MonoidAlgebra.coeff.{u_1, u_2} (DecidingAbstractFreenessFull.toMA.{u_1, u_2} f)))
+    fun (w : FreeMonoid.{u_2} A) => wt (FreeMonoid.toList.{u_2} w)
+@[reducible] def DecidingAbstractFreenessFull.wtPart.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} →
+    [inst : CommSemiring.{u_1} K] →
+      (List.{u_2} A → ℕ) →
+        ℕ →
+          LinearMap.{u_1, u_1, max u_2 u_1, max u_2 u_1} (RingHom.id.{u_1} K) (FreeAlgebra.{u_1, u_2} K A)
+            (FreeAlgebra.{u_1, u_2} K A) :=
+fun {K : Type u_1} {A : Type u_2} [CommSemiring.{u_1} K] (wt : List.{u_2} A → ℕ) (d : ℕ) =>
+  DecidingAbstractFreenessFull.gradeProj.{u_1, u_2} wt d
+def DecidingAbstractFreenessFull.wtFilteredSubmodule.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} →
+    [inst : Field.{u_1} K] →
+      (List.{u_2} A → ℕ) →
+        (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A)) → ℕ → Submodule.{u_1, max u_1 u_2} K ↥R :=
+fun {K : Type u_1} {A : Type u_2} [Field.{u_1} K] (wt : List.{u_2} A → ℕ)
+    (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A)) (n : ℕ) =>
+  Submodule.mk.{u_1, max u_1 u_2}
+    (AddSubmonoid.mk.{max u_1 u_2}
+      (AddSubsemigroup.mk.{max u_1 u_2}
+        (Set.ofPred.{max u_1 u_2} fun (r : ↥R) => LE.le.{0} (DecidingAbstractFreenessFull.wtDeg.{u_1, u_2} wt ↑r) n) ⋯)
+      ⋯)
+    ⋯
+def DecidingAbstractFreenessFull.wtFilteredHilbertCoeff.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} →
+    [inst : Field.{u_1} K] →
+      (List.{u_2} A → ℕ) → Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A) → ℕ → ℕ :=
+fun {K : Type u_1} {A : Type u_2} [Field.{u_1} K] (wt : List.{u_2} A → ℕ)
+    (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A)) (x : ℕ) =>
+  match x with
+  | 0 => Module.finrank.{u_1, max u_1 u_2} K ↥(DecidingAbstractFreenessFull.wtFilteredSubmodule.{u_1, u_2} wt R 0)
+  | n.succ =>
+    HSub.hSub.{0, 0, 0}
+      (Module.finrank.{u_1, max u_1 u_2} K
+        ↥(DecidingAbstractFreenessFull.wtFilteredSubmodule.{u_1, u_2} wt R (HAdd.hAdd.{0, 0, 0} n 1)))
+      (Module.finrank.{u_1, max u_1 u_2} K ↥(DecidingAbstractFreenessFull.wtFilteredSubmodule.{u_1, u_2} wt R n))
+def DecidingAbstractFreenessFull.wtFilteredHilbertSeries.{u_1, u_2} : {K : Type u_1} →
+  {A : Type u_2} →
+    [inst : Field.{u_1} K] →
+      (List.{u_2} A → ℕ) → Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A) → PowerSeries.{0} ℚ :=
+fun {K : Type u_1} {A : Type u_2} [Field.{u_1} K] (wt : List.{u_2} A → ℕ)
+    (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A)) =>
+  PowerSeries.mk.{0} fun (n : ℕ) => ↑(DecidingAbstractFreenessFull.wtFilteredHilbertCoeff.{u_1, u_2} wt R n)
+def DecidingAbstractFreenessFull.wtA.{u_1, u_2} : {X : Type u_1} →
+  {Rule : Type u_2} → ℕ → List.{max u_2 u_1} (Sum.{u_1, u_2} X Rule) → ℕ :=
+fun {X : Type u_1} {Rule : Type u_2} (d_tape : ℕ) =>
+  DecidingAbstractFreenessFull.wordWt.{max u_1 u_2} (DecidingAbstractFreenessFull.genWtA.{u_1, u_2} d_tape)
+def DecidingAbstractFreenessFull.wtB.{u_1} : {X : Type u_1} → ℕ → List.{u_1} (Sum.{u_1, 0} X Unit) → ℕ :=
+fun {X : Type u_1} (d_tape : ℕ) =>
+  DecidingAbstractFreenessFull.wordWt.{u_1} (DecidingAbstractFreenessFull.genWtB.{u_1} d_tape)
+def DecidingAbstractFreenessFull.geomSeries : ℕ → ℕ → PowerSeries.{0} ℚ :=
+fun (m d : ℕ) =>
+  PowerSeries.mk.{0} fun (n : ℕ) =>
+    ite.{1} (Eq.{1} (HMod.hMod.{0, 0, 0} n d) 0) (HPow.hPow.{0, 0, 0} (↑m) (HDiv.hDiv.{0, 0, 0} n d)) 0
+def DecidingAbstractFreenessFull.binaryCubicEmbed.{u_1} : (K : Type u_1) →
+  [inst : CommSemiring.{u_1} K] →
+    AlgHom.{u_1, u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) Unit)) (FreeAlgebra.{u_1, 0} K (Fin 2)) :=
+fun (K : Type u_1) [CommSemiring.{u_1} K] =>
+  (FreeAlgebra.lift.{u_1, 0, u_1} K) fun (a : Sum.{0, 0} (Fin 2) Unit) =>
+    match a with
+    | Sum.inl.{0, 0} 0 => HMul.hMul.{u_1, u_1, u_1} (FreeAlgebra.ι.{u_1, 0} K 0) (FreeAlgebra.ι.{u_1, 0} K 0)
+    | Sum.inl.{0, 0} 1 => HMul.hMul.{u_1, u_1, u_1} (FreeAlgebra.ι.{u_1, 0} K 0) (FreeAlgebra.ι.{u_1, 0} K 1)
+    | Sum.inr.{0, 0} PUnit.unit.{1} => FreeAlgebra.ι.{u_1, 0} K 1
+def DecidingAbstractFreenessFull.binaryCubicDisplayedEval.{u_1, u_2} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    (W : Submodule.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) Unit))) →
+      (lam : LinearMap.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} K) (↥W) K) →
+        {ι : Type u_2} →
+          Module.Basis.{u_2, u_1, u_1} ι K ↥W →
+            AlgHom.{u_1, max u_2 u_1, u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{0, u_2} (Fin 2) ι))
+              ↥(Subalgebra.map.{u_1, u_1, u_1} (DecidingAbstractFreenessFull.binaryCubicEmbed.{u_1} K)
+                  (DecidingAbstractFreenessFull.oneMarkerSubalgebra.{u_1, 0} W lam)) :=
+fun {K : Type u_1} [Field.{u_1} K] (W : Submodule.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Sum.{0, 0} (Fin 2) Unit)))
+    (lam : LinearMap.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} K) (↥W) K) {ι : Type u_2}
+    (bW : Module.Basis.{u_2, u_1, u_1} ι K ↥W) =>
+  AlgHom.comp.{u_1, max u_1 u_2, u_1, u_1}
+    (↑(DecidingAbstractFreenessFull.subalgebraMapEquivOfInj.{u_1, 0, 0}
+        (DecidingAbstractFreenessFull.binaryCubicEmbed.{u_1} K) ⋯
+        (DecidingAbstractFreenessFull.oneMarkerSubalgebra.{u_1, 0} W lam)))
+    (DecidingAbstractFreenessFull.oneMarkerDisplayedEval.{u_1, 0, u_2} W lam bW)
+def DecidingAbstractFreenessFull.genWtA.{u_1, u_2} : {X : Type u_1} →
+  {Rule : Type u_2} → ℕ → Sum.{u_1, u_2} X Rule → ℕ :=
+fun {X : Type u_1} {Rule : Type u_2} (d_tape : ℕ) (x : Sum.{u_1, u_2} X Rule) =>
+  match x with
+  | Sum.inl.{u_1, u_2} val => d_tape
+  | Sum.inr.{u_1, u_2} val => HAdd.hAdd.{0, 0, 0} d_tape 1
+def DecidingAbstractFreenessFull.genWtB.{u_1} : {X : Type u_1} → ℕ → Sum.{u_1, 0} X Unit → ℕ :=
+fun {X : Type u_1} (d_tape : ℕ) (x : Sum.{u_1, 0} X Unit) =>
+  match x with
+  | Sum.inl.{u_1, 0} val => d_tape
+  | Sum.inr.{u_1, 0} PUnit.unit.{1} => 1
+def DecidingAbstractFreenessFull.oneMarkerDisplayedJ.{u_1, u_2, u_3} : {K : Type u_1} →
+  {X : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field.{u_1} K] →
+        (W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))) →
+          LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K →
+            Module.Basis.{u_3, u_1, max u_1 u_2} ι K ↥W →
+              Submodule.{u_1, max (max u_1 u_2) u_3} K ↥(DecidingAbstractFreenessFull.M_sub.{u_1, u_2, u_3} K X ι) :=
+fun {K : Type u_1} {X : Type u_2} {ι : Type u_3} [Field.{u_1} K]
+    (W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit)))
+    (lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K)
+    (bW : Module.Basis.{u_3, u_1, max u_1 u_2} ι K ↥W) =>
+  LinearMap.ker.{u_1, u_1, max (max u_1 u_2) u_3, max u_1 u_2}
+    (AlgHom.toLinearMap.{u_1, max (max u_1 u_2) u_3, max u_1 u_2}
+        (DecidingAbstractFreenessFull.oneMarkerDisplayedEval.{u_1, u_2, u_3} W lam bW) ∘ₗ
+      Submodule.subtype.{u_1, max (max u_1 u_2) u_3} (DecidingAbstractFreenessFull.M_sub.{u_1, u_2, u_3} K X ι))
+def DecidingAbstractFreenessFull.oneMarkerDisplayedBimod.{u_1, u_2, u_3} : {K : Type u_1} →
+  {X : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field.{u_1} K] →
+        (W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))) →
+          (lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K) →
+            (bW : Module.Basis.{u_3, u_1, max u_1 u_2} ι K ↥W) →
+              Submodule.{u_1, max (max u_1 u_2) u_3} K
+                ↥(DecidingAbstractFreenessFull.oneMarkerDisplayedJ.{u_1, u_2, u_3} W lam bW) :=
+fun {K : Type u_1} {X : Type u_2} {ι : Type u_3} [Field.{u_1} K]
+    (W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit)))
+    (lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K)
+    (bW : Module.Basis.{u_3, u_1, max u_1 u_2} ι K ↥W) =>
+  Submodule.span.{u_1, max (max u_1 u_2) u_3} K
+    (Set.ofPred.{max (max u_1 u_2) u_3}
+      fun (j : ↥(DecidingAbstractFreenessFull.oneMarkerDisplayedJ.{u_1, u_2, u_3} W lam bW)) =>
+      ∃ (s : FreeAlgebra.{u_1, max u_3 u_2} K (Sum.{u_2, u_3} X ι)),
+        Membership.mem.{max (max u_1 u_2) u_3, max (max u_1 u_2) u_3}
+            (DecidingAbstractFreenessFull.OneMarkerDecomp.tapeAugSubmodule.{u_1, u_2, u_3} K X ι) s ∧
+          ∃ (j₀ : ↥(DecidingAbstractFreenessFull.oneMarkerDisplayedJ.{u_1, u_2, u_3} W lam bW)),
+            Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)} (↑↑j)
+                (HMul.hMul.{max (max u_1 u_2) u_3, max (max u_1 u_2) u_3, max (max u_1 u_2) u_3} s ↑↑j₀) ∨
+              Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)} (↑↑j)
+                (HMul.hMul.{max (max u_1 u_2) u_3, max (max u_1 u_2) u_3, max (max u_1 u_2) u_3} (↑↑j₀) s))
+def DecidingAbstractFreenessFull.M_sub.{u_1, u_2, u_3} : (K : Type u_1) →
+  (X : Type u_2) →
+    (Rule : Type u_3) →
+      [inst : Field.{u_1} K] →
+        Submodule.{u_1, max (max u_3 u_2) u_1} K (FreeAlgebra.{u_1, max u_3 u_2} K (Sum.{u_2, u_3} X Rule)) :=
+fun (K : Type u_1) (X : Type u_2) (Rule : Type u_3) [Field.{u_1} K] =>
+  Submodule.mk.{u_1, max (max u_1 u_2) u_3}
+    (AddSubmonoid.mk.{max (max u_1 u_2) u_3}
+      (AddSubsemigroup.mk.{max (max u_1 u_2) u_3}
+        (Set.ofPred.{max (max u_1 u_2) u_3} fun (x : FreeAlgebra.{u_1, max u_3 u_2} K (Sum.{u_2, u_3} X Rule)) =>
+          Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)}
+            ((DecidingAbstractFreenessFull.gradeProj.{u_1, max u_3 u_2} DecidingAbstractFreenessFull.inrCount.{u_2, u_3}
+                1)
+              x)
+            x)
+        ⋯)
+      ⋯)
+    ⋯
+def DecidingAbstractFreenessFull.N_sub.{u_1, u_2} : (K : Type u_1) →
+  (X : Type u_2) →
+    [inst : Field.{u_1} K] → Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit)) :=
+fun (K : Type u_1) (X : Type u_2) [Field.{u_1} K] => DecidingAbstractFreenessFull.M_sub.{u_1, u_2, 0} K X Unit
+def DecidingAbstractFreenessFull.OneMarkerDecomp.tapeAugSubmodule.{u_1, u_2, u_3} : (K : Type u_1) →
+  (X : Type u_2) →
+    (Rule : Type u_3) →
+      [inst : Field.{u_1} K] →
+        Submodule.{u_1, max (max u_3 u_2) u_1} K (FreeAlgebra.{u_1, max u_3 u_2} K (Sum.{u_2, u_3} X Rule)) :=
+fun (K : Type u_1) (X : Type u_2) (Rule : Type u_3) [Field.{u_1} K] =>
+  Submodule.map.{u_1, u_1, max u_1 u_2, max (max u_1 u_2) u_3}
+    (AlgHom.toLinearMap.{u_1, max u_1 u_2, max (max u_1 u_2) u_3}
+      ((FreeAlgebra.lift.{u_1, u_2, max u_1 u_3 u_2} K) fun (x : X) =>
+        FreeAlgebra.ι.{u_1, max u_3 u_2} K (Sum.inl.{u_2, u_3} x)))
+    (LinearMap.ker.{u_1, u_1, max u_1 u_2, u_1}
+      (AlgHom.toLinearMap.{u_1, max u_1 u_2, u_1} (DecidingAbstractFreenessFull.augHom.{u_1, u_2} K X)))
+def DecidingAbstractFreenessFull.inrCount.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → List.{max u_2 u_1} (Sum.{u_1, u_2} α β) → ℕ :=
+fun {α : Type u_1} {β : Type u_2} (x : List.{max u_2 u_1} (Sum.{u_1, u_2} α β)) =>
+  List.brecOn.{1, max u_2 u_1} x DecidingAbstractFreenessFull.inrCount._f.{u_1, u_2}
+@[irreducible] def DecidingAbstractFreenessFull.gradeProj.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : CommSemiring.{u_1} K] →
+      (List.{u_2} X → ℕ) →
+        ℕ →
+          LinearMap.{u_1, u_1, max u_2 u_1, max u_2 u_1} (RingHom.id.{u_1} K) (FreeAlgebra.{u_1, u_2} K X)
+            (FreeAlgebra.{u_1, u_2} K X) :=
+fun {K : Type u_1} {X : Type u_2} [CommSemiring.{u_1} K] (deg : List.{u_2} X → ℕ) (k : ℕ) =>
+  (Module.Basis.constr.{max u_1 u_2, u_2, u_1, max u_1 u_2, u_1} (FreeAlgebra.basisFreeMonoid.{u_1, u_2} K X) K)
+    fun (w : FreeMonoid.{u_2} X) =>
+    ite.{max (u_1 + 1) (u_2 + 1)} (Eq.{1} (deg (FreeMonoid.toList.{u_2} w)) k)
+      (DecidingAbstractFreenessFull.evalWord.{u_1, u_2} (FreeMonoid.toList.{u_2} w)) 0
+def DecidingAbstractFreenessFull.WeightedRewriteSystem.IsMinStart.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  {Alph : Type u_2} →
+    {Z : Type u_3} →
+      {RuleIdx : Type u_4} →
+        [inst : Field.{u_1} K] →
+          [Fintype.{u_2} Alph] →
+            [Fintype.{u_3} Z] →
+              {r : ℕ} →
+                DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r →
+                  List.{max u_2 u_4}
+                      (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) →
+                    Prop :=
+fun {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [Field.{u_1} K] [Fintype.{u_2} Alph]
+    [Fintype.{u_3} Z] {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r)
+    (c : List.{max u_2 u_4} (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))) =>
+  ∃ (h : Ne.{max (u_2 + 1) (u_4 + 1)} c List.nil.{max u_2 u_4}),
+    ∀ (e : Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))),
+      Membership.mem.{max u_2 u_4, max u_2 u_4} (List.tail.{max u_2 u_4} c) e →
+        LT.lt.{0}
+          (DecidingAbstractFreenessFull.cfgRank.{u_2, u_3}
+            (DecidingAbstractFreenessFull.WeightedRewriteSystem.source.{u_1, u_2, u_3, u_4} W
+              (List.head.{max u_2 u_4} c h)))
+          (DecidingAbstractFreenessFull.cfgRank.{u_2, u_3}
+            (DecidingAbstractFreenessFull.WeightedRewriteSystem.source.{u_1, u_2, u_3, u_4} W e))
+def DecidingAbstractFreenessFull.canonCoreBasisFinset.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  {Alph : Type u_2} →
+    {Z : Type u_3} →
+      {RuleIdx : Type u_4} →
+        [inst : Field.{u_1} K] →
+          {r : ℕ} →
+            DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r →
+              List.{max u_2 u_4}
+                  (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) →
+                Finset.{max (max u_4 u_2) u_1}
+                  (FreeAlgebra.{u_1, max u_4 u_2} K (Sum.{u_2, u_4} Alph (Prod.{u_4, 0} RuleIdx (Fin r)))) :=
+fun {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [Field.{u_1} K] {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r)
+    (c₀ : List.{max u_2 u_4} (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph)))) =>
+  Finset.image.{0, max (max u_1 u_2) u_4}
+    (fun
+        (i :
+          Fin (Module.finrank.{u_1, u_1} K ↥(DecidingAbstractFreenessFull.coreEigenspace.{u_1, u_2, u_3, u_4} W c₀))) =>
+      DecidingAbstractFreenessFull.cycleElement.{u_1, u_2, u_3, u_4} W c₀
+        ↑((Module.finBasis.{u_1, u_1} K ↥(DecidingAbstractFreenessFull.coreEigenspace.{u_1, u_2, u_3, u_4} W c₀)) i))
+    Finset.univ.{0}
+def DecidingAbstractFreenessFull.encodeRawPolyToBinary.{u_1} : {K : Type u_1} →
+  ℕ → DecidingAbstractFreenessFull.RawPoly.{0, u_1} ℕ K → DecidingAbstractFreenessFull.RawPoly.{0, u_1} (Fin 2) K :=
+fun {K : Type u_1} (n : ℕ) (p : DecidingAbstractFreenessFull.RawPoly.{0, u_1} ℕ K) =>
+  List.filterMap.{u_1, u_1}
+    (fun (x : Prod.{0, u_1} (List.{0} ℕ) K) =>
+      match x with
+      | Prod.mk.{0, u_1} w c =>
+        Option.map.{0, u_1} (fun (w' : List.{0} (Fin 2)) => Prod.mk.{0, u_1} w' c)
+          (DecidingAbstractFreenessFull.encodeWordToBinary n w))
+    p
+@[reducible] def DecidingAbstractFreenessFull.FinExtInput : ℕ → Type :=
+fun (p : ℕ) =>
+  Prod.{0, 0} (List.{0} (ZMod p)) (DecidingAbstractFreenessFull.RawPolyList.{0, 0} (Fin 2) (List.{0} (ZMod p)))
+def DecidingAbstractFreenessFull.listToPoly.{u_1} : {R : Type u_1} →
+  [inst : Semiring.{u_1} R] → List.{u_1} R → Polynomial.{u_1} R :=
+fun {R : Type u_1} [Semiring.{u_1} R] (cs : List.{u_1} R) =>
+  List.foldr.{u_1, u_1}
+    (fun (c : R) (acc : Polynomial.{u_1} R) =>
+      HAdd.hAdd.{u_1, u_1, u_1} (Polynomial.C.{u_1} c) (HMul.hMul.{u_1, u_1, u_1} Polynomial.X.{u_1} acc))
+    0 cs
+def DecidingAbstractFreenessFull.liftWordFin.{u_1} : {K : Type u_1} →
+  [inst : CommSemiring.{u_1} K] → (n : ℕ) → List.{0} ℕ → FreeAlgebra.{u_1, 0} K (Fin n) :=
+fun {K : Type u_1} [CommSemiring.{u_1} K] (n : ℕ) (w : List.{0} ℕ) =>
+  List.prod.{u_1}
+    (List.map.{0, u_1} (fun (a : ℕ) => if h : LT.lt.{0} a n then FreeAlgebra.ι.{u_1, 0} K ⟨a, h⟩ else 0) w)
+def DecidingAbstractFreenessFull.OneMarkerDecomp.evalAdapted.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Fintype.{u_2} X] →
+        [inst_2 : DecidableEq.{u_2 + 1} X] →
+          {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))} →
+            {hW :
+                LE.le.{max u_1 u_2} W
+                  (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+                    DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)} →
+              {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} →
+                (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) →
+                  AlgHom.{u_1, max u_2 u_1, max u_2 u_1} K
+                    (FreeAlgebra.{u_1, u_2} K
+                      (Sum.{u_2, 0} X (DecidingAbstractFreenessFull.OneMarkerDecomp.RuleIdx.{u_1, u_2} D)))
+                    (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit)) :=
+fun {K : Type u_1} {X : Type u_2} [Field.{u_1} K] [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+    {hW :
+      LE.le.{max u_1 u_2} W
+        (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)}
+    {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K}
+    (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) =>
+  (FreeAlgebra.lift.{u_1, u_2, max u_1 u_2} K)
+    fun (g : Sum.{u_2, 0} X (DecidingAbstractFreenessFull.OneMarkerDecomp.RuleIdx.{u_1, u_2} D)) =>
+    match g with
+    | Sum.inl.{u_2, 0} x => FreeAlgebra.ι.{u_1, u_2} K (Sum.inl.{u_2, 0} x)
+    | Sum.inr.{u_2, 0} ρ =>
+      HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+        (↑((DecidingAbstractFreenessFull.OneMarkerDecomp.ruleBasis.{u_1, u_2} D) ρ))
+        (HSMul.hSMul.{u_1, max u_1 u_2, max u_1 u_2}
+          (lam ((DecidingAbstractFreenessFull.OneMarkerDecomp.ruleBasis.{u_1, u_2} D) ρ))
+          (DecidingAbstractFreenessFull.markerZ.{u_1, u_2} K X))
+def DecidingAbstractFreenessFull.OneMarkerDecomp.evalAdapted₀.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Fintype.{u_2} X] →
+        [inst_2 : DecidableEq.{u_2 + 1} X] →
+          {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))} →
+            {hW :
+                LE.le.{max u_1 u_2} W
+                  (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+                    DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)} →
+              {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} →
+                (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) →
+                  AlgHom.{u_1, max u_2 u_1, max u_2 u_1} K
+                    (FreeAlgebra.{u_1, u_2} K
+                      (Sum.{u_2, 0} X (DecidingAbstractFreenessFull.OneMarkerDecomp.RuleIdx.{u_1, u_2} D)))
+                    (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit)) :=
+fun {K : Type u_1} {X : Type u_2} [Field.{u_1} K] [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+    {hW :
+      LE.le.{max u_1 u_2} W
+        (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)}
+    {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K}
+    (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) =>
+  (FreeAlgebra.lift.{u_1, u_2, max u_1 u_2} K)
+    fun (g : Sum.{u_2, 0} X (DecidingAbstractFreenessFull.OneMarkerDecomp.RuleIdx.{u_1, u_2} D)) =>
+    match g with
+    | Sum.inl.{u_2, 0} x => FreeAlgebra.ι.{u_1, u_2} K (Sum.inl.{u_2, 0} x)
+    | Sum.inr.{u_2, 0} ρ => ↑((DecidingAbstractFreenessFull.OneMarkerDecomp.ruleBasis.{u_1, u_2} D) ρ)
+def DecidingAbstractFreenessFull.OneMarkerDecomp.basisJ.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Fintype.{u_2} X] →
+        [inst_2 : DecidableEq.{u_2 + 1} X] →
+          {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))} →
+            {hW :
+                LE.le.{max u_1 u_2} W
+                  (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+                    DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)} →
+              {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} →
+                (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) →
+                  Module.Basis.{0, u_1, max u_1 u_2}
+                    (Prod.{0, 0} (List.{0} (DecidingAbstractFreenessFull.OneMarkerDecomp.LIdx.{u_1, u_2} D))
+                      (Prod.{0, 0} (DecidingAbstractFreenessFull.OneMarkerDecomp.CoreIdx.{u_1, u_2} D)
+                        (List.{0} (DecidingAbstractFreenessFull.OneMarkerDecomp.RIdx.{u_1, u_2} D))))
+                    K ↥(DecidingAbstractFreenessFull.OneMarkerDecomp.J_sub.{u_1, u_2} D) :=
+fun {K : Type u_1} {X : Type u_2} [Field.{u_1} K] [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+    {hW :
+      LE.le.{max u_1 u_2} W
+        (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)}
+    {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K}
+    (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) =>
+  let v :=
+    fun
+      (k :
+        Prod.{0, 0} (List.{0} (DecidingAbstractFreenessFull.OneMarkerDecomp.LIdx.{u_1, u_2} D))
+          (Prod.{0, 0} (DecidingAbstractFreenessFull.OneMarkerDecomp.CoreIdx.{u_1, u_2} D)
+            (List.{0} (DecidingAbstractFreenessFull.OneMarkerDecomp.RIdx.{u_1, u_2} D)))) =>
+    Subtype.mk.{max (u_1 + 1) (u_2 + 1)}
+      (DecidingAbstractFreenessFull.OneMarkerDecomp.abstractCoreEl.{u_1, u_2} D
+        (DecidingAbstractFreenessFull.OneMarkerDecomp.basisM.{u_1, u_2} D) k.1 k.2.1 k.2.2)
+      ⋯;
+  have hv_indep := ⋯;
+  have hv_span := ⋯;
+  Module.Basis.mk.{0, u_1, max u_1 u_2} hv_indep hv_span
+def DecidingAbstractFreenessFull.OneMarkerDecomp.basisJ₀.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Fintype.{u_2} X] →
+        [inst_2 : DecidableEq.{u_2 + 1} X] →
+          {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))} →
+            {hW :
+                LE.le.{max u_1 u_2} W
+                  (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+                    DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)} →
+              {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} →
+                (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) →
+                  Module.Basis.{0, u_1, max u_1 u_2}
+                    (Prod.{0, 0} (List.{0} (DecidingAbstractFreenessFull.OneMarkerDecomp.LIdx.{u_1, u_2} D))
+                      (Prod.{0, 0} (DecidingAbstractFreenessFull.OneMarkerDecomp.CoreIdx.{u_1, u_2} D)
+                        (List.{0} (DecidingAbstractFreenessFull.OneMarkerDecomp.RIdx.{u_1, u_2} D))))
+                    K ↥(DecidingAbstractFreenessFull.OneMarkerDecomp.J₀_sub.{u_1, u_2} D) :=
+fun {K : Type u_1} {X : Type u_2} [Field.{u_1} K] [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+    {hW :
+      LE.le.{max u_1 u_2} W
+        (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)}
+    {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K}
+    (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) =>
+  let v :=
+    fun
+      (k :
+        Prod.{0, 0} (List.{0} (DecidingAbstractFreenessFull.OneMarkerDecomp.LIdx.{u_1, u_2} D))
+          (Prod.{0, 0} (DecidingAbstractFreenessFull.OneMarkerDecomp.CoreIdx.{u_1, u_2} D)
+            (List.{0} (DecidingAbstractFreenessFull.OneMarkerDecomp.RIdx.{u_1, u_2} D)))) =>
+    Subtype.mk.{max (u_1 + 1) (u_2 + 1)}
+      (DecidingAbstractFreenessFull.OneMarkerDecomp.abstractCoreEl.{u_1, u_2} D
+        (DecidingAbstractFreenessFull.OneMarkerDecomp.basisM₀.{u_1, u_2} D) k.1 k.2.1 k.2.2)
+      ⋯;
+  have hv_indep := ⋯;
+  have hv_span := ⋯;
+  Module.Basis.mk.{0, u_1, max u_1 u_2} hv_indep hv_span
+def DecidingAbstractFreenessFull.OneMarkerDecomp.bimoduleQuotientEquiv.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Fintype.{u_2} X] →
+        [inst_2 : DecidableEq.{u_2 + 1} X] →
+          {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))} →
+            {hW :
+                LE.le.{max u_1 u_2} W
+                  (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+                    DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)} →
+              {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} →
+                (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) →
+                  LinearEquiv.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K)
+                    (HasQuotient.Quotient.{max u_1 u_2, max u_1 u_2}
+                      (↥(DecidingAbstractFreenessFull.OneMarkerDecomp.J_sub.{u_1, u_2} D))
+                      (DecidingAbstractFreenessFull.OneMarkerDecomp.bimodSubJ.{u_1, u_2} D))
+                    (Finsupp.{0, u_1} (DecidingAbstractFreenessFull.OneMarkerDecomp.CoreIdx.{u_1, u_2} D) K) :=
+fun {K : Type u_1} {X : Type u_2} [Field.{u_1} K] [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+    {hW :
+      LE.le.{max u_1 u_2} W
+        (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)}
+    {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K}
+    (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) =>
+  LinearEquiv.ofBijective.{u_1, u_1, max u_1 u_2, u_1}
+    (Submodule.liftQ.{u_1, max u_1 u_2, u_1, u_1} (DecidingAbstractFreenessFull.OneMarkerDecomp.bimodSubJ.{u_1, u_2} D)
+      (DecidingAbstractFreenessFull.OneMarkerDecomp.coreQuotMap.{u_1, u_2} D) ⋯)
+    ⋯
+def DecidingAbstractFreenessFull.augHom.{u_1, u_2} : (K : Type u_1) →
+  (A : Type u_2) → [inst : CommSemiring.{u_1} K] → AlgHom.{u_1, max u_2 u_1, u_1} K (FreeAlgebra.{u_1, u_2} K A) K :=
+fun (K : Type u_1) (A : Type u_2) [CommSemiring.{u_1} K] => FreeAlgebra.algebraMapInv.{u_1, u_2}
+def DecidingAbstractFreenessFull.cycleElement.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  {Alph : Type u_2} →
+    {Z : Type u_3} →
+      {RuleIdx : Type u_4} →
+        [inst : Field.{u_1} K] →
+          {r : ℕ} →
+            DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r →
+              List.{max u_2 u_4}
+                  (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))) →
+                (Fin r → K) → FreeAlgebra.{u_1, max u_4 u_2} K (Sum.{u_2, u_4} Alph (Prod.{u_4, 0} RuleIdx (Fin r))) :=
+fun {K : Type u_1} {Alph : Type u_2} {Z : Type u_3} {RuleIdx : Type u_4} [Field.{u_1} K] {r : ℕ}
+    (W : DecidingAbstractFreenessFull.WeightedRewriteSystem.{u_1, u_2, u_3, u_4} K Alph Z RuleIdx r)
+    (c : List.{max u_2 u_4} (Prod.{u_2, max u_2 u_4} (List.{u_2} Alph) (Prod.{u_4, u_2} RuleIdx (List.{u_2} Alph))))
+    (v : Fin r → K) =>
+  DecidingAbstractFreenessFull.edgeSum.{u_1, u_2, u_4}
+    (DecidingAbstractFreenessFull.cycleFinsupp.{u_1, u_2, u_3, u_4} W c v)
+def DecidingAbstractFreenessFull.cfgRank.{u_1, u_2} : {Alph : Type u_1} →
+  {Z : Type u_2} →
+    [Fintype.{u_1} Alph] → [Fintype.{u_2} Z] → DecidingAbstractFreenessFull.OneMarkerCfg.{u_1, u_2} Alph Z → ℕ :=
+fun {Alph : Type u_1} {Z : Type u_2} [Fintype.{u_1} Alph] [Fintype.{u_2} Z]
+    (cfg : DecidingAbstractFreenessFull.OneMarkerCfg.{u_1, u_2} Alph Z) =>
+  Encodable.encode.{0}
+    (Prod.mk.{0, 0}
+      (List.map.{u_1, 0} (fun (a : Alph) => ↑((Fintype.equivFin.{u_1} Alph) a))
+        (DecidingAbstractFreenessFull.OneMarkerCfg.left.{u_1, u_2} cfg))
+      (Prod.mk.{0, 0} (↑((Fintype.equivFin.{u_2} Z) (DecidingAbstractFreenessFull.OneMarkerCfg.marker.{u_1, u_2} cfg)))
+        (List.map.{u_1, 0} (fun (a : Alph) => ↑((Fintype.equivFin.{u_1} Alph) a))
+          (DecidingAbstractFreenessFull.OneMarkerCfg.right.{u_1, u_2} cfg))))
+def DecidingAbstractFreenessFull.affineBasisEquiv.{u_1, u_2, u_3} : {K : Type u_1} →
+  {X : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field.{u_1} K] →
+        [Fintype.{u_2} X] →
+          [DecidableEq.{u_2 + 1} X] →
+            [Fintype.{u_3} ι] →
+              Module.Basis.{u_3, u_1, max u_1 u_2} ι K (X → K) →
+                (ι → K) →
+                  AlgEquiv.{u_1, max u_3 u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_3} K ι)
+                    (FreeAlgebra.{u_1, u_2} K X) :=
+fun {K : Type u_1} {X : Type u_2} {ι : Type u_3} [Field.{u_1} K] [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    [Fintype.{u_3} ι] (b : Module.Basis.{u_3, u_1, max u_1 u_2} ι K (X → K)) (c : ι → K) =>
+  AlgEquiv.ofAlgHom.{u_1, max u_1 u_3, max u_1 u_2}
+    ((FreeAlgebra.lift.{u_1, u_3, max u_1 u_2} K) (DecidingAbstractFreenessFull.affineBasisGen.{u_1, u_2, u_3} b c))
+    ((FreeAlgebra.lift.{u_1, u_2, max u_1 u_3} K) (DecidingAbstractFreenessFull.affineBasisInvGen.{u_1, u_2, u_3} b c))
+    ⋯ ⋯
+def DecidingAbstractFreenessFull.affineBasisGen.{u_1, u_2, u_3} : {K : Type u_1} →
+  {X : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field.{u_1} K] →
+        [Fintype.{u_2} X] →
+          Module.Basis.{u_3, u_1, max u_1 u_2} ι K (X → K) → (ι → K) → ι → FreeAlgebra.{u_1, u_2} K X :=
+fun {K : Type u_1} {X : Type u_2} {ι : Type u_3} [Field.{u_1} K] [Fintype.{u_2} X]
+    (b : Module.Basis.{u_3, u_1, max u_1 u_2} ι K (X → K)) (c : ι → K) (i : ι) =>
+  HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (DecidingAbstractFreenessFull.tapeVec.{u_1, u_2} (b i))
+    (HSMul.hSMul.{u_1, max u_1 u_2, max u_1 u_2} (c i) 1)
+def DecidingAbstractFreenessFull.OneMarkerDecomp.equivL.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Fintype.{u_2} X] →
+        [inst_2 : DecidableEq.{u_2 + 1} X] →
+          {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))} →
+            {hW :
+                LE.le.{max u_1 u_2} W
+                  (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+                    DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)} →
+              {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} →
+                (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) →
+                  AlgEquiv.{u_1, u_1, max u_2 u_1} K
+                    (FreeAlgebra.{u_1, 0} K (DecidingAbstractFreenessFull.OneMarkerDecomp.LIdx.{u_1, u_2} D))
+                    (FreeAlgebra.{u_1, u_2} K X) :=
+fun {K : Type u_1} {X : Type u_2} [Field.{u_1} K] [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+    {hW :
+      LE.le.{max u_1 u_2} W
+        (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)}
+    {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K}
+    (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) =>
+  DecidingAbstractFreenessFull.affineBasisEquiv.{u_1, u_2, 0}
+    (DecidingAbstractFreenessFull.OneMarkerDecomp.bL.{u_1, u_2} D)
+    (DecidingAbstractFreenessFull.OneMarkerDecomp.cL.{u_1, u_2} D)
+def DecidingAbstractFreenessFull.OneMarkerDecomp.equivR.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Fintype.{u_2} X] →
+        [inst_2 : DecidableEq.{u_2 + 1} X] →
+          {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))} →
+            {hW :
+                LE.le.{max u_1 u_2} W
+                  (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+                    DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)} →
+              {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} →
+                (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) →
+                  AlgEquiv.{u_1, u_1, max u_2 u_1} K
+                    (FreeAlgebra.{u_1, 0} K (DecidingAbstractFreenessFull.OneMarkerDecomp.RIdx.{u_1, u_2} D))
+                    (FreeAlgebra.{u_1, u_2} K X) :=
+fun {K : Type u_1} {X : Type u_2} [Field.{u_1} K] [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+    {hW :
+      LE.le.{max u_1 u_2} W
+        (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)}
+    {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K}
+    (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) =>
+  DecidingAbstractFreenessFull.affineBasisEquiv.{u_1, u_2, 0}
+    (DecidingAbstractFreenessFull.OneMarkerDecomp.bR.{u_1, u_2} D)
+    (DecidingAbstractFreenessFull.OneMarkerDecomp.cR.{u_1, u_2} D)
+def DecidingAbstractFreenessFull.OneMarkerDecomp.equivL₀.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Fintype.{u_2} X] →
+        [inst_2 : DecidableEq.{u_2 + 1} X] →
+          {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))} →
+            {hW :
+                LE.le.{max u_1 u_2} W
+                  (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+                    DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)} →
+              {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} →
+                (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) →
+                  AlgEquiv.{u_1, u_1, max u_2 u_1} K
+                    (FreeAlgebra.{u_1, 0} K (DecidingAbstractFreenessFull.OneMarkerDecomp.LIdx.{u_1, u_2} D))
+                    (FreeAlgebra.{u_1, u_2} K X) :=
+fun {K : Type u_1} {X : Type u_2} [Field.{u_1} K] [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+    {hW :
+      LE.le.{max u_1 u_2} W
+        (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)}
+    {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K}
+    (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) =>
+  DecidingAbstractFreenessFull.affineBasisEquiv.{u_1, u_2, 0}
+    (DecidingAbstractFreenessFull.OneMarkerDecomp.bL.{u_1, u_2} D) 0
+def DecidingAbstractFreenessFull.OneMarkerDecomp.equivR₀.{u_1, u_2} : {K : Type u_1} →
+  {X : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Fintype.{u_2} X] →
+        [inst_2 : DecidableEq.{u_2 + 1} X] →
+          {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))} →
+            {hW :
+                LE.le.{max u_1 u_2} W
+                  (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+                    DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)} →
+              {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K} →
+                (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) →
+                  AlgEquiv.{u_1, u_1, max u_2 u_1} K
+                    (FreeAlgebra.{u_1, 0} K (DecidingAbstractFreenessFull.OneMarkerDecomp.RIdx.{u_1, u_2} D))
+                    (FreeAlgebra.{u_1, u_2} K X) :=
+fun {K : Type u_1} {X : Type u_2} [Field.{u_1} K] [Fintype.{u_2} X] [DecidableEq.{u_2 + 1} X]
+    {W : Submodule.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K (Sum.{u_2, 0} X Unit))}
+    {hW :
+      LE.le.{max u_1 u_2} W
+        (DecidingAbstractFreenessFull.leftMarkerSpace.{u_1, u_2} K X ⊔
+          DecidingAbstractFreenessFull.rightMarkerSpace.{u_1, u_2} K X)}
+    {lam : LinearMap.{u_1, u_1, max u_1 u_2, u_1} (RingHom.id.{u_1} K) (↥W) K}
+    (D : DecidingAbstractFreenessFull.OneMarkerDecomp.{u_1, u_2} W hW lam) =>
+  DecidingAbstractFreenessFull.affineBasisEquiv.{u_1, u_2, 0}
+    (DecidingAbstractFreenessFull.OneMarkerDecomp.bR.{u_1, u_2} D) 0
+structure DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.{u_1} {K : Type u_1} [Field.{u_1} K]
+  (R : Subalgebra.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin 2))) (p q : ℕ) : Type u_1
+number of parameters: 5
+fields:
+  DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.generators.{u_1} : Fin (HAdd.hAdd.{0, 0, 0} p q) →
+      FreeAlgebra.{u_1, 0} K (Fin 2)
+  DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.adjoin_eq.{u_1} : Eq.{u_1 + 1}
+      (Algebra.adjoin.{u_1, u_1} K
+        (Set.range.{u_1, 1} (DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.generators.{u_1} self)))
+      R
+  DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.lift_injective.{u_1} : Function.Injective.{u_1 + 1, u_1 + 1}
+      ⇑((FreeAlgebra.lift.{u_1, 0, u_1} K)
+          (DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.generators.{u_1} self))
+  DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.generator_degree.{u_1} : ∀ (i : Fin (HAdd.hAdd.{0, 0, 0} p q)),
+      Eq.{1}
+        (DecidingAbstractFreenessFull.polyDeg.{u_1, 0}
+          (DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.generators.{u_1} self i))
+        (ite.{1} (LT.lt.{0} (↑i) p) 1 2)
+  DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.filtration.{u_1} : ∀
+      (f : FreeAlgebra.{u_1, 0} K (Fin (HAdd.hAdd.{0, 0, 0} p q))) (n : ℕ),
+      LE.le.{0}
+          (DecidingAbstractFreenessFull.polyDeg.{u_1, 0}
+            (((FreeAlgebra.lift.{u_1, 0, u_1} K)
+                (DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.generators.{u_1} self))
+              f))
+          n ↔
+        ∀ (w : FreeMonoid.{0} (Fin (HAdd.hAdd.{0, 0, 0} p q))),
+          Membership.mem.{0, 0}
+              (Finsupp.support.{0, u_1} (MonoidAlgebra.coeff.{u_1, 0} (DecidingAbstractFreenessFull.toMA.{u_1, 0} f)))
+              w →
+            LE.le.{0}
+              (DecidingAbstractFreenessFull.wordWeight.{u_1, 0, 0}
+                (DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.generators.{u_1} self) (FreeMonoid.toList.{0} w))
+              n
+  DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.hilbert_series.{u_1} : Eq.{1}
+      (HMul.hMul.{0, 0, 0} (DecidingAbstractFreenessFull.filteredHilbertSeries.{u_1, 0} R)
+        (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (↑p) PowerSeries.X.{0}))
+          (HMul.hMul.{0, 0, 0} (↑q) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2))))
+      1
+constructor:
+  DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.mk.{u_1} {K : Type u_1} [Field.{u_1} K]
+    {R : Subalgebra.{u_1, u_1} K (FreeAlgebra.{u_1, 0} K (Fin 2))} {p q : ℕ}
+    (generators : Fin (HAdd.hAdd.{0, 0, 0} p q) → FreeAlgebra.{u_1, 0} K (Fin 2))
+    (adjoin_eq : Eq.{u_1 + 1} (Algebra.adjoin.{u_1, u_1} K (Set.range.{u_1, 1} generators)) R)
+    (lift_injective : Function.Injective.{u_1 + 1, u_1 + 1} ⇑((FreeAlgebra.lift.{u_1, 0, u_1} K) generators))
+    (generator_degree :
+      ∀ (i : Fin (HAdd.hAdd.{0, 0, 0} p q)),
+        Eq.{1} (DecidingAbstractFreenessFull.polyDeg.{u_1, 0} (generators i)) (ite.{1} (LT.lt.{0} (↑i) p) 1 2))
+    (filtration :
+      ∀ (f : FreeAlgebra.{u_1, 0} K (Fin (HAdd.hAdd.{0, 0, 0} p q))) (n : ℕ),
+        LE.le.{0} (DecidingAbstractFreenessFull.polyDeg.{u_1, 0} (((FreeAlgebra.lift.{u_1, 0, u_1} K) generators) f))
+            n ↔
+          ∀ (w : FreeMonoid.{0} (Fin (HAdd.hAdd.{0, 0, 0} p q))),
+            Membership.mem.{0, 0}
+                (Finsupp.support.{0, u_1} (MonoidAlgebra.coeff.{u_1, 0} (DecidingAbstractFreenessFull.toMA.{u_1, 0} f)))
+                w →
+              LE.le.{0} (DecidingAbstractFreenessFull.wordWeight.{u_1, 0, 0} generators (FreeMonoid.toList.{0} w)) n)
+    (hilbert_series :
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0} (DecidingAbstractFreenessFull.filteredHilbertSeries.{u_1, 0} R)
+          (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (↑p) PowerSeries.X.{0}))
+            (HMul.hMul.{0, 0, 0} (↑q) (HPow.hPow.{0, 0, 0} PowerSeries.X.{0} 2))))
+        1) :
+    DecidingAbstractFreenessFull.BinaryQuadraticFreeBasis.{u_1} R p q

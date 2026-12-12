@@ -1,0 +1,106 @@
+{
+  "publication_id": "deciding_abstract_freeness",
+  "proof_status": "standalone checks and correspondence passed",
+  "verification_date": "2026-12-11",
+  "time_zone": "America/Vancouver",
+  "compiler": {
+    "version": "4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "platform": "x86_64-linux-gnu"
+  },
+  "mathlib": {
+    "version": "4.33.1",
+    "commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "scope": {
+    "main_theorem": "Sharp alphabet cutoff for abstract freeness in K<A> over any effective field K (including ZMod 2 and Q): decidable for |A| = 1, undecidable for |A| >= 2 even on homogeneous inputs, for both K-algebra and unital ring isomorphism.",
+    "cycle_criterion": "Quadratic unit-weight rewrite system lemma (out-degree <= 1, 1-cell acyclic): abstract freeness <-> displayed generators form a free basis <-> no directed cycles; necessity of 1-cell acyclicity.",
+    "pcp_reduction": "12-state finite-tape PCP verifier (all 16 Appendix transition rows), 12-marker rewrite system, >= 3 cells per cycle, computable fixed-length binary homogeneous encoding, and embedding into any finite alphabet A with |A| >= 2.",
+    "unary_algorithm": "Computable decision procedure for |A| = 1 over any effective field K."
+  },
+  "reproduction": {
+    "directory": "lean",
+    "commands": [
+      "LAKE_ARTIFACT_CACHE=false lake build DecidingAbstractFreeness",
+      "lake env lean -DwarningAsError=true Audit.lean",
+      "lake env lean -DwarningAsError=true StatementCheck.lean"
+    ],
+    "build": "PASS, 3047 jobs, 10 library modules (20848 lines) compiled from an empty build directory in an isolated copy of lean/",
+    "dependency_artifacts": "Used existing artifacts for checked, pinned dependency checkouts",
+    "statement_and_axiom_checks": "PASS, 40 declaration audits and 6 independently stated endpoints with -DwarningAsError=true",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "endpoint_declarations": [
+      "FocusedStatementCheck.main_theorem_endpoint",
+      "FocusedStatementCheck.main_f2_concrete",
+      "FocusedStatementCheck.main_rat_concrete",
+      "FocusedStatementCheck.x_xSq_example",
+      "FocusedStatementCheck.cycle_lemma_endpoint",
+      "FocusedStatementCheck.pcp12_reduction_endpoint"
+    ]
+  },
+  "lean_inputs": {
+    "lean/.gitignore": "fde850d24186b6e99c8c0debd641fb3ab85198b109eb66f71a1fea02bd6ea1b3",
+    "lean/Audit.lean": "b4064b7bad6a465b0db1c4acae1c00a89c2f16423c06302950b1569f7e0bbb02",
+    "lean/DecidingAbstractFreeness/BinaryPCP.lean": "c467d7b7b75b51cc1d963e0bc5929e20c96f01ca8ff8d247c0e55751556f03fd",
+    "lean/DecidingAbstractFreeness/Computability.lean": "069e45119ed5a6821dab691c14ad08e9e20edb5c85199b800cf2328e9a6963df",
+    "lean/DecidingAbstractFreeness/Defs.lean": "6ddf190bb7d9524d044c4066b26de1248471933fbbf18129fd353383191d655d",
+    "lean/DecidingAbstractFreeness/FreeAlgBasics.lean": "eff4fda8bba787e7fad51489ea54a4b959c3f2fb50c77dd92fe2a07982a243f7",
+    "lean/DecidingAbstractFreeness/GaussianElimination.lean": "d68a216150a61870fcb2ba0cfebe23b0ac5a77458e4215b39c713ec54b70d19b",
+    "lean/DecidingAbstractFreeness/PCPVerifierMachine.lean": "94d324176c87d21e0cf7b81f9a52dc3aa039b504e48c0c15da66c42e2da979a9",
+    "lean/DecidingAbstractFreeness/RewriteCriterion.lean": "57150b3a61e4232a19353bf08fdad89b21d049605c250a2daf1b7d697aa23b0a",
+    "lean/DecidingAbstractFreeness/TwelveMarkerPCP.lean": "aeadc23ab486a603dc403735d73bc09ec33122f01789f4346469a504ba9601de",
+    "lean/DecidingAbstractFreeness/UnaryAlgorithm.lean": "bdc5f079b1fdcf80addda0bd487ed8c08e3d3767290a4eed644e7d42ef616d78",
+    "lean/DecidingAbstractFreeness.lean": "c7342ef7041f3da7935e04994e7d63b90964546ab66e04e4427e87877b37fba1",
+    "lean/StatementCheck.lean": "313889ad555e17a102fd21eea76bbbf919fcb0f791375be395699f18ecf06952",
+    "lean/lake-manifest.json": "bbeff3f71ecd385f59527e5a41121338dbea8d0c63d216292c80877600e54e4a",
+    "lean/lakefile.toml": "10990f8b5d41af604902c28d3a51bf3a7ae2d95b03f0acd9736e4bdd66fcc154",
+    "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "verification_outputs": {
+    "verification/CLAIM_MAP.txt": "cbc0c9a1f4b445beed5287bc86066fe818fe3ca801a72b3855a36b7c1c23264a",
+    "verification/DECLARATIONS.txt": "befb5d6a67b56c0a54adba5cabe2bb8db07ff3b7a479217de0393dcb91145c7f",
+    "verification/ENDPOINTS.txt": "96bd7d05f2cd0e72c2f2c9d28538620af31e20c8f49be62645af3636b4644f5e"
+  },
+  "formal_correspondence": {
+    "status": "passed",
+    "date": "2026-12-12",
+    "method": "Independent blind Lean read-back and adversarial comparison with the written report"
+  },
+  "confirmed_reproduction": {
+    "date": "2026-12-12",
+    "build_jobs": 3047,
+    "declaration_checks": 40,
+    "statement_checks": 6,
+    "note": "The byte-identical proof library retains its isolated build receipt. Both strict audits were rerun for claim-map maintenance."
+  },
+  "coverage_maintenance": {
+    "date_utc": "2026-12-12",
+    "scope": "Claim-map and audit alignment, including the unary Hermite-normal-form and least-positive-degree checks",
+    "proof_build_reuse": "Verified byte identity of all proof-library, toolchain and dependency inputs with the existing isolated 3047-job build",
+    "audit_commands_rerun": [
+      "lake env lean -DwarningAsError=true Audit.lean",
+      "lake env lean -DwarningAsError=true StatementCheck.lean"
+    ],
+    "compiler_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declaration_checks": 40,
+    "independent_endpoint_checks": 6,
+    "mapped_declarations": 46,
+    "exact_bidirectional_coverage": true
+  },
+  "revision": "r2",
+  "artifact_status": "public edition",
+  "report_date": "2026-12-12",
+  "report_archive": "https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness",
+  "publication_check": {
+    "scope": "Rebuilt only the report presentation with the public edition and verification links. Formal sources, pins and executable Lean checks retain their exact bytes and recorded check dates.",
+    "date": "2026-12-12"
+  }
+}
