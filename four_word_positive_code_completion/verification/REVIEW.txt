@@ -1,0 +1,17 @@
+A sharp four-word obstruction to positive code completion
+Written proof review, 2026-12-13
+
+The edition retains the reviewed construction and cut proof. Codex
+performed adversarial read-back against the cited sources and the
+Lean statements. The review checked the unrestricted extension
+argument, the signed completion identity, unique decipherability,
+maximality, transport to larger alphabets and the six-letter depth.
+
+Exact arithmetic reproduced the written coefficient identities,
+the 111-word binary code, its Kraft sum, and the Sardinas–Patterson
+calculation. The length-five recurrence was checked on 364 words
+over three letters including the empty word.
+
+The at-most-three-word completion theorem and the two prescribed
+length bounds have the exact external scope recorded in CLAIM_MAP.txt.
+No human expert review is recorded for this edition.

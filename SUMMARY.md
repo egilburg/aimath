@@ -16,6 +16,10 @@ A stationary finite-alphabet process of real Hankel dimension $n$ has Markov ord
 
 ## Codes and automata
 
+### A sharp four-word obstruction to positive code completion
+
+The code `{aa, aaba, abab, babab}` has an ordinary finite maximal completion over every finite alphabet containing the two letters. Every uniquely decipherable extension fails the required positive factorization, even with arbitrary flank languages. Four is the minimum by the cited three-word completion theorem. For this input, the cut conditions hold through length five, with a forced collision at length six. The Lean supplement verifies the completion and obstruction and records the cited lower-bound theorem as an explicit hypothesis. [PDF](https://github.com/egilburg/aimath/blob/four_word_positive_code_completion-r2/four_word_positive_code_completion/four_word_positive_code_completion.pdf) · [Edition r2](https://github.com/egilburg/aimath/tree/four_word_positive_code_completion-r2/four_word_positive_code_completion) · [Lean claim map](https://github.com/egilburg/aimath/blob/four_word_positive_code_completion-r2/four_word_positive_code_completion/verification/CLAIM_MAP.txt)
+
 ### Deciding abstract freeness in free associative algebras
 
 For every fixed effective field, abstract freeness is decidable on one ambient letter and undecidable on each fixed finite alphabet of at least two letters, even for homogeneous generators. The report proves the cycle criterion, gives the twelve-marker Post correspondence reduction, and supplies the unary algorithm. [PDF](https://github.com/egilburg/aimath/blob/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness/deciding_abstract_freeness_in_free_associative_algebras.pdf) · [Edition r2](https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness) · [Lean claim map](https://github.com/egilburg/aimath/blob/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness/verification/CLAIM_MAP.txt)

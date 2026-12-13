@@ -1,0 +1,5 @@
+Corrections for A sharp four-word obstruction to positive code completion
+
+Please report a suspected error at https://github.com/egilburg/aimath/issues.
+Include the edition, page or Lean declaration, and the exact statement
+or reproduction command. Use four_word_positive_code_completion-r2 to identify this edition.

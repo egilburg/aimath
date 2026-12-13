@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amsthm}
+\usepackage{hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\hypersetup{
+  pdftitle={A sharp four-word obstruction to positive code completion},
+  pdfauthor={},
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\words}[1]{\text{\texttt{#1}}}
+
+\title{A sharp four-word obstruction to positive code completion}
+\author{Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}}
+\date{Revision r2 \enspace\textperiodcentered\enspace 13 December 2026 \enspace\textperiodcentered\enspace \href{https://github.com/egilburg/aimath/tree/four_word_positive_code_completion-r2/four_word_positive_code_completion}{Archived edition}}
+
+\begin{document}
+\maketitle
+%
+\newcommand{\ReportLeanVerified}{}
+\input{disclosure}
+
+\begingroup
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\noindent
+\textbf{Lean formalization}\footnote{The small-code completion theorem is formalized in \href{https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/1a2dca7c2009207e3e5d6a02bcfeb1d7beb43292/proofs/smallest-noncompletable-code/lean/SmallestNoncompletable/MainTheorem.lean\#L17-L27}{Christophe Cordero's repository}. The accompanying supplement takes its at-most-three-word case as the hypothesis \texttt{SmallCodeCompletion} when deriving the minimum of four.}
+verifies the ordinary completion, the obstruction to positive
+completion, and the sharp six-letter depth of the obstruction.
+See the \href{https://github.com/egilburg/aimath/blob/four_word_positive_code_completion-r2/four_word_positive_code_completion/verification/CLAIM_MAP.txt}{Lean claim map}.
+\par
+\endgroup
+
+
+\begin{abstract}
+Schützenberger's factorization conjecture asserted that every finite
+maximal code has a positive factorization. Siyuan Li refuted it with
+a \(111\)-word binary code. Four prescribed words already force the
+failure. The code \(\{\words{aa},\words{aaba},\words{abab},\words{babab}\}\)
+has a finite maximal completion over every finite alphabet containing
+\(a,b\), yet every uniquely decipherable extension fails the required
+decomposition, even with arbitrary languages as the left and right
+factors. Four is the exact minimum on every finite alphabet of size at
+least two. For this four-word input, the word-by-word decomposition
+conditions are consistent through length five. The first contradiction
+occurs at length six, when \(\words{bababa}\) is forced to have two
+decompositions.
+\end{abstract}
+
+\section{The completion threshold}
+
+Schützenberger's conjecture asserted that every finite maximal
+code has a positive factorization \cite[Chapter 14 and p.~593]{bpr}.
+Siyuan Li's earlier public report refutes it with a \(111\)-word
+binary code and rules out even arbitrary left and right factors
+for that code \cite{li}. We use his completed code and isolate
+four of its words that force the obstruction in every code
+containing them. We prove that four is the exact minimum.
+
+For a finite alphabet \(A\), let \(A^*\) be the set of finite words
+with empty word \(\eps\), and let \(A^+=A^*\setminus\{\eps\}\).
+A code is a uniquely decipherable subset of \(A^+\), meaning that
+distinct finite sequences of its elements have distinct
+concatenations. A finite maximal completion of \(Y\subseteq A^+\) is
+a finite code \(C\supseteq Y\) maximal among all codes over \(A\).
+It is positive if some finite languages \(S,P\subseteq A^*\) give a
+bijection
+\begin{equation}
+  S\times C^*\times P \longrightarrow A^*,
+  \qquad (s,x,p)\longmapsto sxp .
+  \label{eq:bijection}
+\end{equation}
+Here \(C^*\) includes \(\eps\).
+
+Equivalently, for a code \(C\), there are finite characteristic
+polynomials \(P,S\) in the noncommuting letters of \(A\) with
+\begin{equation}
+  1-C=P(1-A)S .
+  \label{eq:factorization}
+\end{equation}
+We use the same symbols for languages and their characteristic
+sums, so \(A=\sum_{d\in A}d\) and \(1\) represents \(\eps\).
+In either formulation \(S,P\) have constant term one. Inverting
+\eqref{eq:factorization} as a formal power series gives
+\(SC^*P=A^*\), since unique decipherability makes
+\(\sum_{j\ge0} C^j\) the characteristic series of \(C^*\).
+Coefficients of the product count the decompositions in
+\eqref{eq:bijection}. Inverting the series identity gives the
+converse.
+
+\begin{theorem}\label{thm:main}
+Let \(a,b\) be distinct letters in a finite alphabet \(A\). Then
+\[
+   W=\{\words{aa},\words{aaba},\words{abab},\words{babab}\}
+\]
+has a finite maximal completion over \(A\). For every code
+\(X\supseteq W\) over \(A\), the concatenation map
+\(S\times X^*\times P\to A^*\) fails to be bijective for all
+languages \(S,P\subseteq A^*\). Thus the least size of a finite
+code that has a finite maximal completion and has no positive
+one is four on every finite alphabet of size at least two.
+\end{theorem}
+
+The lower bound is Theorem~1 of \cite{small}, which gives a positive
+finite maximal completion on the same alphabet for every code of
+at most three words. The next two sections give the obstruction
+and the ordinary completion.
+
+\section{The four-word obstruction}
+
+Suppose \(X\) contains \(W\) and \eqref{eq:bijection} holds with \(X\)
+in place of \(C\). In a decomposition of a binary word every piece
+is binary, so we may restrict \(S,X,P\) to the letters \(a,b\).
+Both \(S\) and \(P\) contain \(\eps\). Each word of \(X\) already
+has its decomposition with both flank words empty. Unique
+decipherability also excludes \(a,b,\words{ab},\words{ba}\) from \(X\),
+by the respective splittings
+\[
+  \words{aa}=a\cdot a,\qquad
+  \words{babab}=b\cdot\words{abab},\qquad
+  \words{abab}=\words{ab}\cdot\words{ab},\qquad
+  \words{aaba}=\words{aa}\cdot\words{ba}.
+\]
+Thus each of \(a,b\) lies in exactly one flank.
+
+\begin{enumerate}
+\item The word \(\words{babab}=b\cdot\words{abab}\) excludes
+\(b\) from \(S\), so \(b\in P\). Likewise
+\(\words{aaba}=\words{aa}\cdot\words{ba}\) excludes \(\words{ba}\) from
+\(P\). The word \(\words{ba}\) must then belong to \(S\), since
+\(b\notin S\) and no nonempty factor of \(\words{ba}\) is in \(X\).
+
+\item Suppose \(a\in S\). The equality
+\(\words{aaba}=a\cdot\words{aba}\) excludes \(\words{aba}\) from \(P\).
+The equality \(\words{abab}=\words{aba}\cdot b\) excludes
+\(\words{aba}\) from both \(X\) and \(S\). No shorter nonempty factor
+of \(\words{aba}\) is a codeword. The two interior cuts with empty
+middle are \(a\mid\words{ba}\) and \(\words{ab}\mid a\).
+Both fail because \(\words{ba},a\notin P\).
+This leaves \(\words{aba}\) uncovered. Hence \(a\in P\).
+
+\item The triple \((\words{ba},\eps,b)\) for \(\words{bab}\)
+excludes \(\words{bab}\) from \(S,X,P\). Consider \(\words{baba}\).
+Appending \(b\) gives the codeword \(\words{babab}\), so
+\(\words{baba}\) itself lies in neither \(S\) nor \(X\).
+The only remaining possible codeword properly inside
+\(\words{baba}\) is \(\words{aba}\), which would require \(b\in S\).
+With empty middle, the three interior cuts fail because
+\(b\notin S\), \(\words{ba}\notin P\) and \(\words{bab}\notin S\),
+respectively. Thus \(\words{baba}\in P\).
+\end{enumerate}
+
+Now \(\words{bababa}\) has the two distinct triples
+\[
+   (\words{ba},\eps,\words{baba})
+   \qquad\text{and}\qquad
+   (\eps,\words{babab},a).
+\]
+This proves the obstruction independently of how \(W\) is completed.
+
+\section{An ordinary finite maximal completion}
+
+\subsection*{Li's binary construction}
+
+We verify the signed construction of \cite{li} directly. In the
+following expressions words are monomials and products concatenate.
+Put \(B=1-a-b\) and set
+\begin{align*}
+ R &= 1+a+b+\words{ba},
+ &L &= \words{ab}+\words{bb},
+ &q &= \words{aaba},\\
+ E &= (\words{baa}+\words{bab})(\words{bb}+\words{bab})
+             +\words{baa}\cdot\words{ab},\\
+ U &= \words{baa}+E,
+ &M &= L+\words{bab}+U,
+ &S_0 &= 1+M,\\
+ Q_0 &= R-q+qLR,
+ &C &= 1-Q_0 B S_0 .
+\end{align*}
+
+To verify that \(C\) is characteristic, begin with
+\(C_0=1-RBS_0\). Set
+\[
+ T=1-RB=\words{aa}+\words{ab}+\words{bb}+\words{baa}+\words{bab}.
+\]
+Then \(C_0=\words{aa}+TM-E\). The five words of \(T\)
+form a prefix code, so the \(5\cdot9\) products in \(TM\) are
+distinct. Each term of \(E\) lies in \(TM\), and
+\(\words{aa}\) lies outside \(TM\). Thus \(C_0\) consists of
+\(41\) distinct words. Write
+\[
+ V=\words{aa}+(\words{aa}+\words{ab})(\words{bb}+\words{bab})
+       +\words{aaab},
+ \qquad
+ H=a+b+\words{aab}+L(b+\words{ab}).
+\]
+The six terms of \(V\) belong to \(C_0\). Except for \(\words{aa}\)
+they have initial \(T\)-word \(\words{aa}\) or \(\words{ab}\), so
+they survive deletion of \(E\). The words of \(C_0\) beginning
+with \(q=\words{aa}\cdot\words{ba}\) are exactly \(qH\), obtained
+from the \(\words{ba}\)-initial terms of \(M\) after the initial
+\(\words{aa}\).
+
+Expanding \(S_0=1+\words{ab}+b(V+b+\words{ab})\) gives
+\(BS_0-L=1+U-H-LV\). The definition of \(Q_0\) now yields
+\begin{equation}
+ C=C_0+q(BS_0-L+LC_0)=(C_0-qH)+q\bigl(1+U+L(C_0-V)\bigr).
+ \label{eq:completion-expansion}
+\end{equation}
+The first summand has no \(q\)-prefixed word. Inside the
+parentheses, the empty word, the \(\words{ba}\)-initial words of
+\(U\), and the \(\words{ab}\)- or \(\words{bb}\)-initial words of
+\(L(C_0-V)\) are disjoint. Thus \(C\) is characteristic.
+It has \(41-7+1+6+2(41-6)=111\) words, with maximum length
+\(4+2+9=15\). The words \(\words{aa},\words{abab},\words{babab}\)
+are in \(C_0-qH\), and \(q\) occurs in the added branch. Hence
+\(W\subset C\).
+
+For unique decipherability, take the nonnegative formal series
+\(F=(1-C_0)^{-1}R\). Inverting \(1-C_0=RBS_0\) gives
+\(S_0F=B^{-1}\), whose coefficient at every binary word is one.
+Since \(S_0\) has constant term one, \(F\) has only zero and one
+as coefficients. The signed identity for \(C\) gives
+\((1-C)F=Q_0\). As \(Q_0\) has degree eight, \(F(w)=(CF)(w)\)
+for every word \(w\) of length greater than eight, where \(F(w)\)
+denotes the coefficient of \(w\).
+
+Put \(y=a^{10}\). Its coefficient in \(F\) is one because
+\(\words{aa}\in C_0\). If a word had two different \(C\)-parses,
+remove the common initial codewords so that its remaining parsings
+start with distinct tokens. In either parsing, append \(y\) and
+work backwards from its last cut. At each cut the equality
+\(F(w)=(CF)(w)\) propagates coefficient one from the next cut,
+as the relevant word contains the whole suffix \(y\). At the
+first cut the two distinct initial tokens contribute two to a
+coefficient bounded by one. This contradiction proves unique
+decipherability.
+
+\subsection*{Maximality and enlargement of the alphabet}
+
+For positive letter probabilities of total one, let \(p(w)\) be the
+product of the probabilities of the letters in \(w\), and put
+\(p(D)=\sum_{w\in D}p(w)\) for a finite language \(D\).
+If \(D\) is a code with longest word length \(m\), its
+concatenations of \(j\) codewords are distinct. Their total weight
+is at most \(jm+1\), since the total weight of all words at any
+fixed length is one. Thus \(p(D)^j\le jm+1\) for every \(j\), so
+\(p(D)\le1\). Equality makes \(D\) maximal, since adjoining any
+word of positive weight would violate this bound.
+
+Setting \(a=b=1/2\) in \(1-C=Q_0BS_0\) gives \(p(C)=1\).
+For a larger alphabet \(A\), let \(\pi\) fix \(a,b\) and send every
+other letter to \(b\). Take \(D=\pi^{-1}(C)\). It is finite and
+contains \(W\). Any two \(D\)-parsings induce
+\(C\)-parsings under \(\pi\). Unique decipherability and preservation
+of length force equal cut positions, hence the same parsing of the
+original word. Put positive letter probabilities on \(A\) of total
+\(1/2\) on each fiber of \(\pi\). Then \(p(D)=p(C)=1\), proving
+maximality. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Other sharp parameters}
+
+\paragraph{Alphabet and signs.}
+A unary code has at most one word, since any two unary words
+commute. The singleton \(\{a^n\}\) is a positive maximal code
+by \(1-a^n=(1-a)(1+a+\cdots+a^{n-1})\), and it can also
+complete the empty code. Hence two letters are necessary.
+In the binary completion above, \(Q_0\) has just one negative
+coefficient, \(-1\) at \(q\), while \(S_0\) is characteristic.
+Any factorization of \(1-C\) by normalized integral factors with
+no negative coefficients would give \(SC^*P=A^*\); the unit
+constant terms would force both factors to be characteristic.
+Thus one negative coefficient of magnitude one is minimal for
+this completion.
+
+\paragraph{Depth of the cut obstruction.}
+Through length five the decomposition conditions for \(W\) are
+consistent. Use \(S=\{\eps,\words{ba}\}\), \(X=W\), and determine
+the coefficients of \(P\) in increasing length by requiring
+\(SX^*P=A^*\) through length five. The nonempty \(SX^*\)-prefixes
+available at these lengths are
+\[
+  \words{aa},\quad\words{ba},\quad\words{aaaa},\quad\words{aaba},
+  \quad\words{abab},\quad\words{baaa},\quad\words{babab},
+\]
+each with coefficient one. A word has at most two of these
+prefixes. If it has two, the suffix after the shorter one begins
+with \(\words{aa}\) or \(\words{ba}\) and has length at most
+three. This suffix has \(P\)-coefficient zero, since its first
+two letters are its sole nonempty \(SX^*\)-prefix and its tail
+has coefficient one. The coefficient recurrence therefore
+subtracts at most one from one and defines a characteristic
+right factor through length five. The six-letter obstruction
+is sharp in this sense.
+
+The witness has longest prescribed word five and total prescribed
+length fifteen. The completion theorem of \cite{small} gives
+lower bounds of four and eleven on these other input parameters.
+The binary completion uses \(111\) words. The enlargement
+preserves its maximum word length \(15\).
+
+\begin{thebibliography}{9}
+\bibitem{bpr}
+Jean Berstel, Dominique Perrin, and Christophe Reutenauer.
+\emph{Codes and Automata}.
+Cambridge University Press, 2009.
+
+\bibitem{li}
+Siyuan Li.
+\emph{A Binary Counterexample to Schützenberger's Factorization Conjecture}.
+Public report, 2026.
+\href{https://github.com/SatoriYoukai/schutzenberger-counterexample/tree/23a117132fbbf41099a13ebc510beecc0a87f773}{Pinned source and proof}.
+
+\bibitem{small}
+Astra 6.2, supervised by Christophe Cordero.
+\emph{\(\{\words{aa},\words{abab},\words{baaa},b\}\) is a
+smallest code not included in any finite maximal code}.
+Public report, 26 November 2026.
+\href{https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/1a2dca7c2009207e3e5d6a02bcfeb1d7beb43292/proofs/smallest-noncompletable-code/manuscript/smallest_noncompletable_code.pdf}{Theorem 1 and proof}.
+\end{thebibliography}
+
+\end{document}

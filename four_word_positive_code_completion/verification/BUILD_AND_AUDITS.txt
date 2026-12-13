@@ -1,0 +1,24 @@
+A sharp four-word obstruction to positive code completion
+Edition r2 verification
+
+From the package root:
+
+    cd lean
+    LAKE_ARTIFACT_CACHE=false lake build FourWordCompletion
+    lake env lean -DwarningAsError=true StatementCheck.lean
+    lake env lean -DwarningAsError=true Audit.lean
+
+The pinned Lean version is v4.33.1. Lake uses the Mathlib revision
+and dependency pins in lean/lake-manifest.json. No additional
+paper-specific library is required to build the supplied development.
+
+Verification on 2026-12-13
+The 15 project modules compiled in an empty project build directory.
+The strict statement file passed 14 checks. The audit reported 49
+transitive axiom checks within the standard axiom set of Lean.
+DECLARATIONS.txt records the exact audit output and includes the
+SmallCodeCompletion hypothesis of least_size_four.
+
+Rebuild the report from the package root with:
+
+    sh build_report.sh

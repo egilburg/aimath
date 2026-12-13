@@ -319,3 +319,12 @@ updated title-block revision and links for the public archive. The standalone
 Lean libraries and audits are carried over from the verified packages.
 Focused archive: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness
 Full archive: https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters
+
+2026-12-13-r2 — A sharp four-word obstruction to positive code completion
+
+First public edition. Four prescribed words admit an ordinary finite maximal
+completion and rule out positive completion in every code containing them.
+The standalone Lean supplement checks the construction, the obstruction,
+and its six-letter depth. The report attributes the separately formalized
+three-word completion theorem used in the minimality argument.
+Edition archive: https://github.com/egilburg/aimath/tree/four_word_positive_code_completion-r2/four_word_positive_code_completion

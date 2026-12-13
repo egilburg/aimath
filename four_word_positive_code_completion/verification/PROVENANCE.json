@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-13",
+  "edition": "r2",
+  "report": {
+    "pdf": "four_word_positive_code_completion.pdf",
+    "pdf_sha256": "91f1a70a9cc2bab1a4e924698a507791c087e462d48a66c0bcff43fda0514ba1",
+    "tex": "four_word_positive_code_completion.tex",
+    "tex_sha256": "900fffee0b6d9860c3e92941bf1479552fda5ac7743d7a9a4d17970498b56022"
+  },
+  "scope": "Four prescribed words admit an ordinary finite maximal completion over every finite alphabet containing two distinct letters, and forbid bijective positive decomposition in every code extending them. The minimum size is four using the cited small-code theorem. The cut obstruction is sharp at depth six.",
+  "formal_coverage": {
+    "ordinary_completion": "proved",
+    "universal_obstruction_for_extensions": "proved",
+    "local_obstruction_depth": "proved",
+    "minimum_cardinality": "verified deduction under the explicit SmallCodeCompletion A hypothesis",
+    "external_small_code_theorem": "https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/1a2dca7c2009207e3e5d6a02bcfeb1d7beb43292/proofs/smallest-noncompletable-code/lean/SmallestNoncompletable/MainTheorem.lean#L17-L27",
+    "cited_length_bounds": [
+      4,
+      11
+    ]
+  },
+  "formal_check": {
+    "lean_version": "v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "toolchain": "lean/lean-toolchain",
+    "dependency_pins": "lean/lake-manifest.json",
+    "entrypoint": "lean/FourWordCompletion.lean",
+    "build_environment": "Isolated package with empty project build directory. LAKE_ARTIFACT_CACHE=false. Existing pinned public dependency artifacts reused.",
+    "compiled_library_modules": 15,
+    "lake_jobs": 1044,
+    "statement_checks": 14,
+    "transitive_axiom_checks": 49,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commands": "verification/BUILD_AND_AUDITS.txt",
+    "claim_map": "verification/CLAIM_MAP.txt",
+    "source_inventory": "verification/source_closure.json",
+    "status": "passed"
+  },
+  "written_checks": {
+    "scope": "Written cut, signed construction, unique decipherability, Kraft maximality, alphabet enlargement, and the cited cardinality and length assumptions.",
+    "method": "Adversarial read-back with exact polynomial, Sardinas-Patterson, Kraft and short-word replays.",
+    "status": "passed",
+    "summary": "verification/REVIEW.txt"
+  },
+  "human_expert_review": "not_recorded"
+}

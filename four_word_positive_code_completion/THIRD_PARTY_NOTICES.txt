@@ -1,0 +1,18 @@
+Third-party notices
+
+The report and project-controlled files are distributed under CC BY 4.0.
+LICENSE.txt contains the full legal code. The following reuse retains
+its original notices and license.
+
+lean/FourWordCompletion/Li/ is adapted from Siyuan Li's binary
+counterexample formalization, copyright (c) 2026 Siyuan Li, under the
+MIT License. Its complete license accompanies that directory. The
+adaptation renames the modules and exposes the maximality sandwich lemma.
+https://github.com/SatoriYoukai/schutzenberger-counterexample/tree/23a117132fbbf41099a13ebc510beecc0a87f773
+
+Lean and Mathlib are separately fetched at the declared pins. Their
+licenses and the licenses of Mathlib's dependencies accompany those
+upstream distributions.
+
+The cited small-code proof in Christophe Cordero's repository is a
+bibliographic reference. Its code is separate from the exported library.

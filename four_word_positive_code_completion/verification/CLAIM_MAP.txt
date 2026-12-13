@@ -1,0 +1,66 @@
+A sharp four-word obstruction to positive code completion
+Manuscript-to-Lean claim map
+
+Theorem 1, existence of an ordinary finite maximal completion
+  FourWordCompletion.exists_finite_maximal_completion
+  FourWordCompletion.main_theorem, first conjunct
+  Finite alphabet with two distinct letters. W is aa, aaba, abab, babab.
+
+Theorem 1, obstruction to bijective decomposition
+  FourWordCompletion.not_bijective_concatMap
+  FourWordCompletion.main_theorem, second conjunct
+  The separate obstruction holds for arbitrary left and right languages and
+  every code X containing W. It requires neither finite X nor finite flanks.
+
+Theorem 1, minimum of four
+  FourWordCompletion.fourWord_ncard
+  FourWordCompletion.fourWord_completableNotPositive
+  FourWordCompletion.least_size_four
+  The local size-four witness is unconditional. The least-size declaration
+  assumes SmallCodeCompletion A, which gives positive finite maximal
+  completion on the same alphabet for codes of cardinality at most three.
+  The external proof appears in Christophe Cordero's repository.
+  https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/1a2dca7c2009207e3e5d6a02bcfeb1d7beb43292/proofs/smallest-noncompletable-code/lean/SmallestNoncompletable/MainTheorem.lean#L17-L27
+  The local package checks the deduction with that hypothesis.
+
+Section 2, parsing and characteristic-factor equivalence
+  FourWordCompletion.Series.bijective_iff_factorization
+  FourWordCompletion.Series.isPositive_iff_factorization
+  Maximality in Defs.lean is tested against all codes on the same alphabet.
+  The middle component of concatMap is a word in X*, rather than a parse.
+
+Section 3, cut proof and six-letter obstruction
+  FourWordCompletion.local_obstruction
+  The proof uses bababa. The endpoint asserts failure for some word
+  of length at most six.
+
+Section 4, ordinary completion and alphabet enlargement
+  FourWordCompletion.LiPoly.one_sub_liCode_eq_factorization
+  FourWordCompletion.LiPoly.S0_characteristic
+  FourWordCompletion.LiPoly.liCode_kraft
+  FourWordCompletion.liCode_ncard
+  FourWordCompletion.liCode_length_le
+  FourWordCompletion.exists_liCode_length_eq
+  FourWordCompletion.liCode_isCode
+  FourWordCompletion.liCode_isMaximalCode
+  FourWordCompletion.completion_isCode
+  FourWordCompletion.completion_isMaximalCode
+  The formal proof verifies the same 111-word binary code. Li's
+  Sardinas-Patterson and automaton certificates prove codehood and
+  maximality. The report gives written series and Kraft arguments.
+  The ancillary C0-expansion identities and the probability identity
+  for the enlarged code are covered by the written proof review.
+
+Section 5, other parameters
+  FourWordCompletion.two_letters_necessary
+  FourWordCompletion.LiPoly.Q0_signs
+  FourWordCompletion.LiPoly.no_nonneg_factorization
+  FourWordCompletion.consistent_through_five
+  These verify the unary boundary, the single negative coefficient,
+  and consistent cuts through length five. The lower bounds of 4 on
+  maximum prescribed length and 11 on total length use the length
+  clauses of the cited small-code theorem.
+  https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/1a2dca7c2009207e3e5d6a02bcfeb1d7beb43292/proofs/smallest-noncompletable-code/manuscript/smallest_noncompletable_code.pdf
+
+See BUILD_AND_AUDITS.txt for commands and DECLARATIONS.txt for the
+types and transitive axioms produced by the audit.
