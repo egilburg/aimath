@@ -1,12 +1,10 @@
 {
   "id": "undecidability_of_abstract_freeness_on_two_letters",
   "title": "Abstract freeness, finite presentability, and growth in free associative algebras",
-  "edition": "r2",
-  "date": "2026-12-12",
+  "edition": "r4",
   "license": "CC-BY-4.0",
-  "archive_url": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters",
   "verification": "verification/PROVENANCE.json",
-  "claim_map": "https://github.com/egilburg/aimath/blob/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters/verification/CLAIM_MAP.txt",
+  "claim_map": "https://github.com/egilburg/aimath/blob/undecidability_of_abstract_freeness_on_two_letters-r4/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters/verification/CLAIM_MAP.txt",
   "review": "verification/REVIEW.txt",
   "corrections": "https://github.com/egilburg/aimath/issues",
   "manuscript": "undecidability_of_abstract_freeness_on_two_letters.pdf",
@@ -187,5 +185,10 @@
       "path": "verification/REVIEW.txt",
       "classification": "artifact verification"
     }
-  ]
+  ],
+  "status": "released",
+  "prepared_on": "2026-12-19",
+  "previous_archive_url": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters",
+  "date": "2026-12-19",
+  "archive_url": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r4/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters"
 }

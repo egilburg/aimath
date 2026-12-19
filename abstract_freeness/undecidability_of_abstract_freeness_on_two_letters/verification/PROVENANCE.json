@@ -140,12 +140,242 @@
     "mapped_declarations": 192,
     "exact_bidirectional_coverage": true
   },
-  "revision": "r2",
-  "artifact_status": "public edition",
-  "report_date": "2026-12-12",
-  "report_archive": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters",
-  "publication_check": {
+  "revision": "r4",
+  "artifact_status": "released",
+  "report_date": "2026-12-19",
+  "prior_report_edition": "r2",
+  "prior_publication_check": {
     "scope": "Rebuilt only the report presentation with the public edition and verification links. Formal sources, pins and executable Lean checks retain their exact bytes and recorded check dates.",
     "date": "2026-12-12"
+  },
+  "earlier_report_archive": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters",
+  "current_report_check": {
+    "date": "2026-12-19",
+    "scope": "Restated the homogeneous binary conclusion in Theorem 1(1) of the full report and tightened the earlier theorem comparison in both reports. The theorem's existing proof and Lean endpoints support this scope.",
+    "written_proof_review": "GPT 6.3 Astra, 12 December 2026 UTC, original complete proof review retained",
+    "attribution_review": "GPT 6.3 Astra with Codex coordinator, 19 December 2026",
+    "prior_art": {
+      "source": "https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/pull/2",
+      "commit": "29298d7ff3d46fad106dd46874b8322a883b1f1f",
+      "manuscript_dated": "2026-11-26",
+      "public_deposit_on": "2026-11-27",
+      "scope": "Earlier two-letter abstract-freeness undecidability for words and unrestricted word differences, with the unweighted contextual graph criterion.",
+      "credit": "Astra 6.2, Lean formalization by Opus 5.5, supervised by Christophe Cordero"
+    },
+    "command": "./build_report.sh (latexmk and XeLaTeX)",
+    "title": "Abstract freeness, finite presentability, and growth in free associative algebras",
+    "edition": "r4",
+    "lean_reuse": {
+      "method": "Compared every retained Lean input and build configuration file byte-for-byte and checked file modes",
+      "baseline_commit": "92b0a5f382396d864b8d5681a51243db418cc92c",
+      "protected_file_count": 29,
+      "protected_paths": {
+        "lean/.gitignore": {
+          "mode": "100644",
+          "sha256": "fde850d24186b6e99c8c0debd641fb3ab85198b109eb66f71a1fea02bd6ea1b3",
+          "git_blob": "01f8cdb637da2370fa79960e25efa59dd8cffd6d"
+        },
+        "lean/Audit.lean": {
+          "mode": "100644",
+          "sha256": "e06792bbc4370144de4b22e7dc6f06cc2b4904db1fd91b4fca41f2fd9d4c994a",
+          "git_blob": "ce4ca548b598171ad255c75696e2411c159bf2ed"
+        },
+        "lean/DecidingAbstractFreenessFull.lean": {
+          "mode": "100644",
+          "sha256": "95a732a2cb37f2d44fbdf5b7be42fbc2095e56427d41272aa0b091d583393439",
+          "git_blob": "871703ab6ce80e3c9603bb0df8297003be32de24"
+        },
+        "lean/DecidingAbstractFreenessFull/BinaryQuadraticClassification.lean": {
+          "mode": "100644",
+          "sha256": "4e8e99c7287a8549057e24004d913e7503222a305a769fa46feb6bd2b3465e58",
+          "git_blob": "99ce5e6a2825b1972893e9ce689fb8a898f35704"
+        },
+        "lean/DecidingAbstractFreenessFull/BinaryQuadraticDecision.lean": {
+          "mode": "100644",
+          "sha256": "6d69e0739e0da8f6672c2bda09da6f01512f974d11a9cda9b3313615dcaa51b7",
+          "git_blob": "dc25e162a8745dd5897270a4944733113d8296a6"
+        },
+        "lean/DecidingAbstractFreenessFull/CodimensionOne.lean": {
+          "mode": "100644",
+          "sha256": "55004bca59cfdfe87392f22fd23efbb85f1883551575b6632c8459706e8cc2cd",
+          "git_blob": "8ad0c2dee3f987db118b2b06bff876a6b2a64dd8"
+        },
+        "lean/DecidingAbstractFreenessFull/Computability.lean": {
+          "mode": "100644",
+          "sha256": "83c17705762d75a2c80e9b29dc8184f31948159470aef11dcbf70d355d9e417d",
+          "git_blob": "ed3a842fd4d9767cceb267f97d77a28689150010"
+        },
+        "lean/DecidingAbstractFreenessFull/CyclePresentation.lean": {
+          "mode": "100644",
+          "sha256": "bea2d0b64dfaed3b0af3214bd28979403be798e24954eef3e8c87d5f0c4b4836",
+          "git_blob": "4232da55089a0d6f0868c06492638626ea5a1783"
+        },
+        "lean/DecidingAbstractFreenessFull/Definitions.lean": {
+          "mode": "100644",
+          "sha256": "f904b73f6943897125489999ca761c12436316bc631ee7f9c7fa2675fecd02d6",
+          "git_blob": "9f8254253475275bc01240be8010a86b66cf9d27"
+        },
+        "lean/DecidingAbstractFreenessFull/FiniteTapeVerifier.lean": {
+          "mode": "100644",
+          "sha256": "b7a5406be0a514ca94d911779cb84c1bf8a82729a1b10920c9c2622733f52f2f",
+          "git_blob": "fa712b152f2a1f25c30fd42ac20e9d0a6d156f17"
+        },
+        "lean/DecidingAbstractFreenessFull/FixedDegreeFreeness.lean": {
+          "mode": "100644",
+          "sha256": "9313ca9265011b7afb1693129ea5048a2dffd471fc640647cb23f2a3cdce9ef1",
+          "git_blob": "e19937a7d5e9c9fbc6c52cbecff1fc73557e659c"
+        },
+        "lean/DecidingAbstractFreenessFull/FixedDegreeMachines.lean": {
+          "mode": "100644",
+          "sha256": "1bc330a102f95af46edac0520ed5f25e3cac46f3942e73689810d175622b27b7",
+          "git_blob": "47be42d383a34203046f4fc47bd0829fa64b78c6"
+        },
+        "lean/DecidingAbstractFreenessFull/FreeAlgebraBasics.lean": {
+          "mode": "100644",
+          "sha256": "5c383f1d7b29ebcb8fcbcbcffc42c536cc6d7ddd3cf5d82a54a53a520e39e4f7",
+          "git_blob": "8b98fb823f830aed0343886786b7954a28360966"
+        },
+        "lean/DecidingAbstractFreenessFull/HilbertSeries.lean": {
+          "mode": "100644",
+          "sha256": "92c5e02f88118d0684d48b38feb39f99029cdca6cf4dc7ed96381497e4dc6a13",
+          "git_blob": "fa18ca0c47c50a88fe417fc0327b912d67d2ada1"
+        },
+        "lean/DecidingAbstractFreenessFull/HomogeneousUpperBounds.lean": {
+          "mode": "100644",
+          "sha256": "23307814b48418138b812e3e3cade1d13d5a664ddf49aee1b2598247087733fa",
+          "git_blob": "a121ff02825c2e5dc4fbaed64681ebfc47d2a69a"
+        },
+        "lean/DecidingAbstractFreenessFull/Kolotov.lean": {
+          "mode": "100644",
+          "sha256": "ebe8d87cf61dfa65fd9ea6df7ac07817d93009b04d515121d9b479a829ec3a2d",
+          "git_blob": "7063b7a89919f1eeefaea3f8a843db69c9a8b889"
+        },
+        "lean/DecidingAbstractFreenessFull/OneMarkerPaths.lean": {
+          "mode": "100644",
+          "sha256": "66a59d8952b6db47d719af09bdbb6de27e2f2623ff82ffc88361fdecc0dc2ca6",
+          "git_blob": "24faa55c8fcb25c66f2d074e742b853a7eb31de4"
+        },
+        "lean/DecidingAbstractFreenessFull/OneMarkerPathsCore.lean": {
+          "mode": "100644",
+          "sha256": "d624a024e07941ed73ed3ea969c76783120868866060437e1234abb61aaaefcf",
+          "git_blob": "c50c2141fae2631d2e7984a657424190fcde4e4c"
+        },
+        "lean/DecidingAbstractFreenessFull/PostCorrespondence.lean": {
+          "mode": "100644",
+          "sha256": "54d714d978441f2fe45ef9c6a599603fd5136248ed9b5479e9164a3507977820",
+          "git_blob": "d3c16b60cca6b64118e4a4c90d6feeb523b8e96c"
+        },
+        "lean/DecidingAbstractFreenessFull/PowerOfTwoClock.lean": {
+          "mode": "100644",
+          "sha256": "6e8d506d46604a6364f09f4243e627edd83a511ec4a8178fea6edca4460655fc",
+          "git_blob": "610fb32f35a65a34e0b9a9f2f1d8876c5266cfbb"
+        },
+        "lean/DecidingAbstractFreenessFull/PresentationAndGrowth.lean": {
+          "mode": "100644",
+          "sha256": "1b8352af8de13f33d8debd0a4873261a74e9e8b938dabd733ff6f0cc45803031",
+          "git_blob": "836c3e98b59627e7ec59b0accb1d1364575286fc"
+        },
+        "lean/DecidingAbstractFreenessFull/RewriteCriterion.lean": {
+          "mode": "100644",
+          "sha256": "ac204594379dbffabbe2e4a50f8bd867f3d1ab15e6d0f925bfc808037e27005b",
+          "git_blob": "24c931e38bb4fb6e9bc47b8e1452a4c5b7351ca7"
+        },
+        "lean/DecidingAbstractFreenessFull/TwelveMarkerPCP.lean": {
+          "mode": "100644",
+          "sha256": "fb03c4d5752b45989d0be9d093780c75fd8d469fc17714c473d203ce034a8bd6",
+          "git_blob": "0cf3e5e9e34ff46a9aa20bb02a42e757c6794c08"
+        },
+        "lean/DecidingAbstractFreenessFull/TwelveMarkerPresentation.lean": {
+          "mode": "100644",
+          "sha256": "dfe3c29fcdc52ed7ea6f80d9598ebd04f77a3dc620daf1419ff4998a93036481",
+          "git_blob": "56231365a24bbc636c1953398d9feb81c93a3a76"
+        },
+        "lean/DecidingAbstractFreenessFull/UnaryAlgorithm.lean": {
+          "mode": "100644",
+          "sha256": "cbce8a04529fa3b4baa13a0519d439099e56097881a77fbb7ed24679de706055",
+          "git_blob": "d6590b4f2414fc3e803724aa801f5337063bf7a0"
+        },
+        "lean/StatementCheck.lean": {
+          "mode": "100644",
+          "sha256": "1c86a3bdb4c6560613b34f7289299f6648aae5fb23af221556fd47fddf6957f2",
+          "git_blob": "b99e4f341077650ab9a8c5defd04a59e3b7119f5"
+        },
+        "lean/lake-manifest.json": {
+          "mode": "100644",
+          "sha256": "45a366734c20aa315f47228b140d90dece0048038e04c54fa9a65e8b8e7aede9",
+          "git_blob": "1095cdb13def07ea5647535a86287a729f871973"
+        },
+        "lean/lakefile.toml": {
+          "mode": "100644",
+          "sha256": "69058b28a75f5a12ed854f66a392de07300179f2010d68e728fd5477d3ad5913",
+          "git_blob": "df1f8cff76341a3a80935c2f7f717d63a3610b82"
+        },
+        "lean/lean-toolchain": {
+          "mode": "100644",
+          "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+          "git_blob": "a8afa7d1b02d96f0671eba854a8dc4b416beb473"
+        }
+      },
+      "new_lean_build": false
+    },
+    "human_expert_review": "unrecorded",
+    "review_note": "Follow-up to the review of the r4 attribution copies.",
+    "checked_change_scope": [
+      "homogeneous binary statement in the full report",
+      "earlier signed-input, field and ring-isomorphism scope",
+      "deduplicated Question 9 comparison",
+      "edition note and visible pinned reference",
+      "r4 verification links",
+      "full-report page flow"
+    ],
+    "source_scope_check": "Earlier signed-word input undecidability, for both algebra and unital ring isomorphism over every field in the recorded input representation.",
+    "prior_theorem_source": "https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/29298d7ff3d46fad106dd46874b8322a883b1f1f/proofs/undecidable-subalgebra-freeness/manuscript/undecidability_of_subalgebra_freeness.tex",
+    "proof_statement_correspondence": "DecidingAbstractFreenessFull.pi01_complete_free_two_letter_homog",
+    "reviewed_input_tex_sha256": "d034b92fa035a43ac86e86afbede7d96c7309b66937a8902cf5f9f9af9708de4",
+    "revised_tex_sha256": "c0a9a0bd3032860764cc94db446640bdba0b8fce76354174c1249644d445e01a",
+    "pdf_sha256": "ce933e6fc2e7e6c6a8ce0d68597bdf6fcc16f5f75192082aac71c27414a446ee",
+    "pages": 18,
+    "visual_check": "Four XeLaTeX builds and visual checks of opening, theorem and reference pages, including the full report's combined last page.",
+    "content_checks": "Exact Lean input hashes and modes, rendered version, citations and theorem checked.",
+    "archive_link_preflight": {
+      "historical_archive": "r2 tag",
+      "claim_map_in_pdf": "https://github.com/egilburg/aimath/blob/undecidability_of_abstract_freeness_on_two_letters-r4/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters/verification/CLAIM_MAP.txt",
+      "status": "Link checked in the reviewed PDF and retained in the archived edition."
+    }
+  },
+  "attribution_stage_check": {
+    "checked_change_scope": [
+      "title block",
+      "abstract",
+      "scope and prior theorem",
+      "earlier graph criterion",
+      "bibliographic entry"
+    ],
+    "prior_tex_sha256": "f123ab28d6aa0130e0e570ea27eaefbd241c160159e3e3a0196904e0b8e2121d",
+    "revised_tex_sha256": "d034b92fa035a43ac86e86afbede7d96c7309b66937a8902cf5f9f9af9708de4",
+    "pages": 19,
+    "pdf_sha256": "a32dd8c0a76b59a58c7c78f1a386e34085c992a25e5a17f519a8151efc3d74ad",
+    "visual_check": "Opening and references pages of this rendered edition inspected",
+    "content_checks": "Disclosure, field scope, source and edition links, bibliography number and empty author metadata checked"
+  },
+  "report_archive": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r4/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters",
+  "edition_build_check": {
+    "date": "2026-12-19",
+    "edition": "r4",
+    "scope": "Archived edition title block and citation metadata. The reviewed written arguments and protected Lean inputs retain their exact content.",
+    "command": "./build_report.sh",
+    "reviewed_input_tex_sha256": "c0a9a0bd3032860764cc94db446640bdba0b8fce76354174c1249644d445e01a",
+    "reviewed_input_pdf_sha256": "ce933e6fc2e7e6c6a8ce0d68597bdf6fcc16f5f75192082aac71c27414a446ee",
+    "revised_tex_sha256": "b9021077d6a10e57707148df35e7a8e34698295cf16283c1d8f1150eb081cd7b",
+    "pdf_sha256": "f26694726d2d6829c469cea2656fcbd297bfdbbe4ac517a53f192295535d231e",
+    "pages": 18,
+    "archive_link": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r4/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters",
+    "claim_map_link": "https://github.com/egilburg/aimath/blob/undecidability_of_abstract_freeness_on_two_letters-r4/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters/verification/CLAIM_MAP.txt",
+    "claim_map_sha256": "cacc9178f1d7e0545cd555e57d5ab9844452aa57b50288945b210b002dd7098d",
+    "earlier_archive_link": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters",
+    "checks": [
+      "PDF page count, first and last page layout, empty author metadata, archive and source links",
+      "Protected Lean inputs and recorded verification outputs preserved byte-for-byte with their modes"
+    ]
   }
 }

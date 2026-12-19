@@ -328,3 +328,14 @@ The standalone Lean supplement checks the construction, the obstruction,
 and its six-letter depth. The report attributes the separately formalized
 three-word completion theorem used in the minimality argument.
 Edition archive: https://github.com/egilburg/aimath/tree/four_word_positive_code_completion-r2/four_word_positive_code_completion
+
+2026-12-19-r4 — Attribution revisions to the two abstract-freeness reports
+
+Both reports credit the earlier unrestricted binary undecidability theorem
+and unweighted cycle criterion by Astra 6.2, with Lean formalization by
+Opus 5.5 under Christophe Cordero’s supervision. The focused report leads
+with the homogeneous strengthening. The full report states that scope
+explicitly in its main theorem. The reviewed proof arguments and Lean
+sources carry over to the new editions.
+Focused archive: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r4/abstract_freeness/deciding_abstract_freeness
+Full archive: https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r4/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters

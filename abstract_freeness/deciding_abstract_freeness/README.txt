@@ -1,7 +1,17 @@
 Recognizing abstractly free subalgebras
 
-Revision r2, published 2026-12-12.
-Archived edition: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness
+Revision r4, released 2026-12-19.
+Current edition: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r4/abstract_freeness/deciding_abstract_freeness
+Earlier public edition r2: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness
+
+This attribution revision credits the earlier Cordero-supervised unrestricted binary result and unweighted graph criterion. It identifies the homogeneous theorem and the other refinements in this report.
+Earlier result: https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/pull/2
+
+The review follow-up tightens the scope comparison and prints the pinned
+earlier reference (merge commit 29298d7). The short theorem retains its
+homogeneous hypothesis in the undecidability statement.
+The PDF links to the claim map archived with this edition.
+
 GPT 6.3 Astra independently reviewed the written mathematics on 2026-12-12 UTC and reported no blocking gaps within the stated claims. The review used the written arguments and standard external results, with no independent literature audit. Human expert review is unrecorded.
 
 For every fixed effective field and finite nonempty alphabet, abstract

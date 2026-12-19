@@ -1,8 +1,7 @@
-Current report edition: r2
+Revision r4, released 2026-12-19.
 
-Report possible corrections at https://github.com/egilburg/aimath/issues.
-Please include the report title, edition, page or declaration, and any
-counterexample, reproducible check or source that supports the report.
-Substantive corrections use forward revisions with the archived editions preserved.
+The revision credits the earlier Cordero-supervised report for unrestricted two-letter undecidability and the unweighted graph criterion.
 
-Archived edition: https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters
+Please include the title, edition, affected statement or page and any reproducible evidence when reporting a correction. The corrections route for released editions is https://github.com/egilburg/aimath/issues.
+
+Earlier public archive: https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters

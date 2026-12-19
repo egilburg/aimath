@@ -1,12 +1,10 @@
 {
   "id": "deciding_abstract_freeness",
   "title": "Recognizing abstractly free subalgebras",
-  "edition": "r2",
-  "date": "2026-12-12",
+  "edition": "r4",
   "license": "CC-BY-4.0",
-  "archive_url": "https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness",
   "verification": "verification/PROVENANCE.json",
-  "claim_map": "https://github.com/egilburg/aimath/blob/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness/verification/CLAIM_MAP.txt",
+  "claim_map": "https://github.com/egilburg/aimath/blob/deciding_abstract_freeness-r4/abstract_freeness/deciding_abstract_freeness/verification/CLAIM_MAP.txt",
   "review": "verification/REVIEW.txt",
   "corrections": "https://github.com/egilburg/aimath/issues",
   "manuscript": "deciding_abstract_freeness_in_free_associative_algebras.pdf",
@@ -131,5 +129,10 @@
       "path": "verification/REVIEW.txt",
       "classification": "artifact verification"
     }
-  ]
+  ],
+  "status": "released",
+  "prepared_on": "2026-12-19",
+  "previous_archive_url": "https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness",
+  "date": "2026-12-19",
+  "archive_url": "https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r4/abstract_freeness/deciding_abstract_freeness"
 }

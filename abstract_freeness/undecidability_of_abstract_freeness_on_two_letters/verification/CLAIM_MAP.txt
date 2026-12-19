@@ -1,4 +1,4 @@
-Undecidability of abstract freeness in free associative algebras on two letters
+Abstract freeness, finite presentability, and growth in free associative algebras
 Lean claim map
 
 Section numbers follow the mathematical manuscript. The reader report's
