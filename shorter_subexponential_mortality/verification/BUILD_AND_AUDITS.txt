@@ -1,0 +1,18 @@
+Lean 4.37.1 proof revision
+871ef83be16ef32026a84d8ce0e5f82767565f72
+
+Project
+https://github.com/egilburg/aimath/tree/871ef83be16ef32026a84d8ce0e5f82767565f72/shorter_subexponential_mortality
+
+From the project directory, run:
+  LAKE_ARTIFACT_CACHE=false lake build
+  lake env lean -DwarningAsError=true Audit.lean
+  lake comparator --paranoid
+
+The matched proof inputs passed the standalone build, 43-declaration
+axiom audit, and all nine Comparator comparisons. The project checksum
+inventory covers 29 proof, toolchain, and configuration files.
+See CLAIM_MAP.txt for the exact scope. The written proof reviews cover
+the retained arguments from the I11 draft. The r1 revision removes
+the separate general rational-trace bound. Independent human expert
+review is unrecorded.

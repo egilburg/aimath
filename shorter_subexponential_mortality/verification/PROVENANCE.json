@@ -1,0 +1,19 @@
+{
+  "report": "Shorter subexponential zero words for finite rational matrix monoids",
+  "edition": "r1",
+  "proof_revision": "871ef83be16ef32026a84d8ce0e5f82767565f72",
+  "proof_url": "https://github.com/egilburg/aimath/tree/871ef83be16ef32026a84d8ce0e5f82767565f72/shorter_subexponential_mortality",
+  "coverage": "All numbered results, including the bounded-division-degree rational-trace theorem, and Appendix A equation (2).",
+  "assumptions": "The standard axioms Classical.choice, Quot.sound, and propext.",
+  "review": "The I11 written proof and scope reviews carry over to the retained arguments. Independent human expert review is unrecorded.",
+  "proof_input_hashes_checked": 29,
+  "comparator_targets": 9,
+  "model_credit": {
+    "source": "submitter_reported",
+    "models": [
+      "Astra",
+      "Gemini Neon"
+    ],
+    "roles": "mathematical development and cross-checking"
+  }
+}

@@ -1,0 +1,997 @@
+\documentclass[11pt]{article}
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{linkblue}{HTML}{174273}
+\hypersetup{colorlinks=true,allcolors=linkblue,
+  pdftitle={Shorter subexponential zero words for finite rational matrix monoids},pdfauthor={}}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\srank}{srank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Frob}{\mathrm F}
+
+\title{Shorter subexponential zero words\\for finite rational matrix monoids}
+\author{}
+\date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]\small Revision r1 \(\cdot\) 20 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/shorter_subexponential_mortality-r1/shorter_subexponential_mortality}{Archived edition}}
+
+\begin{document}
+\maketitle
+
+\newcommand{\ReportLeanVerified}{}
+\input{disclosure}
+
+\begin{abstract}
+We prove that if a finite monoid of \(d\times d\) rational
+matrices contains zero, the supplied generators multiply to zero
+in a word of length \(\exp(O(\sqrt d\,\log^2(2d)))\).
+The bound counts every occurrence of a generator. It improves the
+power of \(d\) in the exponent of the earlier Lean-verified
+bound, and the estimate also holds for finite nonnegative real
+and tame rational actions. For finite complex actions with
+rational traces on every word product and division degrees bounded by
+\(m_*\), the logarithm of the shortest zero length is
+\(O(\sqrt{dm_*}\,\log^2(2d))\). For arbitrary finite mortal complex actions,
+the appendix gives \(O(d^{2/3}\log^{4/3}(2d))\) on the same logarithmic scale.
+On rational inputs the first estimate also applies to any fixed positive
+ordinary minimum rank.
+The proof uses the first nonzero cut in a lattice
+filtration to find a short step that lowers rank. It uses Gaussian
+estimates for ordinary lattices. The reverse Minkowski theorem
+alone gives \(\exp(O(\sqrt d\,\log^3(2d)))\) over the rationals.
+Xinping Su's cubic lower bound leaves the general polynomial
+upper-bound question open. We give a two-generator version of
+Su's example whose products span the full rational matrix algebra.
+\end{abstract}
+
+\section{Expanded zero-word length}
+
+Let \(\Sigma\) be a finite alphabet with matrices \(A_a\) of size
+\(d\), where \(d\ge1\). Write \(M_w\) for the product of a word
+\(w\), in matrix multiplication order, and \(M_\epsilon=I\).
+We call the action finite if \(\{M_w:w\in\Sigma^*\}\) is finite.
+It is mortal if this set contains zero. For a mortal action write
+\(\ell_0=\min\{|w|:M_w=0\}\) and \(L=\log(2d)\).
+All word lengths below refer to the original alphabet.
+
+\begin{theorem}\label{thm:main}
+For every finite mortal rational matrix action,
+\[
+  \log(1+\ell_0)=O(\sqrt d\,L^2).
+\]
+The implied constant is absolute. Using the Gaussian estimate
+of Regev and Stephens-Davidowitz alone as the lattice input
+gives \(\log(1+\ell_0)=O(\sqrt d\,L^3)\).
+\end{theorem}
+
+\begin{corollary}\label{cor:nonnegative}
+The same bounds hold for finite mortal actions by entrywise
+nonnegative real matrices.
+\end{corollary}
+
+\begin{theorem}\label{thm:ordinary}
+Let \(s\) be the ordinary minimum rank in a finite rational
+matrix monoid, and \(\ell_s\) its shortest attaining length.
+If \(b=d-s>0\), then
+\[
+  \log(1+\ell_s)=
+  O\!\left(\min\{b+L,\sqrt{(s+1)b}\,L^2\}\right).
+\]
+The Annals estimate alone gives the same bound with \(L^3\)
+in the second term. If \(s=d\), the empty word attains it.
+\end{theorem}
+
+\begin{corollary}\label{cor:tame}
+The rational bounds hold for tame rational actions, in which
+every word product has only zero or roots of unity as eigenvalues.
+The word monoid may be infinite.
+\end{corollary}
+
+\begin{theorem}\label{thm:traces}
+Suppose a finite mortal complex matrix action has rational
+traces on all words. If the division degrees of the rational
+simple components are bounded by \(m_*\ge 1\), then
+\[
+  \log(1+\ell_0)=O(\sqrt{dm_*}\,L^2)
+\]
+with an absolute implied constant.
+\end{theorem}
+
+Kiefer and Ryzhikov give a \(3^{d^2}\) upper bound on finite
+rational actions \cite[Theorem 29]{kr}. The earlier all-real
+project report gives \(d2^d-\binom{d+1}{2}\) at zero as part of
+its result for the ordinary minimum rank \cite{r4}. A subsequent
+project proof gives \(O(d^{2/3}L^{2/3}(\log(2+L))^{1/3})\) for
+the logarithm on the full finite rational class \cite{i08}.
+Theorem~\ref{thm:main} reduces the dimension power to \(1/2\)
+on the full finite rational class. Theorem~\ref{thm:traces} gives
+the corresponding half-power bound at fixed division degree.
+The proofs below apply to signed and reducible rational actions.
+Kiefer and Mascle already give a polynomial bound for
+nonnegative \emph{integer} generators with joint spectral radius
+at most one \cite{km}. That result has a different promise from
+Corollary~\ref{cor:nonnegative}.
+
+Rystsov proposed a \(d^2\) bound for finite linear automata
+\cite[Conjecture 2]{rystsov}. There are finite-field
+counterexamples \cite{rystsovzero}. Kiefer and Ryzhikov asked
+about quadratic order over the rationals
+\cite[Section 2 of the author's version]{kr}. Su gives a finite
+rational two-letter family of dimension \(6m\) with exact
+shortest zero length \(m^2(m+1)+1\) for \(m\ge2\) \cite{su}.
+It disproves both rational quadratic targets, leaving cubic lower
+and subexponential upper growth. The classical \v{C}ern\'y family
+with \(d+1\) states gives a different exact example of length \(d^2\).
+Its transition matrices restrict to the sum-zero space, where
+vanishing is equivalent to resetting all states. Thus general DFA
+reset lengths also embed in this problem. Su's signed matrix
+construction leaves the general DFA conjecture open.
+
+The proof descends in rank using short words returning to the
+image of a current product. If all tested returns retain high
+stable rank, a difference involving a low-corank idempotent has
+small Frobenius norm. We move a vector from the first available
+lattice cut into the image of that difference. The possible
+outputs on the vector admit a short binary zero test. If high
+stable rank fails, a power of a tested return already removes
+enough rank. The proof prices both outcomes in original letters.
+
+\section{Short returns and small differences}
+
+For operators on an \(n\)-dimensional space, the words of length
+at most \(n-1\) span the full orbit of any nonzero vector. The
+successive spans start with dimension one, and equality at one
+step implies invariance. We use this observation over both
+\(\R\) and \(\Ftwo\).
+
+Let \(H\) be a current supplied word with matrix of rank \(k>0\).
+Use \(H\) for its matrix as well. Factor \(H=P Q\) with \(P\)
+injective from the \(k\)-space and \(Q\) surjective onto it.
+The returns \(T(w)=Q M_w P\), together with \(I_k\), form a finite
+monoid. A product of \(b\) such returns with middle words of length
+at most \(D\) lifts to a word of the same rank and length at most
+\[
+ (b+1)|H|+bD.                                            \tag{1}
+\]
+The lift inserts a copy of \(H\) at each end and between
+consecutive middles.
+
+\begin{lemma}\label{lem:short}
+If the original action is mortal, the returns with \(|w|\le d^2\)
+generate a mortal monoid.
+\end{lemma}
+\begin{proof}
+If that monoid were zero-free, let \(J\) be a minimum-rank
+idempotent in it, obtained by powering a minimum-rank product.
+Every short corner \(J T(w)J\) restricts to an invertible map of
+\(\im J\). The invertible restrictions from the full corner form
+a finite group and preserve a positive definite inner product.
+For a fixed unit vector \(x\) in \(\im J\), the observation
+\(1-\|J Q M_w P x\|^2\) vanishes for \(|w|\le d^2\).
+It is linear on the orbit of \((1,Px(Px)^{\mathsf T})\) in one
+constant coordinate and the space of symmetric \(d\)-square
+matrices. This space has dimension at most \(1+d^2\). Span
+stabilization would make the observation vanish for every word,
+contrary to an original zero product.
+\end{proof}
+
+Put the symmetric convex hull of the return orbit of a basis in
+John position. The unit ball is contained in the hull, and the
+hull is invariant under the finite return monoid. John's
+contact decomposition \cite{john} is
+\(I_k=\sum_i c_i u_i u_i^{\mathsf T}\), with \(u_i\) unit vectors
+in the polar hull, \(c_i>0\), and \(\sum_i c_i=k\).
+For every return product \(A\), \(A^{\mathsf T}u_i\) remains in
+the polar hull and has norm at most one. Thus \(\|A\|_\Frob^2\le k\).
+
+The stable rank \(\srank A\) is the rank of \(A^k\), or equivalently
+the algebraic multiplicity of the nonzero eigenvalues. Those
+eigenvalues are roots of unity, since the monoid is finite.
+
+\begin{lemma}\label{lem:difference}
+Suppose \(A,B\) belong to the return monoid, \(\srank A\ge k-\Delta\),
+and \(\rank(A-B)\le\Delta\). Then
+\(\|A-B\|_\Frob\le(2+\sqrt5)\sqrt\Delta\).
+\end{lemma}
+\begin{proof}
+In complex unitary Schur form write \(A=D_0+N\), where
+\(\|D_0\|_{\mathrm{op}}\le1\) and \(\|N\|_\Frob^2\le\Delta\).
+Indeed \(\|D_0\|_\Frob^2=\srank A\) and \(\|A\|_\Frob^2\le k\).
+On the orthogonal complement of \(K=\ker(A-B)\), a subspace
+of dimension at most \(\Delta\), the restriction of \(A\)
+has Frobenius norm at most \(2\sqrt{\Delta}\).
+Its squared norm on \(K\) is at least \(k-5\Delta\).
+The matrices agree on \(K\), so the bound \(\|B\|_\Frob^2\le k\)
+leaves squared norm at most \(5\Delta\) on \(K^\perp\) for \(B\).
+The triangle inequality on that complement proves the claim.
+\end{proof}
+
+\section{Cut and Gaussian estimates}
+
+A Euclidean lattice is weakly stable if all its positive-rank
+sublattices have covolume at least one in their spans. For a
+lattice \(\Lambda\) and a subspace \(U\) rational relative to
+\(\Lambda\), put \(\delta(U)=\covol(\Lambda\cap U)\) and
+\(\delta(0)=1\). At scale \(g>0\) let \(U_g\) minimize
+\(\delta(U)/g^{\dim U}\), taking the largest minimizer. Denote
+the left limit at \(g\) by \(U_{g-}\).
+
+\begin{lemma}\label{lem:cuts}
+The cuts \(U_g\) form a nested finite flag from zero to the
+whole space. Let \(\pi_{g-}\) be orthogonal projection off
+\(U_{g-}\). Then \(g^{-1}\pi_{g-}\Lambda\) and
+\(g(\Lambda\cap U_g)^*\) are weakly stable.
+\end{lemma}
+\begin{proof}
+In each dimension the minimum exists by discreteness of the
+exterior lattice. The lattice covolume inequality
+\[
+  \delta(U+V)\delta(U\cap V)\le\delta(U)\delta(V)
+\]
+follows by projecting off \(U\cap V\), joining bases, and
+saturating the resulting sum. Hence the sum of two minimizers at
+one scale is again a minimizer. If \(g<h\), compare the
+minimizers at \(g,h\) with their intersection and sum,
+respectively. If the smaller-scale minimizer were not contained
+in the other, the product of the two costs would decrease by a
+factor at most \((g/h)^{\dim U_g-\dim(U_g\cap U_h)}<1\).
+Thus the flag is nested and has finitely many breaks. The
+left-limit cut is also a minimizer at scale \(g\).
+
+For a superspace \(W\supseteq U_{g-}\) the quotient lattice
+has covolume \(\delta(W)/\delta(U_{g-})\ge
+g^{\dim W-\dim U_{g-}}\). This proves the first stability
+statement by saturation of projected sublattices. For a subspace
+\(V\subseteq U_g\), the quotient lattice has covolume
+\(\delta(U_g)/\delta(V)\le g^{\dim U_g-\dim V}\).
+A saturated sublattice of the dual comes from dualizing such
+a quotient. This proves the second claim.
+\end{proof}
+
+Set \(\rho_s(\Gamma)=\sum_{x\in\Gamma}e^{-\pi\|x\|^2/s^2}\).
+For a weakly stable lattice \(\Gamma\) of rank \(N\), we use
+\(\rho_s(\Gamma)\le3/2\) at
+\(s=c\log^{-\gamma/2}(2+N)\), for a small absolute constant
+\(c>0\). Here \(\gamma=1\) follows from the Gaussian-mass
+estimate of Letwin, Reis and Rothvoss
+\cite[Corollary 4.4 and the proof of Theorem 1.7]{lrr}.
+The value \(\gamma=2\) follows from the reverse Minkowski
+theorem of Regev and Stephens-Davidowitz
+\cite[Theorem 1.2]{rsd}. In particular if \(N\le d^2\), a
+ball of radius \(R_0\) contains at most
+\(\exp(O((1+R_0^2)L^\gamma))\) lattice points, by comparing
+each term to \(e^{-\pi R_0^2/s^2}\).
+
+\begin{lemma}\label{lem:coset}
+Suppose \(\rho_{1/s}(\Gamma^*)\le3/2\) for a full lattice
+\(\Gamma\) in its Euclidean span. For any coset of \(\Gamma\),
+let \(X\) be sampled from it with weights proportional to
+\(e^{-\pi\|X\|^2/s^2}\). For every linear map \(B\) from that
+space to a Euclidean space there is a representative with
+\(\|BX\|^2\le C s^2\|B\|_\Frob^2\) for an absolute \(C\).
+\end{lemma}
+\begin{proof}
+By Poisson summation the Gaussian mass of any translate of
+\(\Gamma\) is between \(1/2\) and \(3/2\) times the
+zero-frequency term \(s^N/\covol(\Gamma)\).
+Completing the square yields
+\[
+ \mathbb E e^{t\langle u,X\rangle}
+ \le3\exp\bigl(s^2t^2\|u\|^2/(4\pi)\bigr)
+\]
+for every \(u\) and \(t\in\R\). For a unit vector, integrating
+the two-sided tail gives \(\mathbb E|\langle u,X\rangle|^2
+\le C s^2\). Apply this to the rows of \(B\), with their own
+norms, to bound \(\mathbb E\|BX\|^2\). Some representative
+attains at most that mean.
+\end{proof}
+
+\section{Rank loss from the first cut}
+
+For the rational return monoid choose a full invariant lattice
+\(\Lambda\), such as the integer span of all images of a rational
+basis. Transport the rational structure and this lattice along the
+change to John coordinates. Arithmetic remains in rational lattice
+bases. The lattice \(\Gamma=\sum_w M_wP\Lambda\) in its
+rational span is finitely generated because the action is finite,
+and invariant under the original generators. Also
+\(P\Lambda\subseteq\Gamma\) and \(Q\Gamma\subseteq\Lambda\).
+Thus the reduced return on \(\bar V=\Lambda/2\Lambda\) depends
+linearly on the word matrix acting on \(\Gamma/2\Gamma\).
+The latter is a linear word state of dimension at most \(d^2\).
+Span stabilization implies that the reduced returns with middle
+length at most \(d^2\) span the reduced return algebra, with the
+identity adjoined.
+
+Fix an integer \(\Delta\ge1\). Use a horizon
+\[
+ D=\left\lceil\exp(C_0(1+\Delta)L^{2\gamma+1})\right\rceil
+\]
+with a sufficiently large absolute \(C_0\). Call the middles of
+length at most \(D\) short. Suppose that every product of at most
+\(3d\) short returns has stable rank at least \(k-\Delta\).
+The case of a smaller stable rank is handled at the end.
+
+Take a simple factor \(V_0=W/Z\) of the action on \(\bar V\).
+The short returns act irreducibly on the factor since they
+span all reduced returns. Some short return \(a\) is singular
+there, by Lemma~\ref{lem:short}. Take a positive idempotent
+power \(E=a^\omega\) in the finite return monoid.
+It has rank at least \(k-\Delta\) over \(\Q\), and \(F=I-E\)
+acts as a nonzero idempotent on the factor.
+
+Reduce the lattice cut \(\Lambda\cap U_g\), intersect with
+\(W\), and project to \(W/Z\). Take the first scale \(g\)
+where this induced cut is nonzero. Thus the induced cut at
+\(g-\) is zero. Choose a lift \(v\in\Lambda\cap U_g\)
+of a nonzero vector in the factor at \(g\). If \(m=\dim V_0\),
+there is a product \(R\) of at most \(m-1\) short returns
+with \(x_0=F R v\) nonzero on the factor, by irreducibility
+and span growth.
+
+For any product \(U\) of at most \(2m\) short returns, apply
+Lemma~\ref{lem:difference} to \(A=U R\) and \(B=U E R\).
+The unmodified \(A\) has high stable rank by the assumed
+horizon condition. Both are elements of the finite monoid and
+their difference has rank at most \(\Delta\). Hence
+\(\|U F R\|_\Frob=O(\sqrt\Delta)\).
+
+In Lemma~\ref{lem:coset} use the coset
+\(v+2(\Lambda\cap U_g)\) and \(s=C_1 g L^{\gamma/2}\).
+Writing \(\Lambda_{\mathrm{in}}=\Lambda\cap U_g\), we have
+\(\rho_{1/s}((2\Lambda_{\mathrm{in}})^*)=
+\rho_{2g/s}(g\Lambda_{\mathrm{in}}^*)\).
+Lemma~\ref{lem:cuts} and the Gaussian mass bound apply to the
+last lattice for sufficiently large \(C_1\).
+Apply the lemma to \(B=\pi_{g-}U F R|_{U_g}\).
+For each \(U\) this gives a representative \(X\) with
+\[
+       \|\pi_{g-}UFR X\|^2=O(g^2\Delta L^\gamma).
+\]
+Every such \(X\) has the residue of \(v\). If two projected
+outputs agree, the difference of their unprojected outputs
+lies in \(\Lambda\cap U_{g-}\). Their residues both lie in
+\(W\); the induced left cut is zero in \(W/Z\). Therefore
+the corresponding factor vectors \(U x_0\) agree. Counting
+the projected outputs in the weakly stable lattice
+\(g^{-1}\pi_{g-}\Lambda\) bounds the number of possible \(U x_0\)
+by \(\exp(O((1+\Delta)L^{2\gamma}))\).
+
+\begin{lemma}\label{lem:interpolation}
+On a set of \(A\) binary vectors every function has a
+polynomial representative of degree at most \(\lfloor\log_2 A\rfloor\).
+\end{lemma}
+\begin{proof}
+Keep independent squarefree monomial evaluations in graded
+lexicographic order. A dependence of a divisor on earlier
+terms would, after multiplying and reducing squares, give
+a dependence of the multiple on earlier terms. Every divisor
+of a kept monomial is therefore kept. A degree-\(j\) monomial
+has \(2^j\) divisors, and the evaluations span all functions
+by using point indicators.
+\end{proof}
+
+Starting at the identity on the factor, let \(G\) be the
+current short-return product. If its image is nonzero, choose
+\(S\) of at most \(m-1\) short factors with \(G Sx_0\ne0\).
+The orbit of \(x_0\) spans the factor, so this choice exists.
+Test whether \(T(w)G Sx_0=0\) by Lemma~\ref{lem:interpolation}
+on the counted set with zero included. The test is a polynomial
+of degree \(O((1+\Delta)L^{2\gamma})\) in the reduced ambient
+word state. For any short \(w\) the observable is among the
+counted outputs because \(T(w)G S\) uses at most \(2m\) factors.
+
+The squarefree monomials of degree at most \(b\) on a binary
+state of dimension \(N\) form a linear representation under
+letter extension, by substitution and reduction of squares.
+There are at most \((N+1)^b\) such monomials. An original
+zero word passes the polynomial test. Span stabilization
+therefore gives a passing word within \(D\). The observation
+has its literal meaning there, so prepending \(T(w)\) drops
+rank on the factor. After at most \(m\) successes the factor
+is killed.
+
+The concatenated factor killers use at most \(k\) short
+returns. The product acts nilpotently modulo two, since its
+action on every quotient in a composition series vanishes.
+It also acts nilpotently over \(\Q\). Otherwise the highest
+nonzero characteristic coefficient would be a rational product
+of nonzero roots of unity up to sign, hence \(1\) or \(-1\).
+That coefficient would remain nonzero modulo two. Taking the
+\(k\)-th power gives an actual zero.
+
+If a tested return product has stable rank below \(k-\Delta\),
+its \(k\)-th power instead supplies an actual rank decrease
+of at least \(\Delta\). In either case the lift (1) uses a
+polynomial number of copies of the current \(H\) and middles
+of length at most \(D\). It multiplies \(|H|+D\) by at most a
+polynomial in \(d\). At most \(1+d/\Delta\) batches are needed,
+so
+\[
+ \log(1+\ell_0)
+ =O\bigl(\Delta L^{2\gamma+1}+(1+d/\Delta)L\bigr).
+\]
+Take \(\Delta\) to be the integer ceiling of \(\sqrt d/L^\gamma\)
+in the asymptotic range, and use the same proof with \(\Delta=1\)
+in the remaining bounded dimensions. This proves
+Theorem~\ref{thm:main}.
+
+\section{Attaining the ordinary minimum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ordinary}]
+Let \(H\) be a current word of rank \(k>s\) and use the same
+return monoid. Its least rank is \(s\): every return lifts
+with two copies of \(H\), and a middle of original rank \(s\)
+has return rank at most \(s\). The returns with middle length
+at most \(d^2\) also have minimum \(s\) among their products.
+Otherwise use their higher minimum idempotent in the proof of
+Lemma~\ref{lem:short}. The corner of a middle of original rank
+\(s\) has a nonzero kernel there. Choose the tested unit vector
+in this kernel for the same contradiction. The short sandwich
+also gives the elementary logarithmic bound \(O(b+L)\) by
+at most \(b\) strict drops.
+
+For any finite rational product its stable rank is unchanged by
+reduction modulo two on an invariant full lattice. The coefficient
+of the lowest-degree nonzero term of the characteristic polynomial
+is \(1\) or \(-1\). The minimum stable rank
+of the monoid generated by the returns of middle length at most
+\(d^2\) is \(s\), since powers realize
+stable ranks as ordinary ranks. On the binary simple factors
+write \(s_i\) for their ordinary minima on these returns
+and their products. Stable rank adds across the factors of
+a block triangular product, so every stable rank is at least
+\(\sum_i s_i\). Conversely concatenate a minimum word for each
+factor. Its ordinary rank on every factor is its minimum,
+hence its total stable rank is at most \(\sum_i s_i\).
+Thus \(\sum_i s_i=s\). The minimum on the full return monoid
+is also \(s\). Applying the same argument to the full returns
+shows that increasing the available middle length cannot
+decrease any individual \(s_i\).
+
+A factor with \(s_i<\dim V_i\) has a singular generator
+of middle length at most \(d^2\), so the first-cut
+construction applies. If the current factor product \(G\)
+has rank above \(s_i\), choose \(s_i+1\) independent vectors
+\(G S_j x_0\), where each \(S_j\) uses at most
+\(\dim V_i-1\) short returns. This is possible by orbit spanning.
+Some nonempty binary sum \(y\) of these vectors is killed
+by a minimum product on that factor, by linear dependence
+of their images. The sum \(y\) is nonzero.
+That minimum product is a product of returns and therefore
+is a single, possibly long, return with the anchor inserted
+between its middles.
+
+Test \(T(w)y=0\) on the counted set of possible sums,
+including zero. Multiplying the bounds for the individual
+\(T(w)G S_j x_0\) increases the logarithmic count by at most
+\(s_i+1\le s+1\). Thus the zero test has degree
+\(O((s+1)(1+\Delta)L^{2\gamma})\) and succeeds at a short
+word when \(\log D=O((s+1)(1+\Delta)L^{2\gamma+1})\),
+with a large enough constant. The factor budget and the
+norm argument are the same as in the mortality proof.
+Each success strictly lowers rank until the factor attains
+\(s_i\).
+
+Concatenate the factor minima and take a \(k\)-th power.
+The stable-rank identity makes its ordinary rank \(s\) in
+the rational return action. If a tested product instead falls
+below the stable-rank threshold, take a power and lift the
+resulting \(\Delta\) rank loss as before. There are at most
+\(1+b/\Delta\) batches. Balancing the horizon cost against
+these copies gives the stated bound for \(\gamma=1\) and
+\(\gamma=2\), with the elementary bound when the balancing
+value of \(\Delta\) is below one.
+\end{proof}
+
+\section{Tame rational actions}
+
+\begin{proof}[Proof of Corollary~\ref{cor:tame}]
+Take a common rational invariant flag with irreducible quotients.
+On each quotient the word algebra has nondegenerate trace pairing.
+Indeed the radical of a faithful irreducible algebra is zero, and
+the trace on its scalar extension to a splitting field is a
+positive integral combination of the simple matrix traces.
+Every word trace on the quotient is an integer in
+\([-\dim V,\dim V]\), since it is rational and is a sum of zero
+and roots of unity. Pairing with a basis of word matrices
+therefore shows that the quotient word monoid is finite.
+This is the standard finite-diagonal reduction for tame actions
+\cite[Lemma 8.5]{abs}.
+
+Let \(s_i\) and \(\ell_i\) be the separate minimum ranks and
+shortest attaining lengths. Then \(s=\sum_i s_i\) is a lower bound
+on every rank, by the flag. An ordered concatenation of the
+quotient witnesses attains \(s\). For two upper triangular blocks,
+multiply \(X\) minimizing the top-left block by \(Y\) minimizing
+the bottom-right block. Split the product into the summand
+through the first block and the summand through the second.
+The first factors through the top-left block of \(X\), and the
+second through the bottom-right block of \(Y\). Their ranks are
+at most the two separate minima. Induction gives the claim on
+the flag. This block argument also appears in \cite[Section 3.2]{km}.
+The resulting length is at most \(\sum_i\ell_i\). Each quotient
+has dimension at most \(d\), minimum at most \(s\), and rank
+deficit at most \(b\). Apply Theorem~\ref{thm:ordinary} to each.
+The logarithmic cost of summing at most \(d\) lengths is absorbed
+in both terms of that bound.
+\end{proof}
+
+\section{Nonnegative actions}
+
+\begin{proof}[Proof of Corollary~\ref{cor:nonnegative}]
+Order the strongly connected components of the union of the
+letter supports to obtain a common block triangular
+representation. Consider one component of dimension \(b\).
+On it, any nonzero matrix entry can be linked back by a word with
+a positive entry in the reverse position. If \(P\) is a
+least positive rank product, a connector \(B\) gives
+\(P B P\ne0\). This has the same rank as \(P\), so \(PB\)
+acts invertibly on its image. A positive power of \(PB\)
+is an idempotent \(E\) of that rank.
+
+The nonzero restrictions of \(E S E\) form a finite group on
+\(\im E\), where \(S\) is the component monoid. Take a fixed
+nonzero vector \(v\) in the positive cone generated by the columns
+of \(E\), by averaging \(E\mathbf 1\) over the group. The terms
+are nonnegative and the term from the identity is nonzero.
+Fix a row \(f\) with \(f(v)=1\). For \(Y\in S\) let \(c_Y\) be
+the column indexed by \(X\in S\) with entries \(f E X Y v\).
+These entries are zero or one, because the local contact is
+zero or fixes \(v\). Factorization through the \(b\)-space
+bounds the real rank of this table by \(b\), and finite
+minors give the same rank bound over \(\Q\).
+Left multiplication \(c_Y\mapsto c_{A Y}\) defines a rational
+linear action on the column span by reindexing the rows.
+It is finite since every word maps a fixed column basis to
+members of a finite set of columns.
+
+Every zero word gives a zero map in this representation.
+For every surviving word \(M\), strongly connected support
+gives \(X,Y\) with \(E X M Y E\ne0\), by bridging positive
+entries at each end. Then \(f E X M Y v=1\). Thus the zero
+languages agree on the supplied letters. Apply
+Theorem~\ref{thm:main} to this rational representation of
+dimension at most \(b\). Kill the diagonal support components
+from the top quotient of the common invariant flag downwards.
+Their costs add, and there are at most \(d\) components.
+\end{proof}
+
+\section{Rational traces}
+
+\begin{proof}[Proof of Theorem~\ref{thm:traces}]
+Pass to the direct sum of the complex composition factors.
+The resulting algebra has nondegenerate trace pairing
+because its trace is a positive integral combination of
+the usual trace pairings on full matrix blocks. Choose a
+complex basis of word matrices. Its trace Gram matrix and
+the pairings of each word against the basis are rational.
+Thus every word has rational coordinates in that basis.
+Their rational span is a semisimple rational algebra.
+
+Fix one rational simple component \(A=M_t(D)\), where \(D\)
+is a division algebra of degree \(m\) over its center \(K\).
+Write \(h=[K:\Q]\) and \(n=tm\). The \(h\) conjugate split
+blocks each have size \(n\) and occur in the original diagonal
+action, so \(hn\le d\). For an element of \(A\), zero is
+equivalent to zero on any one split block.
+
+The faithful rational module \(D^t\) has dimension \(hnm\le dm_*\).
+Apply Theorem~\ref{thm:main} to the image of the word monoid on this
+module. Its shortest zero word has log-length
+\(O(\sqrt{dm_*}\,L^2)\), since the module has dimension at most \(dm_*\)
+its logarithm is \(O(L)\): indeed \(hn\le d\) and \(m\le n\le d\), so
+\(hnm\le d^2\). Faithfulness makes this word zero on the simple
+component and hence on its split blocks.
+
+Concatenate zero words for the complex composition
+quotients in flag order. There are at most \(d\) of them.
+Summing their word lengths adds at most \(O(L)\) on the
+logarithmic scale.
+\end{proof}
+
+\section{An absolutely irreducible cubic benchmark}
+
+We record a strengthening of the receiving scope of Su's
+construction \cite{su}. The clock and the length calculation
+are his. An added semilinear action gives absolute
+irreducibility while retaining exactly two rational letters.
+
+\begin{theorem}\label{thm:absolute}
+For coprime \(p,q>1\) and \(r\ge0\), there are two rational
+matrices in dimension \(d=2(p+q+r-1)\) generating a finite
+monoid and the full rational matrix algebra. Their exact
+shortest zero length is \((r+1)pq+1\).
+\end{theorem}
+\begin{proof}
+Let \(K=\Q(\zeta)\) with \(\zeta^2-\zeta+1=0\).
+Use clock coordinates \(x_0,\ldots,x_{p-1}\) and
+\(y_0,\ldots,y_{q-1}\), and a tail of \(r\) coordinates \(z\).
+Work on the \(K\)-space \(W\) given by \(\sum x=\sum y\).
+Let \(A\) rotate the two clocks independently and fix the tail.
+The injection \(J:K^{r+1}\to W\) puts the first core coordinate
+at the head of both clocks and puts the remaining coordinates
+on the tail. Define \(L_0(x,y,z)=(f(x,y,z),z)\), where
+\[
+       f=\sum x+(\zeta-1)x_{p-1}-\zeta y_{q-1}.
+\]
+Then \(L_0J=I\). Let \(T_0\) cycle the \(r+1\) core positions,
+and \(H=J T_0 L_0\). The return \(H A^t J\) rotates the core and
+multiplies its first position by
+\[
+ c(t)=1+(\zeta-1)\mathbf1_{p\mid t+1}
+                  -\zeta\mathbf1_{q\mid t+1}.
+\]
+Its values are \(1,\zeta,1-\zeta,0\). The first \(H\) has the
+full core as its image. A gap between two \(H\)'s kills at
+most one core position, only if \(pq\mid t+1\).
+At least \(r+1\) such gaps are needed, and consecutive
+smallest lethal gaps visit every position. This gives the
+exact length.
+
+View \(W\) over \(\Q\), let \(C\) conjugate its \(K\)-coordinates,
+and supply \(B=A C\) and \(H\). Conjugation commutes with
+\(A,J,T_0\). Moving all conjugations to the right of a word
+replaces some \(H\)'s by \(\bar H=J T_0\bar L_0\).
+It keeps every gap and its zero mask, since the core
+coefficient is \(c(t)\) or \(\overline{c(t)}\).
+The outer shifts have finitely many possibilities and
+the nonzero core weights are sixth roots of unity. This
+proves finiteness and preserves the exact length.
+
+Write \(s=Je_0\), where \(e_0\) is the first core vector,
+and \(P_0=s f\). If \(pq\) is odd, \(B^{pq}=C\) and
+\(A=B C\). Sandwiching the differences of \(H A^t H\)
+at \(t=0,p-1\) from its value at \(pq-1\) by \(H^r\)
+gives \(P_0,\zeta P_0\), because \(T_0^{r+1}=I\).
+Left and right products supply the \(K\)-linear
+rank-one maps \(A^a s f\) and \(s f A^b\), and the
+tail rows and columns follow from powers of \(H\).
+Coprimality makes the left orbit span all clock
+differences and the common head. Differences of the
+right rows give both sets of clock-coordinate differences.
+Their average has nonzero coefficient
+\(1+(\zeta-1)/p-\zeta/q\) on \(\sum x=\sum y\).
+The two spans therefore generate all \(K\)-linear
+endomorphisms.
+
+If \(pq\) is even, exchange the clocks and conjugate
+\(\zeta\) if needed, so \(p\) is even and \(q\) odd.
+This leaves the readout on \(W\) unchanged. Define
+\(K_0=s\bar f C\). Now the differences
+\[
+ \begin{split}
+ H^r(HB^{q-1}H-H^2)H^r&=-\zeta P_0,\\
+ H^r(HB^{p-1}H-HB^{pq-1}H)H^r&=\zeta K_0
+ \end{split}
+\]
+use respectively even and odd gaps with cancelling
+tail actions. We have \((\zeta K_0)^2=P_0\) and
+\((\bar\zeta P_0)(\zeta K_0)=K_0\), so the algebra
+contains the \(K\)-multiples of both maps. Multiplying
+on the left by \(B^a\) after choosing \(P_0\) for even
+\(a\) or \(K_0\) for odd \(a\) gives \(A^a s f\).
+On the right it gives \(s f A^b\) for even \(b\) and
+\(s\bar f A^b\) for odd \(b\).
+Their differences give all \(y\)-coordinate differences
+and the differences within each parity among the
+\(x\)-coordinates. The two averages, on the odd and even
+\(x\)-coordinate sums in that order, have rows
+\((a+c,a)\) and \((\bar a,\bar a+\bar c)\), with
+\(a=1-\zeta/q\), \(c=2(\zeta-1)/p\), and determinant
+\((2/p)(2/p-1-1/q)\ne0\). Together with the tail rows
+this also gives the full right span, so all \(K\)-linear
+endomorphisms occur in the generated algebra.
+
+Finally the \(K\)-linear endomorphisms and their products
+with \(C\) span the full rational endomorphism space.
+In the even case, multiplying the nonzero semilinear
+map \(K_0\) on both sides by \(K\)-linear endomorphisms
+supplies all such products with \(C\).
+\end{proof}
+
+For \(p=m,\ q=m+1,\ r=m-1\), this gives dimension \(6m-2\)
+and exact length \(m^2(m+1)+1\). The smaller example
+\((p,q,r)=(34,35,34)\) has \(d=204\) and length
+\(41{,}651>204^2\). The general order gap persists over
+the absolutely irreducible rational actions.
+
+\section*{Formal verification}
+
+The standalone Lean 4.37.1 project formalizes the numbered results
+and the complex mortality bound in Appendix~A. Its
+\href{https://github.com/egilburg/aimath/blob/871ef83be16ef32026a84d8ce0e5f82767565f72/shorter_subexponential_mortality/verification/CLAIM_MAP.md}{claim map} identifies the corresponding
+declarations, including the supporting lemmas. The main bounds use
+universal constants and count word length in the supplied alphabet.
+The weaker \(L^3\) estimates are also checked; Lean derives them from
+the stronger \(L^2\) estimates. Su's original clock is credited
+separately \cite{su}.
+
+\appendix
+\section{The squarefree trace estimate}
+
+The estimate in this appendix is the earlier project
+trace-volume argument \cite{trace}. It applies without a
+trace-field hypothesis. If a finite mortal complex action has
+dimension \(n\), it gives
+\[
+ \log(1+\ell_0)
+   =O\big(n^{2/3}\log^{4/3}(2n)\big).                 \tag{2}
+\]
+We include the proof for general finite mortal complex actions.
+
+\begin{lemma}\label{lem:volume}
+Let \(y_1,\ldots,y_t\) be linear forms of norm at most
+\(B>0\) on a complex Hilbert space. For \(1\le q\le t/4\),
+let \(N=\binom tq\), and let \(x_1,\ldots,x_N\) be vectors.
+For an absolute constant \(C\),
+\[
+ \left|\det\left[\prod_{i\in I}y_i(x_j)\right]_{|I|=q,\,j}\right|
+ \le
+ \left(\frac{(CB)^q}{\sqrt{q!}}\right)^N
+ \prod_{j=1}^N\|x_j\|^q .
+\]
+\end{lemma}
+\begin{proof}
+Let \(Y\) have rows \(y_i\). In the degree-\(q\) symmetric
+tensor power of \(\mathbb C^t\), the normalized squarefree
+monomials form an orthonormal basis of a subspace \(\mathcal D\)
+of dimension \(N\). The entries of the determinant, multiplied
+by \(\sqrt{q!}\), pair the images of this basis under
+\(\operatorname{Sym}^q Y^*\) with the vectors \(x_j^{\otimes q}\).
+It suffices to bound the volume of these basis images.
+
+Take an eigenbasis of \(YY^*\) with eigenvalues \(\sigma_i^2\).
+The normalized monomials in that basis have orthogonal images
+of norms \(\prod_i\sigma_i^{\alpha_i}\). Expand the unit
+exterior product of \(\mathcal D\) in the corresponding
+monomial exterior basis. A nonzero coefficient uses \(N\)
+monomials whose coordinate functions are independent on
+\(\mathcal D\). For fixed \(i,j\), the coordinates with
+\(\alpha_i\ge j\) factor through the \(j\)-th directional
+derivative in the variable \(i\) of the new basis. In the
+original coordinates this derivative takes squarefree
+polynomials of degree \(q\) to squarefree polynomials of
+degree \(q-j\). Thus at most \(\binom{t}{q-j}\) of the chosen
+monomials have \(\alpha_i\ge j\). Their total weight \(w_i\)
+in variable \(i\) is at most \(2qN/t\), by summing this
+geometrically decreasing bound over \(j\ge1\).
+Since \(\sum_i\sigma_i^2\le tB^2\) and \(\sum_i w_i=qN\),
+\[
+ \prod_i\sigma_i^{w_i}
+ \le B^{qN}\exp\!\left(\sum_i w_i\sigma_i^2/B^2\right)
+ \le (e^2 B)^{qN}.
+\]
+This bounds the volume, as the exterior images are orthogonal.
+Pairing with the column vectors now gives the lemma.
+\end{proof}
+
+\begin{proof}[Proof of (2)]
+It suffices to work on one irreducible complex composition
+quotient and concatenate in flag order. Let \(n\) be its
+dimension and \(H\) the current word of rank \(k>0\).
+Use the compressed return monoid as in (1). Its action is
+irreducible because the orbit of \(Px\) spans the ambient
+space for every nonzero \(x\) and \(Q\) is onto. By Burnside's
+theorem the returns span the full \(k\)-square algebra.
+Those with middle length at most \(n^2\), together with the
+identity, suffice by ambient span growth. Call this the
+initial menu. Lemma~\ref{lem:short} holds over \(\mathbb C\)
+using \(xx^*\) and the real space of Hermitian matrices.
+The norm bound and Lemma~\ref{lem:difference} also hold:
+use the invariant balanced convex hull of the orbit of
+a Euclidean ball. Its John ellipsoid is Hermitian by
+uniqueness and phase invariance, and the real Frobenius
+formula divides by two to give the complex one.
+
+Put \(L_n=\log(2n)\). Choose \(\Delta\ge1\), set
+\(\delta=\min\{\Delta,k\}\), and call returns short when the
+middle length is at most
+\(D=\lceil\exp(C_0\Delta^2\log(2\Delta)L_n)\rceil\).
+Suppose every product of at most \(\delta+2\) short returns
+has stable rank greater than \(k-\delta\).
+Choose a least positive rank idempotent \(e\) by linking a
+least-rank product to itself through the full matrix span,
+then taking an idempotent power. The nonzero \(eSe\)
+restrictions form a finite group on \(W=\im e\), with an
+invariant Hermitian metric. Some product of initial returns
+kills \(e\) on the left. In the last step it kills a nonzero
+column frame \(C_0=P_0|_W\), for \(P_0\) in the return
+monoid, by an initial return \(a\). Dually a nonzero row
+frame \(R_0=eQ_0\), with \(Q_0\) in that monoid, is killed
+on its right by an initial return \(b\).
+Set \(F=I-a^\omega\) and \(G=I-b^\omega\) for positive
+idempotent powers. They have ranks less than \(\delta\)
+and satisfy \(FC_0=C_0\) and \(R_0G=R_0\).
+
+Fix a unit vector \(u\) of \(W\). Form the vectors
+\(TC_0u\) for products \(T\) of at most \(\delta+1\) short
+returns, and add zero. Select at most \(k\) initial
+matrices \(U_i\) so that the rows of all \(R_0U_i\) span
+the dual. This is possible by the full matrix span. The
+profile with entries \(\|R_0U_iTC_0u\|^2\) is binary
+because each contact on \(W\) is zero or a group element.
+The zero profile detects the zero vector.
+
+Suppose \(t\) bits realize all \(2^t\) patterns. Choose a
+basis \(FA_jG\) of \(FM_k(\mathbb C)G\) from the initial
+menu. Its size \(a_0\) is at most \(\Delta^2\).
+Each tested bit is a quadratic polynomial in the coordinates
+\(z_{ij}(T)=\tr(FA_jG U_iT)\) and their conjugates.
+Indeed each component of \(R_0U_iTC_0u\) is linear in
+these traces, since \(FC_0=C_0\) and \(R_0G=R_0\).
+All functions of the \(t\) bits therefore lie in the span
+of monomials of degree at most \(2t\) on the \(2a_0t\)
+coordinates. Choose an independent monomial basis greedily
+in graded lexicographic order. It contains at least \(2^t\)
+terms, and every divisor of a selected monomial is selected
+by the argument of Lemma~\ref{lem:interpolation}, now without
+reducing powers. If the maximum support size is \(v\), then
+\[
+  2^t\le\sum_{j=0}^v\binom{2a_0t}{j}\binom{2t}{j}.
+\]
+For \(v\le t\) the right side is at most
+\((8e^2a_0(t/v)^2)^v\), by the binomial coefficient bound
+and a sum of at most \(v+1\le 2^v\) terms.
+Taking logarithms gives \(t=O(v\log(2a_0))\).
+The same conclusion is immediate for \(v>t\).
+Among the variables of a selected support of size \(v\),
+at least \(v/2\) are all traces or all conjugates of traces.
+Conjugate a relation if necessary. We obtain \(p\ge v/2\)
+trace coordinates whose squarefree products are independent
+on the tested points.
+
+For \(p\ge4\), set \(q=\lfloor p/4\rfloor\).
+There is a nonzero evaluation determinant \(\beta\) of
+the degree-\(q\) squarefree products on \(\binom pq\) tested
+points. All its entries are algebraic integers. Expanding
+\(F\) and \(G\) expresses the traces as signed sums of
+traces of monoid products, hence of roots of unity. Some
+conjugate of \(\beta\) has absolute value at least one.
+Extend that embedding to an automorphism of \(\mathbb C\)
+and transport the selected trace determinant and the action.
+Products and ranks are preserved. Choose John position
+anew for the resulting returns. Factor each entry before the squarefree
+products through
+\(X_T=TF\) and \(y_{ij}(X)=\tr(A_jG U_iX)\).
+The Frobenius norm of \(X_T\) is \(O(\sqrt\Delta)\) by
+Lemma~\ref{lem:difference}. That lemma also bounds
+\(\|y_{ij}\|\) by \(O(\sqrt\Delta)\): the difference is
+between \(A_jU_i\) and \(A_j b^\omega U_i\), and its
+rank is at most \(\Delta\).
+Lemma~\ref{lem:volume} now implies
+\(1\le ((C_1\Delta)^q/\sqrt{q!})^{\binom pq}\).
+Thus \(p=O(\Delta^2)\). This includes \(p<4\), and gives
+\(t=O(\Delta^2\log(2\Delta))\).
+
+The zero-profile indicator on the counted profiles has a
+polynomial representation of degree at most \(t\), where
+\(t\) is the largest number of bits realizing all patterns.
+Indeed all squarefree divisors of a retained monomial on
+\(j\) bits are independent, so all \(2^j\) patterns occur.
+At a current product \(B_0\) of fewer than \(\delta\) short
+factors and of positive rank, some initial \(T_0\) gives
+\(y=B_0T_0C_0u\ne0\). Apply the zero-profile test to \(T(w)y\).
+For short \(w\) its profile is among those counted. An
+original zero word satisfies the test even if it exceeds
+the horizon. The test is a polynomial of degree at most
+\(2t\) in the real coordinates of the ambient word matrix.
+Span growth of these monomials brings a success through
+length \(\binom{2n^2+2t}{2t}-1\le D\), by choice of \(C_0\).
+Thus a short return kills \(y\) and strictly lowers the
+current rank. Repeating at most \(\delta\) times contradicts
+the stable-rank assumption.
+
+It follows that a product of at most \(\delta+2\) short
+returns has stable rank at most \(k-\delta\). Its
+\(\delta\)-th power drops at least \(\delta\) ordinary ranks,
+since ranks strictly decrease with each power until
+stabilization. Equation (1) charges all copies of \(H\)
+and the middles. It multiplies \(|H|+D\) by at most
+\(1+\delta(\delta+2)\) at this step. There are at most
+\(1+n/\Delta\) batches. The resulting logarithmic length
+is
+\[
+ O\big(\Delta^2\log(2\Delta)L_n+
+       (1+n/\Delta)\log(2\Delta)\big).
+\]
+Choose \(\Delta=\lceil(n/L_n)^{1/3}\rceil\) to prove (2).
+\end{proof}
+
+\begingroup
+\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{i08}
+Project report and companion Lean library.
+\emph{A subexponential bound for finite rational matrix mortality}.
+Review revision r2, 7 December 2026.
+
+
+
+\bibitem{abs}
+B. Adamczewski, J. P. Bell, and D. Smertnig.
+\emph{A height gap theorem for coefficients of Mahler functions}.
+\href{https://ems.press/content/serial-article-files/32888}{Journal article}.
+
+\bibitem{john}
+F. John.
+\emph{Extremum problems with inequalities as subsidiary conditions}.
+In Studies and Essays Presented to R. Courant on his 60th Birthday,
+187--204, 1948.
+
+\bibitem{kr}
+S. Kiefer and A. Ryzhikov.
+\emph{The asymptotic size of finite irreducible semigroups of rational matrices}.
+STACS 2026, LIPIcs 364, article 60.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2026.60}{Proceedings}.
+\href{https://arxiv.org/html/2601.01236v3}{Author version v3}.
+
+\bibitem{km}
+S. Kiefer and C. Mascle.
+\emph{On nonnegative integer matrices and short killing words}.
+SIAM Journal on Discrete Mathematics 35, 1252--1267, 2021.
+\href{https://doi.org/10.1137/19M1250893}{DOI}.
+
+\bibitem{lrr}
+B. Letwin, V. Reis, and T. Rothvoss.
+\emph{Strongly log-concave measures and lattices}.
+\href{https://arxiv.org/abs/2610.29238v2}{arXiv:2610.29238v2},
+23 October 2026.
+
+\bibitem{r4}
+Project report.
+\emph{Minimum-rank and mortality bounds for finite real matrix monoids}.
+Self-published revision r4, 10 September 2026.
+\href{https://github.com/egilburg/aimath/tree/mortality-r4/mortality}
+{Report and verification}.
+
+\bibitem{rsd}
+O. Regev and N. Stephens-Davidowitz.
+\emph{A reverse Minkowski theorem}.
+Annals of Mathematics 199, 1--49, 2024.
+\href{https://doi.org/10.4007/annals.2024.199.1.1}{DOI}.
+
+\bibitem{rystsov}
+I. K. Rystsov.
+\emph{Rank of a finite automaton}.
+Cybernetics and Systems Analysis 28, 1992.
+\href{https://doi.org/10.1007/BF01125412}{DOI}.
+
+\bibitem{rystsovzero}
+I. K. Rystsov.
+\emph{Minimal zero words for second-order matrices}.
+Cybernetics and Systems Analysis 43, 2007.
+\href{https://doi.org/10.1007/s10559-007-0074-2}{DOI}.
+
+\bibitem{su}
+X. Su.
+\emph{Five open problems in synchronizing automata}, Round 77,
+rational mortality family.
+Public Lean repository, first evidence dated 1 December 2026.
+\href{https://github.com/piggy20060821/lean4-proofs-cerny-groups-and-automata-rendezvous/commit/3f8142596ad8ded9898b6276e94d338dff2a5d45}{Dated record}.
+\href{https://github.com/piggy20060821/lean4-proofs-cerny-groups-and-automata-rendezvous/blob/1511f9ada374cfa6ec419aff0ad684dfcd6207cd/cerny/five-open-problems/CernyOpenProblems/Round77/RationalFamily.lean}{Lean theorem and source}.
+
+\bibitem{trace}
+Project research note.
+\emph{Zero words in finite matrix actions}, 12 December 2026.
+Section 2 gives the squarefree trace-volume argument.
+
+\end{thebibliography}
+\endgroup
+\end{document}

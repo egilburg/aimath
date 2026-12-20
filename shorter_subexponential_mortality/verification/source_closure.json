@@ -1,0 +1,18 @@
+{
+  "entry_point": "shorter_subexponential_mortality.tex",
+  "build": "./build_report.sh",
+  "inputs": [
+    {
+      "file": "shorter_subexponential_mortality.tex",
+      "sha256": "8c25736c760aba7cfca060ea1c37c3ddf7aa87eafd2a0218096265b2cf53d8d5"
+    },
+    {
+      "file": "disclosure.tex",
+      "sha256": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c"
+    },
+    {
+      "file": "build_report.sh",
+      "sha256": "bfec5f707cc4bb2581c7666cb3a3a83a8674bef6a37dfa1b80950294eb47721b"
+    }
+  ]
+}

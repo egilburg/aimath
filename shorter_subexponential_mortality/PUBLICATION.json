@@ -1,0 +1,91 @@
+{
+  "title": "Shorter subexponential zero words for finite rational matrix monoids",
+  "edition": "r1",
+  "status": "released",
+  "cover_date": "2026-12-20",
+  "licence": "CC-BY-4.0",
+  "proof_revision": "871ef83be16ef32026a84d8ce0e5f82767565f72",
+  "proof_url": "https://github.com/egilburg/aimath/tree/871ef83be16ef32026a84d8ce0e5f82767565f72/shorter_subexponential_mortality",
+  "manuscript_files": [
+    "shorter_subexponential_mortality.tex",
+    "disclosure.tex",
+    "shorter_subexponential_mortality.pdf"
+  ],
+  "public_url": "https://github.com/egilburg/aimath/tree/shorter_subexponential_mortality-r1/shorter_subexponential_mortality",
+  "release_date": "2026-12-20",
+  "schema_version": 1,
+  "id": "shorter_subexponential_mortality",
+  "version": "r1",
+  "files": [
+    {
+      "path": "CORRECTIONS.txt",
+      "bytes": 186,
+      "sha256": "8b22e69498d1f847bed2e60c3958aab823d261435ce24ea5e24a273c8367a07d"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 17023,
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 752,
+      "sha256": "cf371b610639b6cc3da8c3b6e170f3779a3bcfb0b9cdae142e6664971eb84de2"
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 1162,
+      "sha256": "cb24eea549ef2c094bffc2483b0672ae8f9a4a4fab21555e734c4531a2fb8a07"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 198,
+      "sha256": "2c0a142c6aced9c69f473003b1484ac39a2123e10c87635ae10f4dbe04cdcc45"
+    },
+    {
+      "path": "build_report.sh",
+      "bytes": 589,
+      "sha256": "bfec5f707cc4bb2581c7666cb3a3a83a8674bef6a37dfa1b80950294eb47721b"
+    },
+    {
+      "path": "citation.bib",
+      "bytes": 328,
+      "sha256": "628b7914a01e91c4de982f9da74cebb695370a46de1cff56dfb6ca8f853d181f"
+    },
+    {
+      "path": "disclosure.tex",
+      "bytes": 1190,
+      "sha256": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c"
+    },
+    {
+      "path": "shorter_subexponential_mortality.pdf",
+      "bytes": 387066,
+      "sha256": "ea5d2f858c8f03b656d951e29bcfe49010d060d2cedc3ce26fb22a7e4b173107"
+    },
+    {
+      "path": "shorter_subexponential_mortality.tex",
+      "bytes": 44768,
+      "sha256": "8c25736c760aba7cfca060ea1c37c3ddf7aa87eafd2a0218096265b2cf53d8d5"
+    },
+    {
+      "path": "verification/BUILD_AND_AUDITS.txt",
+      "bytes": 774,
+      "sha256": "338419563506fe3fcc5cb732ecebfd79e46951065dd2b887f6cd40e3969ca9c6"
+    },
+    {
+      "path": "verification/CLAIM_MAP.txt",
+      "bytes": 6379,
+      "sha256": "ea4a90a0ff89872583b318e6f83e95e95a67a825323dd813cc7f690b0ef870ce"
+    },
+    {
+      "path": "verification/PROVENANCE.json",
+      "bytes": 896,
+      "sha256": "a8a0a0a380c4d6fa15c046bd724a70fd7ca2fca61ebcda9a73c1861354f45c0e"
+    },
+    {
+      "path": "verification/source_closure.json",
+      "bytes": 517,
+      "sha256": "9e2aef15ae0b8fff57a3756f53a641a221c2134f120ce178995695a2b6f3ad0b"
+    }
+  ]
+}

@@ -346,3 +346,11 @@ This edition carries over the written arguments and links to the standalone
 Lean 4.37.1 project that checks Theorem 1(1)–(3) and Lemma 2.
 Edition archive: https://github.com/egilburg/aimath/tree/real_corank_one_projection_monoids-r6/real_corank_one_projection_monoids
 Pinned Lean project: https://github.com/egilburg/aimath/tree/9653e484af5fdfe2a9a1664cb5acfdd392a33a11/real_corank_one_projection_monoids
+
+2026-12-20-r1 — Shorter subexponential zero words for finite rational matrix monoids
+The report proves the shorter subexponential zero-word bound for finite
+rational matrix monoids and gives an absolutely irreducible cubic example.
+The standalone Lean project verifies the numbered results and Appendix A
+equation (2).
+Edition archive: https://github.com/egilburg/aimath/tree/shorter_subexponential_mortality-r1/shorter_subexponential_mortality
+Pinned Lean project: https://github.com/egilburg/aimath/tree/871ef83be16ef32026a84d8ce0e5f82767565f72/shorter_subexponential_mortality
