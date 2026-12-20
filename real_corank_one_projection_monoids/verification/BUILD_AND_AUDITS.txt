@@ -1,32 +1,24 @@
-BUILD AND AUDIT
-Revision r4
+Build and audit
+Revision r6
 
-From a writable copy of the package root, build the report with
+Build the report with sh build_report.sh from the report package.
 
-    sh build_report.sh
+To reproduce the proof, use the project at this immutable revision:
+https://github.com/egilburg/aimath/tree/9653e484af5fdfe2a9a1664cb5acfdd392a33a11/real_corank_one_projection_monoids
 
-The toolchain uses latexmk and pdfLaTeX with ordinary TeX Live packages and
-Latin Modern. The build script sets a fixed source date for reproducibility.
+    git clone --branch lean https://github.com/egilburg/aimath.git
+    cd aimath
+    git checkout --detach 9653e484af5fdfe2a9a1664cb5acfdd392a33a11
+    cd real_corank_one_projection_monoids
+    LAKE_ARTIFACT_CACHE=false lake build
+    lake env lean -DwarningAsError=true Audit.lean
+    lake comparator --paranoid
 
-For Lean, install elan to select the version in lean/lean-toolchain. From
-the package root run
+The project pins Lean 4.37.1, Mathlib, and the other public dependencies.
+The Comparator replay uses Linux with bubblewrap and user namespaces. The
+four comparison targets cover Theorem 1(1)–(3) and Lemma 2. The three
+permitted axioms are propext, Quot.sound, and Classical.choice.
 
-    cd lean
-    lake exe cache get
-    LAKE_ARTIFACT_CACHE=false lake build RealCorankOneMonoids
-    lake env lean -DwarningAsError=true Audit.lean > audit-output.txt
-    diff -u ../verification/lean-audit.txt audit-output.txt
-
-The cache command is optional. It fetches public dependency artifacts.
-For a clean replay use an empty local lean/.lake/build directory. The Lake
-manifest pins Mathlib and all transitive packages. The entrypoint imports
-the local proof modules using only those public dependencies.
-
-Read CLAIM_MAP.txt for theorem-level correspondence. Defs and
-TransverseGraph give the projection and contact foundations.
-TreeAndClassification and Reducible prove classification and optimal
-length. ParallelAlgorithm proves the rational algorithm. NC2Base,
-NC2Primitives and the specialized circuit modules build its Boolean
-implementations. NC2Circuits contains the final algorithm theorem and
-the bundled main theorem. Audit.lean prints the checked statements and
-their transitive axiom dependencies.
+The build, axiom audit and independent-kernel checks were run for the pinned
+proof inputs on 20 December 2026. This report reuses those verified inputs.
+https://github.com/egilburg/aimath/blob/9653e484af5fdfe2a9a1664cb5acfdd392a33a11/real_corank_one_projection_monoids/verification/PORT.md#build-and-audit-receipt

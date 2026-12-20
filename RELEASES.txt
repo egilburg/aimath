@@ -339,3 +339,10 @@ explicitly in its main theorem. The reviewed proof arguments and Lean
 sources carry over to the new editions.
 Focused archive: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r4/abstract_freeness/deciding_abstract_freeness
 Full archive: https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r4/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters
+
+2026-12-20-r6 — Real corank-one projection monoids
+
+This edition carries over the written arguments and links to the standalone
+Lean 4.37.1 project that checks Theorem 1(1)–(3) and Lemma 2.
+Edition archive: https://github.com/egilburg/aimath/tree/real_corank_one_projection_monoids-r6/real_corank_one_projection_monoids
+Pinned Lean project: https://github.com/egilburg/aimath/tree/9653e484af5fdfe2a9a1664cb5acfdd392a33a11/real_corank_one_projection_monoids

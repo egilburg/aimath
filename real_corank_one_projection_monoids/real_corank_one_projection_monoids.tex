@@ -24,7 +24,7 @@
 \title{Real corank-one projection monoids}
 \author{}
 \date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
-      \small Revision r4 \(\cdot\) 3 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/real_corank_one_projection_monoids-r4/real_corank_one_projection_monoids}{Archived edition}}
+      \small Revision r6 \(\cdot\) 20 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/real_corank_one_projection_monoids-r6/real_corank_one_projection_monoids}{Archived edition}}
 \begin{document}
 \maketitle
 
@@ -522,12 +522,12 @@ Finiteness of arbitrary rational matrix monoids is decidable in
 \(\mathrm{PSPACE}\) \cite{AEGLSW}.
 
 \paragraph{Lean verification.}
-The accompanying Lean development checks all three parts of
+The \href{https://github.com/egilburg/aimath/tree/9653e484af5fdfe2a9a1664cb5acfdd392a33a11/real_corank_one_projection_monoids}{Lean~4.37.1 project} checks all three parts of
 Theorem~\ref{thm:main} and Lemma~\ref{lem:sparse}.
+The \href{https://github.com/egilburg/aimath/blob/9653e484af5fdfe2a9a1664cb5acfdd392a33a11/real_corank_one_projection_monoids/verification/CLAIM_MAP.md}{claim map} identifies the four declarations compared against the statement file.
 The circuit formalization uses nonempty rational input lists.
 The empty alphabet gives the identity monoid and the empty optimal word.
-The \href{https://github.com/egilburg/aimath/blob/real_corank_one_projection_monoids-r4/real_corank_one_projection_monoids/verification/CLAIM_MAP.txt}{claim map} identifies the checked declarations and points to
-the reproduction instructions.
+The \href{https://github.com/egilburg/aimath/blob/9653e484af5fdfe2a9a1664cb5acfdd392a33a11/real_corank_one_projection_monoids/README.md#build-and-verify}{build and audit guide} gives commands for a clean replay.
 
 \begin{thebibliography}{99}
 \bibitem{Fayers}

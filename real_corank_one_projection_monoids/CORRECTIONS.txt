@@ -1,11 +1,14 @@
-CORRECTIONS AND EDITION HISTORY
-Current manuscript/package version: r4
+Real corank-one projection monoids
+Revision r6 · 20 December 2026
 
-This revision adds the standalone Lean verification of Theorem 1 and
-Lemma 2. The written arguments carry over from public r2.
+Report a correction at https://github.com/egilburg/aimath/issues. Include the
+edition link, page or theorem, and a description of the issue. For a Lean
+issue, include the proof commit and declaration or command.
 
-Report issues with the revision, theorem or declaration, and a concrete
-example or proof reference at https://github.com/egilburg/aimath/issues.
+Edition archive
+https://github.com/egilburg/aimath/tree/real_corank_one_projection_monoids-r6/real_corank_one_projection_monoids
 
-Public r2
-https://github.com/egilburg/aimath/tree/real_corank_one_projection_monoids-r2/real_corank_one_projection_monoids
+Revision r6 updates the verification links to the pinned standalone Lean
+project and carries over the written proofs, bibliography and recorded
+review from r4. The earlier edition remains available at
+https://github.com/egilburg/aimath/tree/real_corank_one_projection_monoids-r4/real_corank_one_projection_monoids
