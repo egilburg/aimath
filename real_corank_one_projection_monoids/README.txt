@@ -17,6 +17,9 @@ https://github.com/egilburg/aimath/blob/9653e484af5fdfe2a9a1664cb5acfdd392a33a11
 Palomar registered proof
 https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000094&version=1
 
+Hexagon report edition
+https://hexagonmath.org/2612.05076v1
+
 The declaration mapping and replay instructions are in verification/.
 The written proofs and recorded mathematical review carry over from r4.
 
