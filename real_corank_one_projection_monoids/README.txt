@@ -14,6 +14,9 @@ Its exact source and build guide are available at
 https://github.com/egilburg/aimath/tree/9653e484af5fdfe2a9a1664cb5acfdd392a33a11/real_corank_one_projection_monoids
 https://github.com/egilburg/aimath/blob/9653e484af5fdfe2a9a1664cb5acfdd392a33a11/real_corank_one_projection_monoids/README.md#build-and-verify
 
+Palomar registered proof
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000094&version=1
+
 The declaration mapping and replay instructions are in verification/.
 The written proofs and recorded mathematical review carry over from r4.
 
