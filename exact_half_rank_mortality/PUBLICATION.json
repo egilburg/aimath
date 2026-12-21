@@ -28,13 +28,13 @@
     },
     {
       "path": "README.txt",
-      "bytes": 964,
-      "sha256": "9c156be1ad5c2dbef3424216e249fc4948982409ee037da803a763cdef6239a2"
+      "bytes": 1076,
+      "sha256": "3a0032d7f7c7fc9c1431491b7e7aed22c18c6b9358d13b3c3e846ffca43e38b9"
     },
     {
       "path": "SHA256SUMS",
       "bytes": 1148,
-      "sha256": "d1bc9706465efc04d5b85f709ebf543c01fe416fc59071973d9cefb60e73c2e4"
+      "sha256": "d9795c7d7987aa6311f77051029b3120c4822683c607b95340646f466c0c35ba"
     },
     {
       "path": "THIRD_PARTY_NOTICES.txt",
