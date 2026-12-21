@@ -14,3 +14,9 @@ https://github.com/egilburg/aimath/tree/871ef83be16ef32026a84d8ce0e5f82767565f72
 
 Statement correspondence
 https://github.com/egilburg/aimath/blob/871ef83be16ef32026a84d8ce0e5f82767565f72/shorter_subexponential_mortality/verification/CLAIM_MAP.md
+
+Palomar registration, version 1
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000036&version=1
+
+Hexagon deposit, version 1
+https://hexagonmath.org/2612.05399v1
