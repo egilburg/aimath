@@ -354,3 +354,12 @@ The standalone Lean project verifies the numbered results and Appendix A
 equation (2).
 Edition archive: https://github.com/egilburg/aimath/tree/shorter_subexponential_mortality-r1/shorter_subexponential_mortality
 Pinned Lean project: https://github.com/egilburg/aimath/tree/871ef83be16ef32026a84d8ce0e5f82767565f72/shorter_subexponential_mortality
+
+2026-12-21-r5 — Exact mortality at half rank
+
+The report carries over the mathematical statements and arguments from r4.
+The standalone Lean 4.37.1 project checks the exact real and complex half-rank
+thresholds, the first real excess threshold, Lemmas 3–5 and the boundary
+examples. It exposes eleven statements through Comparator.
+Edition archive: https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r5/exact_half_rank_mortality
+Pinned Lean project: https://github.com/egilburg/aimath/tree/3c426336e649a9cb3237216c57b1bcdca2762124/exact_half_rank_mortality

@@ -1,38 +1,35 @@
 {
-  "edition": "r4",
-  "revision": "r4",
-  "human_expert_review": {
-    "status": "not_recorded"
-  },
+  "edition": "r5",
+  "originally_formalized_edition": "https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r4/exact_half_rank_mortality",
   "written_proof": {
     "source_edition": "r2",
-    "edition_check": "The mathematical statements, arguments, examples and references match r2.",
+    "edition_check": "The mathematical statements, arguments, examples and references match r4. The r4 record identifies r2 as the source of the retained written proof review.",
     "named_review_credit": [
       "GPT 6.2 Astra",
       "Gemini Neon"
     ],
-    "named_review_credit_source": "User's cross-system report of the mathematical review."
+    "named_review_credit_source": "User's cross-system report of the mathematical review.",
+    "review_date": "unrecorded in the r4 proof review summary"
   },
-  "lean": {
-    "status": "passed",
-    "checked_on": "2026-12-01",
-    "toolchain": "leanprover/lean4:v4.33.1",
-    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "build": "LAKE_ARTIFACT_CACHE=false lake build ExactHalfRankMortality",
-    "audit": "lake env lean -DwarningAsError=true Audit.lean",
-    "declarations_checked": 106,
-    "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "claim_map": "verification/CLAIM_MAP.txt",
-    "scope": "Both exact-threshold theorems, Lemmas 3–5, the two classical bounds, and the stated boundary witnesses."
+  "model_credit": {
+    "source": "submitter_reported",
+    "models": [
+      "Astra",
+      "Gemini Neon"
+    ]
   },
+  "human_expert_review": "unrecorded",
+  "proof_revision": "3c426336e649a9cb3237216c57b1bcdca2762124",
+  "proof_project": "https://github.com/egilburg/aimath/tree/3c426336e649a9cb3237216c57b1bcdca2762124/exact_half_rank_mortality",
+  "scope": "See CLAIM_MAP.txt",
+  "proof_check": "The r5 proof tree has the same Lean source and configuration hashes as the passing v4.37.1 build, axiom audit and paranoid Comparator comparison.",
+  "comparator_targets": 11,
+  "transitive_axiom_checks": 117,
+  "verification_date": "2026-12-21",
+  "source_closure": "verification/source_closure.json",
+  "report_sha256": "a494ac86f53c9f3d67da8635126711ffacad39197bc333438dbab412098bbd2a",
   "artifact_validation": {
-    "checked_on": "2026-12-01",
-    "result": "Two byte-identical renders per edition. Checked disclosure, revision, references, links and PDF metadata.",
-    "report_sha256": "d244ed4af84c5f58cf5172d1dd0e4735e1c6f2e2bb7856c20c45715118249015",
-    "source_closure": "verification/source_closure.json"
+    "checked_on": "2026-12-21",
+    "method": "Two matching pdfLaTeX builds, page rendering, and source and link checks."
   }
 }

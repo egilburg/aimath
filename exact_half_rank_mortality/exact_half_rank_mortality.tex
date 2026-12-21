@@ -1,4 +1,6 @@
 \documentclass[11pt]{article}
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
 \usepackage[margin=1in]{geometry}
@@ -19,8 +21,7 @@
 
 \title{Exact mortality at half rank}
 \author{}
-\date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
-      \small Revision r4 \quad 1 December 2026 \quad \href{https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r4/exact_half_rank_mortality}{Archived edition}}
+\date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]\small Revision r5 \(\cdot\) 21 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r5/exact_half_rank_mortality}{Edition archive}}
 
 \begin{document}
 \maketitle
@@ -573,11 +574,12 @@ shorter. The complex extremum five at \(r=1\) therefore requires
 three supplied matrices.
 
 \paragraph{Lean verification.}
-The accompanying Lean development checks both threshold theorems,
-including the attaining actions, the corner and profile lemmas, and
-the boundary examples. It also proves the Hurwitz--Radon and complex
-Clifford bounds used here. The \href{https://github.com/egilburg/aimath/blob/exact_half_rank_mortality-r4/exact_half_rank_mortality/verification/CLAIM_MAP.txt}{claim map} identifies the
-declarations and gives reproduction instructions.
+The standalone Lean 4.37.1 project verifies the real and complex
+thresholds, including their attaining actions, Lemmas~\ref{lem:corner}--\ref{lem:span},
+and the rank-one and excess-dimension examples. The
+\href{https://github.com/egilburg/aimath/blob/3c426336e649a9cb3237216c57b1bcdca2762124/exact_half_rank_mortality/verification/CLAIM_MAP.md}{claim map} gives the corresponding declarations and
+build and audit instructions. The same project also checks the
+Hurwitz--Radon and complex Clifford results used here.
 
 \begin{thebibliography}{99}
 \bibitem{Rystsov}

@@ -8,6 +8,8 @@ AI-generated mathematical reports. Some reports include reproducible Lean verifi
 
 Each report package includes a PDF, editable TeX, references, build instructions, citation and license information, and verification records. Reports with Lean verification identify the focused sources and pinned dependencies in the edition archive or on the [Lean branch](https://github.com/egilburg/aimath/tree/lean). The verification records describe the propositions and assumptions checked for each edition.
 
+The r5 edition of [*Exact mortality at half rank*](https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r5/exact_half_rank_mortality) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/3c426336e649a9cb3237216c57b1bcdca2762124/exact_half_rank_mortality).
+
 The reports are project artifacts for inspection and reproduction. Each opens with a document status and AI disclosure section and credits prior work in the text and bibliography.
 
 [CC BY 4.0](LICENSE.txt) applies to rights that can be granted. Each package records its third-party notices and license exceptions.

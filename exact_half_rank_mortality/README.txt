@@ -1,16 +1,22 @@
 Exact mortality at half rank
-Revision r4 · 1 December 2026
+Revision r5, 21 December 2026
 
-The real and complex exact half-rank thresholds and the first
-real excess threshold are proved in the report. The supplement
-includes the sharpness witnesses and the classical dimension
-bounds used in its proofs.
+Theorems 1 and 2, Lemmas 3–5, and the explicit examples carry over
+from r4. The standalone Lean project verifies the exact thresholds,
+attaining constructions, profile lemmas, and boundary examples.
 
-Read exact_half_rank_mortality.pdf, or rebuild it with sh build_report.sh.
-The complete human-readable proofs are in the report.
-See verification/CLAIM_MAP.txt and verification/BUILD_AND_AUDITS.txt for
-the scope, dependencies and reproduction instructions.
-The canonical AI disclosure records the mathematical review
-credit. No human expert review is recorded.
+Run ./build_report.sh with pdfLaTeX to rebuild the report. The bibliography
+is embedded in the TeX file. See verification/ for statement correspondence
+and verification commands.
 
-See LICENSE.txt and THIRD_PARTY_NOTICES.txt.
+Report archive
+https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r5/exact_half_rank_mortality
+
+Pinned standalone Lean project
+https://github.com/egilburg/aimath/tree/3c426336e649a9cb3237216c57b1bcdca2762124/exact_half_rank_mortality
+
+Claim map
+https://github.com/egilburg/aimath/blob/3c426336e649a9cb3237216c57b1bcdca2762124/exact_half_rank_mortality/verification/CLAIM_MAP.md
+
+Originally formalized edition r4
+https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r4/exact_half_rank_mortality
