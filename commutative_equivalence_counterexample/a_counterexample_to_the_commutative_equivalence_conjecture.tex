@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,top=23mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage{microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{153F62}
+\hypersetup{pdfauthor={},pdftitle={A counterexample to the commutative equivalence conjecture},
+  colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\w}[1]{\text{\ttfamily #1}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A counterexample to the\\[3pt]
+commutative equivalence conjecture\par}
+\vspace{7pt}
+Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\\[3pt]
+{\small Revision r2 \enspace $\cdot$ \enspace 22 December 2026 \enspace $\cdot$ \enspace \href{https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r2/commutative_equivalence_counterexample}{Archived edition}}
+\end{center}
+\input{disclosure}
+
+\begin{abstract}
+The commutative equivalence conjecture asks whether one can turn
+every finite maximal code into a prefix code by permuting the letters
+within each word. We give a negative answer. Our binary code has
+307 words of maximum length 21. In any prefix representation, 39 of
+these words would have to account for 127 distinct words with five
+$a$'s and four $b$'s. There are only 126. We give a direct proof of
+unique decipherability and maximality. The excess in this counting
+obstruction can be arbitrarily large. The commutative quotient
+has exactly two irreducible factors, both of degree ten.
+\end{abstract}
+
+\section{The question}
+
+A \emph{code} over a finite alphabet is a set of nonempty words such
+that two finite sequences of its words with the same concatenation
+are equal. It is \emph{maximal} if no strictly larger code over the
+same alphabet contains it. A set is \emph{prefix} if no member is a
+proper prefix of another. Two sets of words are \emph{commutatively
+equivalent} if there is a bijection between them preserving the number
+of occurrences of each letter in each word.
+
+The commutative equivalence conjecture in \emph{Codes and Automata}
+\cite[\S14.6 and Appendix, p.~593]{BPR} asserts that every finite maximal
+code is commutatively equivalent to a prefix set. Maximality matters
+here. Shor's example \cite{Shor} already rules out the assertion for
+arbitrary finite codes. See De Felice \cite{DF} for the distinction
+between the two questions. The familiar Kraft--McMillan bound
+only takes the lengths into account. Here one must also preserve
+the number of words with each possible distribution of letters.
+
+\begin{theorem}\label{thm}
+There is a finite maximal code $C$ over $\{a,b\}$ with no
+commutatively equivalent prefix set. It has $307$ words, the longest
+of length $21$.
+\end{theorem}
+
+We construct $C$ by a factorization in noncommuting variables.
+One factor has a single negative term. In the product defining the
+code, all negative contributions cancel. A different product counts
+how many words of given letter counts would remain available in a
+prefix tree. In that product the negative term survives.
+
+\newpage
+\section{Construction of the code}
+
+We identify a finite set of words with its sum in
+$\mathbb Z\langle a,b\rangle$. The empty word $\eps$ corresponds to
+$1$. Products count concatenations with their multiplicities.
+Put $A=a+b$ and $X=\w{abbb}$. Take the following sets.
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}
+$U$ & \ttfamily 1 a b aa ab\\
+$H$ & \ttfamily ba bb aab aba abb bba bbb aabb abba abbb baab aaabb abaab aaaabb\\
+$P$ & \ttfamily 1 ba bb aab bab baaaa baaab bbaab bbbab aabbab babaab babbab\\
+    & \ttfamily baaaaba baaaaaab bbaabbab baaaabaaab baaaababab
+\end{tabular}
+\end{center}
+Set
+\begin{equation}\label{factor}
+       Q=U+(H-1)X,\qquad C=1+P(A-1)Q .
+\end{equation}
+We first prove that $C$ has nonnegative coefficients. The constant
+term of $C$ is zero. Since $U$ is closed under taking suffixes,
+\[
+ L=1+(A-1)U=\{\w{ba},\w{bb},\w{aaa},\w{baa},\w{aab},\w{bab}\}
+\]
+is a suffix code. Each nonempty member of $P$ ends in a word of $L$
+whose removal leaves a member of $P$. Thus $C_0=1+PL-P\ge0$.
+Passing from $C_0$ to $C$ changes only words ending in $X$. Such
+words in $PL$ must use the final factor $\w{bb}$, and none belongs
+to $P$. Hence the part of $C_0$ ending in $X$ is $SX$, where
+$S=\{u:u\w{ab}\in P\}$.
+
+By expanding $(A-1)(H-1)=1+Y-D$ we find
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}
+$D$ & \ttfamily a b ba bb aab\\
+$Y$ & \ttfamily aaab aaba baba babb bbba bbbb aabba aabbb baabb babba babbb bbaab\\
+    & \ttfamily aabaab baaabb babaab aaaaabb baaaabb
+\end{tabular}
+\end{center}
+Separating the words that end in $X$ now gives
+\[
+              C=(C_0-SX)+(S+P+PY-PD)X .
+\]
+It remains to check $PD\le S+P+PY$. For the row $p$ and column
+$d$ below, $s$ means $pd\in S$, $0$ means $pd\in P$, and $j>0$
+means that $pd$ splits into a word of $P$ and a word of $Y$ of
+length $j$. For instance $\w{aab}\cdot\w{ba}=\w{aabba}\in Y$.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lccccc@{\qquad\quad}lccccc@{}}
+\toprule
+$p$ & $a$ & $b$ & $ba$ & $bb$ & $aab$ & $p$ & $a$ & $b$ & $ba$ & $bb$ & $aab$\\
+\midrule
+$1$      & $s$ & $s$ & 0 & 0 & 0 & \w{aabbab}     & 4 & 4 & 5 & 5 & 6\\
+\w{ba}   & $s$ & 0   & $s$ & $s$ & 0 & \w{babaab} & 4 & 5 & 5 & 5 & 6\\
+\w{bb}   & $s$ & $s$ & 4 & 4 & 0 & \w{babbab}     & 4 & 4 & 5 & 5 & 6\\
+\w{aab}  & 4 & $s$ & 5 & 5 & 6 & \w{baaaaba}    & $s$ & $s$ & 4 & 4 & 0\\
+\w{bab}  & 4 & 4 & 5 & 5 & 0 & \w{baaaaaab}     & 4 & 7 & 5 & 5 & 6\\
+\w{baaaa}& $s$ & 4 & 0 & 7 & 0 & \w{bbaabbab}    & 4 & 4 & 5 & 5 & 6\\
+\w{baaab}& 4 & 6 & 5 & 5 & 6 & \w{baaaabaaab}   & 4 & 6 & 5 & 5 & 6\\
+\w{bbaab}& 4 & $s$ & 5 & 5 & 6 & \w{baaaababab} & 4 & 4 & 5 & 5 & 6\\
+\w{bbbab}& 4 & 4 & 5 & 5 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+A repeated word in $PD$ would require $p,pb$ or $p,paa$ in $P$,
+by comparing the suffixes in $D$. Only $\w{ba},\w{bab}$ qualify.
+Thus the repeated words are $\w{baba}$ and $\w{babb}$. For each,
+the row $\w{ba}$ uses $S$ and the row $\w{bab}$ uses $PY$.
+The table accounts for all multiplicities, proving $C\ge0$.
+
+\newpage
+\section{Unique decipherability and maximality}
+
+The conclusion that $C$ is a finite maximal code now follows from
+\cite[Theorem 14.2.4]{BPR}. We give a short direct argument for
+this particular factorization.
+
+Write $F[w]$ for the coefficient of a word $w$ in a series $F$.
+In the ring of formal series in noncommuting variables, put
+\[
+ C^*=(1-C)^{-1}=1+C+C^2+\cdots,\qquad G=C^*P .
+\]
+The coefficients of $C^*$ count parses with multiplicities.
+Since $P\ge1$ and $C\ge0$, we have $0\le C^*\le G$.
+Both $P$ and $Q$ have constant term one, so they are invertible
+as formal series. Inverting $1-C=P(1-A)Q$ gives
+\[
+                         QG=(1-A)^{-1}=A^*.
+\]
+Every word has coefficient one on the right.
+
+Putting $b=0$ in \eqref{factor} gives
+$1+(a-1)(1+a+a^2)=a^3$. Thus $C[\w{aaa}]=1$.
+Since $G=P+CG$, prepending this word
+gives $G[w]\le G[\w{aaa}w]$.
+The only negative term in $Q$ is $-X$, and $X=\w{abbb}$ is
+never a prefix of $\w{aaa}w$. At that word every contribution to
+$QG$ is therefore nonnegative, including the contribution from the
+constant term of $Q$. We obtain
+\[
+            0\le C^*[w]\le G[w]\le G[\w{aaa}w]\le 1 .
+\]
+This proves at once that $C$ has coefficients in $\{0,1\}$ and
+that its support is a code.
+
+At $a=b=1/2$, equation \eqref{factor} gives Kraft sum one.
+Adding even one word would violate the Kraft--McMillan inequality,
+so $C$ is maximal. Indeed, for a finite binary code of maximum length
+$m$ and Kraft sum $s$, products of $k$ codewords are distinct.
+At each length $\ell$ there are at most $2^\ell$ such products,
+so $s^k\le km$ and hence $s\le1$.
+
+Evaluating instead at $a=b=1$ gives
+$1+17(5+14-1)=307$ words. The highest degree terms come from
+$PAHX$ and have length $10+1+6+4=21$.
+
+\section{The obstruction to a prefix set}
+
+A bar denotes passage to commuting variables. Thus
+$\overline C=\sum_{w\in C}a^{|w|_a}b^{|w|_b}$, where $|w|_x$
+denotes the number of occurrences of $x$ in $w$.
+For a prefix set $B$,
+the words having a prefix in $B$ form the disjoint union of the
+sets $uA^*$ for $u\in B$. Thus the coefficient of $a^ib^j$ in
+$(1-\overline B)/(1-a-b)$ counts the words with $i$ copies of $a$
+and $j$ copies of $b$ having no prefix in $B$. In particular it
+is nonnegative. This is the necessary part of
+\cite[Theorem 14.6.4]{BPR}. Commutatively equivalent sets give the
+same series.
+
+By \eqref{factor} we have
+\[
+  \frac{1-\overline C}{1-a-b}
+    =\overline P\,\overline U+
+       (\overline P\,\overline H-\overline P)\,ab^3 .
+\]
+The coefficient of $a^5 b^4$ is $-1$. Indeed, the word $\w{baaaa}$
+is the sole member of $P$ with counts $(4,1)$. Every word of $H$
+contains a $b$, the only word of $P$ without a $b$ is $1$, and
+$H$ has no word with counts $(4,1)$. Finally a contribution from
+$PU$ would require one of
+\[
+                     (5,4),\ (4,4),\ (5,3),\ (3,4),\ (4,3)
+\]
+in $P$. None occurs. This proves Theorem~\ref{thm}. \hfill$\square$
+
+In fact this is the only negative coefficient. Apart from $1$ and
+$\w{baaaa}$, each member of $P$ splits as $pd$ with $p\in P$ and
+$d$ one of $\w{ba},\w{bb},\w{aab},\w{bab}$. Pair $p$ with the
+corresponding word $\w{ba},\w{bb},\w{aab},\w{abb}$ of $H$.
+This injection preserves letter counts. Thus
+$\overline P\,\overline H\ge\overline P-1-a^4b$.
+Also $\overline P\,\overline U\ge ab^3$ from $\w{bb}\cdot\w{ab}$.
+The quotient is therefore bounded below coefficientwise by $-a^5b^4$.
+
+\newpage
+\section{The two irreducible factors}
+
+What can be inferred from the factorization of the quotient, quite
+apart from the signs of its coefficients? By a theorem of
+Sch\"utzenberger \cite[Corollary~14.5.3 and p.~534]{BPR}, if the
+quotient of a finite maximal code is irreducible over the integers,
+at least two of the properties prefix, suffix and synchronized hold.
+
+Our code is neither prefix ($\w{baba},\w{babaa}\in C$) nor suffix
+($\w{aaa},\w{bbaaa}\in C$). It is synchronized, that is, of degree
+one. Indeed, its degree divides both $3$ and $4$, since $\w{aaa}$
+and $\w{bbbb}$ are codewords \cite[Theorem~13.5.8]{BPR}. The quotient
+must therefore be reducible. We determine its complete factorization.
+
+\begin{theorem}
+In $\mathbb Z[a,b]$ the quotient $(1-\overline C)/(1-a-b)$ is the
+product of two irreducible polynomials $p=\overline P$ and
+$q=\overline Q$, each of total degree ten.
+\end{theorem}
+
+\begin{proof}
+The identity follows from \eqref{factor}. Collecting like terms
+in the lists of Section~3 gives
+\[
+\begin{aligned}
+ p={}&1+(a+a^2+a^4)b+(1+a+a^3+a^5+a^6)b^2\\
+     &+(a^2+2a^3+a^7)b^3+(a+a^2+a^6)b^4+a^3b^5,\\
+ q={}&1+a+a^2+(1+a)b+ab^3(h-1),\\
+ h={}&(a+2a^2)b+(1+2a+3a^2+2a^3+a^4)b^2+(1+a)b^3 .
+\end{aligned}
+\]
+Here $h=\overline H$. To test irreducibility, put $a=t$ and
+$b=t+1$ and reduce modulo $7$. In order of \emph{increasing}
+powers of $t$, the two coefficient lists are
+\[
+\begin{aligned}
+ p(t,t+1)&:\quad (2,5,4,5,6,4,3,6,4,0,2),\\
+ q(t,t+1)&:\quad (2,4,0,5,4,5,5,0,3,0,1).
+\end{aligned}
+\]
+For either polynomial $f$ in this display, Euclidean division in
+$\mathbb F_7[t]$ gives
+\[
+       \gcd(f,t^{7^i}-t)=1\qquad (i=1,2,3,4,5).
+\]
+For a short way to check the calculation, start with $r=t$ and
+repeat five times. Replace $r$ by the remainder of $r^7$ modulo
+$f$ and take the monic gcd of $f$ and $r-t$.
+
+An irreducible factor of degree $i$ would divide $t^{7^i}-t$,
+since its roots belong to the field with $7^i$ elements. A proper
+factorization in degree ten would have such a factor with $i\le5$.
+Thus both reductions are irreducible. Neither substitution nor
+reduction can increase degree, and each polynomial still has degree ten after the two operations. Hence each factor in any proposed factorization would
+retain its degree. The constant terms of $p$ and $q$ are one,
+so a constant integer factor could only be a unit.
+\end{proof}
+
+The negative term $-ab^3$ of $q$ is compensated in $pq$ at its
+own position. It is its product with $a^4b$ in $p$ that leaves
+the deficit at $a^5b^4$ found in Section~5.
+
+\paragraph{Letter probabilities.}
+For $a,b>0$ with $a+b=1$, the mean length of a codeword is
+$(a\partial_a+b\partial_b)\overline C=pq$, by differentiating
+$\overline C=1+(a+b-1)pq$ before imposing $a+b=1$.
+On this line $q$ has the same values as
+$(1+ab(a+b-1))q$, which has nonnegative coefficients by direct
+multiplication. Thus the mean length admits two nonnegative
+polynomial factors on the probability line, although the formal
+quotient in independent variables has a negative coefficient.
+
+\newpage
+\section{Consequences}
+
+\paragraph{A finite completion.}
+There are $\binom94=126$ words with five $a$'s and four $b$'s.
+A prefix with $i\le5$ copies of $a$ and $j\le4$ copies of $b$
+occupies $\binom{9-i-j}{5-i}$ of them, irrespective of the order
+of its letters. For the words of $C$ within these bounds, expanding
+\eqref{factor} gives the following counts.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr|r@{}}
+\toprule
+Length & 3 & 4 & 5 & 6 & 7 & 8 & 9 & Total\\
+\midrule
+Words & 2 & 5 & 6 & 5 & 3 & 11 & 7 & 39\\
+Places required & 35 & 26 & 30 & 13 & 5 & 11 & 7 & 127\\
+\bottomrule
+\end{tabular}
+\end{center}
+These 39 words admit a finite maximal completion, namely $C$.
+Yet no set containing them can be commutatively equivalent to
+a prefix set. Indeed, the images of the 39 words alone would
+already require 127 places.
+
+\paragraph{Positive factorization.}
+A factorization $1-C=P'(1-A)Q'$ with nonnegative $P',Q'$ would
+give a nonnegative quotient after commutation
+\cite[Corollary 14.6.6]{BPR}. Our example therefore also fails
+positive factorization. The implication cannot be reversed. For Li's 111-word counterexample to
+Schützenberger's positive factorization conjecture \cite{Li},
+the commutative quotient has 47 positive coefficients and no
+negative ones. This can be checked from the list in \cite{Li} by
+starting with $q_{00}=1$ and using
+$q_{ij}=q_{i-1,j}+q_{i,j-1}-c_{ij}$ for $i+j>0$, where $c_{ij}$
+counts the words with $i$ copies of $a$ and $j$ of $b$ and negative
+indices give zero. The entire row of total degree 15 vanishes,
+and there are no longer words. The sufficiency part of
+\cite[Theorem 14.6.4]{BPR} now applies.
+
+\begin{corollary}
+For finite maximal binary codes, the number of negative coefficients
+of the quotient and their absolute values are both unbounded.
+\end{corollary}
+\begin{proof}
+Let $T$ consist of the words of $C$ with six $a$'s and nine $b$'s.
+There are twelve, since at $(6,9)$ the contributions of $PaQ$,
+$PbQ$ and $PQ$ in \eqref{factor} are $8,9,5$, respectively.
+For $r\ge0$ put
+\[
+             C_r=\bigcup_{i=0}^{r-1} T^i(C\setminus T)\ \cup\ T^r C.
+\]
+Read successive words of $C$ up to and including the first one
+outside $T$, stopping in any case after $r+1$ words. Unique
+decipherability of $C$ recovers the individual words, and this
+rule recovers the blocks. Thus $C_r$ is a code. Telescoping gives
+$1-C_r=(1+T+\cdots+T^r)(1-C)$, so Kraft equality and maximality
+are preserved. The quotient for $C_r$ is the quotient for $C$
+multiplied by $\sum_{i=0}^r(12a^6b^9)^i$. At $(5+6i,4+9i)$
+the $j$th summand requires degree $9+15(i-j)$ in the original
+quotient. This lies in $[0,20]$ only for $j=i$. Hence for
+$0\le i\le r$ the coefficient is $-12^i$. Since the original
+quotient has only one negative coefficient, these $r+1$ are all
+the negative coefficients.
+\end{proof}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{BPR} J. Berstel, D. Perrin and C. Reutenauer.
+\href{https://doi.org/10.1017/CBO9781139195768}{\emph{Codes and Automata}}.
+Cambridge University Press, 2010.
+\bibitem{DF} C. De Felice.
+\href{https://doi.org/10.25596/jalc-2023-287}{Finite maximal codes and factorizations of cyclic groups}.
+\emph{J. Autom. Lang. Comb.} \textbf{28} (2023), 287--338.
+\bibitem{Li} S. Li.
+\href{https://github.com/SatoriYoukai/schutzenberger-counterexample/tree/23a117132fbbf41099a13ebc510beecc0a87f773}{\emph{A Binary Counterexample to Schützenberger's Factorization Conjecture}}.
+Public report, 2026.
+\bibitem{Shor} P. W. Shor.
+\href{https://doi.org/10.1016/0097-3165(85)90032-9}{A counterexample to the triangle conjecture}.
+\emph{J. Combin. Theory Ser.~A} \textbf{38} (1985), 110--112.
+\end{thebibliography}
+\endgroup
+\end{document}

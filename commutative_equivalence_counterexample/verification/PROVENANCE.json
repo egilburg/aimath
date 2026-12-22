@@ -1,0 +1,67 @@
+{
+  "publication_id": "commutative_equivalence_counterexample",
+  "title": "A counterexample to the commutative equivalence conjecture",
+  "version": "r2",
+  "edition_date": "2026-12-22",
+  "edition_url": "https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r2/commutative_equivalence_counterexample",
+  "artifact_sha256": {
+    "a_counterexample_to_the_commutative_equivalence_conjecture.tex": "ebe90dfcae0806248a6d7875532afcd17cc881bbfe8c39c6b1ef7473c3f46847",
+    "a_counterexample_to_the_commutative_equivalence_conjecture.pdf": "207af8de08c1f56d0c7bc79e442c7cdc59dd40732155d2aac98e1ffe8cab6edd",
+    "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+    "verify.py": "d29e01fe7bc10c88cc06e6e67ad79af5965feea8df7771ed8772d892bbbf2423",
+    "build_report.sh": "eb5619df4d3608af749af7994af15b1c767e8ffc9c254a312514f78c90fc564f"
+  },
+  "formalization": null,
+  "expert_review": "None reported",
+  "checks": [
+    {
+      "date": "2026-12-22",
+      "model": "OpenAI Codex (specific model build unrecorded)",
+      "role": "Independent adversarial review of the five-page proof",
+      "scope": "Theorems 1 and 2, finite completion, comparison and Corollary 3",
+      "method": "Checked the book statements, signed cancellations, formal inversion, maximality, counts and grouping. Transcribed p, h and q independently, multiplied against the 307 words, checked the degree-preserving specializations and the ten gcds, and verified the probability-line identities.",
+      "outcome": "Passed. The two factors are distinct and irreducible. Reducibility alone follows from the book corollary.",
+      "limit": "The proof was reviewed in prose. The two lines identifying this edition were added separately."
+    },
+    {
+      "date": null,
+      "reported_on": "2026-12-22",
+      "model": "Gemini Neon",
+      "role": "Independent mathematical check",
+      "scope": "Five-page revision before the two title-block lines were changed",
+      "outcome": "Pass reported by the submitter",
+      "limit": "Exact check date, model build and detailed method unavailable."
+    },
+    {
+      "date": "2026-12-22",
+      "role": "Editorial and mathematical cross-check",
+      "model": "OpenAI Codex (specific model build unrecorded)",
+      "scope": "Book statement and criterion, the same binary code and its stochastic polynomial, consequences, comparison with Li, rendered proof",
+      "outcome": "Passed. Body and disclosure unchanged from the reviewed text.",
+      "limit": "No conclusion about priority or the least possible example."
+    },
+    {
+      "date": "2026-12-22",
+      "tool": "CPython 3.12.14, standard library, assertions enabled",
+      "commands": [
+        "python3 verify.py",
+        "python3 verify.py /path/to/words.txt"
+      ],
+      "scope": "Finite checks in CLAIM_MAP.txt",
+      "optional_input": {
+        "url": "https://github.com/SatoriYoukai/schutzenberger-counterexample/blob/23a117132fbbf41099a13ebc510beecc0a87f773/words.txt",
+        "sha256": "656f261f3f2ee7405bc98bce3bc3d6d4c1956121d8171681b6075ed39113f399"
+      },
+      "result": "Passed with and without the optional input. 307 output lines.",
+      "stdout_sha256": "4d8bcbed543661d0f1769c0b460cc31308e3e050ee608135fdf528b7743ceabd",
+      "limit": "Assumes correct parsing, integer arithmetic and execution. No formal verification."
+    },
+    {
+      "date": "2026-12-22",
+      "tool": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+      "command": "sh build_report.sh",
+      "result": "Two passes, five pages. Visual check and comparison to reviewed body passed.",
+      "limit": "The PDF trailer identifier can vary between builds. Other TeX installations may also affect output."
+    }
+  ]
+}

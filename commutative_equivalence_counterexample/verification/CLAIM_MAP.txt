@@ -1,0 +1,41 @@
+A counterexample to the commutative equivalence conjecture · r2
+
+Theorem 1 (pages 1–3). Sections 3 and 4 give a finite maximal code.
+The checker reads the sets, verifies the 85 cancellations with their
+multiplicities, expands the signed product and finds 307 distinct words,
+with longest length 21. It also checks unique decipherability by
+Sardinas–Patterson (454 nonempty residuals, no empty residual) and
+Kraft equality with denominator 2^21. The direct proof on page 3
+does not depend on this computation.
+
+Section 5. Commuting the letters leaves one negative coefficient,
+−1 at (5,4). The checker independently computes the quotient by the
+prefix counting recurrence and compares it to the commuted product.
+
+Theorem 2 (Section 6, page 4). The same code is synchronized and
+neither prefix nor suffix. Corollary 14.5.3 of Codes and Automata
+implies reducibility. The proof identifies the two distinct irreducible
+factors over the integers. The checker computes both factors from
+the construction, checks the specializations modulo seven, and tests
+the five gcds for each. Adversarial review independently checked the
+printed bivariate expansions, the passage back to integer polynomials
+and the identity on the probability line. The checker does not parse
+those expansions or check the cited theorems.
+
+Section 7. The 39 eligible words require 127 of 126 positions. Both
+rows of the table are checked. The same 307 words give a finite maximal
+completion of those 39. No general decision procedure follows.
+
+Section 7, positive factorization. With the optional input in README.txt
+the checker obtains 47 positive and no negative coefficients for Li's
+111-word example. The separate failure of positive factorization for
+that example is credited to Li. The example is unnecessary for Theorem 1.
+
+Corollary 3 (page 5). The checker verifies the three counts 8, 9 and 5,
+giving 12 words of composition (6,9). The proof of the grouping rule,
+its maximality and the r+1 coefficients −12^i for 0 ≤ i ≤ r is written
+in full and was reviewed as mathematics. No finite run of the checker
+proves the assertion for every r.
+
+The written proof received adversarial LLM review. No formal proof or
+human expert validation is claimed. See PROVENANCE.json for details.

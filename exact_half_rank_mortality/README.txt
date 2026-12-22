@@ -23,3 +23,6 @@ https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r4/exact_half_
 
 Palomar registration, version 1
 https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000116&version=1
+
+Hexagon deposit, version 1
+https://hexagonmath.org/2612.05631v1
