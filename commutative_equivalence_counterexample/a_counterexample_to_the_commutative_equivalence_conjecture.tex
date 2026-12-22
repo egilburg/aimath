@@ -22,7 +22,7 @@
 commutative equivalence conjecture\par}
 \vspace{7pt}
 Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\\[3pt]
-{\small Revision r1 \enspace $\cdot$ \enspace 22 December 2026 \enspace $\cdot$ \enspace \href{https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r1/commutative_equivalence_counterexample}{Archived edition}}
+{\small Revision r2 \enspace $\cdot$ \enspace 22 December 2026 \enspace $\cdot$ \enspace \href{https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r2/commutative_equivalence_counterexample}{Archived edition}}
 \end{center}
 \input{disclosure}
 
@@ -34,7 +34,8 @@ within each word. We give a negative answer. Our binary code has
 these words would have to account for 127 distinct words with five
 $a$'s and four $b$'s. There are only 126. We give a direct proof of
 unique decipherability and maximality. The excess in this counting
-obstruction can be arbitrarily large.
+obstruction can be arbitrarily large. The commutative quotient
+has exactly two irreducible factors, both of degree ten.
 \end{abstract}
 
 \section{The question}
@@ -223,6 +224,79 @@ This injection preserves letter counts. Thus
 $\overline P\,\overline H\ge\overline P-1-a^4b$.
 Also $\overline P\,\overline U\ge ab^3$ from $\w{bb}\cdot\w{ab}$.
 The quotient is therefore bounded below coefficientwise by $-a^5b^4$.
+
+\newpage
+\section{The two irreducible factors}
+
+What can be inferred from the factorization of the quotient, quite
+apart from the signs of its coefficients? By a theorem of
+Sch\"utzenberger \cite[Corollary~14.5.3 and p.~534]{BPR}, if the
+quotient of a finite maximal code is irreducible over the integers,
+at least two of the properties prefix, suffix and synchronized hold.
+
+Our code is neither prefix ($\w{baba},\w{babaa}\in C$) nor suffix
+($\w{aaa},\w{bbaaa}\in C$). It is synchronized, that is, of degree
+one. Indeed, its degree divides both $3$ and $4$, since $\w{aaa}$
+and $\w{bbbb}$ are codewords \cite[Theorem~13.5.8]{BPR}. The quotient
+must therefore be reducible. We determine its complete factorization.
+
+\begin{theorem}
+In $\mathbb Z[a,b]$ the quotient $(1-\overline C)/(1-a-b)$ is the
+product of two irreducible polynomials $p=\overline P$ and
+$q=\overline Q$, each of total degree ten.
+\end{theorem}
+
+\begin{proof}
+The identity follows from \eqref{factor}. Collecting like terms
+in the lists of Section~3 gives
+\[
+\begin{aligned}
+ p={}&1+(a+a^2+a^4)b+(1+a+a^3+a^5+a^6)b^2\\
+     &+(a^2+2a^3+a^7)b^3+(a+a^2+a^6)b^4+a^3b^5,\\
+ q={}&1+a+a^2+(1+a)b+ab^3(h-1),\\
+ h={}&(a+2a^2)b+(1+2a+3a^2+2a^3+a^4)b^2+(1+a)b^3 .
+\end{aligned}
+\]
+Here $h=\overline H$. To test irreducibility, put $a=t$ and
+$b=t+1$ and reduce modulo $7$. In order of \emph{increasing}
+powers of $t$, the two coefficient lists are
+\[
+\begin{aligned}
+ p(t,t+1)&:\quad (2,5,4,5,6,4,3,6,4,0,2),\\
+ q(t,t+1)&:\quad (2,4,0,5,4,5,5,0,3,0,1).
+\end{aligned}
+\]
+For either polynomial $f$ in this display, Euclidean division in
+$\mathbb F_7[t]$ gives
+\[
+       \gcd(f,t^{7^i}-t)=1\qquad (i=1,2,3,4,5).
+\]
+For a short way to check the calculation, start with $r=t$ and
+repeat five times. Replace $r$ by the remainder of $r^7$ modulo
+$f$ and take the monic gcd of $f$ and $r-t$.
+
+An irreducible factor of degree $i$ would divide $t^{7^i}-t$,
+since its roots belong to the field with $7^i$ elements. A proper
+factorization in degree ten would have such a factor with $i\le5$.
+Thus both reductions are irreducible. Neither substitution nor
+reduction can increase degree, and each polynomial still has degree ten after the two operations. Hence each factor in any proposed factorization would
+retain its degree. The constant terms of $p$ and $q$ are one,
+so a constant integer factor could only be a unit.
+\end{proof}
+
+The negative term $-ab^3$ of $q$ is compensated in $pq$ at its
+own position. It is its product with $a^4b$ in $p$ that leaves
+the deficit at $a^5b^4$ found in Section~5.
+
+\paragraph{Letter probabilities.}
+For $a,b>0$ with $a+b=1$, the mean length of a codeword is
+$(a\partial_a+b\partial_b)\overline C=pq$, by differentiating
+$\overline C=1+(a+b-1)pq$ before imposing $a+b=1$.
+On this line $q$ has the same values as
+$(1+ab(a+b-1))q$, which has nonnegative coefficients by direct
+multiplication. Thus the mean length admits two nonnegative
+polynomial factors on the probability line, although the formal
+quotient in independent variables has a negative coefficient.
 
 \newpage
 \section{Consequences}

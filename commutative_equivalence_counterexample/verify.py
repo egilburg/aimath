@@ -1,8 +1,8 @@
-"""Check the finite data in Draft 1. Use Python 3.10+ with assertions on.
+"""Check the finite data in Draft 2. Use Python 3.10+ with assertions on.
 
 By default read just the adjacent LaTeX and write the 307 words to stdout.
 Optionally supply the path to Li's words.txt as the sole argument to check
-the comparison in Section 6 as well. No downloads or third-party libraries.
+the comparison in Section 7 as well. No downloads or third-party libraries.
 """
 
 from collections import Counter
@@ -37,6 +37,59 @@ def quotient(words):
 
 def residuals(left, right):
     return {v[len(u):] for u in left for v in right if v.startswith(u)}
+
+
+def trim(c):
+    while c and not c[-1]:
+        c.pop()
+    return c
+
+
+def remainder(g, f):
+    # Repeated leading-term cancellation in F_7[t].
+    g = trim(g[:])
+    inv = pow(f[-1], -1, 7)
+    while len(g) >= len(f):
+        k, c = len(g)-len(f), g[-1]*inv
+        for j, a in enumerate(f):
+            g[j+k] = (g[j+k]-c*a) % 7
+        trim(g)
+    return g
+
+
+def check_factorization(tex, P, Q, words):
+    assert {"baba", "babaa", "aaa", "bbaaa"} <= words
+    p, q = commute(Counter(P)), commute(Q)
+    assert len(+p) == 16 and len(+q) == 14 and -q == Counter({(1, 3): 1})
+    # Compare the reductions directly with the numerical lists in the proof.
+    for c, label in [(p, "p"), (q, "q")]:
+        line = next(row for row in tex.splitlines() if label + "(t,t+1)" in row)
+        f = [int(x) for x in line.split("quad (")[1].split(")")[0].split(",")]
+        assert len(f) == 11 and f[-1] and c[0, 0] == 1
+        expected = [0] * 11
+        for (i, j), a in c.items():
+            assert i + j <= 10
+            for k in range(j+1):
+                expected[i+k] += a*comb(j, k)
+        assert f == [x % 7 for x in expected]
+        r = [0, 1]
+        for _ in range(5):
+            # Seventh power in characteristic seven.
+            seventh = [0]*(7*(len(r)-1)+1)
+            seventh[::7] = r
+            r = remainder(seventh, f)
+            u, v = f, r[:] + [0, 0]
+            v[1] = (v[1]-1) % 7
+            while trim(v):
+                u, v = v, remainder(u, v)
+            assert len(u) == 1 and u[0] != 0
+    # Coefficients of the alternative representative on a+b=1.
+    positive = Counter(q)
+    for (i, j), n in q.items():
+        positive[i+1, j+1] -= n
+        positive[i+2, j+1] += n
+        positive[i+1, j+2] += n
+    assert not -positive and sum(positive.values()) == 36
 
 
 def check_data(tex):
@@ -113,6 +166,7 @@ def check_data(tex):
     assert len(words) == 307 and max(map(len, words)) == 21
     assert sum(2 ** (21 - len(w)) for w in words) == 2**21
     assert {w for w in words if len(set(w)) == 1} == {"aaa", "bbbb"}
+    check_factorization(tex, P, Q, words)
     seen = set()
     current = residuals(words, words) - {""}
     while current:

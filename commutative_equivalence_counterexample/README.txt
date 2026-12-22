@@ -1,12 +1,19 @@
 A counterexample to the commutative equivalence conjecture
-Revision r1 · 22 December 2026
+Revision r2 · 22 December 2026
 Source: https://github.com/egilburg/aimath
-https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r1/commutative_equivalence_counterexample
+https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r2/commutative_equivalence_counterexample
 
 Every word may be rearranged independently. Even with this freedom,
 a finite maximal code need not have a prefix representative. The
-four-page report gives an explicit binary counterexample and a proof
+five-page report gives an explicit binary counterexample and a proof
 that can be checked by hand. No minimality or priority claim is made.
+
+This revision adds the complete factorization of the commutative
+quotient for the same 307 words. Section 6 applies Corollary 14.5.3
+of Codes and Automata and proves that both factors are irreducible.
+The original proof and the family of unbounded deficits are retained.
+The first edition remains available at
+https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r1/commutative_equivalence_counterexample
 
 Read a_counterexample_to_the_commutative_equivalence_conjecture.pdf.
 The .tex file contains the bibliography and uses disclosure.tex.
@@ -27,7 +34,7 @@ Use Python 3.10 or later, standard library only, with assertions enabled.
 
 The output is the 307 words, one per line, in lexicographic order.
 Its SHA-256 is 4d8bcbed543661d0f1769c0b460cc31308e3e050ee608135fdf528b7743ceabd.
-For the separate comparison in Section 6, download the original words.txt
+For the separate comparison in Section 7, download the original words.txt
 from the following source and supply its path as the only argument.
 
 https://github.com/SatoriYoukai/schutzenberger-counterexample/blob/23a117132fbbf41099a13ebc510beecc0a87f773/words.txt
