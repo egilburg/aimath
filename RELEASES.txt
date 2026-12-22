@@ -363,3 +363,10 @@ thresholds, the first real excess threshold, Lemmas 3–5 and the boundary
 examples. It exposes eleven statements through Comparator.
 Edition archive: https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r5/exact_half_rank_mortality
 Pinned Lean project: https://github.com/egilburg/aimath/tree/3c426336e649a9cb3237216c57b1bcdca2762124/exact_half_rank_mortality
+
+2026-12-22-r1 — A counterexample to the commutative equivalence conjecture
+
+A finite maximal binary code has no commutatively equivalent prefix code.
+The four-page proof includes an unbounded family of counting obstructions.
+The optional checker verifies the finite calculations. No Lean proof is included.
+Edition archive: https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r1/commutative_equivalence_counterexample

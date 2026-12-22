@@ -1,0 +1,4 @@
+Report a correction at https://github.com/egilburg/aimath/issues.
+Identify the title, revision r1, page and passage. Explain the issue
+and provide a correction or reproducible input if available. Include
+the tool versions for a build or verification problem.

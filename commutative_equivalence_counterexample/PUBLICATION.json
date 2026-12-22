@@ -1,0 +1,28 @@
+{
+  "publication_id": "commutative_equivalence_counterexample",
+  "title": "A counterexample to the commutative equivalence conjecture",
+  "version": "r1",
+  "edition_date": "2026-12-22",
+  "edition_url": "https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r1/commutative_equivalence_counterexample",
+  "tag": "commutative_equivalence_counterexample-r1",
+  "license": "CC-BY-4.0",
+  "source": "https://github.com/egilburg/aimath",
+  "citation": "citation.bib",
+  "corrections": "https://github.com/egilburg/aimath/issues",
+  "verification": "verification/PROVENANCE.json",
+  "report": "a_counterexample_to_the_commutative_equivalence_conjecture.pdf",
+  "review": "Adversarial LLM review and finite checks. No Lean formalization or expert review recorded.",
+  "files_sha256": {
+    "CORRECTIONS.txt": "025a0cf7789dee6f42c6322c3306f369cf4a1f7a8600b1fa2edc04272c842784",
+    "LICENSE.txt": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+    "README.txt": "286d39b82da7021bd72d76f0e2df5f1939444c0ffbd877e2b8840a0f84fdc537",
+    "a_counterexample_to_the_commutative_equivalence_conjecture.pdf": "c0835310194068d65c2f9d0b1171e62259cdb02994cdd412e00121bbbe7a3359",
+    "a_counterexample_to_the_commutative_equivalence_conjecture.tex": "d6a4619b2ae0760bcafc5dc4599bfa7c13f2838b79a003e06f5146d5cb4c0aac",
+    "build_report.sh": "eb5619df4d3608af749af7994af15b1c767e8ffc9c254a312514f78c90fc564f",
+    "citation.bib": "56d34267cb046ba7c9e03282d9569869a2cb478f84947a0ff8a0b94730e53fbe",
+    "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+    "verification/CLAIM_MAP.txt": "23411b5c06282ce17279757344e9a3bc200f59e0da18233f4a62f781a161f3a0",
+    "verification/PROVENANCE.json": "28914451fff0bf90b6c448ed0c1e483c7ebf8adc77bb18cfacc935530547b7f9",
+    "verify.py": "640327c7fe21793be01e55dce219fb1a6cfc346e5f33cb521b44b49f9bd0ef31"
+  }
+}
