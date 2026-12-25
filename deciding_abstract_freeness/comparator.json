@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DecidingAbstractFreenessPalomar.main_theorem",
+    "DecidingAbstractFreenessPalomar.main_f2_concrete",
+    "DecidingAbstractFreenessPalomar.main_rat_concrete",
+    "DecidingAbstractFreenessPalomar.ring_iso_iff_alg_iso",
+    "DecidingAbstractFreenessPalomar.example_x_xSq_free",
+    "DecidingAbstractFreenessPalomar.cycle_criterion_lemma",
+    "DecidingAbstractFreenessPalomar.one_cell_acyclic_necessary",
+    "DecidingAbstractFreenessPalomar.binary_pcp_undecidable",
+    "DecidingAbstractFreenessPalomar.pcp12_verifier_and_reduction",
+    "DecidingAbstractFreenessPalomar.pcp_homog_reduction_of_two_le_card"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
