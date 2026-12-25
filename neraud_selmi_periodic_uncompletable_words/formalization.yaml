@@ -1,0 +1,232 @@
+version: "v0.4"
+
+project:
+  name: A counterexample to the Néraud–Selmi conjecture on periodic uncompletable words
+  description: >-
+    For a finite code of maximum codeword length k and least deciphering delay d,
+    the Néraud–Selmi conjecture (§5.2, p. 161) predicts that every
+    d-right-uncompletable word t of length (d+1)k admits a single separator s of
+    length at most k for which (ts)^k is uncompletable. This formalization
+    refutes the conjecture via an explicit 25-word binary prefix code of height
+    five with unique length-five root t = 00101, where every separator of length
+    at most five has all positive powers (ts)^m in Fact(X*) while s = 000001
+    yields an uncompletable fifth power (Theorem 1). It proves the boundary-cycle
+    and height-exponent characterizations (Lemmas 2–3), exact shortest excluded
+    period 11 (Corollary 4), delay-zero minimality of height five over every
+    finite alphabet of size at least two via 23 canonical root patterns (Theorem 5
+    and Corollary 6), an explicit binary lift for every height k ≥ 88 with exact
+    minimum repeated gap 10M + 1 - j = 10k/9 + O(1) whose unique-root saturation
+    retains the lower bound and rules out every uniform k + C cap (Theorem 7 and
+    corollaries, plus the (19/9)k^2 - O(k) witness-length lower bound), and
+    varying-gap witnesses with gaps of length at most 2k - 1 using at most
+    2(⌊log₂(k+1)⌋ + 1) distinct gaps for finite-delay codes and at most two when
+    the reversed code also has finite delay (Theorem 8). It also checks the
+    shortest ordinary missing factor length 20 (Appendix A), all 2,047 short
+    seed gaps and 7 tail periods (Appendix B), and the height-87 endpoint giving
+    the exact onset 88 of the construction.
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [cs.FL, math.CO]
+  msc2020: ["68R15", "94A45", "20M05"]
+
+sources:
+  - title: A counterexample to the Néraud–Selmi conjecture on periodic uncompletable words, public r5
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/93f2bfc4e950cc16ccddf4e331538d1dad30224a/neraud_selmi_periodic_uncompletable_words/neraud_selmi_periodic_uncompletable_words.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: "On codes with a finite deciphering delay: constructing uncompletable words"
+    type: paper
+    authors: [Jean Néraud, Carla Selmi]
+    location: https://doi.org/10.1016/S0304-3975(99)00160-7
+    relationship: background
+    note: >-
+      Theoretical Computer Science 255 (2001), 151–162. Defines the deciphering
+      delay condition (Definition 2.4), right-uncompletable words (§3.1), and
+      states the repeated-separator conjecture (§5.2, p. 161) refuted by
+      Theorem 1 and Theorem 7, plus the varying-gap prefix bound 2k^2 - k
+      (Remark 3.6).
+  - title: On the minimal uncompletable word problem
+    type: paper
+    authors: [Gabriele Fici, Elena V. Pribavkina, Jacques Sakarovitch]
+    location: https://arxiv.org/abs/1002.1928v2
+    relationship: background
+    note: >-
+      arXiv:1002.1928v2 (2010), Example 3. Context comparison for shortest
+      uncompletable words of arbitrary finite sets.
+  - title: On non-complete sets and Restivo's conjecture
+    type: paper
+    authors: [Vladimir V. Gusev, Elena V. Pribavkina]
+    location: https://doi.org/10.1007/978-3-642-22321-1_21
+    relationship: background
+    note: >-
+      DLT 2011, LNCS 6795, pp. 239–250. Context comparison for the
+      5k^2 - 17k + 13 family of arbitrary finite sets.
+  - title: The Frobenius and factor universality problems of the Kleene star of a finite set of words
+    type: paper
+    authors: [Maksymilian Mika, Marek Szykuła]
+    location: https://doi.org/10.1145/3447237
+    relationship: background
+    note: >-
+      Journal of the ACM 68 (2021), article 18. Context comparison for
+      exponential shortest missing length in arbitrary finite sets.
+  - title: On finite monoids over nonnegative integer matrices and short killing words
+    type: paper
+    authors: [Stefan Kiefer, Corto Mascle]
+    location: https://doi.org/10.4230/LIPIcs.STACS.2019.43
+    relationship: background
+    note: >-
+      STACS 2019, LIPIcs 126, 43:1–43:13. Context comparison for polynomial
+      bounds in total codeword length for finite codes.
+  - title: Quadratic bounds for uncompletable words and matrix mortality
+    type: paper
+    authors: [Rahul Chandelkar, Samrath Singh Chadha]
+    location: https://arxiv.org/abs/2609.30817v2
+    relationship: adapts
+    note: >-
+      arXiv:2609.30817v2 (2026), Theorem 1.1 and Lemma 2.5. The proof of
+      Theorem 8 adapts the cyclic-shift averaging idea (Lemma 2.5), and
+      Section 7 cites the height-only 4k^2 - 3k bound on uniquely decipherable
+      codes (Theorem 1.1) for context comparison.
+  - title: On incomplete and synchronizing finite sets
+    type: paper
+    authors: [Arturo Carpi, Flavio D'Alessandro]
+    location: https://arxiv.org/abs/1612.07881
+    relationship: background
+    note: >-
+      arXiv:1612.07881 (2016), §5 question 6. Historical motivation for
+      polynomial uncompletable-word bounds.
+
+related_formalizations:
+  - id: https://github.com/egilburg/aimath/tree/93f2bfc4e950cc16ccddf4e331538d1dad30224a/neraud_selmi_periodic_uncompletable_words/lean
+    relationship: adapts
+    note: The standalone r5 Lean 4.33.1 supplement supplied the 8 mathematical modules and root entry point for this v4.37.1 port.
+
+status:
+  scope: >-
+    Complete mathematical scope of the r5 report's formal claims: Theorem 1
+    (height-five counterexample, unique length-five root, all powers for
+    |s| ≤ 5, missing fifth power for s = 000001, exact minimum 6), Lemmas 2–3
+    (boundary-cycle and height-exponent criteria), Corollary 4 (shortest
+    excluded period 11), Theorem 5 and Corollary 6 (delay-zero minimum height
+    five over every finite alphabet of size at least 2 via 23 canonical root
+    patterns), Theorem 7 (explicit binary lift for k ≥ 88, exact formula
+    10M + 1 - j, matching witness, scaled 10k/9 + O(1) bounds, unique-root
+    saturation), the uniform k + C refutation and (19/9)k^2 - O(k) witness
+    length lower bound, Theorem 8 (varying-gap bounds 2(⌊log₂(k+1)⌋ + 1) and
+    ≤ 2 for bidirectional finite delay with gaps of length at most 2k - 1, both
+    for arbitrary valid delay d and instantiated at leastDecipheringDelay),
+    Appendix A (shortest missing factor length 20, plus 23 canonical patterns
+    and refutation trees in Audit.lean), and Appendix B (height-87 readable
+    root and exact onset 88, plus 2,047 short seed gaps and 7 acyclic tail
+    periods in Audit.lean). The open uniform linear one-gap upper bound and
+    length comparisons to external literature remain outside the declared formal
+    endpoints.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: Lean module-system port, exact statement comparison, and build and axiom checks.
+  notes: >-
+    The source report credits AI for the original mathematics and GPT 6.2 Astra
+    and Gemini Neon for joint mathematical review of the report. This Lean port
+    reuses the 8 modules under NeraudSelmiPeriodic/, the root entry point, and
+    the CC BY 4.0 license from the r5 supplement and ports them to Lean v4.37.1
+    with module headers and Palomar Comparator entrypoints. The source report
+    contains its full AI disclosure. The public formalization is maintained in
+    https://github.com/egilburg/aimath.
+
+fidelity:
+  divergences: >-
+    In the rendered r5 PDF, Section 1 is the opening Document status and AI
+    disclosure section, so the mathematical results appear in Sections 2–6
+    (Theorem 1, Lemmas 2–3, Corollary 4, Theorem 5, Corollary 6, Theorems 7–8)
+    and Appendices A–B. In Challenge.lean and Solution.lean, Theorem 1
+    quantifies exDict.Nonempty existentially (rather than referencing the proof
+    term exDict_nonempty in the type), Theorem 7 quantifies
+    (liftCode k).Nonempty and (uniqueRootCode k).Nonempty existentially, and
+    Lemma 3 quantifies the nonemptiness witness hv : t ++ s ≠ [] universally so
+    Challenge.lean stays proof-free. Internal computational certificates (CodeDegree.Periodic.*,
+    canonicalPatterns_count, refutationTrees_verified, seedDict_short_gaps_cycle,
+    seedTailPairs_acyclic, computedTail_mem_seedTailPairs) remain in the proved
+    library and are audited in Audit.lean rather than duplicated in
+    Challenge.lean. Note that Theorem 8's explicit bound is
+    2 * (Nat.log 2 (k + 1) + 1) = O(log(k + 1)) and the witness lower bound is
+    expressed in integers as 19 * k^2 ≤ 9 * len + 194 * k.
+review:
+  status: agent-reviewed
+  notes: >-
+    The r5 provenance and claim map record review of the written arguments and
+    the earlier Lean 4.33.1 verification. Machine-checked in Lean v4.37.1 with
+    Audit.lean (-DwarningAsError=true) and sandboxed lake comparator --paranoid
+    across all 6 independent kernels (reproducible in Linux with bubblewrap),
+    plus independent read-back review of all 14 Challenge/Solution statements
+    against the r5 report. Details are recorded in verification/PORT.md.
+    Independent human expert review is unrecorded.
+
+alignment:
+  namespace: NeraudSelmiPeriodicPalomar
+  statements:
+    - source: Theorem 1 (height-five binary prefix counterexample, exact minimum separator length 6)
+      lean: NeraudSelmiPeriodicPalomar.theorem_1_complete
+      module: Solution
+      status: proved
+    - source: Lemma 2 (boundary cycle iff all positive powers are factors)
+      lean: NeraudSelmiPeriodicPalomar.lemma_2_boundary_cycle_iff
+      module: Solution
+      status: proved
+    - source: Lemma 3 (prefix-code boundary cycle iff height-th power is a factor)
+      lean: NeraudSelmiPeriodicPalomar.lemma_3_prefix_cycle_iff_pow
+      module: Solution
+      status: proved
+    - source: Corollary 4 (shortest excluded period length 11)
+      lean: NeraudSelmiPeriodicPalomar.corollary_4_shortest_excluded_period
+      module: Solution
+      status: proved
+    - source: Theorem 5 (delay-zero separator bound at heights 1 through 4)
+      lean: NeraudSelmiPeriodicPalomar.theorem_5_min_height_delay_zero
+      module: Solution
+      status: proved
+    - source: Corollary 6 (height 5 minimal over every finite alphabet of size ≥ 2)
+      lean: NeraudSelmiPeriodicPalomar.corollary_6_min_height_five_arbitrary_alphabet
+      module: Solution
+      status: proved
+    - source: Theorem 7 (exact k ≥ 88 binary lift 10M + 1 - j = 10k/9 + O(1) and unique-root saturation)
+      lean: NeraudSelmiPeriodicPalomar.theorem_7_lift
+      module: Solution
+      status: proved
+    - source: Corollary to Theorem 7 (refutation of every uniform k + C cap)
+      lean: NeraudSelmiPeriodicPalomar.theorem_7_refutes_uniform_additive_bound
+      module: Solution
+      status: proved
+    - source: Section 5 / Section 7 (quadratic witness-length lower bound (19/9)k^2 - O(k))
+      lean: NeraudSelmiPeriodicPalomar.lift_witness_length_lower_bound
+      module: Solution
+      status: proved
+    - source: Theorem 8 (varying-gap palette bounds for arbitrary finite deciphering delay d)
+      lean: NeraudSelmiPeriodicPalomar.theorem_8_small_gap_palette
+      module: Solution
+      status: proved
+    - source: Theorem 8 (varying-gap palette bounds at least deciphering delay d)
+      lean: NeraudSelmiPeriodicPalomar.theorem_8_small_gap_palette_least_delay
+      module: Solution
+      status: proved
+    - source: Appendix A (shortest ordinary missing factor length 20)
+      lean: NeraudSelmiPeriodicPalomar.shortest_missing_factor_eq_20
+      module: Solution
+      status: proved
+    - source: Appendix B (height-87 candidate root is prefix-readable)
+      lean: NeraudSelmiPeriodicPalomar.liftRoot_87_prefix_readable
+      module: Solution
+      status: proved
+    - source: Appendix B (exact onset 88 for the binary lift construction)
+      lean: NeraudSelmiPeriodicPalomar.liftConstruction_cutoff
+      module: Solution
+      status: proved

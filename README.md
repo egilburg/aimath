@@ -57,3 +57,9 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](mortality/) ·
 [Claim map](mortality/verification/CLAIM_MAP.md) ·
 [Report edition r5](https://github.com/egilburg/aimath/tree/mortality-r5/mortality)
+
+## A counterexample to the Néraud–Selmi conjecture on periodic uncompletable words
+
+[Lean project and build instructions](neraud_selmi_periodic_uncompletable_words/) ·
+[Claim map](neraud_selmi_periodic_uncompletable_words/verification/CLAIM_MAP.md) ·
+[Report edition r6](https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r6/neraud_selmi_periodic_uncompletable_words)

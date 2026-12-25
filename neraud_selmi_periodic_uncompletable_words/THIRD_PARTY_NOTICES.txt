@@ -1,0 +1,29 @@
+Third-party notices
+
+The project-controlled Lean source files, metadata, and verification notes in
+this directory are distributed under CC BY 4.0. LICENSE.txt contains the full
+legal code. It does not relicense external dependencies or assert ownership of
+prior mathematics.
+
+No compiler binary, Mathlib checkout, dependency cache, or third-party research
+PDF is bundled in this directory.
+
+Upstream dependencies (separately fetched at the pins declared in
+lean-toolchain and lake-manifest.json):
+- Lean 4 (v4.37.1): Apache-2.0 with bundled-component notices
+  (https://github.com/leanprover/lean4)
+- mathlib4 (58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) and its pinned
+  transitive Lake dependencies (batteries, aesop, Qq, proofwidgets,
+  importGraph, plausible, LeanSearchClient, Cli): retain their respective
+  upstream licenses in their upstream distributions.
+
+Mathematical attribution:
+- The conjecture refuted here is stated by Jean Néraud and Carla Selmi,
+  "On codes with a finite deciphering delay: constructing uncompletable words",
+  Theoretical Computer Science 255 (2001), 151–162.
+- The proof of Theorem 8 adapts the cyclic-shift averaging idea from
+  Chandelkar and Chadha (2026), Lemma 2.5.
+- The finite-length context comparisons cite Fici, Pribavkina and Sakarovitch
+  (2010), Gusev and Pribavkina (2011), Mika and Szykuła (2021), Kiefer and
+  Mascle (2019), Chandelkar and Chadha (2026, Theorem 1.1), and Carpi and
+  D'Alessandro (2016).
