@@ -1,18 +1,35 @@
 A counterexample to the commutative equivalence conjecture
-Revision r2 · 22 December 2026
+Revision r3 · 25 December 2026
 Source: https://github.com/egilburg/aimath
-https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r2/commutative_equivalence_counterexample
+https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r3/commutative_equivalence_counterexample
 
 Every word may be rearranged independently. Even with this freedom,
 a finite maximal code need not have a prefix representative. The
-five-page report gives an explicit binary counterexample and a proof
-that can be checked by hand. No minimality or priority claim is made.
+report gives an explicit binary counterexample with 307 words.
+It makes no minimality or priority claim.
 
-This revision adds the complete factorization of the commutative
-quotient for the same 307 words. Section 6 applies Corollary 14.5.3
-of Codes and Automata and proves that both factors are irreducible.
-The original proof and the family of unbounded deficits are retained.
-The first edition remains available at
+Revision r3 connects the written proof to a standalone Lean 4.37.1
+formalization. It adds a direct synchronization test, makes the
+nonassociation of the factors explicit and gives the exact negative
+coefficients for every member of the amplified family. The formal
+statements were developed against r2. The underlying example and
+the answers to the two questions are unchanged.
+
+Standalone proof and reproduction commands
+https://github.com/egilburg/aimath/tree/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample
+Exact statement map
+https://github.com/egilburg/aimath/blob/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample/verification/CLAIM_MAP.md
+Verified inputs
+https://github.com/egilburg/aimath/blob/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample/verification/PROOF_SHA256SUMS
+
+Theorems 1 and 2, Corollary 3 and the additional claims in the map
+are proved in Lean. The two statement and solution modules serve
+different purposes. Only the ten declarations in Challenge.lean
+contain placeholders. Solution.lean proves all ten. See the accompanying
+verification/CLAIM_MAP.txt for the finite calculations and their limits.
+
+Earlier editions
+https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r2/commutative_equivalence_counterexample
 https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r1/commutative_equivalence_counterexample
 
 Read a_counterexample_to_the_commutative_equivalence_conjecture.pdf.
@@ -34,7 +51,7 @@ Use Python 3.10 or later, standard library only, with assertions enabled.
 
 The output is the 307 words, one per line, in lexicographic order.
 Its SHA-256 is 4d8bcbed543661d0f1769c0b460cc31308e3e050ee608135fdf528b7743ceabd.
-For the separate comparison in Section 7, download the original words.txt
+For the separate comparison in Section 8, download the original words.txt
 from the following source and supply its path as the only argument.
 
 https://github.com/SatoriYoukai/schutzenberger-counterexample/blob/23a117132fbbf41099a13ebc510beecc0a87f773/words.txt
@@ -44,7 +61,7 @@ https://github.com/SatoriYoukai/schutzenberger-counterexample/blob/23a117132fbbf
 See verification/CLAIM_MAP.txt for the exact checks and their limits,
 and verification/PROVENANCE.json for dates, review and build details.
 This AI-generated report has had LLM review. No human expert review
-is recorded. The finite checks do not formalize the proof in Lean.
+is recorded. The formal proof is distributed separately at the link above.
 
 For citation, use the title, revision, date and edition link above
 or citation.bib. See CORRECTIONS.txt to report an issue.

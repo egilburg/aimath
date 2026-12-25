@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-export TZ=UTC SOURCE_DATE_EPOCH=1797897600 FORCE_SOURCE_DATE=1
+export TZ=UTC SOURCE_DATE_EPOCH=1798156800 FORCE_SOURCE_DATE=1
 name=a_counterexample_to_the_commutative_equivalence_conjecture
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT

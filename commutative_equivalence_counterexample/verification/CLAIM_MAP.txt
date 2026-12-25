@@ -1,41 +1,79 @@
-A counterexample to the commutative equivalence conjecture · r2
+A counterexample to the commutative equivalence conjecture · r3
+Lean 4.37.1 and independent finite checks
 
-Theorem 1 (pages 1–3). Sections 3 and 4 give a finite maximal code.
-The checker reads the sets, verifies the 85 cancellations with their
-multiplicities, expands the signed product and finds 307 distinct words,
-with longest length 21. It also checks unique decipherability by
-Sardinas–Patterson (454 nonempty residuals, no empty residual) and
-Kraft equality with denominator 2^21. The direct proof on page 3
-does not depend on this computation.
+All names below belong to CommutativeEquivalenceCounterexamplePalomar.
+https://github.com/egilburg/aimath/blob/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample/Solution.lean
+https://github.com/egilburg/aimath/blob/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample/verification/CLAIM_MAP.md
 
-Section 5. Commuting the letters leaves one negative coefficient,
-−1 at (5,4). The checker independently computes the quotient by the
-prefix counting recurrence and compares it to the commuted product.
+The formalization was written against r2. The sections below refer to
+r3, which makes the nonassociation and the exact coefficient formula
+explicit. The same ten Lean statements apply.
 
-Theorem 2 (Section 6, page 4). The same code is synchronized and
-neither prefix nor suffix. Corollary 14.5.3 of Codes and Automata
-implies reducibility. The proof identifies the two distinct irreducible
-factors over the integers. The checker computes both factors from
-the construction, checks the specializations modulo seven, and tests
-the five gcds for each. Adversarial review independently checked the
-printed bivariate expansions, the passage back to integer polynomials
-and the identity on the probability line. The checker does not parse
-those expansions or check the cited theorems.
+Theorem 1 and Sections 2–5 (pages 1–3)
+  theorem_1_exists
+  theorem_1_witness
+The reported code is the support of the signed product (1). All its
+coefficients are zero or one. The proof checks unique decipherability,
+maximality among all binary codes, the exact cardinality 307, the
+attained maximum length 21, Kraft equality and the absence of a
+commutatively equivalent prefix set. Lean computes the product using
+a binary tree. The finite checker separately verifies all 85 entries
+in the cancellation table and their multiplicities, exact Kraft
+equality and a Sardinas–Patterson check with 454 nonempty residuals.
 
-Section 7. The 39 eligible words require 127 of 126 positions. Both
-rows of the table are checked. The same 307 words give a finite maximal
-completion of those 39. No general decision procedure follows.
+Section 5 (page 3)
+  section_5_quotient_negativity
+The quotient is p q. Its coefficient at (5,4) is −1 and every other
+coefficient is nonnegative. The checker also computes the quotient by
+a recurrence and compares it with the commuted product.
 
-Section 7, positive factorization. With the optional input in README.txt
-the checker obtains 47 positive and no negative coefficients for Li's
-111-word example. The separate failure of positive factorization for
-that example is credited to Li. The example is unnecessary for Theorem 1.
+Theorem 2 and Section 6 (page 4)
+  section_6_code_properties
+  theorem_2_irreducible_factors
+  section_6_letter_probabilities
+The code is neither prefix nor suffix. It contains aaa and bbbb and
+is synchronized. Lean proves the synchronizing-pair property directly.
+The checker tests every internal cut against the pair (aabaaa, baba).
+The two factors over the integers have degree ten, are irreducible
+and are not associates. The checker repeats both reductions and the
+ten gcd tests over the field with seven elements. The weighted-length
+identity on a + b = 1 holds in a commutative ring. Lean checks that
+q and its nonnegative representative agree on this line. The reading
+as a mean uses positive real letter probabilities.
 
-Corollary 3 (page 5). The checker verifies the three counts 8, 9 and 5,
-giving 12 words of composition (6,9). The proof of the grouping rule,
-its maximality and the r+1 coefficients −12^i for 0 ≤ i ≤ r is written
-in full and was reviewed as mathematics. No finite run of the checker
-proves the assertion for every r.
+Section 7 (page 5)
+  section_7_finite_completion_39
+  section_7_no_positive_factorization
+The 39 words lie in the maximal code and need 127 places out of 126.
+No superset is commutatively equivalent to a prefix set. The checker
+verifies the two rows by length. Lean proves the totals and the
+obstruction for arbitrary supersets. It also proves the impossibility
+of a factorization with nonnegative integer coefficients.
 
-The written proof received adversarial LLM review. No formal proof or
-human expert validation is claimed. See PROVENANCE.json for details.
+Corollary 3 (page 5)
+  corollary_3_exact_family
+  corollary_3_unbounded_negatives
+Lean proves maximality for every r ≥ 0, the coefficients −12^i at
+(5 + 6i, 4 + 9i) for 0 ≤ i ≤ r and nonnegativity everywhere else.
+It proves both unboundedness assertions simultaneously. The set T has
+12 words by the library theorem setT_card. The checker independently
+computes the three contributions 8 + 9 − 5.
+
+Section 8 (page 6), comparison outside Lean
+Li supplies a counterexample to positive factorization. With the
+optional 111-word input in README.txt, verify.py checks the separate
+commutative calculation. Write c(i,j) for the number of words with i
+copies of a and j of b. Start with q(0,0) = 1, take negative indices
+to be zero, and for i + j > 0 compute
+
+    q(i,j) = q(i−1,j) + q(i,j−1) − c(i,j).
+
+There are 47 positive coefficients and no negative ones. The whole
+row of degree 15 vanishes and the list has no longer words. The
+criterion in Codes and Automata, Theorem 14.6.4, therefore gives a
+commutatively equivalent prefix set for Li's example. Neither Li's
+file nor this comparison enters the Lean construction.
+
+The cited general results, intermediate tables, and the interpretation
+of the definitions are outside the ten formal statements. See
+PROVENANCE.json for the checks and review history.

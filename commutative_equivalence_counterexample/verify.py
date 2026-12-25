@@ -1,8 +1,8 @@
-"""Check the finite data in Draft 2. Use Python 3.10+ with assertions on.
+"""Check the finite data in revision r3. Use Python 3.10+ with assertions on.
 
 By default read just the adjacent LaTeX and write the 307 words to stdout.
 Optionally supply the path to Li's words.txt as the sole argument to check
-the comparison in Section 7 as well. No downloads or third-party libraries.
+the separate comparison in the verification notes as well. No downloads or third-party libraries.
 """
 
 from collections import Counter
@@ -166,6 +166,17 @@ def check_data(tex):
     assert len(words) == 307 and max(map(len, words)) == 21
     assert sum(2 ** (21 - len(w)) for w in words) == 2**21
     assert {w for w in words if len(set(w)) == 1} == {"aaa", "bbbb"}
+    # Test every way a codeword might cross the cut between u and v.
+    u, v = re.search(r"\$u=\\w\{([ab]+)\}\$ and \$v=\\w\{([ab]+)\}\$", tex).groups()
+    assert (u, v) == ("aabaaa", "baba") and {u, v} <= words
+    cuts = 0
+    for w in words:
+        for k in range(1, len(w)):
+            s, t = w[:k], w[k:]
+            assert not ((u.endswith(s) or s.endswith(u)) and
+                        (v.startswith(t) or t.startswith(v)))
+            cuts += 1
+    assert cuts == 3796
     check_factorization(tex, P, Q, words)
     seen = set()
     current = residuals(words, words) - {""}

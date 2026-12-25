@@ -22,8 +22,9 @@
 commutative equivalence conjecture\par}
 \vspace{7pt}
 Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\\[3pt]
-{\small Revision r2 \enspace $\cdot$ \enspace 22 December 2026 \enspace $\cdot$ \enspace \href{https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r2/commutative_equivalence_counterexample}{Archived edition}}
+{\small Revision r3 \enspace $\cdot$ \enspace 25 December 2026 \enspace $\cdot$ \enspace \href{https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r3/commutative_equivalence_counterexample}{Archived edition}}
 \end{center}
+\newcommand{\ReportLeanVerified}{}
 \input{disclosure}
 
 \begin{abstract}
@@ -38,7 +39,7 @@ obstruction can be arbitrarily large. The commutative quotient
 has exactly two irreducible factors, both of degree ten.
 \end{abstract}
 
-\section{The question}
+\section{The question}\label{question}
 
 A \emph{code} over a finite alphabet is a set of nonempty words such
 that two finite sequences of its words with the same concatenation
@@ -64,13 +65,13 @@ of length $21$.
 \end{theorem}
 
 We construct $C$ by a factorization in noncommuting variables.
-One factor has a single negative term. In the product defining the
-code, all negative contributions cancel. A different product counts
-how many words of given letter counts would remain available in a
-prefix tree. In that product the negative term survives.
+A negative term cancels in the code but survives in a polynomial
+that counts available places in a prefix tree.
+Section~\ref{verification} links the \href{https://github.com/egilburg/aimath/blob/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample/verification/CLAIM_MAP.md}{Lean proofs}
+of both theorems and the corollary to the arguments below.
 
 \newpage
-\section{Construction of the code}
+\section{Construction of the code}\label{construction}
 
 We identify a finite set of words with its sum in
 $\mathbb Z\langle a,b\rangle$. The empty word $\eps$ corresponds to
@@ -88,16 +89,16 @@ Set
 \begin{equation}\label{factor}
        Q=U+(H-1)X,\qquad C=1+P(A-1)Q .
 \end{equation}
-We first prove that $C$ has nonnegative coefficients. The constant
-term of $C$ is zero. Since $U$ is closed under taking suffixes,
+The constant term of $C$ is zero. We first show by hand why the
+negative contributions cancel. Since $U$ is closed under taking suffixes,
 \[
  L=1+(A-1)U=\{\w{ba},\w{bb},\w{aaa},\w{baa},\w{aab},\w{bab}\}
 \]
 is a suffix code. Each nonempty member of $P$ ends in a word of $L$
-whose removal leaves a member of $P$. Thus $C_0=1+PL-P\ge0$.
-Passing from $C_0$ to $C$ changes only words ending in $X$. Such
+whose removal leaves a member of $P$. Thus $C_{\!U}=1+PL-P\ge0$.
+Passing from $C_{\!U}$ to $C$ changes only words ending in $X$. Such
 words in $PL$ must use the final factor $\w{bb}$, and none belongs
-to $P$. Hence the part of $C_0$ ending in $X$ is $SX$, where
+to $P$. Hence the part of $C_{\!U}$ ending in $X$ is $SX$, where
 $S=\{u:u\w{ab}\in P\}$.
 
 By expanding $(A-1)(H-1)=1+Y-D$ we find
@@ -110,7 +111,7 @@ $Y$ & \ttfamily aaab aaba baba babb bbba bbbb aabba aabbb baabb babba babbb bbaa
 \end{center}
 Separating the words that end in $X$ now gives
 \[
-              C=(C_0-SX)+(S+P+PY-PD)X .
+              C=(C_{\!U}-SX)+(S+P+PY-PD)X .
 \]
 It remains to check $PD\le S+P+PY$. For the row $p$ and column
 $d$ below, $s$ means $pd\in S$, $0$ means $pd\in P$, and $j>0$
@@ -139,6 +140,12 @@ by comparing the suffixes in $D$. Only $\w{ba},\w{bab}$ qualify.
 Thus the repeated words are $\w{baba}$ and $\w{babb}$. For each,
 the row $\w{ba}$ uses $S$ and the row $\w{bab}$ uses $PY$.
 The table accounts for all multiplicities, proving $C\ge0$.
+
+There is also a direct check of every coefficient. Store a polynomial
+$F=f+aF_a+bF_b$ as a binary tree with constant term $f$ at the root.
+To multiply by $G$, use $FG=fG+a(F_aG)+b(F_bG)$ recursively.
+Applied to \eqref{factor}, this gives only zeros and ones. The next
+section explains why multiplicities greater than one cannot occur.
 
 \newpage
 \section{Unique decipherability and maximality}
@@ -186,19 +193,19 @@ Evaluating instead at $a=b=1$ gives
 $1+17(5+14-1)=307$ words. The highest degree terms come from
 $PAHX$ and have length $10+1+6+4=21$.
 
-\section{The obstruction to a prefix set}
+\section{The obstruction to a prefix set}\label{prefix}
 
 A bar denotes passage to commuting variables. Thus
 $\overline C=\sum_{w\in C}a^{|w|_a}b^{|w|_b}$, where $|w|_x$
 denotes the number of occurrences of $x$ in $w$.
-For a prefix set $B$,
-the words having a prefix in $B$ form the disjoint union of the
-sets $uA^*$ for $u\in B$. Thus the coefficient of $a^ib^j$ in
-$(1-\overline B)/(1-a-b)$ counts the words with $i$ copies of $a$
-and $j$ copies of $b$ having no prefix in $B$. In particular it
-is nonnegative. This is the necessary part of
-\cite[Theorem 14.6.4]{BPR}. Commutatively equivalent sets give the
-same series.
+Among the $\binom{i+j}i$ words with $i$ copies of $a$ and $j$ of $b$,
+a prefix with counts $(s,t)$ occupies $\binom{i+j-s-t}{i-s}$ places
+if $s\le i$ and $t\le j$, and none otherwise. Distinct members of
+a prefix set $B$ occupy disjoint places. The number left is the
+coefficient of $a^ib^j$ in $(1-\overline B)/(1-a-b)$, since the
+coefficient of $a^kb^\ell$ in $(1-a-b)^{-1}$ is $\binom{k+\ell}k$.
+This is the necessary part of \cite[Theorem 14.6.4]{BPR}. Rearranging
+the letters of each word cannot change the required number of places.
 
 By \eqref{factor} we have
 \[
@@ -214,7 +221,8 @@ $PU$ would require one of
 \[
                      (5,4),\ (4,4),\ (5,3),\ (3,4),\ (4,3)
 \]
-in $P$. None occurs. This proves Theorem~\ref{thm}. \hfill$\square$
+in $P$. None occurs. We would need $127$ of the $126$ places.
+This proves Theorem~\ref{thm}. \hfill$\square$
 
 In fact this is the only negative coefficient. Apart from $1$ and
 $\w{baaaa}$, each member of $P$ splits as $pd$ with $p\in P$ and
@@ -226,29 +234,33 @@ Also $\overline P\,\overline U\ge ab^3$ from $\w{bb}\cdot\w{ab}$.
 The quotient is therefore bounded below coefficientwise by $-a^5b^4$.
 
 \newpage
-\section{The two irreducible factors}
+\section{The two irreducible factors}\label{twofactors}
 
-What can be inferred from the factorization of the quotient, quite
-apart from the signs of its coefficients? By a theorem of
+By a theorem of
 Sch\"utzenberger \cite[Corollary~14.5.3 and p.~534]{BPR}, if the
 quotient of a finite maximal code is irreducible over the integers,
 at least two of the properties prefix, suffix and synchronized hold.
 
 Our code is neither prefix ($\w{baba},\w{babaa}\in C$) nor suffix
-($\w{aaa},\w{bbaaa}\in C$). It is synchronized, that is, of degree
-one. Indeed, its degree divides both $3$ and $4$, since $\w{aaa}$
-and $\w{bbbb}$ are codewords \cite[Theorem~13.5.8]{BPR}. The quotient
-must therefore be reducible. We determine its complete factorization.
+($\w{aaa},\w{bbaaa}\in C$). It is synchronized. To see this directly,
+take $u=\w{aabaaa}$ and $v=\w{baba}$, both in $C$. If a codeword $st$
+crossed the cut $u\mid v$, with $s,t$ nonempty, then one of $s,u$ would
+end in the other and one of $t,v$ would begin with the other.
+Testing all $3\,796$ internal cuts of the $307$ words gives no such split.
+Thus $xuvy\in C^*$ implies $xu,vy\in C^*$, as required.
+Equivalently the code has degree one, also clear since its degree divides
+both $3$ and $4$ by $\w{aaa},\w{bbbb}\in C$ \cite[Theorem~13.5.8]{BPR}.
+Thus the quotient must be reducible.
 
-\begin{theorem}
+\begin{theorem}\label{factors}
 In $\mathbb Z[a,b]$ the quotient $(1-\overline C)/(1-a-b)$ is the
-product of two irreducible polynomials $p=\overline P$ and
-$q=\overline Q$, each of total degree ten.
+product of two nonassociate irreducible polynomials $p=\overline P$
+and $q=\overline Q$, each of total degree ten.
 \end{theorem}
 
 \begin{proof}
 The identity follows from \eqref{factor}. Collecting like terms
-in the lists of Section~3 gives
+in the lists of Section~\ref{construction} gives
 \[
 \begin{aligned}
  p={}&1+(a+a^2+a^4)b+(1+a+a^3+a^5+a^6)b^2\\
@@ -281,25 +293,29 @@ factorization in degree ten would have such a factor with $i\le5$.
 Thus both reductions are irreducible. Neither substitution nor
 reduction can increase degree, and each polynomial still has degree ten after the two operations. Hence each factor in any proposed factorization would
 retain its degree. The constant terms of $p$ and $q$ are one,
-so a constant integer factor could only be a unit.
+so a constant integer factor could only be a unit. The displayed
+reductions differ, and the constant terms rule out $p=-q$.
 \end{proof}
 
 The negative term $-ab^3$ of $q$ is compensated in $pq$ at its
 own position. It is its product with $a^4b$ in $p$ that leaves
-the deficit at $a^5b^4$ found in Section~5.
+the deficit at $a^5b^4$ found in Section~\ref{prefix}.
 
 \paragraph{Letter probabilities.}
-For $a,b>0$ with $a+b=1$, the mean length of a codeword is
-$(a\partial_a+b\partial_b)\overline C=pq$, by differentiating
-$\overline C=1+(a+b-1)pq$ before imposing $a+b=1$.
-On this line $q$ has the same values as
-$(1+ab(a+b-1))q$, which has nonnegative coefficients by direct
-multiplication. Thus the mean length admits two nonnegative
-polynomial factors on the probability line, although the formal
-quotient in independent variables has a negative coefficient.
+Differentiate $\overline C=1+(a+b-1)pq$ before imposing $a+b=1$.
+On that line, over any commutative ring,
+\[
+ \sum_{w\in C}|w|\,a^{|w|_a}b^{|w|_b}
+       =(a\partial_a+b\partial_b)\overline C=pq.
+\]
+For positive real letter probabilities the weights sum to one, so
+this is the mean length. On the same line $q$ agrees with
+$q_+=(1+ab(a+b-1))q$, which has nonnegative coefficients by direct
+multiplication. Thus the mean has two nonnegative polynomial factors
+on the probability line, despite the negative coefficient of $pq$.
 
 \newpage
-\section{Consequences}
+\section{Consequences}\label{consequences}
 
 \paragraph{A finite completion.}
 There are $\binom94=126$ words with five $a$'s and four $b$'s.
@@ -323,23 +339,18 @@ a prefix set. Indeed, the images of the 39 words alone would
 already require 127 places.
 
 \paragraph{Positive factorization.}
-A factorization $1-C=P'(1-A)Q'$ with nonnegative $P',Q'$ would
-give a nonnegative quotient after commutation
-\cite[Corollary 14.6.6]{BPR}. Our example therefore also fails
-positive factorization. The implication cannot be reversed. For Li's 111-word counterexample to
-Schützenberger's positive factorization conjecture \cite{Li},
-the commutative quotient has 47 positive coefficients and no
-negative ones. This can be checked from the list in \cite{Li} by
-starting with $q_{00}=1$ and using
-$q_{ij}=q_{i-1,j}+q_{i,j-1}-c_{ij}$ for $i+j>0$, where $c_{ij}$
-counts the words with $i$ copies of $a$ and $j$ of $b$ and negative
-indices give zero. The entire row of total degree 15 vanishes,
-and there are no longer words. The sufficiency part of
-\cite[Theorem 14.6.4]{BPR} now applies.
+Suppose $1-C=P'(1-A)Q'$ with $P',Q'$ nonnegative integer polynomials
+in the noncommuting letters. Commuting the variables and cancelling
+$1-a-b$ in $\mathbb Z[a,b]$ gives $pq=\overline{P'}\,\overline{Q'}$.
+The right side has nonnegative coefficients, contradicting
+Section~\ref{prefix}. This is the obstruction of
+\cite[Corollary 14.6.6]{BPR}.
 
-\begin{corollary}
-For finite maximal binary codes, the number of negative coefficients
-of the quotient and their absolute values are both unbounded.
+\begin{corollary}\label{amplification}
+For every integer $r\ge0$ there is a finite maximal binary code $C_r$
+whose quotient has exactly $r+1$ negative coefficients. They are
+$-12^i$ at $a^{5+6i}b^{4+9i}$ for $0\le i\le r$.
+Thus their number and their absolute values are simultaneously unbounded.
 \end{corollary}
 \begin{proof}
 Let $T$ consist of the words of $C$ with six $a$'s and nine $b$'s.
@@ -349,19 +360,83 @@ For $r\ge0$ put
 \[
              C_r=\bigcup_{i=0}^{r-1} T^i(C\setminus T)\ \cup\ T^r C.
 \]
-Read successive words of $C$ up to and including the first one
-outside $T$, stopping in any case after $r+1$ words. Unique
-decipherability of $C$ recovers the individual words, and this
-rule recovers the blocks. Thus $C_r$ is a code. Telescoping gives
-$1-C_r=(1+T+\cdots+T^r)(1-C)$, so Kraft equality and maximality
-are preserved. The quotient for $C_r$ is the quotient for $C$
-multiplied by $\sum_{i=0}^r(12a^6b^9)^i$. At $(5+6i,4+9i)$
-the $j$th summand requires degree $9+15(i-j)$ in the original
-quotient. This lies in $[0,20]$ only for $j=i$. Hence for
-$0\le i\le r$ the coefficient is $-12^i$. Since the original
-quotient has only one negative coefficient, these $r+1$ are all
-the negative coefficients.
+Read successive words of $C$ through the first word outside $T$,
+stopping in any case after $r+1$ words. Unique decipherability of
+$C$ recovers the individual words, and this rule recovers the blocks.
+Hence $C_r$ is a code. The construction gives
+\[
+ C_0=C,\qquad C_{r+1}=(C\setminus T)\ \mathbin{\dot{\cup}}\ T C_r .
+\]
+The first codeword distinguishes the two parts and determines the
+first factor in the second part. Write $K$ for the Kraft sum. Then
+$K(C_{r+1})=1-K(T)+K(T)K(C_r)$, so all these codes have Kraft sum
+one and are maximal.
+
+The same recursion gives
+$1-\overline C_{r+1}=1-\overline C+\overline T(1-\overline C_r)$.
+Iterating with $\overline T=12a^6b^9$ gives
+\[
+        \frac{1-\overline C_r}{1-a-b}=pq\sum_{j=0}^r(12a^6b^9)^j .
+\]
+At $(5+6i,4+9i)$ the $j$th summand requires degree $9+15(i-j)$
+in $pq$. This lies in $[0,20]$ only for $j=i$, giving $-12^i$.
+Every other coefficient is a sum of nonnegative terms by
+Section~\ref{prefix}. Taking $r=N$ gives more than $N$ negative
+coefficients and one of magnitude $12^N>N$ for each $N\ge0$.
 \end{proof}
+
+\newpage
+\section{Verification and scope}\label{verification}
+
+The \href{https://github.com/egilburg/aimath/tree/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample}{standalone Lean project} proves ten statements
+about the construction. The \href{https://github.com/egilburg/aimath/blob/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample/verification/CLAIM_MAP.md}{claim map}
+gives their exact names and the corresponding proof files.
+The formalization was written against revision r2. This edition
+follows its direct counting and synchronization arguments and states
+the exact coefficient pattern proved for the whole family.
+
+\paragraph{The counterexample.}
+Theorem~\ref{thm} is proved both as an existence result and for
+the particular set obtained from \eqref{factor}. Maximality holds
+among all binary codes, including infinite ones. Commutative
+equivalence requires a bijection that preserves the two letter counts
+of each word. The proof of the obstruction applies to every set
+containing the 39 words, even if the larger set is not a code.
+
+\paragraph{The quotient and the family.}
+Lean verifies the unique negative coefficient, synchronization,
+failure of both the prefix and suffix properties, the two irreducible factors in
+Theorem~\ref{factors}, the polynomial identities for letter probabilities
+and the impossibility of positive factorization. The proof of
+Corollary~\ref{amplification} gives both the exact positions and the
+simultaneous unboundedness. It works for all $r$, including $r=0$.
+
+\paragraph{Reproducing the checks.}
+The \href{https://github.com/egilburg/aimath/blob/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample/Challenge.lean}{statements} use Lean 4.37.1 and Mathlib.
+The \href{https://github.com/egilburg/aimath/blob/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample/Solution.lean}{proofs} are checked separately from
+the statement file. The \href{https://github.com/egilburg/aimath/blob/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample/verification/VERIFICATION.md}{verification guide}
+gives the build, axiom audit and independent kernel checks.
+The finite checker \texttt{verify.py} in the report package reads
+the displayed tables and writes out the 307 words. It checks the
+cancellation table, the counts by length, the cuts used for
+synchronization and the two reductions modulo seven. These give
+a way to inspect the calculations without building Lean.
+
+\paragraph{A separate comparison.}
+Li's example \cite{Li} illustrates why failure of positive factorization
+alone would not settle the question in Section~\ref{question}.
+For Li's 111-word code, write $c_{ij}$ for the number of words
+with $i$ copies of $a$ and $j$ copies of $b$. Compute the quotient
+coefficients from $q_{00}=1$ and
+\[
+  q_{ij}=q_{i-1,j}+q_{i,j-1}-c_{ij}\qquad(i+j>0),
+\]
+with negative indices giving zero. Li's list gives 47 positive
+coefficients and no negative ones. The entire row of degree 15
+vanishes and there are no longer words. Hence that code has a
+commutatively equivalent prefix set by \cite[Theorem 14.6.4]{BPR}.
+This external comparison and the general results cited from \cite{BPR}
+are outside the ten formal statements.
 
 \begingroup\small
 \begin{thebibliography}{9}

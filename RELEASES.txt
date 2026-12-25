@@ -378,3 +378,12 @@ of its commutative quotient. Both factors are irreducible of degree ten.
 The first edition and its conclusions stand. The optional checker now
 includes the finite-field calculations. No Lean proof is included.
 Edition archive: https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r2/commutative_equivalence_counterexample
+
+2026-12-25-r3 — A counterexample to the commutative equivalence conjecture
+
+Revision r3 links the standalone Lean verification of both theorems,
+Corollary 3 and the related statements. It gives the direct synchronization
+test and the exact negative coefficients throughout the amplified family.
+The earlier editions and their conclusions stand.
+Edition archive: https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r3/commutative_equivalence_counterexample
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample

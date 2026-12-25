@@ -1,67 +1,130 @@
 {
   "publication_id": "commutative_equivalence_counterexample",
   "title": "A counterexample to the commutative equivalence conjecture",
-  "version": "r2",
-  "edition_date": "2026-12-22",
-  "edition_url": "https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r2/commutative_equivalence_counterexample",
+  "version": "r3",
+  "edition_date": "2026-12-25",
+  "edition_url": "https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r3/commutative_equivalence_counterexample",
+  "source_edition": "https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r2/commutative_equivalence_counterexample",
+  "source_provenance": "https://github.com/egilburg/aimath/blob/commutative_equivalence_counterexample-r2/commutative_equivalence_counterexample/verification/PROVENANCE.json",
+  "changes": "New edition presenting the Lean verification. Direct synchronization and prefix counts, explicit nonassociation, the weighted-length identity and the exact amplified family. The comparison with Li is separate. The example and the answers to the conjecture and factorization question are unchanged.",
   "artifact_sha256": {
-    "a_counterexample_to_the_commutative_equivalence_conjecture.tex": "ebe90dfcae0806248a6d7875532afcd17cc881bbfe8c39c6b1ef7473c3f46847",
-    "a_counterexample_to_the_commutative_equivalence_conjecture.pdf": "207af8de08c1f56d0c7bc79e442c7cdc59dd40732155d2aac98e1ffe8cab6edd",
+    "a_counterexample_to_the_commutative_equivalence_conjecture.tex": "19cad7af759c9ac314730325a562b6817e97e1faf0b2b5fdc6a617ff3328df4d",
+    "a_counterexample_to_the_commutative_equivalence_conjecture.pdf": "ab51b26601c7b6dc6182320ae2cfe921f72ddc8bba7deeb90b9426b8c5112837",
     "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
-    "verify.py": "d29e01fe7bc10c88cc06e6e67ad79af5965feea8df7771ed8772d892bbbf2423",
-    "build_report.sh": "eb5619df4d3608af749af7994af15b1c767e8ffc9c254a312514f78c90fc564f"
+    "verify.py": "c69b71ee7075864130dabe84d86641576f2f305a1abcce15cfc8897f839cb274",
+    "build_report.sh": "b559b71fb913f18b84d5d99638a405270238544e2cfd19bbb39bd1ffb14696c2"
   },
-  "formalization": null,
+  "formalization": {
+    "project": "https://github.com/egilburg/aimath/tree/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample",
+    "revision": "7728acbdecb16ac9e98afe4f18b38822e0401f46",
+    "claim_map": "https://github.com/egilburg/aimath/blob/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample/verification/CLAIM_MAP.md",
+    "verification": "https://github.com/egilburg/aimath/blob/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample/verification/VERIFICATION.md",
+    "lean": "leanprover/lean4:v4.37.1",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "proof_hashes": "https://github.com/egilburg/aimath/blob/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample/verification/PROOF_SHA256SUMS",
+    "source_edition": "https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r2/commutative_equivalence_counterexample",
+    "namespace": "CommutativeEquivalenceCounterexamplePalomar",
+    "statements": [
+      "CommutativeEquivalenceCounterexamplePalomar.theorem_1_exists",
+      "CommutativeEquivalenceCounterexamplePalomar.theorem_1_witness",
+      "CommutativeEquivalenceCounterexamplePalomar.section_5_quotient_negativity",
+      "CommutativeEquivalenceCounterexamplePalomar.section_6_code_properties",
+      "CommutativeEquivalenceCounterexamplePalomar.theorem_2_irreducible_factors",
+      "CommutativeEquivalenceCounterexamplePalomar.section_6_letter_probabilities",
+      "CommutativeEquivalenceCounterexamplePalomar.section_7_finite_completion_39",
+      "CommutativeEquivalenceCounterexamplePalomar.section_7_no_positive_factorization",
+      "CommutativeEquivalenceCounterexamplePalomar.corollary_3_exact_family",
+      "CommutativeEquivalenceCounterexamplePalomar.corollary_3_unbounded_negatives"
+    ],
+    "protected_file_sha256": {
+      "Audit.lean": "7dec8c800a8f884a7d8737cd91a4f8807fe1bc646b617b1459292243f0e77f8a",
+      "Challenge.lean": "63ea0a313ce22219c45fb2b0fed737c5645c589a17c8a512cc4fa539c5a9cd5a",
+      "CommutativeEquivalenceCounterexample/Amplification.lean": "a4da15b630f06e6a2eba292b440f6791ea2a786c651a5bc49f2a2f1a2d32c069",
+      "CommutativeEquivalenceCounterexample/CodeTheory.lean": "51ebf058c263f627c4218f51e08aa4b45c000d3dfe28b673b9c3ea4dfd7c0847",
+      "CommutativeEquivalenceCounterexample/Construction.lean": "52157a0577a98183041b68681518320c2b3f5b0034b073233516fdb89149860d",
+      "CommutativeEquivalenceCounterexample/Defs.lean": "35fc50d374dc08dcc33bcf4294c9bb9a1c80c98c2e37947e64616d588820365a",
+      "CommutativeEquivalenceCounterexample/Irreducibility.lean": "c5d2a11a462fe6126ea3b872db1a18e035817e310436423e510c7cfa622f2b07",
+      "CommutativeEquivalenceCounterexample/UniqueDecipherability.lean": "1bdba8fc8187862cf9d16a51ca21a955a444009c6b758e8d1d66490f0058f664",
+      "CommutativeEquivalenceCounterexample.lean": "0f586af98d1f2214ba0c15a7787a40903ff58220265a8a76bee60dab05e60c9e",
+      "Solution.lean": "857acb60716351685c9060c2f43155751f85f41ccf68e9b62a0453758dba0b21",
+      "comparator.json": "f285b1477e959deafb38c31f43e4a6569c85ad1dbae00228466ad1967d13d9e5",
+      "lake-manifest.json": "c5463ffa1109682474bc856c4e1040c8572ebc2a86f5069c210f48841cfec24e",
+      "lakefile.toml": "3dc643bd62e5aef68b7bad97283520f592341392b8b461fb5ff1d5763bd82e85",
+      "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+    }
+  },
   "expert_review": "None reported",
   "checks": [
     {
-      "date": "2026-12-22",
-      "model": "OpenAI Codex (specific model build unrecorded)",
-      "role": "Independent adversarial review of the five-page proof",
-      "scope": "Theorems 1 and 2, finite completion, comparison and Corollary 3",
-      "method": "Checked the book statements, signed cancellations, formal inversion, maximality, counts and grouping. Transcribed p, h and q independently, multiplied against the 307 words, checked the degree-preserving specializations and the ten gcds, and verified the probability-line identities.",
-      "outcome": "Passed. The two factors are distinct and irreducible. Reducibility alone follows from the book corollary.",
-      "limit": "The proof was reviewed in prose. The two lines identifying this edition were added separately."
+      "date": "2026-12-25",
+      "tool": "Lean 4.37.1, Lake, Comparator with Linux bubblewrap",
+      "scope": "Standalone project against r2, unchanged mathematical statements and build inputs for r3.",
+      "commands": [
+        "LAKE_ARTIFACT_CACHE=false lake build Challenge",
+        "LAKE_ARTIFACT_CACHE=false lake build",
+        "lake env lean -DwarningAsError=true Audit.lean",
+        "LAKE_ARTIFACT_CACHE=false lake comparator --paranoid"
+      ],
+      "result": "Challenge built separately. The full clean build succeeded with 4,183 jobs. Ten deliberate placeholders appear in Challenge only. All ten solution declarations were checked by Comparator and the strict axiom audit.",
+      "kernels": [
+        "Lean paranoid kernel",
+        "lean4lean kernel (21641 declarations)",
+        "nanoda kernel",
+        "con-leche kernel (21644 declarations --verified)",
+        "con-ron kernel (21644 declarations --verified)",
+        "Lean default kernel"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "limit": "The statement file specifies the targets. The separate solution and proof library discharge them. Verification covers the encoded propositions."
     },
     {
-      "date": null,
-      "reported_on": "2026-12-22",
-      "model": "Gemini Neon",
-      "role": "Independent mathematical check",
-      "scope": "Five-page revision before the two title-block lines were changed",
-      "outcome": "Pass reported by the submitter",
-      "limit": "Exact check date, model build and detailed method unavailable."
+      "date": "2026-12-25",
+      "model": "OpenAI Codex",
+      "role": "Independent translation of the printed Lean interface",
+      "scope": "Definitions and all ten results before comparison to the original text.",
+      "outcome": "Confirmed quantified domains, maximality among arbitrary supersets, exact counts and coefficient pattern. The printed recursive definition of wordPowFinset required a separate source check."
     },
     {
-      "date": "2026-12-22",
-      "role": "Editorial and mathematical cross-check",
-      "model": "OpenAI Codex (specific model build unrecorded)",
-      "scope": "Book statement and criterion, the same binary code and its stochastic polynomial, consequences, comparison with Li, rendered proof",
-      "outcome": "Passed. Body and disclosure unchanged from the reviewed text.",
-      "limit": "No conclusion about priority or the least possible example."
+      "date": "2026-12-25",
+      "model": "OpenAI Codex",
+      "role": "Independent comparison to r2 and review of the proof files",
+      "scope": "Compared the 31 supporting definitions and ten statements with the construction, both theorems, the corollary and the additional conclusions. Checked the recursive base and successor directly.",
+      "outcome": "No weakened conclusions. Corrected section references and distinguished the scope of the formal proof from alternative intermediate calculations and the separate Li comparison."
     },
     {
-      "date": "2026-12-22",
-      "tool": "CPython 3.12.14, standard library, assertions enabled",
+      "date": "2026-12-25",
+      "model": "OpenAI Codex",
+      "role": "Adversarial review of the complete six-page r3 proof and claim scope",
+      "scope": "Checked for counterexamples, missing hypotheses and invalid deductions, compared the ten statements and independently reconstructed the code. Rechecked the final quotient formula and external comparison.",
+      "outcome": "Passed. No unresolved mathematical findings. The two nonassociate factors and exact simultaneous amplification are conclusions of the checked statements.",
+      "limit": "The failure of positive factorization in the external comparison is attributed to Li. The cited general results are outside the project."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "CPython 3.12, standard library, assertions enabled",
       "commands": [
         "python3 verify.py",
         "python3 verify.py /path/to/words.txt"
       ],
-      "scope": "Finite checks in CLAIM_MAP.txt",
       "optional_input": {
         "url": "https://github.com/SatoriYoukai/schutzenberger-counterexample/blob/23a117132fbbf41099a13ebc510beecc0a87f773/words.txt",
         "sha256": "656f261f3f2ee7405bc98bce3bc3d6d4c1956121d8171681b6075ed39113f399"
       },
-      "result": "Passed with and without the optional input. 307 output lines.",
+      "scope": "Tables, word counts, decoding, Kraft equality, 3,796 internal cuts, quotient, finite-field calculations and optional external comparison.",
+      "result": "Both modes passed. Identical 307 lines.",
       "stdout_sha256": "4d8bcbed543661d0f1769c0b460cc31308e3e050ee608135fdf528b7743ceabd",
-      "limit": "Assumes correct parsing, integer arithmetic and execution. No formal verification."
+      "limit": "This finite check supplements the Lean proofs. The external 111-word list is not bundled."
     },
     {
-      "date": "2026-12-22",
+      "date": "2026-12-25",
       "tool": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
       "command": "sh build_report.sh",
-      "result": "Two passes, five pages. Visual check and comparison to reviewed body passed.",
-      "limit": "The PDF trailer identifier can vary between builds. Other TeX installations may also affect output."
+      "result": "Six pages, two passes. Rendered pages, internal references, statement links, attribution and the Lean disclosure inspected.",
+      "limit": "PDF identifiers can vary across builds."
     }
   ]
 }

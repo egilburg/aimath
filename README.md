@@ -10,6 +10,8 @@ Each report package includes a PDF, editable TeX, references, build instructions
 
 The r5 edition of [*Exact mortality at half rank*](https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r5/exact_half_rank_mortality) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/3c426336e649a9cb3237216c57b1bcdca2762124/exact_half_rank_mortality).
 
+The r3 edition of [*A counterexample to the commutative equivalence conjecture*](https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r3/commutative_equivalence_counterexample) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample) of both theorems and Corollary 3.
+
 The reports are project artifacts for inspection and reproduction. Each opens with a document status and AI disclosure section and credits prior work in the text and bibliography.
 
 [CC BY 4.0](LICENSE.txt) applies to rights that can be granted. Each package records its third-party notices and license exceptions.
