@@ -1,0 +1,184 @@
+version: "v0.4"
+
+project:
+  name: A sharp four-word obstruction to positive code completion
+  description: >-
+    For any two distinct letters a, b in a finite alphabet A, the four-word
+    code W = {aa, aaba, abab, babab} has an ordinary finite maximal completion
+    over A, yet every code X containing W fails bijective positive
+    decomposition S × X* × P → A* for arbitrary (not necessarily finite)
+    languages S, P ⊆ A* (Theorem 1(i)–(ii)). Conditionally on the cited
+    three-word completion theorem (SmallCodeCompletion A, Theorem 1 of Astra 6.2
+    and C. Cordero), four is the exact minimum size on every finite alphabet of
+    size at least two (Theorem 1(iii)). The formalization also proves the
+    factorization equivalence 1 - C = P(1 - A)S (Section 2), the sharp depth-six
+    cut obstruction via bababa (Section 3), Siyuan Li's 111-word binary
+    completion C = 1 - Q₀(1 - A)S₀ of maximum length 15 with Kraft sum 1,
+    alphabet enlargement preserving maximum length 15 (Section 4), unary
+    alphabet necessity, minimality of the single negative coefficient -1 at aaba
+    in Q₀, and consistency of the decomposition conditions through length five
+    (Section 5).
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [cs.FL, math.CO]
+  msc2020: ["68R15", "94A45", "20M05"]
+
+sources:
+  - title: A sharp four-word obstruction to positive code completion, public r2
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/b72b10628653266768f39461797789a2a8a12275/four_word_positive_code_completion/four_word_positive_code_completion.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: A Binary Counterexample to Schützenberger's Factorization Conjecture
+    type: paper
+    authors: [Siyuan Li]
+    location: https://github.com/SatoriYoukai/schutzenberger-counterexample/tree/23a117132fbbf41099a13ebc510beecc0a87f773
+    relationship: adapts
+    license: MIT
+    note: >-
+      Public 2026 construction and MIT-licensed Lean formalization of the
+      111-word binary counterexample. Five modules under
+      FourWordCompletion/Li/ (Definitions, Witness, Trie, Unique, Maximal) are
+      adapted verbatim in substance with renamed module paths and namespace,
+      Lean module headers, and public exposure of Maximality.sandwich for
+      alphabet enlargement. Full MIT license text is preserved in
+      THIRD_PARTY_NOTICES.txt and FourWordCompletion/Li/LICENSE-MIT.txt.
+  - title: "{aa, abab, baaa, b} is a smallest code not included in any finite maximal code"
+    type: paper
+    authors: [Astra 6.2, Christophe Cordero]
+    location: https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/1a2dca7c2009207e3e5d6a02bcfeb1d7beb43292/proofs/smallest-noncompletable-code/manuscript/smallest_noncompletable_code.pdf
+    relationship: background
+    note: >-
+      Public report (26 November 2026). Its Theorem 1 (every code of at most
+      three words has a positive finite maximal completion on the same alphabet)
+      is taken as the explicit hypothesis SmallCodeCompletion A in
+      theorem_1_least_size_four and is not proved inside this package. Its
+      prescribed-length lower bounds (4 on max length, 11 on total length) are
+      cited for context in Section 5.
+  - title: Codes and Automata
+    type: book
+    authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
+    location: https://www.cambridge.org/9780521888318
+    relationship: background
+    note: >-
+      Encyclopedia of Mathematics and its Applications, vol. 129, Cambridge
+      University Press, 2009/2010 (Chapter 14 and p. 593). Background statement
+      of Schützenberger's factorization conjecture.
+
+related_formalizations:
+  - id: https://github.com/egilburg/aimath/tree/b72b10628653266768f39461797789a2a8a12275/four_word_positive_code_completion/lean
+    relationship: adapts
+    note: The standalone r2 Lean 4.33.1 supplement supplied the proof development for this v4.37.1 port.
+  - id: https://github.com/SatoriYoukai/schutzenberger-counterexample/tree/23a117132fbbf41099a13ebc510beecc0a87f773/lean
+    relationship: adapts
+    note: Upstream MIT-licensed Lean proof of the 111-word binary code adapted in FourWordCompletion/Li/.
+  - id: https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/1a2dca7c2009207e3e5d6a02bcfeb1d7beb43292/proofs/smallest-noncompletable-code/lean/SmallestNoncompletable/MainTheorem.lean#L17-L27
+    relationship: background
+    note: External Lean proof of the cited at-most-three-word completion theorem taken as the explicit hypothesis SmallCodeCompletion A in theorem_1_least_size_four.
+
+status:
+  scope: >-
+    Complete mathematical scope of the r2 report's local formal claims:
+    Theorem 1(i)–(ii) (ordinary finite maximal completion and universal
+    obstruction to bijective positive decomposition), Theorem 1(iii)
+    (minimum cardinality four) conditional on the explicit
+    SmallCodeCompletion A hypothesis, the Section 2 factorization equivalence
+    1 - C = P(1 - A)S, the Section 3 six-letter cut obstruction, Section 4's
+    111-word binary code C = 1 - Q₀(1 - A)S₀ (codehood, maximality, Kraft sum,
+    max length 15, containment of W) and alphabet enlargement preserving max
+    length 15, and Section 5's unary alphabet necessity, single negative
+    coefficient -1 at aaba in Q₀, absence of nonnegative factorization of
+    1 - C, and consistency through length five. The external at-most-three-word
+    completion theorem and the cited prescribed-length lower bounds (4 and 11)
+    remain outside this package's proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: Lean module-system port, exact statement comparison, and build and axiom checks.
+  notes: >-
+    The source report credits AI for the original mathematics and GPT 6.3 Astra
+    for its mathematical review. The Lean port reuses the proof, Siyuan Li's
+    MIT-licensed adapted directory, and CC BY 4.0 license from the r2
+    supplement and ports it to Lean v4.37.1 with module headers and Palomar
+    Comparator entrypoints. The source report contains its full AI disclosure.
+    The public formalization is maintained in https://github.com/egilburg/aimath.
+
+fidelity:
+  divergences: >-
+    Binary letters {a, b} are encoded as Bool (false = a, true = b). The
+    formal proof of unique decipherability and maximality of Li's 111-word
+    binary code uses Li's Sardinas-Patterson and ten-state automaton
+    certificates rather than the report's series F and Kraft-sum maximality
+    proof (though the Kraft sum p(C) = 1 is also verified directly). The
+    length-five consistency witness P is verified by kernel decision over the
+    three-letter alphabet Option Bool and pulled back along a letter map,
+    rather than by formalizing the report's coefficient recurrence. The
+    theorem_1_least_size_four statement explicitly takes SmallCodeCompletion A
+    as a hypothesis; the external proof of SmallCodeCompletion A and the cited
+    length lower bounds (4 and 11) are outside this formalization. The
+    ancillary C0-expansion identities and the probability identity for the
+    enlarged code remain in the written proof (though coeff_C0, c0Words_card,
+    and coeff_T are verified in Audit.lean).
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The r2 provenance and claim map record review of the written arguments and
+    the earlier Lean 4.33.1 verification. Machine-checked in Lean v4.37.1 with
+    Audit.lean (-DwarningAsError=true) and sandboxed lake comparator --paranoid
+    across all 6 independent kernels (reproducible in Linux with bubblewrap),
+    plus independent read-back review of all 10 Challenge/Solution statements
+    against the r2 report. Details are recorded in verification/PORT.md.
+    Independent human expert review is unrecorded.
+
+alignment:
+  namespace: FourWordCompletionPalomar
+  statements:
+    - source: Theorem 1(i)–(ii) (ordinary completion and universal obstruction)
+      lean: FourWordCompletionPalomar.theorem_1_main
+      module: Solution
+      status: proved
+    - source: Theorem 1 (W has size 4, is a code, completable but not positive)
+      lean: FourWordCompletionPalomar.theorem_1_four_word_completable_not_positive
+      module: Solution
+      status: proved
+    - source: Theorem 1(iii) (least size four, conditional on SmallCodeCompletion A)
+      lean: FourWordCompletionPalomar.theorem_1_least_size_four
+      module: Solution
+      status: proved
+    - source: Section 2 (positivity iff factorization 1 - C = P(1 - A)S)
+      lean: FourWordCompletionPalomar.section_1_is_positive_iff_factorization
+      module: Solution
+      status: proved
+    - source: Section 3 (six-letter cut obstruction)
+      lean: FourWordCompletionPalomar.section_2_local_obstruction
+      module: Solution
+      status: proved
+    - source: Section 4 (Li's 111-word binary completion, Kraft sum, S₀, Q₀)
+      lean: FourWordCompletionPalomar.section_3_li_completion
+      module: Solution
+      status: proved
+    - source: Section 4 (alphabet enlargement preserving max length 15)
+      lean: FourWordCompletionPalomar.section_3_alphabet_enlargement
+      module: Solution
+      status: proved
+    - source: Section 5 (unary alphabets always have positive completions)
+      lean: FourWordCompletionPalomar.section_4_two_letters_necessary
+      module: Solution
+      status: proved
+    - source: Section 5 (no nonnegative factorization of 1 - C)
+      lean: FourWordCompletionPalomar.section_4_no_nonneg_factorization
+      module: Solution
+      status: proved
+    - source: Section 5 (consistency through length five)
+      lean: FourWordCompletionPalomar.section_4_consistent_through_five
+      module: Solution
+      status: proved

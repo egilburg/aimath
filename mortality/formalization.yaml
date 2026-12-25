@@ -1,0 +1,252 @@
+version: "v0.4"
+
+project:
+  name: Minimum-Rank and Mortality Bounds for Finite Real Matrix Monoids
+  description: >-
+    For an arbitrary (possibly infinite) family of real or rational n × n
+    matrices whose entire product monoid is finite, let s be its minimum rank.
+    This formalization proves that a word attaining rank s exists of length at
+    most B(n, s) = n 2^(n - s) - n(n + 1)/2 + s(s - 1)/2 (Theorem 2.1),
+    specializing to the mortality bound B(n, 0) = n 2^n - n(n + 1)/2 with the
+    exact improvement 2^(n - 2)(n - 1)(n - 2) over revision r2 for n ≥ 2
+    (eq. (1)). It also proves the sharp planar mortality threshold 4 over ℝ and
+    ℚ together with the explicit integer attaining pair (R, P) (Theorem 6.1),
+    additive mortality bounds along invariant flags with exact k_1 + 4 k_2 and
+    linear 2 dim(E) bounds for factors of dimensions 1 and 2 (Theorem 7.1),
+    sharp independent integer block systems of dimension k_1 + 2 k_2 with exact
+    threshold k_1 + 4 k_2 and real irreducibility of the planar block
+    (Proposition 7.2), a bounded individually periodic pair on ℝ^2 ≃ ℂ showing
+    no dimension-only mortality bound holds without finiteness of the whole
+    monoid (Proposition 8.1), and existence of a valid minimum-rank
+    straight-line program of at most n^3 + n^2 + 3n + 1 gates with expanded
+    length at most B(n, s) and verified monoid evaluation semantics
+    (Theorem 9.1).
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [math.RA, math.CO, cs.FL]
+  msc2020: ["15A03", "20M20", "68Q45"]
+
+sources:
+  - title: Minimum-Rank and Mortality Bounds for Finite Real Matrix Monoids, public r4
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/eb0992eb84a3eb2ccb7fd224e2fc486fea9d6f81/mortality/exponential_mortality_bound_for_finite_real_matrix_monoids.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: An Exponential Mortality Bound for Finite Real Matrix Monoids, public r2
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/fff0f00fe6b7a0b81690667fdec97b86c4da816b/mortality/exponential_mortality_bound_for_finite_real_matrix_monoids.pdf
+    relationship: adapts
+    license: CC-BY-4.0
+    note: >-
+      Earlier project revision proving the Θ(n^2 2^n) mortality bound b(n); r3/r4
+      replaces the scalar observation by a matrix-valued invariant-form defect,
+      sharpens the bound to B(n, s), and proves the exact comparison eq. (1).
+  - title: Matrix Mortality and the Černý–Pin Conjecture
+    type: paper
+    authors: [Jorge Almeida, Benjamin Steinberg]
+    location: https://doi.org/10.1007/978-3-642-02737-6_5
+    relationship: adapts
+    note: >-
+      Developments in Language Theory (DLT 2009), LNCS 5583, pp. 67–80.
+      Theorem 7.1 adapts their Lemma 2.4 and Proposition 2.5 invariant-subspace
+      annihilator concatenation mechanism to the factor bounds proved here;
+      Theorem 2.1 also improves their universal rational mortality bound
+      (2n - 1)^(n^2) - 1 for n > 1.
+  - title: Poznámka k homogénnym experimentom s konečnými automatmi
+    type: paper
+    authors: [Ján Černý]
+    location: https://dml.cz/handle/10338.dmlcz/128725
+    relationship: adapts
+    note: >-
+      Matematicko-fyzikálny časopis 14(3), 1964, pp. 208–216. The planar
+      threshold-four witness (R, P) in Theorem 6.1 and the 2D blocks of
+      Proposition 7.2 realize the classical three-state Černý construction on
+      its zero-sum plane.
+  - title: Matrix semigroups with constant spectral radius
+    type: paper
+    authors: [Vladimir Protasov, Andrey Voynov]
+    location: https://arxiv.org/abs/1407.6568v1
+    relationship: adapts
+    note: >-
+      Linear Algebra and its Applications 513 (2017); preprint arXiv:1407.6568v1
+      Sections 7 and 9.1. Antecedents for finite-group averaging and
+      symmetric-matrix lifting of dimension n(n + 1)/2 adapted in Lemmas 4.1–4.2.
+  - title: The asymptotic size of finite irreducible semigroups of rational matrices
+    type: paper
+    authors: [Stefan Kiefer, Andrew Ryzhikov]
+    location: https://arxiv.org/abs/2601.01236v2
+    relationship: background
+    note: >-
+      arXiv:2601.01236v2 (15 June 2026), Theorem 7.1 and Proposition 7.3.
+      Provides the 3^(n^2) rational mortality and minimum-rank diameter bounds
+      improved by B(n, s) in Theorem 2.1.
+  - title: On shortest products for nonnegative matrix mortality
+    type: paper
+    authors: [Andrew Ryzhikov]
+    location: https://arxiv.org/abs/2405.19622v4
+    relationship: background
+    note: >-
+      Reachability Problems (RP 2024), LNCS 15050, pp. 104–119; corrected
+      preprint arXiv:2405.19622v4. Context comparison for the 2^n - 1 bound on
+      nonnegative matrices without the finite arithmetic-monoid promise.
+  - title: Efficiently Computing the Minimum Rank of a Matrix in a Monoid of Zero-One Matrices
+    type: paper
+    authors: [Stefan Kiefer, Andrew Ryzhikov]
+    location: https://doi.org/10.4230/LIPIcs.STACS.2025.61
+    relationship: background
+    note: >-
+      STACS 2025, LIPIcs 327, pp. 61:1–61:19. Context comparison for compressed
+      minimum-rank witnesses and algorithms on zero-one matrix monoids.
+
+related_formalizations:
+  - id: https://github.com/egilburg/aimath/tree/eb0992eb84a3eb2ccb7fd224e2fc486fea9d6f81/mortality/lean
+    relationship: adapts
+    note: The standalone r4 Lean 4.33.1 supplement supplied the 25 mathematical modules for this v4.37.1 port.
+
+status:
+  scope: >-
+    Complete mathematical scope of the r4 report's formal claims: real and
+    rational minimum-rank bounds B(n, s), mortality specialization B(n, 0),
+    boundary values B(n, n) = 0 and B(n, 0), and the exact r2 comparison eq. (1)
+    (Theorem 2.1); real and rational planar upper bound 4 and the explicit
+    integer attaining pair (Theorem 6.1); general invariant-flag additive bound,
+    prescribed (k_1, k_2) small-factor bound, and linear 2 dim(E) bound
+    (Theorem 7.1); sharp independent integer block systems of dimension
+    k_1 + 2 k_2 with exact threshold k_1 + 4 k_2 and real irreducibility of the
+    planar rotation block (Proposition 7.2); bounded individually periodic
+    counterexample on ℝ^2 ≃ ℂ showing no uniform mortality bound exists
+    (Proposition 8.1); and valid nonempty straight-line program existence over
+    ℝ and ℚ with expanded length ≤ B(n, s), gate count ≤ n^3 + n^2 + 3n + 1,
+    exact cubic gate formula, and monoid evaluation correctness (Theorem 9.1).
+    Core intermediate Lemmas 3.1, 4.1, 4.2 and the additive budget identity
+    eq. (2) are also verified in Audit.lean. Historical comparisons, the
+    representation-image interpretation in Section 2, scalar extension of the
+    explicit integer sharpness witnesses to ℝ/ℚ, and polynomial-time witness
+    synthesis remain outside the declared formal endpoints.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: Lean module-system port, exact statement comparison, and build and axiom checks.
+  notes: >-
+    The source report credits AI for the original mathematics and GPT-6 Astra
+    for the final review of the report. This Lean port reuses the 25 focused
+    modules and CC BY 4.0 license from the r4 supplement and ports them to
+    Lean v4.37.1 with module headers and Palomar Comparator entrypoints. The
+    source report contains its full AI disclosure. The public formalization is
+    maintained in https://github.com/egilburg/aimath.
+
+fidelity:
+  divergences: >-
+    In the rendered r4 PDF, Section 1 is the opening Document status and AI
+    disclosure section, so the headline results appear as Theorem 2.1 (and
+    eq. (1)), Theorem 6.1, Theorem 7.1, Proposition 7.2, Proposition 8.1, and
+    Theorem 9.1 (numbered Theorems 1.1, 5.1, 6.1, 8.1 and Propositions 6.2,
+    7.1 in r3). In Challenge.lean and Solution.lean, eq. (1) is stated directly
+    against improvedMortalityBound n (= B(n, 0) = mortalityBudget n n), and
+    theorem_slp_gate_bound_cubic strengthens mortalitySLPGateBound_le_cubic to
+    the exact equality mortalitySLPGateBound n = n^3 + n^2 + 3*n + 1 displayed
+    in Theorem 9.1. Straight-line programs store later gates before their
+    dependencies using validated relative indices into the tail, matching the
+    reverse-storage convention noted in Section 9. The general invariant-flag
+    theorem uses subquotients flagSection (V (i + 1)) (V i) = V (i + 1) / (V (i + 1) ∩ V i),
+    specializing to nested flags when V i ≤ V (i + 1) (explicitly assumed in
+    theorem_invariant_flag_linear_small_factors). Sharpness witnesses in
+    Theorem 6.1 and Proposition 7.2 are formalized directly over ℤ; their
+    interpretation over ℝ and ℚ via scalar extension and one-dimensional
+    irreducibility remain prose consequences. No polynomial-time SLP synthesis
+    or bit-complexity claim is made or formalized.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The r4 provenance and claim map record review of the written arguments and
+    the earlier Lean 4.33.1 verification. Machine-checked in Lean v4.37.1 with
+    Audit.lean (-DwarningAsError=true) and sandboxed lake comparator --paranoid
+    across all 6 independent kernels (reproducible in Linux with bubblewrap),
+    plus independent read-back review of all 18 Challenge/Solution statements
+    against the r4 report. Details are recorded in verification/PORT.md.
+    Independent human expert review is unrecorded.
+
+alignment:
+  namespace: FiniteMonoidMortalityPalomar
+  statements:
+    - source: Theorem 2.1 (real minimum-rank bound B(n, s))
+      lean: FiniteMonoidMortalityPalomar.theorem_minimum_rank_real
+      module: Solution
+      status: proved
+    - source: Theorem 2.1 (rational minimum-rank bound B(n, s))
+      lean: FiniteMonoidMortalityPalomar.theorem_minimum_rank_rational
+      module: Solution
+      status: proved
+    - source: Theorem 2.1 (real mortality specialization B(n, 0))
+      lean: FiniteMonoidMortalityPalomar.theorem_mortality_real
+      module: Solution
+      status: proved
+    - source: Theorem 2.1 (rational mortality specialization B(n, 0))
+      lean: FiniteMonoidMortalityPalomar.theorem_mortality_rational
+      module: Solution
+      status: proved
+    - source: Theorem 2.1 boundaries (B(n, n) = 0, B(n, 0)) and eq. (1) (r2 comparison)
+      lean: FiniteMonoidMortalityPalomar.theorem_minimum_rank_boundaries_and_r2_comparison
+      module: Solution
+      status: proved
+    - source: Theorem 6.1 (real planar mortality upper bound 4)
+      lean: FiniteMonoidMortalityPalomar.theorem_plane_upper_real
+      module: Solution
+      status: proved
+    - source: Theorem 6.1 (rational planar mortality upper bound 4)
+      lean: FiniteMonoidMortalityPalomar.theorem_plane_upper_rational
+      module: Solution
+      status: proved
+    - source: Theorem 6.1 (explicit integer planar threshold-4 witness)
+      lean: FiniteMonoidMortalityPalomar.theorem_plane_sharp_example
+      module: Solution
+      status: proved
+    - source: Theorem 7.1 (invariant flag additive mortality bound)
+      lean: FiniteMonoidMortalityPalomar.theorem_invariant_flag
+      module: Solution
+      status: proved
+    - source: Theorem 7.1 (prescribed k_1 1D and k_2 2D flag factors bound k_1 + 4 k_2)
+      lean: FiniteMonoidMortalityPalomar.theorem_invariant_flag_prescribed_small_factors
+      module: Solution
+      status: proved
+    - source: Theorem 7.1 (linear 2 dim(E) bound for 1D/2D flag factors)
+      lean: FiniteMonoidMortalityPalomar.theorem_invariant_flag_linear_small_factors
+      module: Solution
+      status: proved
+    - source: Proposition 7.2 (sharp independent integer block systems in dim k_1 + 2 k_2)
+      lean: FiniteMonoidMortalityPalomar.proposition_sharp_small_blocks
+      module: Solution
+      status: proved
+    - source: Proposition 7.2 (real irreducibility of the planar rotation block)
+      lean: FiniteMonoidMortalityPalomar.proposition_planar_block_irreducible
+      module: Solution
+      status: proved
+    - source: Proposition 8.1 (bounded individually periodic planar counterexample)
+      lean: FiniteMonoidMortalityPalomar.proposition_bounded_periodic_no_uniform_bound
+      module: Solution
+      status: proved
+    - source: Theorem 9.1 (real minimum-rank SLP existence and gate bound)
+      lean: FiniteMonoidMortalityPalomar.theorem_slp_real
+      module: Solution
+      status: proved
+    - source: Theorem 9.1 (rational minimum-rank SLP existence and gate bound)
+      lean: FiniteMonoidMortalityPalomar.theorem_slp_rational
+      module: Solution
+      status: proved
+    - source: Theorem 9.1 (monoid evaluation correctness of SLP)
+      lean: FiniteMonoidMortalityPalomar.theorem_slp_value_correct
+      module: Solution
+      status: proved
+    - source: Theorem 9.1 (exact cubic gate bound n^3 + n^2 + 3n + 1)
+      lean: FiniteMonoidMortalityPalomar.theorem_slp_gate_bound_cubic
+      module: Solution
+      status: proved

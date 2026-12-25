@@ -1,0 +1,118 @@
+module
+
+public import Solution
+
+@[expose] public section
+
+/-!
+# Verification audit — `FiniteMonoidMortality` and `FiniteMonoidMortalityPalomar`
+
+Prints the exact types (`pp.funBinderTypes true`) and transitive axioms of all
+original r4 library endpoints (plus Lemmas 3.1, 4.1, 4.2 and eq. (2)) and all 18
+`FiniteMonoidMortalityPalomar` Comparator endpoints in `Solution.lean`.
+
+Expected axioms for every declaration: a subset of `[propext, Classical.choice, Quot.sound]`.
+-/
+
+set_option pp.funBinderTypes true
+
+/-! ## Original r4 `Audit.lean` and `Specification.lean` endpoints -/
+
+#check @FiniteMonoidMortality.exists_minimum_rank_word_real_of_finite
+#print axioms FiniteMonoidMortality.exists_minimum_rank_word_real_of_finite
+#check @FiniteMonoidMortality.exists_minimum_rank_word_rational_of_finite
+#print axioms FiniteMonoidMortality.exists_minimum_rank_word_rational_of_finite
+#check @FiniteMonoidMortality.exists_improved_short_zero_word_of_finite_real_monoid
+#print axioms FiniteMonoidMortality.exists_improved_short_zero_word_of_finite_real_monoid
+#check @FiniteMonoidMortality.exists_improved_short_zero_word_of_finite_rational_monoid
+#print axioms FiniteMonoidMortality.exists_improved_short_zero_word_of_finite_rational_monoid
+#check @FiniteMonoidMortality.exists_zero_word_length_le_four_real
+#print axioms FiniteMonoidMortality.exists_zero_word_length_le_four_real
+#check @FiniteMonoidMortality.exists_zero_word_length_le_four_rational
+#print axioms FiniteMonoidMortality.exists_zero_word_length_le_four_rational
+#check @FiniteMonoidMortality.mortalityExample_threshold_four
+#print axioms FiniteMonoidMortality.mortalityExample_threshold_four
+#check @FiniteMonoidMortality.exists_zero_word_of_invariant_flag
+#print axioms FiniteMonoidMortality.exists_zero_word_of_invariant_flag
+#check @FiniteMonoidMortality.exists_zero_word_prescribed_small_factors
+#print axioms FiniteMonoidMortality.exists_zero_word_prescribed_small_factors
+#check @FiniteMonoidMortality.exists_zero_word_linear_bound_of_small_factors
+#print axioms FiniteMonoidMortality.exists_zero_word_linear_bound_of_small_factors
+#check @FiniteMonoidMortality.sharp_small_block_threshold
+#print axioms FiniteMonoidMortality.sharp_small_block_threshold
+#check @FiniteMonoidMortality.mortalityRotation_irreducible
+#print axioms FiniteMonoidMortality.mortalityRotation_irreducible
+#check @FiniteMonoidMortality.bounded_periodic_mortality_no_uniform_bound
+#print axioms FiniteMonoidMortality.bounded_periodic_mortality_no_uniform_bound
+#check @FiniteMonoidMortality.exists_minimum_rank_slp_real_of_finite
+#print axioms FiniteMonoidMortality.exists_minimum_rank_slp_real_of_finite
+#check @FiniteMonoidMortality.exists_minimum_rank_slp_rational_of_finite
+#print axioms FiniteMonoidMortality.exists_minimum_rank_slp_rational_of_finite
+#check @FiniteMonoidMortality.wordProgramValue_correct
+#print axioms FiniteMonoidMortality.wordProgramValue_correct
+#check @FiniteMonoidMortality.mortalitySLPGateBound_le_cubic
+#print axioms FiniteMonoidMortality.mortalitySLPGateBound_le_cubic
+#check @FiniteMonoidMortality.minimumRankBound_full
+#print axioms FiniteMonoidMortality.minimumRankBound_full
+#check @FiniteMonoidMortality.minimumRankBound_zero
+#print axioms FiniteMonoidMortality.minimumRankBound_zero
+#check @FiniteMonoidMortality.mortalityBudget_comparison
+#print axioms FiniteMonoidMortality.mortalityBudget_comparison
+#check @FiniteMonoidMortality.linearWord_nil
+#print axioms FiniteMonoidMortality.linearWord_nil
+#check @FiniteMonoidMortality.factorMortalityBound_one
+#print axioms FiniteMonoidMortality.factorMortalityBound_one
+#check @FiniteMonoidMortality.extendProgramLetter_root
+#print axioms FiniteMonoidMortality.extendProgramLetter_root
+
+/-! ## Core structural lemmas from Sections 3–5 of the report -/
+
+#check @FiniteMonoidMortality.exists_short_linearWord_not_mem
+#print axioms FiniteMonoidMortality.exists_short_linearWord_not_mem
+#check @FiniteMonoidMortality.exists_invariant_posDef_of_finite_mul_mem
+#print axioms FiniteMonoidMortality.exists_invariant_posDef_of_finite_mul_mem
+#check @FiniteMonoidMortality.exists_rank_sensitive_sandwich_below_word
+#print axioms FiniteMonoidMortality.exists_rank_sensitive_sandwich_below_word
+#check @FiniteMonoidMortality.mortalityBudget_identity
+#print axioms FiniteMonoidMortality.mortalityBudget_identity
+#check @FiniteMonoidMortality.mortalityBudget_at_minimum
+#print axioms FiniteMonoidMortality.mortalityBudget_at_minimum
+
+/-! ## Palomar Comparator endpoints (`FiniteMonoidMortalityPalomar.*`) -/
+
+#check @FiniteMonoidMortalityPalomar.theorem_minimum_rank_real
+#print axioms FiniteMonoidMortalityPalomar.theorem_minimum_rank_real
+#check @FiniteMonoidMortalityPalomar.theorem_minimum_rank_rational
+#print axioms FiniteMonoidMortalityPalomar.theorem_minimum_rank_rational
+#check @FiniteMonoidMortalityPalomar.theorem_mortality_real
+#print axioms FiniteMonoidMortalityPalomar.theorem_mortality_real
+#check @FiniteMonoidMortalityPalomar.theorem_mortality_rational
+#print axioms FiniteMonoidMortalityPalomar.theorem_mortality_rational
+#check @FiniteMonoidMortalityPalomar.theorem_minimum_rank_boundaries_and_r2_comparison
+#print axioms FiniteMonoidMortalityPalomar.theorem_minimum_rank_boundaries_and_r2_comparison
+#check @FiniteMonoidMortalityPalomar.theorem_plane_upper_real
+#print axioms FiniteMonoidMortalityPalomar.theorem_plane_upper_real
+#check @FiniteMonoidMortalityPalomar.theorem_plane_upper_rational
+#print axioms FiniteMonoidMortalityPalomar.theorem_plane_upper_rational
+#check @FiniteMonoidMortalityPalomar.theorem_plane_sharp_example
+#print axioms FiniteMonoidMortalityPalomar.theorem_plane_sharp_example
+#check @FiniteMonoidMortalityPalomar.theorem_invariant_flag
+#print axioms FiniteMonoidMortalityPalomar.theorem_invariant_flag
+#check @FiniteMonoidMortalityPalomar.theorem_invariant_flag_prescribed_small_factors
+#print axioms FiniteMonoidMortalityPalomar.theorem_invariant_flag_prescribed_small_factors
+#check @FiniteMonoidMortalityPalomar.theorem_invariant_flag_linear_small_factors
+#print axioms FiniteMonoidMortalityPalomar.theorem_invariant_flag_linear_small_factors
+#check @FiniteMonoidMortalityPalomar.proposition_sharp_small_blocks
+#print axioms FiniteMonoidMortalityPalomar.proposition_sharp_small_blocks
+#check @FiniteMonoidMortalityPalomar.proposition_planar_block_irreducible
+#print axioms FiniteMonoidMortalityPalomar.proposition_planar_block_irreducible
+#check @FiniteMonoidMortalityPalomar.proposition_bounded_periodic_no_uniform_bound
+#print axioms FiniteMonoidMortalityPalomar.proposition_bounded_periodic_no_uniform_bound
+#check @FiniteMonoidMortalityPalomar.theorem_slp_real
+#print axioms FiniteMonoidMortalityPalomar.theorem_slp_real
+#check @FiniteMonoidMortalityPalomar.theorem_slp_rational
+#print axioms FiniteMonoidMortalityPalomar.theorem_slp_rational
+#check @FiniteMonoidMortalityPalomar.theorem_slp_value_correct
+#print axioms FiniteMonoidMortalityPalomar.theorem_slp_value_correct
+#check @FiniteMonoidMortalityPalomar.theorem_slp_gate_bound_cubic
+#print axioms FiniteMonoidMortalityPalomar.theorem_slp_gate_bound_cubic

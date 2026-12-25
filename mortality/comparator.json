@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FiniteMonoidMortalityPalomar.theorem_minimum_rank_real",
+    "FiniteMonoidMortalityPalomar.theorem_minimum_rank_rational",
+    "FiniteMonoidMortalityPalomar.theorem_mortality_real",
+    "FiniteMonoidMortalityPalomar.theorem_mortality_rational",
+    "FiniteMonoidMortalityPalomar.theorem_minimum_rank_boundaries_and_r2_comparison",
+    "FiniteMonoidMortalityPalomar.theorem_plane_upper_real",
+    "FiniteMonoidMortalityPalomar.theorem_plane_upper_rational",
+    "FiniteMonoidMortalityPalomar.theorem_plane_sharp_example",
+    "FiniteMonoidMortalityPalomar.theorem_invariant_flag",
+    "FiniteMonoidMortalityPalomar.theorem_invariant_flag_prescribed_small_factors",
+    "FiniteMonoidMortalityPalomar.theorem_invariant_flag_linear_small_factors",
+    "FiniteMonoidMortalityPalomar.proposition_sharp_small_blocks",
+    "FiniteMonoidMortalityPalomar.proposition_planar_block_irreducible",
+    "FiniteMonoidMortalityPalomar.proposition_bounded_periodic_no_uniform_bound",
+    "FiniteMonoidMortalityPalomar.theorem_slp_real",
+    "FiniteMonoidMortalityPalomar.theorem_slp_rational",
+    "FiniteMonoidMortalityPalomar.theorem_slp_value_correct",
+    "FiniteMonoidMortalityPalomar.theorem_slp_gate_bound_cubic"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

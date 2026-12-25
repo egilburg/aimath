@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NeraudSelmiPeriodicPalomar.theorem_1_complete",
+    "NeraudSelmiPeriodicPalomar.lemma_2_boundary_cycle_iff",
+    "NeraudSelmiPeriodicPalomar.lemma_3_prefix_cycle_iff_pow",
+    "NeraudSelmiPeriodicPalomar.corollary_4_shortest_excluded_period",
+    "NeraudSelmiPeriodicPalomar.theorem_5_min_height_delay_zero",
+    "NeraudSelmiPeriodicPalomar.corollary_6_min_height_five_arbitrary_alphabet",
+    "NeraudSelmiPeriodicPalomar.theorem_7_lift",
+    "NeraudSelmiPeriodicPalomar.theorem_7_refutes_uniform_additive_bound",
+    "NeraudSelmiPeriodicPalomar.lift_witness_length_lower_bound",
+    "NeraudSelmiPeriodicPalomar.theorem_8_small_gap_palette",
+    "NeraudSelmiPeriodicPalomar.theorem_8_small_gap_palette_least_delay",
+    "NeraudSelmiPeriodicPalomar.shortest_missing_factor_eq_20",
+    "NeraudSelmiPeriodicPalomar.liftRoot_87_prefix_readable",
+    "NeraudSelmiPeriodicPalomar.liftConstruction_cutoff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

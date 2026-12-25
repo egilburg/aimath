@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FourWordCompletionPalomar.theorem_1_main",
+    "FourWordCompletionPalomar.theorem_1_four_word_completable_not_positive",
+    "FourWordCompletionPalomar.theorem_1_least_size_four",
+    "FourWordCompletionPalomar.section_1_is_positive_iff_factorization",
+    "FourWordCompletionPalomar.section_2_local_obstruction",
+    "FourWordCompletionPalomar.section_3_li_completion",
+    "FourWordCompletionPalomar.section_3_alphabet_enlargement",
+    "FourWordCompletionPalomar.section_4_two_letters_necessary",
+    "FourWordCompletionPalomar.section_4_no_nonneg_factorization",
+    "FourWordCompletionPalomar.section_4_consistent_through_five"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

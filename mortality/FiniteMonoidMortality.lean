@@ -1,0 +1,37 @@
+module
+
+public import FiniteMonoidMortality.MinimalRankCompression
+public import FiniteMonoidMortality.MatrixWordScalarExtension
+public import FiniteMonoidMortality.MatrixRankScalarExtension
+public import FiniteMonoidMortality.ReachableSpanMortality
+public import FiniteMonoidMortality.FiniteDimensionDetection
+public import FiniteMonoidMortality.SubspaceEscape
+public import FiniteMonoidMortality.ShortQuadraticObservation
+public import FiniteMonoidMortality.FiniteMortalityCompression
+public import FiniteMonoidMortality.RankSensitiveMortality
+public import FiniteMonoidMortality.MortalityBudget
+public import FiniteMonoidMortality.ImprovedMortalityBound
+public import FiniteMonoidMortality.MinimumRankBound
+public import FiniteMonoidMortality.RankOneTrace
+public import FiniteMonoidMortality.PlaneEllipse
+public import FiniteMonoidMortality.RankOneSandwich
+public import FiniteMonoidMortality.PlaneInvariantForm
+public import FiniteMonoidMortality.TwoDimensionalMortality
+public import FiniteMonoidMortality.MortalityExtremizer
+public import FiniteMonoidMortality.FlagMortality
+public import FiniteMonoidMortality.LinearMortality
+public import FiniteMonoidMortality.FlagQuotientMortality
+public import FiniteMonoidMortality.BlockMortality
+public import FiniteMonoidMortality.SharpFactorExamples
+public import FiniteMonoidMortality.BoundedMortality
+public import FiniteMonoidMortality.MortalitySLP
+
+@[expose] public section
+
+/-!
+# FiniteMonoidMortality
+
+Root library module for *Minimum-Rank and Mortality Bounds for Finite Real Matrix
+Monoids* (public revision r4, ported to Lean `v4.37.1` with Palomar Comparator
+entrypoints in `Challenge.lean` and `Solution.lean`).
+-/

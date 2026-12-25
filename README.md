@@ -33,3 +33,33 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](commutative_prefix_powers/) ·
 [Claim map](commutative_prefix_powers/verification/CLAIM_MAP.md) ·
 [Report edition r1](https://github.com/egilburg/aimath/tree/commutative_prefix_powers-r1/commutative_prefix_powers)
+
+## Completing codes in periodic shifts
+
+[Lean project and build instructions](completing_codes_in_periodic_shifts/) ·
+[Claim map](completing_codes_in_periodic_shifts/verification/CLAIM_MAP.md) ·
+[Report edition r4](https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r4/completing_codes_in_periodic_shifts)
+
+## A binary transfer for ordered factorizations and a five-factor overlap bound
+
+[Lean project and build instructions](binary_transfer_for_ordered_factorizations/) ·
+[Claim map](binary_transfer_for_ordered_factorizations/verification/CLAIM_MAP.md) ·
+[Report edition r6](https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r6/binary_transfer_for_ordered_factorizations)
+
+## A sharp four-word obstruction to positive code completion
+
+[Lean project and build instructions](four_word_positive_code_completion/) ·
+[Claim map](four_word_positive_code_completion/verification/CLAIM_MAP.md) ·
+[Report edition r3](https://github.com/egilburg/aimath/tree/four_word_positive_code_completion-r3/four_word_positive_code_completion)
+
+## Minimum-Rank and Mortality Bounds for Finite Real Matrix Monoids
+
+[Lean project and build instructions](mortality/) ·
+[Claim map](mortality/verification/CLAIM_MAP.md) ·
+[Report edition r5](https://github.com/egilburg/aimath/tree/mortality-r5/mortality)
+
+## A counterexample to the Néraud–Selmi conjecture on periodic uncompletable words
+
+[Lean project and build instructions](neraud_selmi_periodic_uncompletable_words/) ·
+[Claim map](neraud_selmi_periodic_uncompletable_words/verification/CLAIM_MAP.md) ·
+[Report edition r6](https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r6/neraud_selmi_periodic_uncompletable_words)
