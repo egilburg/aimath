@@ -340,3 +340,118 @@ C₁₃_not_generatedPos : ¬GeneratedPos C₁₃
 @liftedWitness_not_generatedSigned : ∀ {B : Type u_1} [Fintype B] {a₀ b₀ : B},
   a₀ ≠ b₀ → ¬GeneratedSigned (liftedWitness a₀ b₀)
 'DeFeliceLetterCode.liftedWitness_not_generatedSigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeFeliceLetterCodePalomar.theorem_1_main : (∀ (A : Type u_1) [inst : Fintype A],
+    2 ≤ Fintype.card A →
+      (∀ (a₀ : A),
+          ∃ (C : Set (List A)),
+            C.Finite ∧
+              DeFeliceLetterCodePalomar.IsMaximalCode C ∧
+                DeFeliceLetterCodePalomar.PosFactorizing C ∧
+                  [a₀] ∈ C ∧
+                    C.ncard = 1 + 12 * (Fintype.card A - 1) ∧
+                      ¬DeFeliceLetterCodePalomar.Generated true C ∧ ¬DeFeliceLetterCodePalomar.Generated false C) ∧
+        ∀ (C : Set (List A)),
+          C.Finite →
+            DeFeliceLetterCodePalomar.IsMaximalCode C →
+              DeFeliceLetterCodePalomar.PosFactorizing C →
+                C.ncard < 1 + 12 * (Fintype.card A - 1) →
+                  DeFeliceLetterCodePalomar.Generated true C ∧ DeFeliceLetterCodePalomar.Generated false C) ∧
+  ∀ (A : Type u_1) [inst : Fintype A],
+    Fintype.card A = 1 →
+      ∀ (a₀ : A) (C : Set (List A)),
+        DeFeliceLetterCodePalomar.IsCode C →
+          [a₀] ∈ C →
+            C = {[a₀]} ∧
+              C.Finite ∧
+                DeFeliceLetterCodePalomar.IsMaximalCode C ∧
+                  DeFeliceLetterCodePalomar.PosFactorizing C ∧ DeFeliceLetterCodePalomar.Generated true C
+'DeFeliceLetterCodePalomar.theorem_1_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DeFeliceLetterCodePalomar.theorem_1_sharp_minimum : ∀ {A : Type u_1} [inst : Fintype A],
+  2 ≤ Fintype.card A →
+    (∀ (a₀ : A),
+        ∃ (C : Set (List A)),
+          C.Finite ∧
+            DeFeliceLetterCodePalomar.IsMaximalCode C ∧
+              DeFeliceLetterCodePalomar.PosFactorizing C ∧
+                [a₀] ∈ C ∧
+                  C.ncard = 1 + 12 * (Fintype.card A - 1) ∧
+                    ¬DeFeliceLetterCodePalomar.Generated true C ∧ ¬DeFeliceLetterCodePalomar.Generated false C) ∧
+      ∀ (C : Set (List A)),
+        C.Finite →
+          DeFeliceLetterCodePalomar.IsMaximalCode C →
+            DeFeliceLetterCodePalomar.PosFactorizing C →
+              C.ncard < 1 + 12 * (Fintype.card A - 1) →
+                DeFeliceLetterCodePalomar.Generated true C ∧ DeFeliceLetterCodePalomar.Generated false C
+'DeFeliceLetterCodePalomar.theorem_1_sharp_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DeFeliceLetterCodePalomar.theorem_1_binary_sharp_minimum : ∀ {A : Type u_1} [inst : Fintype A],
+  Fintype.card A = 2 →
+    (∃ (C : Set (List A)),
+        C.Finite ∧
+          DeFeliceLetterCodePalomar.IsMaximalCode C ∧
+            DeFeliceLetterCodePalomar.PosFactorizing C ∧
+              (∃ (a : A), [a] ∈ C) ∧
+                C.ncard = 13 ∧
+                  ¬DeFeliceLetterCodePalomar.Generated true C ∧ ¬DeFeliceLetterCodePalomar.Generated false C) ∧
+      ∀ (C : Set (List A)),
+        C.Finite →
+          DeFeliceLetterCodePalomar.IsMaximalCode C →
+            DeFeliceLetterCodePalomar.PosFactorizing C →
+              (∃ (a : A), [a] ∈ C) →
+                C.ncard < 13 → DeFeliceLetterCodePalomar.Generated true C ∧ DeFeliceLetterCodePalomar.Generated false C
+'DeFeliceLetterCodePalomar.theorem_1_binary_sharp_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DeFeliceLetterCodePalomar.theorem_1_prescribed_letter : ∀ {A : Type u_1} [inst : Fintype A],
+  2 ≤ Fintype.card A →
+    ∀ (a₀ : A),
+      ∃ (C : Set (List A)),
+        C.Finite ∧
+          DeFeliceLetterCodePalomar.IsMaximalCode C ∧
+            DeFeliceLetterCodePalomar.PosFactorizing C ∧
+              [a₀] ∈ C ∧
+                C.ncard = 1 + 12 * (Fintype.card A - 1) ∧
+                  ¬DeFeliceLetterCodePalomar.Generated true C ∧ ¬DeFeliceLetterCodePalomar.Generated false C
+'DeFeliceLetterCodePalomar.theorem_1_prescribed_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DeFeliceLetterCodePalomar.theorem_1_unary : ∀ {A : Type u_1} [inst : Fintype A],
+  Fintype.card A = 1 →
+    ∀ (a₀ : A) {C : Set (List A)},
+      DeFeliceLetterCodePalomar.IsCode C →
+        [a₀] ∈ C →
+          C = {[a₀]} ∧
+            C.Finite ∧
+              DeFeliceLetterCodePalomar.IsMaximalCode C ∧
+                DeFeliceLetterCodePalomar.PosFactorizing C ∧ DeFeliceLetterCodePalomar.Generated true C
+'DeFeliceLetterCodePalomar.theorem_1_unary' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeFeliceLetterCodePalomar.binary_witness_13 : DeFeliceLetterCodePalomar.C₁₃ =
+    {w : List DeFeliceLetterCodePalomar.BinLet | w ∈ DeFeliceLetterCodePalomar.C₁₃_words} ∧
+  DeFeliceLetterCodePalomar.C₁₃.Finite ∧
+    DeFeliceLetterCodePalomar.IsMaximalCode DeFeliceLetterCodePalomar.C₁₃ ∧
+      DeFeliceLetterCodePalomar.PosFactorizing DeFeliceLetterCodePalomar.C₁₃ ∧
+        [DeFeliceLetterCodePalomar.BinLet.a] ∈ DeFeliceLetterCodePalomar.C₁₃ ∧
+          DeFeliceLetterCodePalomar.C₁₃.ncard = 13 ∧
+            ¬DeFeliceLetterCodePalomar.IsPrefixCode DeFeliceLetterCodePalomar.C₁₃ ∧
+              ¬DeFeliceLetterCodePalomar.IsSuffixCode DeFeliceLetterCodePalomar.C₁₃ ∧
+                ¬DeFeliceLetterCodePalomar.Generated true DeFeliceLetterCodePalomar.C₁₃ ∧
+                  ¬DeFeliceLetterCodePalomar.Generated false DeFeliceLetterCodePalomar.C₁₃
+'DeFeliceLetterCodePalomar.binary_witness_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DeFeliceLetterCodePalomar.lemma_2_unique_factors : ∀
+  {U V : DeFeliceLetterCodePalomar.WordSeries DeFeliceLetterCodePalomar.BinLet},
+  DeFeliceLetterCodePalomar.IsFactorization DeFeliceLetterCodePalomar.C₁₃ U V →
+    U = DeFeliceLetterCodePalomar.P₁₃ ∧ V = DeFeliceLetterCodePalomar.S₁₃
+'DeFeliceLetterCodePalomar.lemma_2_unique_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DeFeliceLetterCodePalomar.two_term_factor_generatedPos : ∀ {A : Type u_1} [Fintype A] {C : Set (List A)},
+  C.Finite →
+    DeFeliceLetterCodePalomar.IsMaximalCode C →
+      ∀ {P Q : DeFeliceLetterCodePalomar.WordSeries A},
+        DeFeliceLetterCodePalomar.IsPosFactorization C P Q →
+          (DeFeliceLetterCodePalomar.wsSupport P).ncard = 2 ∨ (DeFeliceLetterCodePalomar.wsSupport Q).ncard = 2 →
+            DeFeliceLetterCodePalomar.Generated true C
+'DeFeliceLetterCodePalomar.two_term_factor_generatedPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DeFeliceLetterCodePalomar.three_by_three_generatedPos : ∀ {A : Type u_1} [inst : Fintype A],
+  2 ≤ Fintype.card A →
+    ∀ {C : Set (List A)},
+      C.Finite →
+        DeFeliceLetterCodePalomar.IsMaximalCode C →
+          ∀ {P Q : DeFeliceLetterCodePalomar.WordSeries A},
+            DeFeliceLetterCodePalomar.IsPosFactorization C P Q →
+              (DeFeliceLetterCodePalomar.wsSupport P).ncard = 3 →
+                (DeFeliceLetterCodePalomar.wsSupport Q).ncard = 3 → DeFeliceLetterCodePalomar.Generated true C
+'DeFeliceLetterCodePalomar.three_by_three_generatedPos' depends on axioms: [propext, Classical.choice, Quot.sound]

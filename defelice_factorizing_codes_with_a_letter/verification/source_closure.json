@@ -1,0 +1,28 @@
+{
+  "scope": "Public report source files and linked standalone Lean 4.37.1 proof project.",
+  "repository": "egilburg/aimath",
+  "revision": "2fab797ab893d70eb2aca65cee3055b1ad269830",
+  "project_path": "defelice_factorizing_codes_with_a_letter",
+  "entrypoint": "defelice_factorizing_codes_with_a_letter/Challenge.lean",
+  "solution": "defelice_factorizing_codes_with_a_letter/Solution.lean",
+  "comparator": "defelice_factorizing_codes_with_a_letter/comparator.json",
+  "checksums": "defelice_factorizing_codes_with_a_letter/verification/PROOF_SHA256SUMS",
+  "local_mathematical_modules": 18,
+  "compared_declarations": 9,
+  "entry_point": "defelice_factorizing_codes_with_a_letter.tex",
+  "build": "./build_report.sh",
+  "inputs": [
+    {
+      "file": "defelice_factorizing_codes_with_a_letter.tex",
+      "sha256": "4514b61a55d7ceffdc48e28c9642609930a58b4125039f187cd33c70b2ce7ea8"
+    },
+    {
+      "file": "disclosure.tex",
+      "sha256": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c"
+    },
+    {
+      "file": "build_report.sh",
+      "sha256": "1a92fbb51f8a6bc5698c95c1f84d9480f8fda70df4883bbefb18a8293ef97cb6"
+    }
+  ]
+}

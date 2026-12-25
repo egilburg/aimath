@@ -457,3 +457,19 @@ Appendix B's 2,047 short seed gaps, 7 tail periods, height-87 endpoint and
 exact onset 88, exposing fourteen statements through Comparator.
 Edition archive: https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r6/neraud_selmi_periodic_uncompletable_words
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words
+
+2026-12-25-r6 — A Counterexample to De Felice's Problem on Factorizing Codes
+
+The report carries over the mathematical statements, proofs, table and
+bibliography from r5, removing the legacy bundled lean/ supplement, updating
+the disclosure template, deterministic pdflatex build script, and Lean
+verification links to the standalone Lean 4.37.1 project. Lean verifies
+Theorem 1 (exact sharp minimum 1+12(q-1) for every finite alphabet q >= 2,
+universal lower bound without a letter-codeword premise, prescribed-letter
+attaining witnesses in both positive and integral substitution regimes and
+both orientations, binary specialization q = 2, and unary singleton boundary
+q = 1), the displayed 13-word binary witness, Lemma 2 (normalized integral
+factor uniqueness), De Felice's two-term-factor theorem, and the 3 x 3 factor
+reduction, exposing nine statements through Comparator.
+Edition archive: https://github.com/egilburg/aimath/tree/defelice_factorizing_codes_with_a_letter-r6/defelice_factorizing_codes_with_a_letter
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/2fab797ab893d70eb2aca65cee3055b1ad269830/defelice_factorizing_codes_with_a_letter

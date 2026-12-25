@@ -1,4 +1,14 @@
-#!/usr/bin/env sh
-set -eu
+#!/usr/bin/env bash
+set -euo pipefail
 cd "$(dirname "$0")"
-exec latexmk -pdf -halt-on-error -interaction=nonstopmode -file-line-error defelice_factorizing_codes_with_a_letter.tex
+export SOURCE_DATE_EPOCH=1798156800 FORCE_SOURCE_DATE=1
+stem=defelice_factorizing_codes_with_a_letter
+scratch=$(mktemp -d)
+trap 'rm -rf "$scratch"' EXIT
+cp "$stem.tex" disclosure.tex "$scratch/"
+(
+  cd "$scratch"
+  pdflatex -interaction=nonstopmode -halt-on-error "$stem.tex"
+  pdflatex -interaction=nonstopmode -halt-on-error "$stem.tex"
+)
+cp "$scratch/$stem.pdf" "$stem.pdf"

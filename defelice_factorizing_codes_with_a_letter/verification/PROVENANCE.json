@@ -1,77 +1,89 @@
 {
-  "report": "A Counterexample to De Felice's Problem on Factorizing Codes",
-  "edition": "r5",
-  "date": "2026-12-07",
-  "timezone": "America/Vancouver",
-  "lean": "4.33.1",
-  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-  "build": "Clean standalone project build, 1936 jobs, 18 project modules.",
-  "new_module_warnings": 0,
-  "inherited_linter_warnings": 12,
-  "formal_scope": {
-    "minimum": "Every finite alphabet with q >= 2. Lower bound for all finite maximal positively factorizing codes and attainment for each prescribed letter.",
-    "regimes": [
-      "positive shared-factor substitution",
-      "integral shared-factor substitution"
+  "edition": "public",
+  "revision": "r6",
+  "edition_date": "2026-12-25",
+  "human_expert_review": {
+    "status": "not_recorded_for_this_edition"
+  },
+  "proof_review": [
+    {
+      "model": "GPT-6.2 Astra xhigh",
+      "role": "Independent reviewer of the complete written proof",
+      "completed_on": "2026-12-07",
+      "scope": "Theorem 1 (general sharp minimum 1 + 12(q - 1), per-letter witness, unary boundary), Lemma 2 (normalized integral factor uniqueness), both substitution regimes and orientations, and attribution.",
+      "method": "Reviewed the complete written proof and paired semantic read-back of compiler-rendered Lean types against the manuscript.",
+      "outcome": "No outstanding mathematical issue found in the advertised proof scope. Written theorem, proof, and attribution carry forward unchanged from r5 to r6.",
+      "limits": "LLM review, with no recorded human expert review. Priority against the full 2007 IJAC and later literature remains separate.",
+      "target": {
+        "file": "defelice_factorizing_codes_with_a_letter.tex",
+        "sha256": "28ecde2fa321de4eb6692e3037a0bf3d03c6d6265d009e98086bfb6b3e7a4129",
+        "correspondence": "Mathematical text, proofs, tables, and bibliography are unchanged from public r5; r6 updates only the title block, disclosure template, and Lean verification links.",
+        "edition": "r5",
+        "url": "https://github.com/egilburg/aimath/blob/b8997bed4405d345560e0d44026f3a4bdf360f6d/defelice_factorizing_codes_with_a_letter/defelice_factorizing_codes_with_a_letter.tex"
+      }
+    }
+  ],
+  "proof_review_reuse": {
+    "edition": "r5 public",
+    "sha256": "28ecde2fa321de4eb6692e3037a0bf3d03c6d6265d009e98086bfb6b3e7a4129",
+    "url": "https://github.com/egilburg/aimath/blob/b8997bed4405d345560e0d44026f3a4bdf360f6d/defelice_factorizing_codes_with_a_letter/defelice_factorizing_codes_with_a_letter.tex",
+    "written_proofs": "The reviewed arguments, constructions, table, and bibliography are unchanged from r5 to r6. The revised text updates only the title block, disclosure template, and standalone Lean 4.37.1 verification references."
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "repository": "egilburg/aimath",
+    "revision": "2fab797ab893d70eb2aca65cee3055b1ad269830",
+    "project_path": "defelice_factorizing_codes_with_a_letter",
+    "dependency": {
+      "repository": "https://github.com/leanprover-community/mathlib4.git",
+      "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+    },
+    "commands": [
+      "LAKE_ARTIFACT_CACHE=false lake build Challenge",
+      "LAKE_ARTIFACT_CACHE=false lake build",
+      "lake env lean -DwarningAsError=true Audit.lean",
+      "lake comparator --paranoid"
     ],
-    "other_claims": [
-      "unary singleton boundary",
-      "normalized integral factor uniqueness",
-      "two-term-factor generation"
-    ]
+    "checked_on": "2026-12-25",
+    "environment": "Linux x86_64 with bubblewrap sandbox. Clean rebuild from an empty .lake/build directory using pinned Mathlib artifacts.",
+    "outcome": "Clean build succeeded (4,102 jobs, 0 warnings outside Challenge.lean). Audit.lean passed with -DwarningAsError=true. Sandboxed lake comparator --paranoid accepted all 9 endpoints across all 6 independent kernels (Lean paranoid, lean4lean, nanoda, con-leche, con-ron, Lean default).",
+    "axiom_audit": {
+      "count": 64,
+      "allowed_foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "receipt": "verification/DECLARATIONS.txt"
+    },
+    "scope": "Theorem 1 (general sharp minimum 1 + 12(q - 1) for q >= 2, binary specialization q = 2, prescribed-letter witness for all q >= 2, unary singleton boundary q = 1), Section 3 displayed 13-word binary witness, Lemma 2 (normalized integral factor uniqueness), De Felice's two-term-factor theorem, and the 3 x 3 factor reduction.",
+    "source_closure": "verification/source_closure.json"
   },
-  "strict_audit": {
-    "declarations": 55,
-    "endpoints": 6,
-    "checked_endpoints": [
-      "DeFeliceReportCheck.general_minimum",
-      "DeFeliceReportCheck.binary_minimum",
-      "DeFeliceReportCheck.prescribed_letter",
-      "DeFeliceReportCheck.table_witness",
-      "DeFeliceReportCheck.unary",
-      "DeFeliceReportCheck.unique_integral_factors"
+  "artifact_validation": {
+    "checked_on": "2026-12-25",
+    "command": "./build_report.sh",
+    "engine": "pdfTeX-1.40.25",
+    "outcome": "Two clean builds produced byte-identical PDFs in the same environment. Checked all 6 rendered pages, the disclosure, 11 distinct external link targets, and internal references. The final pass had no warnings or overfull boxes.",
+    "pdf_sha256": "6c4879e28ca5e12775d70b0943299dc1c89fd133f5a685ce0487381232969b60",
+    "source_sha256": {
+      "defelice_factorizing_codes_with_a_letter.tex": "4514b61a55d7ceffdc48e28c9642609930a58b4125039f187cd33c70b2ce7ea8",
+      "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+      "build_report.sh": "1a92fbb51f8a6bc5698c95c1f84d9480f8fda70df4883bbefb18a8293ef97cb6"
+    }
+  },
+  "model_credit": {
+    "source": "submitter_reported",
+    "models": [
+      "Astra",
+      "Gemini Neon"
     ],
-    "axioms": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ]
+    "scope": "Mathematical development and cross-checking."
   },
-  "sources": {
-    "lean/Audit.lean": "0e3da334138d2f8b5949c00c06d0924ed38bdade981289790b9b7fd35424db3f",
-    "lean/BinaryNonfreeFactorization/Defs.lean": "23b5f976fe8b42282469835bbdb6a94b084b4e0fe489725bba6236c62fa93a7c",
-    "lean/BoundedCodeFactors/Converse.lean": "0331adda2e434ca035f1a2d32147bc42d0ef2da7d8daf348e74cc243e7abd492",
-    "lean/BoundedCodeFactors/Mass.lean": "9152aac38cf04c9a89fac67d658e3b51bac1ef32f80fc11b8aea4f86e99f0858",
-    "lean/BoundedCodeFactors/Series.lean": "be869aeaf0a69f552075414c5dac49f1ccd0f13ad6907524eb7d0eedf81274a4",
-    "lean/DeFeliceLetterCode/Defs.lean": "899d0afdcee57ccfef106ffcaf458f54627bdddcc27ebe22e60041e99dcd9b0c",
-    "lean/DeFeliceLetterCode/LargerAlphabets.lean": "1ca35f9a1ae6653febddfe8d99cc51f36e7b70183b775d20a8c13c6ec77ce14c",
-    "lean/DeFeliceLetterCode/LowerBound.lean": "5bf93632831fe1767edd1b613c9101534d1e3c6fcfea49e35b8dd2787572c3e2",
-    "lean/DeFeliceLetterCode/TwoTermFactor.lean": "c0bd4f0d7cba6e252b09f0cfba790d6013f41dd560801e1164abefb52f8b3701",
-    "lean/DeFeliceLetterCode/Witness.lean": "a23bcd38560835a0b81ecccadb3cd87034321caa5a7d2bf7b3fd77ff16e9fb28",
-    "lean/DeFeliceLetterCode/WitnessObstruction.lean": "c3ad2ea63dc045eda2a0e25ee59246e493a3c4e324753f6f8905b59b20399be7",
-    "lean/DeFeliceLetterCode.lean": "a388fa23a8d509bea3e6eaea6cebfcc6432897484c347a4e1259cff8888a6e44",
-    "lean/ReutenauerFactorization/Corollaries.lean": "15121d2baf2bf85771b192fdbb9232741d9c2f0126227c4ecf72127b3efa55f8",
-    "lean/ReutenauerFactorization/FPS.lean": "05539321469acc46dbe615e32723c896fb838ea09476e86bf6dfa736ef0bcfc2",
-    "lean/ReutenauerFactorization/FlowerAutomaton.lean": "9f731563837c577eb7cd7a522840f4a071802549de63381a908e7abd9e46f915",
-    "lean/ReutenauerFactorization/GaussLemma.lean": "641a9f2a995077bc0f8acc88b1827c9a454c8f667cdeb413d413af4203248900",
-    "lean/ReutenauerFactorization/MainTheorem.lean": "ae16507a866eb3d7bf732fc450a068bf1f71dd597c7fe836366c942e2fd903f1",
-    "lean/ReutenauerFactorization/MinimalIdeal.lean": "dab6e1a36df8ae3085e17969cb8fabead0985dc9f92ba0ecbb71090c27d9973a",
-    "lean/ReutenauerFactorization/PolyDivision.lean": "151c370b79dc8cf3dce9cdf32d47ca5afcbbacce0669e2252d8bebaa771df2e0",
-    "lean/StatementCheck.lean": "367e904f0363e943e9e417a464664788eca54213009185f229950c62077e163b",
-    "lean/lake-manifest.json": "bbeff3f71ecd385f59527e5a41121338dbea8d0c63d216292c80877600e54e4a",
-    "lean/lakefile.toml": "9740fa8eac39a8515504435ad60ac4620983fee6458ae60a971e8c099c6a76bb",
-    "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  "immediate_predecessor": {
+    "edition": "r5 public",
+    "sha256": "28ecde2fa321de4eb6692e3037a0bf3d03c6d6265d009e98086bfb6b3e7a4129",
+    "url": "https://github.com/egilburg/aimath/blob/b8997bed4405d345560e0d44026f3a4bdf360f6d/defelice_factorizing_codes_with_a_letter/defelice_factorizing_codes_with_a_letter.tex"
   },
-  "report_inputs": {
-    "defelice_factorizing_codes_with_a_letter.pdf": "7999e7807a2bee3b095d3b03ce0d650b3e92efd14f95fe3d5df688614548daae",
-    "defelice_factorizing_codes_with_a_letter.tex": "28ecde2fa321de4eb6692e3037a0bf3d03c6d6265d009e98086bfb6b3e7a4129",
-    "disclosure.tex": "9ba1458ef023b30b0975c98d991cf0a656c8967b1b3afe70e858e539b171f8b0"
-  },
-  "checks": {
-    "build": "From lean/: LAKE_ARTIFACT_CACHE=false lake build DeFeliceLetterCode",
-    "audit": "From lean/: lake env lean -DwarningAsError=true Audit.lean",
-    "statement_check": "From lean/: lake env lean -DwarningAsError=true StatementCheck.lean",
-    "render": "Six pages; independently rendered and inspected."
-  }
+  "historical_credit": "The r5 report credits GPT 6.2 Astra and Gemini Neon for mathematical review.",
+  "edition_url": "https://github.com/egilburg/aimath/tree/defelice_factorizing_codes_with_a_letter-r6/defelice_factorizing_codes_with_a_letter"
 }
