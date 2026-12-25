@@ -51,3 +51,9 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](four_word_positive_code_completion/) ·
 [Claim map](four_word_positive_code_completion/verification/CLAIM_MAP.md) ·
 [Report edition r3](https://github.com/egilburg/aimath/tree/four_word_positive_code_completion-r3/four_word_positive_code_completion)
+
+## Minimum-Rank and Mortality Bounds for Finite Real Matrix Monoids
+
+[Lean project and build instructions](mortality/) ·
+[Claim map](mortality/verification/CLAIM_MAP.md) ·
+[Report edition r5](https://github.com/egilburg/aimath/tree/mortality-r5/mortality)
