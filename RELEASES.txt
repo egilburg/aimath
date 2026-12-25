@@ -416,3 +416,15 @@ four-letter and binary examples, unary alphabet minimality and slot-wise
 overlap pullback, exposing nine statements through Comparator.
 Edition archive: https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r6/binary_transfer_for_ordered_factorizations
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/11f8f71bbd35013a255dedaa913d4d36eed5d584/binary_transfer_for_ordered_factorizations
+
+2026-12-25-r3 — A sharp four-word obstruction to positive code completion
+
+The report carries over the mathematical statements, proofs, examples and
+bibliography from r2, updating the disclosure template and linking the
+standalone Lean 4.37.1 project. Lean verifies Theorem 1 (with the minimum-of-four
+deduction conditional on the explicit SmallCodeCompletion A hypothesis), the
+factorization equivalence, the six-letter cut obstruction, Li's 111-word binary
+completion and alphabet enlargement, unary necessity, sign minimality and
+depth-five consistency, exposing ten statements through Comparator.
+Edition archive: https://github.com/egilburg/aimath/tree/four_word_positive_code_completion-r3/four_word_positive_code_completion
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/d102e50571776c5f80400957e571cd1f26d75f09/four_word_positive_code_completion

@@ -1,66 +1,41 @@
 A sharp four-word obstruction to positive code completion
-Manuscript-to-Lean claim map
+Edition r3 manuscript-to-Lean claim map
 
-Theorem 1, existence of an ordinary finite maximal completion
-  FourWordCompletion.exists_finite_maximal_completion
-  FourWordCompletion.main_theorem, first conjunct
-  Finite alphabet with two distinct letters. W is aa, aaba, abab, babab.
+Standalone Lean 4.37.1 claim map:
+  https://github.com/egilburg/aimath/blob/d102e50571776c5f80400957e571cd1f26d75f09/four_word_positive_code_completion/verification/CLAIM_MAP.md
 
-Theorem 1, obstruction to bijective decomposition
-  FourWordCompletion.not_bijective_concatMap
-  FourWordCompletion.main_theorem, second conjunct
-  The separate obstruction holds for arbitrary left and right languages and
-  every code X containing W. It requires neither finite X nor finite flanks.
+Note on section numbering: in the rendered PDF, disclosure.tex occupies
+Section 1, so mathematical sections are numbered 2-5. The Lean Comparator
+endpoints section_1_*..section_4_* index those four mathematical sections.
 
-Theorem 1, minimum of four
-  FourWordCompletion.fourWord_ncard
-  FourWordCompletion.fourWord_completableNotPositive
-  FourWordCompletion.least_size_four
-  The local size-four witness is unconditional. The least-size declaration
-  assumes SmallCodeCompletion A, which gives positive finite maximal
-  completion on the same alphabet for codes of cardinality at most three.
-  The external proof appears in Christophe Cordero's repository.
+- PDF Section 2, Theorem 1(i)-(ii): ordinary finite maximal completion and
+  universal obstruction for arbitrary (not necessarily finite) S, P and any
+  code X containing W.
+  Lean: FourWordCompletionPalomar.theorem_1_main
+- PDF Section 2, Theorem 1: W has size 4, is a code, completable not positive.
+  Lean: FourWordCompletionPalomar.theorem_1_four_word_completable_not_positive
+- PDF Section 2, Theorem 1(iii): minimum cardinality 4, conditional on explicit
+  hypothesis SmallCodeCompletion A (Theorem 1 of Astra 6.2 / C. Cordero).
+  Lean: FourWordCompletionPalomar.theorem_1_least_size_four
+- PDF Section 2, eq. (2): positivity iff factorization 1 - C = P(1 - A)S.
+  Lean: FourWordCompletionPalomar.section_1_is_positive_iff_factorization
+- PDF Section 3: six-letter cut obstruction (proved via bababa).
+  Lean: FourWordCompletionPalomar.section_2_local_obstruction
+- PDF Section 4: Li's 111-word binary code C = 1 - Q0(1 - A)S0, max length 15,
+  Kraft sum 1, characteristic S0, Q0 single negative coeff -1 at aaba (deg 8).
+  Lean: FourWordCompletionPalomar.section_3_li_completion
+- PDF Section 4: alphabet enlargement preserving max length 15.
+  Lean: FourWordCompletionPalomar.section_3_alphabet_enlargement
+- PDF Section 5: unary alphabets always admit positive completions.
+  Lean: FourWordCompletionPalomar.section_4_two_letters_necessary
+- PDF Section 5: no nonnegative factorization of 1 - C.
+  Lean: FourWordCompletionPalomar.section_4_no_nonneg_factorization
+- PDF Section 5: consistency of decompositions through length 5 (S = {eps, ba}).
+  Lean: FourWordCompletionPalomar.section_4_consistent_through_five
+
+Outside local formal closure:
+- At-most-three-word completion theorem (SmallCodeCompletion A): external proof
+  in Christophe Cordero's repository:
   https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/1a2dca7c2009207e3e5d6a02bcfeb1d7beb43292/proofs/smallest-noncompletable-code/lean/SmallestNoncompletable/MainTheorem.lean#L17-L27
-  The local package checks the deduction with that hypothesis.
-
-Section 2, parsing and characteristic-factor equivalence
-  FourWordCompletion.Series.bijective_iff_factorization
-  FourWordCompletion.Series.isPositive_iff_factorization
-  Maximality in Defs.lean is tested against all codes on the same alphabet.
-  The middle component of concatMap is a word in X*, rather than a parse.
-
-Section 3, cut proof and six-letter obstruction
-  FourWordCompletion.local_obstruction
-  The proof uses bababa. The endpoint asserts failure for some word
-  of length at most six.
-
-Section 4, ordinary completion and alphabet enlargement
-  FourWordCompletion.LiPoly.one_sub_liCode_eq_factorization
-  FourWordCompletion.LiPoly.S0_characteristic
-  FourWordCompletion.LiPoly.liCode_kraft
-  FourWordCompletion.liCode_ncard
-  FourWordCompletion.liCode_length_le
-  FourWordCompletion.exists_liCode_length_eq
-  FourWordCompletion.liCode_isCode
-  FourWordCompletion.liCode_isMaximalCode
-  FourWordCompletion.completion_isCode
-  FourWordCompletion.completion_isMaximalCode
-  The formal proof verifies the same 111-word binary code. Li's
-  Sardinas-Patterson and automaton certificates prove codehood and
-  maximality. The report gives written series and Kraft arguments.
-  The ancillary C0-expansion identities and the probability identity
-  for the enlarged code are covered by the written proof review.
-
-Section 5, other parameters
-  FourWordCompletion.two_letters_necessary
-  FourWordCompletion.LiPoly.Q0_signs
-  FourWordCompletion.LiPoly.no_nonneg_factorization
-  FourWordCompletion.consistent_through_five
-  These verify the unary boundary, the single negative coefficient,
-  and consistent cuts through length five. The lower bounds of 4 on
-  maximum prescribed length and 11 on total length use the length
-  clauses of the cited small-code theorem.
-  https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/1a2dca7c2009207e3e5d6a02bcfeb1d7beb43292/proofs/smallest-noncompletable-code/manuscript/smallest_noncompletable_code.pdf
-
-See BUILD_AND_AUDITS.txt for commands and DECLARATIONS.txt for the
-types and transitive axioms produced by the audit.
+- Cited prescribed-length lower bounds (4 on max length, 11 on total length).
+- Ancillary C0-expansion identities V, H and probability identity p(D) = 1.

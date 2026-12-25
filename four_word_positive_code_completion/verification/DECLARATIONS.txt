@@ -1,6 +1,6 @@
-def FourWordCompletion.Parses.{u} : {A : Type u} → Set (List A) → List (List A) → Prop :=
+@[expose] def FourWordCompletion.Parses.{u} : {A : Type u} → Set (List A) → List (List A) → Prop :=
 fun {A : Type u} (X : Set (List A)) (xs : List (List A)) => ∀ x ∈ xs, x ∈ X
-def FourWordCompletion.Star.{u} : {A : Type u} → Set (List A) → Set (List A) :=
+@[expose] def FourWordCompletion.Star.{u} : {A : Type u} → Set (List A) → Set (List A) :=
 fun {A : Type u} (X : Set (List A)) => {w : List A | ∃ (xs : List (List A)), Parses X xs ∧ xs.flatten = w}
 class _root_.Star.{u} (R : Type u) : Type u
 number of parameters: 1
@@ -8,46 +8,47 @@ fields:
   Star.star : R → R
 constructor:
   Star.mk.{u} {R : Type u} (star : R → R) : _root_.Star R
-def FourWordCompletion.IsCode.{u} : {A : Type u} → Set (List A) → Prop :=
+@[expose] def FourWordCompletion.IsCode.{u} : {A : Type u} → Set (List A) → Prop :=
 fun {A : Type u} (X : Set (List A)) =>
   [] ∉ X ∧ ∀ (xs ys : List (List A)), Parses X xs → Parses X ys → xs.flatten = ys.flatten → xs = ys
-def FourWordCompletion.IsMaximalCode.{u} : {A : Type u} → Set (List A) → Prop :=
+@[expose] def FourWordCompletion.IsMaximalCode.{u} : {A : Type u} → Set (List A) → Prop :=
 fun {A : Type u} (X : Set (List A)) => IsCode X ∧ ∀ (Y : Set (List A)), IsCode Y → X ⊆ Y → Y ⊆ X
-def FourWordCompletion.IsFiniteMaximalCompletion.{u} : {A : Type u} → Set (List A) → Set (List A) → Prop :=
+@[expose] def FourWordCompletion.IsFiniteMaximalCompletion.{u} : {A : Type u} → Set (List A) → Set (List A) → Prop :=
 fun {A : Type u} (Y C : Set (List A)) => C.Finite ∧ Y ⊆ C ∧ IsMaximalCode C
-def FourWordCompletion.concatMap.{u} : {A : Type u} →
+@[expose] def FourWordCompletion.concatMap.{u} : {A : Type u} →
   (S X P : Set (List A)) → ↑S × ↑(FourWordCompletion.Star X) × ↑P → List A :=
 fun {A : Type u} (S X P : Set (List A)) (t : ↑S × ↑(FourWordCompletion.Star X) × ↑P) => ↑t.1 ++ ↑t.2.1 ++ ↑t.2.2
-def FourWordCompletion.IsPositive.{u} : {A : Type u} → Set (List A) → Prop :=
+@[expose] def FourWordCompletion.IsPositive.{u} : {A : Type u} → Set (List A) → Prop :=
 fun {A : Type u} (C : Set (List A)) =>
   ∃ (S : Set (List A)) (P : Set (List A)), S.Finite ∧ P.Finite ∧ Function.Bijective (concatMap S C P)
-def FourWordCompletion.HasPositiveCompletion.{u} : {A : Type u} → Set (List A) → Prop :=
+@[expose] def FourWordCompletion.HasPositiveCompletion.{u} : {A : Type u} → Set (List A) → Prop :=
 fun {A : Type u} (Y : Set (List A)) => ∃ (C : Set (List A)), IsFiniteMaximalCompletion Y C ∧ IsPositive C
-def FourWordCompletion.CompletableNotPositive.{u} : {A : Type u} → Set (List A) → Prop :=
+@[expose] def FourWordCompletion.CompletableNotPositive.{u} : {A : Type u} → Set (List A) → Prop :=
 fun {A : Type u} (Y : Set (List A)) => (∃ (C : Set (List A)), IsFiniteMaximalCompletion Y C) ∧ ¬HasPositiveCompletion Y
-def FourWordCompletion.fourWord.{u} : {A : Type u} → A → A → Set (List A) :=
+@[expose] def FourWordCompletion.fourWord.{u} : {A : Type u} → A → A → Set (List A) :=
 fun {A : Type u} (a b : A) => {[a, a], [a, a, b, a], [a, b, a, b], [b, a, b, a, b]}
-def FourWordCompletion.UniqueDecomp.{u} : {A : Type u} → Set (List A) → Set (List A) → Set (List A) → List A → Prop :=
+@[expose] def FourWordCompletion.UniqueDecomp.{u} : {A : Type u} →
+  Set (List A) → Set (List A) → Set (List A) → List A → Prop :=
 fun {A : Type u} (S X P : Set (List A)) (w : List A) =>
   ∃! t : List A × List A × List A, t.1 ∈ S ∧ t.2.1 ∈ FourWordCompletion.Star X ∧ t.2.2 ∈ P ∧ t.1 ++ t.2.1 ++ t.2.2 = w
-def FourWordCompletion.SmallCodeCompletion.{u} : Type u → Prop :=
+@[expose] def FourWordCompletion.SmallCodeCompletion.{u} : Type u → Prop :=
 fun (A : Type u) => ∀ (Y : Finset (List A)), IsCode ↑Y → Y.card ≤ 3 → HasPositiveCompletion ↑Y
-def FourWordCompletion.Series.mul.{u} : {A : Type u} → Series A → Series A → Series A :=
+@[expose] def FourWordCompletion.Series.mul.{u} : {A : Type u} → Series A → Series A → Series A :=
 fun {A : Type u} (f g : Series A) (w : List A) => (List.map (fun (q : List A × List A) => f q.1 * g q.2) (splits w)).sum
-def FourWordCompletion.Series.one.{u} : {A : Type u} → Series A :=
+@[expose] def FourWordCompletion.Series.one.{u} : {A : Type u} → Series A :=
 fun {A : Type u} (x : List A) =>
   match x with
   | [] => 1
   | head :: tail => 0
-def FourWordCompletion.Series.letters.{u} : {A : Type u} → Series A :=
+@[expose] def FourWordCompletion.Series.letters.{u} : {A : Type u} → Series A :=
 fun {A : Type u} (w : List A) => if w.length = 1 then 1 else 0
-def FourWordCompletion.Series.chr.{u} : {A : Type u} → Set (List A) → Series A :=
+@[expose] def FourWordCompletion.Series.chr.{u} : {A : Type u} → Set (List A) → Series A :=
 fun {A : Type u} (L : Set (List A)) (w : List A) => if w ∈ L then 1 else 0
-def FourWordCompletion.liCode : Set (List Bool) :=
+@[expose] def FourWordCompletion.liCode : Set (List Bool) :=
 {w : List Bool | w ∈ Li.words}
-def FourWordCompletion.LiPoly.coeff : LiPoly.Poly → Series Bool :=
+@[expose] def FourWordCompletion.LiPoly.coeff : LiPoly.Poly → Series Bool :=
 fun (p : LiPoly.Poly) (w : List Bool) => (List.map (fun (m : List Bool × ℤ) => if m.1 = w then m.2 else 0) p).sum
-def FourWordCompletion.LiPoly.pmul : LiPoly.Poly → LiPoly.Poly → LiPoly.Poly :=
+@[expose] def FourWordCompletion.LiPoly.pmul : LiPoly.Poly → LiPoly.Poly → LiPoly.Poly :=
 fun (p q : LiPoly.Poly) =>
   List.flatMap (fun (m : List Bool × ℤ) => List.map (fun (n : List Bool × ℤ) => (m.1 ++ n.1, m.2 * n.2)) q) p
 @main_theorem : ∀ {A : Type u_1} [Finite A] {a b : A},
@@ -121,15 +122,15 @@ LiPoly.coeff_B : LiPoly.coeff LiPoly.B = Series.one - Series.letters
 LiPoly.coeff_pmul : ∀ (p q : LiPoly.Poly), LiPoly.coeff (LiPoly.pmul p q) = LiPoly.coeff p ⋆ LiPoly.coeff q
 'FourWordCompletion.LiPoly.coeff_pmul' depends on axioms: [propext, Classical.choice, Quot.sound]
 LiPoly.coeff_Cpoly : ∀ (w : List Bool), LiPoly.coeff LiPoly.Cpoly w = if w ∈ Li.words then 1 else 0
-'FourWordCompletion.LiPoly.coeff_Cpoly' depends on axioms: [propext, Quot.sound]
+'FourWordCompletion.LiPoly.coeff_Cpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
 LiPoly.coeff_C0 : ∀ (w : List Bool), LiPoly.coeff LiPoly.C0 w = if w ∈ LiPoly.c0Words then 1 else 0
-'FourWordCompletion.LiPoly.coeff_C0' depends on axioms: [propext, Quot.sound]
+'FourWordCompletion.LiPoly.coeff_C0' depends on axioms: [propext, Classical.choice, Quot.sound]
 LiPoly.c0Words_card : LiPoly.c0Words.Nodup ∧ LiPoly.c0Words.length = 41
 'FourWordCompletion.LiPoly.c0Words_card' does not depend on any axioms
 LiPoly.coeff_T : ∀ (w : List Bool),
   LiPoly.coeff LiPoly.T w =
     if w ∈ [[Li.a, Li.a], [Li.a, Li.b], [Li.b, Li.b], [Li.b, Li.a, Li.a], [Li.b, Li.a, Li.b]] then 1 else 0
-'FourWordCompletion.LiPoly.coeff_T' depends on axioms: [propext, Quot.sound]
+'FourWordCompletion.LiPoly.coeff_T' depends on axioms: [propext, Classical.choice, Quot.sound]
 LiPoly.liCode_kraft : (List.map (fun (w : Li.Word Bool) => (1 / 2) ^ List.length w) Li.words).sum = 1
 'FourWordCompletion.LiPoly.liCode_kraft' depends on axioms: [propext, Classical.choice, Quot.sound]
 liCode_isCode : IsCode liCode
@@ -141,27 +142,27 @@ liCode_ncard : liCode.ncard = 111
 @liCode_length_le : ∀ {w : List Bool}, w ∈ liCode → w.length ≤ 15
 'FourWordCompletion.liCode_length_le' does not depend on any axioms
 exists_liCode_length_eq : ∃ w ∈ liCode, w.length = 15
-'FourWordCompletion.exists_liCode_length_eq' depends on axioms: [propext]
+'FourWordCompletion.exists_liCode_length_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 fourWord_subset_liCode : fourWord false true ⊆ liCode
-'FourWordCompletion.fourWord_subset_liCode' depends on axioms: [propext]
+'FourWordCompletion.fourWord_subset_liCode' depends on axioms: [propext, Classical.choice, Quot.sound]
 liCode_isFiniteMaximalCompletion : IsFiniteMaximalCompletion (fourWord false true) liCode
 'FourWordCompletion.liCode_isFiniteMaximalCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
 @completion_isCode : ∀ {A : Type u_1} [inst : DecidableEq A] (a : A), IsCode (completion a)
 'FourWordCompletion.completion_isCode' depends on axioms: [propext, Quot.sound]
 @completion_isMaximalCode : ∀ {A : Type u_1} [inst : DecidableEq A] {a b : A}, a ≠ b → IsMaximalCode (completion a)
-'FourWordCompletion.completion_isMaximalCode' depends on axioms: [propext, Quot.sound]
+'FourWordCompletion.completion_isMaximalCode' depends on axioms: [propext, Classical.choice, Quot.sound]
 @completion_finite : ∀ {A : Type u_1} [inst : DecidableEq A] [Finite A] (a : A), (completion a).Finite
 'FourWordCompletion.completion_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
 @fourWord_subset_completion : ∀ {A : Type u_1} [inst : DecidableEq A] {a b : A}, a ≠ b → fourWord a b ⊆ completion a
-'FourWordCompletion.fourWord_subset_completion' depends on axioms: [propext]
+'FourWordCompletion.fourWord_subset_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
 @completion_max_length : ∀ {A : Type u_1} [inst : DecidableEq A] {a b : A},
   a ≠ b → (∀ w ∈ completion a, w.length ≤ 15) ∧ ∃ w ∈ completion a, w.length = 15
-'FourWordCompletion.completion_max_length' depends on axioms: [propext, Quot.sound]
+'FourWordCompletion.completion_max_length' depends on axioms: [propext, Classical.choice, Quot.sound]
 @unary_code_subsingleton : ∀ {A : Type u_1}, (∀ (x y : A), x = y) → ∀ {X : Set (List A)}, IsCode X → X.Subsingleton
-'FourWordCompletion.unary_code_subsingleton' depends on axioms: [propext, Quot.sound]
+'FourWordCompletion.unary_code_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
 @power_isMaximalCode : ∀ {A : Type u_1},
   (∀ (x y : A), x = y) → ∀ (a : A) {n : ℕ}, 0 < n → IsMaximalCode {List.replicate n a}
-'FourWordCompletion.power_isMaximalCode' depends on axioms: [propext, Quot.sound]
+'FourWordCompletion.power_isMaximalCode' depends on axioms: [propext, Classical.choice, Quot.sound]
 @power_isPositive : ∀ {A : Type u_1}, (∀ (x y : A), x = y) → ∀ (a : A) {n : ℕ}, 0 < n → IsPositive {List.replicate n a}
 'FourWordCompletion.power_isPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
 @unary_hasPositiveCompletion : ∀ {A : Type u_1} (a : A),
@@ -177,7 +178,7 @@ LiPoly.Q0_signs : LiPoly.coeff LiPoly.Q0 [Li.a, Li.a, Li.b, Li.a] = -1 ∧
         LiPoly.coeff LiPoly.Q0 [Li.a, Li.a, Li.b, Li.a, Li.a, Li.b, Li.b, Li.a] ≠ 0
 'FourWordCompletion.LiPoly.Q0_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
 LiPoly.coeff_Q0 : ∀ (w : List Bool), LiPoly.coeff LiPoly.Q0 w = LiPoly.coeff LiPoly.q0Terms w
-'FourWordCompletion.LiPoly.coeff_Q0' depends on axioms: [propext, Quot.sound]
+'FourWordCompletion.LiPoly.coeff_Q0' depends on axioms: [propext, Classical.choice, Quot.sound]
 LiPoly.coeff_S0 : ∀ (w : List Bool),
   LiPoly.coeff LiPoly.S0 w =
     if
@@ -187,7 +188,7 @@ LiPoly.coeff_S0 : ∀ (w : List Bool),
             [Li.b, Li.a, Li.a, Li.a, Li.b]] then
       1
     else 0
-'FourWordCompletion.LiPoly.coeff_S0' depends on axioms: [propext, Quot.sound]
+'FourWordCompletion.LiPoly.coeff_S0' depends on axioms: [propext, Classical.choice, Quot.sound]
 LiPoly.S0_characteristic : (∀ (w : List Bool), LiPoly.coeff LiPoly.S0 w = 0 ∨ LiPoly.coeff LiPoly.S0 w = 1) ∧
   LiPoly.coeff LiPoly.S0 [] = 1
 'FourWordCompletion.LiPoly.S0_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -211,3 +212,114 @@ LiPoly.no_nonneg_factorization : ¬∃ (P : Series Bool) (S : Series Bool),
 @consistent_through_five : ∀ {A : Type u_1} [DecidableEq A] {a b : A},
   a ≠ b → ∃ (P : Set (List A)), ∀ (w : List A), w.length ≤ 5 → UniqueDecomp {[], [b, a]} (fourWord a b) P w
 'FourWordCompletion.consistent_through_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWordCompletionPalomar.theorem_1_main : ∀ {A : Type u_1} [Finite A] {a b : A},
+  a ≠ b →
+    (∃ (C : Set (List A)),
+        FourWordCompletionPalomar.IsFiniteMaximalCompletion (FourWordCompletionPalomar.fourWord a b) C) ∧
+      ∀ (X : Set (List A)),
+        FourWordCompletionPalomar.IsCode X →
+          FourWordCompletionPalomar.fourWord a b ⊆ X →
+            ∀ (S P : Set (List A)), ¬Function.Bijective (FourWordCompletionPalomar.concatMap S X P)
+'FourWordCompletionPalomar.theorem_1_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWordCompletionPalomar.theorem_1_four_word_completable_not_positive : ∀ {A : Type u_1} [Finite A] {a b : A},
+  a ≠ b →
+    (FourWordCompletionPalomar.fourWord a b).ncard = 4 ∧
+      FourWordCompletionPalomar.IsCode (FourWordCompletionPalomar.fourWord a b) ∧
+        FourWordCompletionPalomar.CompletableNotPositive (FourWordCompletionPalomar.fourWord a b)
+'FourWordCompletionPalomar.theorem_1_four_word_completable_not_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FourWordCompletionPalomar.theorem_1_least_size_four : ∀ {A : Type u_1} [Finite A] {a b : A},
+  a ≠ b →
+    FourWordCompletionPalomar.SmallCodeCompletion A →
+      IsLeast
+        {n : ℕ |
+          ∃ (Y : Finset (List A)),
+            FourWordCompletionPalomar.IsCode ↑Y ∧ Y.card = n ∧ FourWordCompletionPalomar.CompletableNotPositive ↑Y}
+        4
+'FourWordCompletionPalomar.theorem_1_least_size_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWordCompletionPalomar.section_1_is_positive_iff_factorization : ∀ {A : Type u_1} {C : Set (List A)},
+  FourWordCompletionPalomar.IsCode C →
+    (FourWordCompletionPalomar.IsPositive C ↔
+      ∃ (S : Set (List A)) (P : Set (List A)),
+        S.Finite ∧
+          P.Finite ∧
+            FourWordCompletionPalomar.seriesOne - FourWordCompletionPalomar.seriesChr C =
+              FourWordCompletionPalomar.seriesMul
+                (FourWordCompletionPalomar.seriesMul (FourWordCompletionPalomar.seriesChr P)
+                  (FourWordCompletionPalomar.seriesOne - FourWordCompletionPalomar.seriesLetters))
+                (FourWordCompletionPalomar.seriesChr S))
+'FourWordCompletionPalomar.section_1_is_positive_iff_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FourWordCompletionPalomar.section_2_local_obstruction : ∀ {A : Type u_1} (a b : A) {X : Set (List A)},
+  FourWordCompletionPalomar.IsCode X →
+    FourWordCompletionPalomar.fourWord a b ⊆ X →
+      ∀ (S P : Set (List A)), ¬∀ (w : List A), w.length ≤ 6 → FourWordCompletionPalomar.UniqueDecomp S X P w
+'FourWordCompletionPalomar.section_2_local_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWordCompletionPalomar.section_3_li_completion : ∃ (C : Set (List Bool)),
+  FourWordCompletionPalomar.seriesOne - FourWordCompletionPalomar.seriesChr C =
+      FourWordCompletionPalomar.seriesMul
+        (FourWordCompletionPalomar.seriesMul (FourWordCompletionPalomar.polyCoeff FourWordCompletionPalomar.polyQ0)
+          (FourWordCompletionPalomar.seriesOne - FourWordCompletionPalomar.seriesLetters))
+        (FourWordCompletionPalomar.polyCoeff FourWordCompletionPalomar.polyS0) ∧
+    FourWordCompletionPalomar.IsFiniteMaximalCompletion (FourWordCompletionPalomar.fourWord false true) C ∧
+      C.ncard = 111 ∧
+        (∀ w ∈ C, w.length ≤ 15) ∧
+          (∃ w ∈ C, w.length = 15) ∧
+            (∃ (L : List (List Bool)),
+                L.Nodup ∧
+                  (∀ (w : List Bool), w ∈ L ↔ w ∈ C) ∧
+                    (List.map (fun (w : List Bool) => (1 / 2) ^ w.length) L).sum = 1) ∧
+              ((∀ (w : List Bool),
+                    FourWordCompletionPalomar.polyCoeff FourWordCompletionPalomar.polyS0 w = 0 ∨
+                      FourWordCompletionPalomar.polyCoeff FourWordCompletionPalomar.polyS0 w = 1) ∧
+                  FourWordCompletionPalomar.polyCoeff FourWordCompletionPalomar.polyS0 [] = 1) ∧
+                FourWordCompletionPalomar.polyCoeff FourWordCompletionPalomar.polyQ0 [false, false, true, false] = -1 ∧
+                  (∀ (w : List Bool),
+                      FourWordCompletionPalomar.polyCoeff FourWordCompletionPalomar.polyQ0 w < 0 ↔
+                        w = [false, false, true, false]) ∧
+                    (∀ (w : List Bool),
+                        FourWordCompletionPalomar.polyCoeff FourWordCompletionPalomar.polyQ0 w = -1 ∨
+                          FourWordCompletionPalomar.polyCoeff FourWordCompletionPalomar.polyQ0 w = 0 ∨
+                            FourWordCompletionPalomar.polyCoeff FourWordCompletionPalomar.polyQ0 w = 1) ∧
+                      (∀ (w : List Bool),
+                          FourWordCompletionPalomar.polyCoeff FourWordCompletionPalomar.polyQ0 w ≠ 0 → w.length ≤ 8) ∧
+                        FourWordCompletionPalomar.polyCoeff FourWordCompletionPalomar.polyQ0
+                            [false, false, true, false, false, true, true, false] ≠
+                          0
+'FourWordCompletionPalomar.section_3_li_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWordCompletionPalomar.section_3_alphabet_enlargement : ∀ {A : Type u_1} [Finite A] {a b : A},
+  a ≠ b →
+    ∃ (D : Set (List A)),
+      FourWordCompletionPalomar.IsFiniteMaximalCompletion (FourWordCompletionPalomar.fourWord a b) D ∧
+        (∀ w ∈ D, w.length ≤ 15) ∧ ∃ w ∈ D, w.length = 15
+'FourWordCompletionPalomar.section_3_alphabet_enlargement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWordCompletionPalomar.section_4_two_letters_necessary : ∀ {A : Type u_1} (a : A),
+  (∀ (x : A), x = a) →
+    (∀ (Y : Set (List A)), FourWordCompletionPalomar.IsCode Y → FourWordCompletionPalomar.HasPositiveCompletion Y) ∧
+      ¬∃ (Y : Set (List A)), FourWordCompletionPalomar.IsCode Y ∧ FourWordCompletionPalomar.CompletableNotPositive Y
+'FourWordCompletionPalomar.section_4_two_letters_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWordCompletionPalomar.section_4_no_nonneg_factorization : ∀ (C : Set (List Bool)),
+  FourWordCompletionPalomar.seriesOne - FourWordCompletionPalomar.seriesChr C =
+      FourWordCompletionPalomar.seriesMul
+        (FourWordCompletionPalomar.seriesMul (FourWordCompletionPalomar.polyCoeff FourWordCompletionPalomar.polyQ0)
+          (FourWordCompletionPalomar.seriesOne - FourWordCompletionPalomar.seriesLetters))
+        (FourWordCompletionPalomar.polyCoeff FourWordCompletionPalomar.polyS0) →
+    ¬∃ (P : FourWordCompletionPalomar.Series Bool) (S : FourWordCompletionPalomar.Series Bool),
+        (∀ (w : List Bool), 0 ≤ P w) ∧
+          (∀ (w : List Bool), 0 ≤ S w) ∧
+            P [] = 1 ∧
+              S [] = 1 ∧
+                FourWordCompletionPalomar.seriesOne - FourWordCompletionPalomar.seriesChr C =
+                  FourWordCompletionPalomar.seriesMul
+                    (FourWordCompletionPalomar.seriesMul P
+                      (FourWordCompletionPalomar.seriesOne - FourWordCompletionPalomar.seriesLetters))
+                    S
+'FourWordCompletionPalomar.section_4_no_nonneg_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWordCompletionPalomar.section_4_consistent_through_five : ∀ {A : Type u_1} {a b : A},
+  a ≠ b →
+    ∃ (P : Set (List A)),
+      ∀ (w : List A),
+        w.length ≤ 5 → FourWordCompletionPalomar.UniqueDecomp {[], [b, a]} (FourWordCompletionPalomar.fourWord a b) P w
+'FourWordCompletionPalomar.section_4_consistent_through_five' depends on axioms: [propext, Classical.choice, Quot.sound]

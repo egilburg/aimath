@@ -18,6 +18,8 @@ The r4 edition of [*Completing codes in periodic shifts*](https://github.com/egi
 
 The r6 edition of [*A binary transfer for ordered factorizations and a five-factor overlap bound*](https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r6/binary_transfer_for_ordered_factorizations) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/11f8f71bbd35013a255dedaa913d4d36eed5d584/binary_transfer_for_ordered_factorizations) of Theorems 1 and 2, the stability criterion, the four-letter and binary examples, unary minimality, and overlap pullback.
 
+The r3 edition of [*A sharp four-word obstruction to positive code completion*](https://github.com/egilburg/aimath/tree/four_word_positive_code_completion-r3/four_word_positive_code_completion) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/d102e50571776c5f80400957e571cd1f26d75f09/four_word_positive_code_completion) of Theorem 1 (with the minimum-of-four deduction conditional on `SmallCodeCompletion A`), the factorization equivalence, the six-letter cut obstruction, Li's 111-word binary completion and alphabet enlargement, unary necessity, sign minimality, and depth-five consistency.
+
 The reports are project artifacts for inspection and reproduction. Each opens with a document status and AI disclosure section and credits prior work in the text and bibliography.
 
 [CC BY 4.0](LICENSE.txt) applies to rights that can be granted. Each package records its third-party notices and license exceptions.

@@ -1,24 +1,28 @@
 A sharp four-word obstruction to positive code completion
-Edition r2 verification
+Edition r3 verification (2026-12-25)
 
-From the package root:
+Standalone Lean 4.37.1 project:
+  https://github.com/egilburg/aimath/tree/d102e50571776c5f80400957e571cd1f26d75f09/four_word_positive_code_completion
+Lean toolchain: leanprover/lean4:v4.37.1
+Mathlib pin: 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
 
-    cd lean
-    LAKE_ARTIFACT_CACHE=false lake build FourWordCompletion
-    lake env lean -DwarningAsError=true StatementCheck.lean
+From a checkout of that standalone project directory:
+
+    LAKE_ARTIFACT_CACHE=false lake build Challenge
+    LAKE_ARTIFACT_CACHE=false lake build
     lake env lean -DwarningAsError=true Audit.lean
+    lake comparator --paranoid
 
-The pinned Lean version is v4.33.1. Lake uses the Mathlib revision
-and dependency pins in lean/lake-manifest.json. No additional
-paper-specific library is required to build the supplied development.
+Summary on 2026-12-25:
+- Challenge.lean built cleanly (2,017 jobs, 10 intentional theorem sorrys only).
+- Full build succeeded (2,195 jobs, 0 errors, 0 warnings outside Challenge.lean).
+- Audit.lean (-DwarningAsError=true) passed 59 transitive axiom checks
+  (57 strictly within {propext, Classical.choice, Quot.sound}; 2 use no axioms).
+  See verification/DECLARATIONS.txt for exact types and axioms.
+- lake comparator --paranoid passed across all 6 independent kernels:
+  Lean paranoid, lean4lean (7,817 declarations), nanoda,
+  con-leche (7,820 declarations), con-ron (7,820 declarations), and Lean default.
 
-Verification on 2026-12-13
-The 15 project modules compiled in an empty project build directory.
-The strict statement file passed 14 checks. The audit reported 49
-transitive axiom checks within the standard axiom set of Lean.
-DECLARATIONS.txt records the exact audit output and includes the
-SmallCodeCompletion hypothesis of least_size_four.
-
-Rebuild the report from the package root with:
+Rebuild the PDF report from this package root with:
 
     sh build_report.sh

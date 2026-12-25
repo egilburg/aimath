@@ -1,18 +1,21 @@
 Third-party notices
 
 The report and project-controlled files are distributed under CC BY 4.0.
-LICENSE.txt contains the full legal code. The following reuse retains
-its original notices and license.
+LICENSE.txt contains the full legal code.
 
-lean/FourWordCompletion/Li/ is adapted from Siyuan Li's binary
-counterexample formalization, copyright (c) 2026 Siyuan Li, under the
-MIT License. Its complete license accompanies that directory. The
-adaptation renames the modules and exposes the maximality sandwich lemma.
+The standalone Lean 4.37.1 proof project linked by this edition
+(https://github.com/egilburg/aimath/tree/d102e50571776c5f80400957e571cd1f26d75f09/four_word_positive_code_completion)
+contains FourWordCompletion/Li/, adapted from Siyuan Li's MIT-licensed binary
+counterexample formalization, copyright (c) 2026 Siyuan Li:
 https://github.com/SatoriYoukai/schutzenberger-counterexample/tree/23a117132fbbf41099a13ebc510beecc0a87f773
+Its full MIT license and copyright notice are preserved verbatim in that
+standalone Lean project's THIRD_PARTY_NOTICES.txt and
+FourWordCompletion/Li/LICENSE-MIT.txt.
 
-Lean and Mathlib are separately fetched at the declared pins. Their
-licenses and the licenses of Mathlib's dependencies accompany those
-upstream distributions.
+Lean and Mathlib are separately fetched at the declared pins in the standalone
+Lean project. Their licenses and the licenses of Mathlib's dependencies
+accompany those upstream distributions.
 
 The cited small-code proof in Christophe Cordero's repository is a
-bibliographic reference. Its code is separate from the exported library.
+bibliographic reference. Its code is separate from this report and from the
+standalone Lean project.
