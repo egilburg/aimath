@@ -11,6 +11,13 @@ Editable TeX source with the same stem, preamble.tex, disclosure.tex and bibliog
 RESULT
 A stationary finite-alphabet law of finite real Hankel dimension n and finite Markov order has order at most n(n−1)/2. For every n ≥ 2 a nonnegative rational stationary presentation attains this bound in intrinsic dimension n, using n(n−1)/2−1+n² letters.
 
+COAUTHORED PREPRINT
+Sofic measures (arXiv:2604.11212)
+V2 authors: Marie-Pierre Béal, Vincent Jugé, Eugene Gilburg, Jean Mairesse and Dominique Perrin
+https://arxiv.org/abs/2604.11212
+
+The September report cites v1 for the earlier exponential cutoff. Version 2 gives the same sharp quadratic bound as this report and attains it with just three letters in every dimension n ≥ 2. The Lean files below cover the r3 report.
+
 REPORT-SPECIFIC FORMAL PROOF
 The focused SoficMarkovOrder library contains only the mathematical material needed for this report. Start with lean/README.txt and lean/Publication.lean. verification/REFACTOR.txt explains the reading order and source extraction. verification/CLAIM_MAP.txt maps report claims to the formal source.
 
