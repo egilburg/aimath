@@ -1,42 +1,35 @@
 {
-  "edition": "r5",
-  "human_expert_review": {
-    "status": "not_recorded"
-  },
+  "edition": "r6",
+  "originally_formalized_edition": "https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r5/binary_transfer_for_ordered_factorizations",
   "written_proof": {
     "source_edition": "r3",
-    "scope": "Both numbered theorems, examples and bibliography.",
-    "review_dates": [
-      "2026-11-29"
-    ],
-    "reviewer_as_recorded": "OpenAI Codex LLM",
-    "edition_check": "Written mathematics carried forward without changes.",
+    "edition_check": "The mathematical statements, arguments, examples and references match r5 (carried over unchanged from r3). The r5 record retains the 2026-11-29 written proof review.",
     "named_review_credit": [
       "GPT 6.2 Astra",
       "Gemini Neon"
     ],
-    "named_review_credit_source": "User's cross-system report of the mathematical review."
+    "named_review_credit_source": "Retained from the r5 provenance record.",
+    "recorded_on": "2026-11-29"
   },
-  "lean": {
-    "status": "passed",
-    "checked_on": "2026-12-01",
-    "toolchain": "leanprover/lean4:v4.33.1",
-    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "build": "LAKE_ARTIFACT_CACHE=false lake build BinaryTransfer",
-    "audit": "lake env lean -DwarningAsError=true Audit.lean",
-    "declarations_checked": 60,
-    "axioms": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "claim_map": "verification/CLAIM_MAP.txt",
-    "scope": "Every clause of both numbered theorems and the explicit examples."
+  "model_credit": {
+    "source": "submitter_reported",
+    "models": [
+      "Astra",
+      "Gemini Neon"
+    ]
   },
+  "human_expert_review": "unrecorded",
+  "proof_revision": "11f8f71bbd35013a255dedaa913d4d36eed5d584",
+  "proof_project": "https://github.com/egilburg/aimath/tree/11f8f71bbd35013a255dedaa913d4d36eed5d584/binary_transfer_for_ordered_factorizations",
+  "scope": "See CLAIM_MAP.txt",
+  "proof_check": "The r6 proof tree matches the passing v4.37.1 build, warning-as-error axiom audit and six-kernel paranoid Comparator comparison.",
+  "comparator_targets": 9,
+  "transitive_axiom_checks": 70,
+  "verification_date": "2026-12-25",
+  "source_closure": "verification/source_closure.json",
+  "report_sha256": "ddba09e503a12d53f25ef7df57882281b5010bfbf314abad8c4d041c4f50ed18",
   "artifact_validation": {
-    "checked_on": "2026-12-01",
-    "result": "Two isolated PDF builds match. Checked five pages, disclosure, references, link annotations and empty author metadata.",
-    "report_sha256": "7fb47e88d8c56ecd02b981dbda9f7a4fd28d25b53c83929ba740bc60cd6d04e9",
-    "source_closure": "verification/source_closure.json"
+    "checked_on": "2026-12-25",
+    "method": "Two byte-identical pdfLaTeX builds, page rendering, and source and link checks."
   }
 }

@@ -1,18 +1,24 @@
 A binary transfer for ordered factorizations and a five-factor overlap bound
-Revision r5 · 1 December 2026
+Revision r6, 25 December 2026
 
-The report proves same-arity binary transfer under a common initial
-letter in the last factor, with slot membership, freeness and regularity
-preserved and reflected. It gives the C(4,4) criterion for freeness of
-the middle factor in a five-factor product.
+Theorem 1 (same-arity binary transfer), the Section 4 four-letter and binary
+examples and unary minimality, Theorem 2 (five-factor middle freeness iff
+C(4,4) iff some finite C(p,q)), and the Section 5 overlap pullback carry over
+from r5. The standalone Lean 4.37.1 project verifies these claims and exposes
+nine statements through Comparator.
 
-Read binary_transfer_for_ordered_factorizations.pdf. Its complete written proof remains in the report.
-Build it with `sh build_report.sh`. The companion Lean project checks
-both numbered theorems under the same hypotheses. See
-verification/CLAIM_MAP.txt and verification/BUILD_AND_AUDITS.txt.
+Run ./build_report.sh with pdfLaTeX to rebuild the report. The bibliography
+is embedded in the TeX file. See verification/ for statement correspondence
+and verification commands.
 
-The edition reuses the written-proof reviews of the previous report.
-No human expert review is recorded. The disclosure names GPT 6.2 Astra and Gemini Neon for mathematical review.
+Report archive
+https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r6/binary_transfer_for_ordered_factorizations
 
-Included materials are licensed as described in LICENSE.txt and
-THIRD_PARTY_NOTICES.txt.
+Pinned standalone Lean project
+https://github.com/egilburg/aimath/tree/11f8f71bbd35013a255dedaa913d4d36eed5d584/binary_transfer_for_ordered_factorizations
+
+Claim map
+https://github.com/egilburg/aimath/blob/11f8f71bbd35013a255dedaa913d4d36eed5d584/binary_transfer_for_ordered_factorizations/verification/CLAIM_MAP.md
+
+Originally formalized edition r5
+https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r5/binary_transfer_for_ordered_factorizations

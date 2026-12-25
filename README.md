@@ -16,6 +16,8 @@ The [report on commutatively prefix powers](https://github.com/egilburg/aimath/t
 
 The r4 edition of [*Completing codes in periodic shifts*](https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r4/completing_codes_in_periodic_shifts) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/2060232d4cd7332c6bdc5fbb30a2a37f0d8ef9a6/completing_codes_in_periodic_shifts) of Theorem 1, Lemma 3, the Section 5 length bounds, Corollary 4, and both examples.
 
+The r6 edition of [*A binary transfer for ordered factorizations and a five-factor overlap bound*](https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r6/binary_transfer_for_ordered_factorizations) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/11f8f71bbd35013a255dedaa913d4d36eed5d584/binary_transfer_for_ordered_factorizations) of Theorems 1 and 2, the stability criterion, the four-letter and binary examples, unary minimality, and overlap pullback.
+
 The reports are project artifacts for inspection and reproduction. Each opens with a document status and AI disclosure section and credits prior work in the text and bibliography.
 
 [CC BY 4.0](LICENSE.txt) applies to rights that can be granted. Each package records its third-party notices and license exceptions.
