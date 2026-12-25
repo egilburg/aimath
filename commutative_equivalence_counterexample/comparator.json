@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CommutativeEquivalenceCounterexamplePalomar.theorem_1_exists",
+    "CommutativeEquivalenceCounterexamplePalomar.theorem_1_witness",
+    "CommutativeEquivalenceCounterexamplePalomar.section_5_quotient_negativity",
+    "CommutativeEquivalenceCounterexamplePalomar.section_6_code_properties",
+    "CommutativeEquivalenceCounterexamplePalomar.theorem_2_irreducible_factors",
+    "CommutativeEquivalenceCounterexamplePalomar.section_6_letter_probabilities",
+    "CommutativeEquivalenceCounterexamplePalomar.section_7_finite_completion_39",
+    "CommutativeEquivalenceCounterexamplePalomar.section_7_no_positive_factorization",
+    "CommutativeEquivalenceCounterexamplePalomar.corollary_3_exact_family",
+    "CommutativeEquivalenceCounterexamplePalomar.corollary_3_unbounded_negatives"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

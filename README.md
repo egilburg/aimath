@@ -21,3 +21,9 @@ The [project instructions](AGENTS.md) and
 
 [Lean project and build instructions](exact_half_rank_mortality/) ·
 [Report edition r5](https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r5/exact_half_rank_mortality)
+
+## A counterexample to the commutative equivalence conjecture
+
+[Lean project and build instructions](commutative_equivalence_counterexample/) ·
+[Claim map](commutative_equivalence_counterexample/verification/CLAIM_MAP.md) ·
+[Report edition r3](https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r3/commutative_equivalence_counterexample)

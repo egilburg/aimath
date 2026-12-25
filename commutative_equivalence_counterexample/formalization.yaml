@@ -1,0 +1,165 @@
+version: "v0.4"
+
+project:
+  name: A counterexample to the commutative equivalence conjecture
+  description: >-
+    Constructs an explicit finite maximal binary code C of 307 words of maximum
+    length 21 via the noncommutative factorization 1 - C = P(1 - A)(U + (H - 1)X)
+    with X = abbb, proves unique decipherability directly by word convolution and
+    maximality via the Kraft–McMillan inequality, and proves that C admits no
+    commutatively equivalent prefix set because 39 of its words already require
+    127 of the 126 binary words with five a's and four b's. Also proves that C is
+    synchronized and neither prefix nor suffix, proves complete irreducibility of
+    the two degree-10 factors p and q of (1 - C̄)/(1 - a - b) in ℤ[a, b] via
+    specialization modulo 7, verifies the probability-line mean-length and
+    nonnegative-factor identities, proves that C fails positive factorization,
+    and proves Corollary 3 showing that both the count and magnitude of negative
+    quotient coefficients are unbounded over finite maximal binary codes.
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [cs.FL, math.CO, math.AC]
+  msc2020: ["94A45", "68R15", "20M35", "13P05"]
+
+sources:
+  - title: A counterexample to the commutative equivalence conjecture, public r2
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/f989696ed5caf3e5fdc8443c041a3418c627df16/commutative_equivalence_counterexample/a_counterexample_to_the_commutative_equivalence_conjecture.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: Codes and Automata
+    type: book
+    authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
+    id: doi:10.1017/CBO9781139195768
+    location: https://doi.org/10.1017/CBO9781139195768
+    relationship: background
+    note: Source of the commutative equivalence conjecture (Section 14.6 and Appendix, p. 593) and context on maximal, synchronized, and factorizable codes. All theorems used in this formalization are proved internally from first principles.
+  - title: Finite maximal codes and factorizations of cyclic groups
+    type: paper
+    authors: [Clelia De Felice]
+    id: doi:10.25596/jalc-2023-287
+    location: https://doi.org/10.25596/jalc-2023-287
+    relationship: background
+    note: Survey and context distinguishing the finite-code and finite-maximal-code commutative equivalence questions.
+  - title: A counterexample to the triangle conjecture
+    type: paper
+    authors: [Peter W. Shor]
+    id: doi:10.1016/0097-3165(85)90032-9
+    location: https://doi.org/10.1016/0097-3165(85)90032-9
+    relationship: background
+    note: Context for the unrestricted finite-code question in Section 2.
+  - title: A Binary Counterexample to Schützenberger's Factorization Conjecture
+    type: paper
+    authors: [S. Li]
+    location: https://github.com/SatoriYoukai/schutzenberger-counterexample/tree/23a117132fbbf41099a13ebc510beecc0a87f773
+    relationship: background
+    note: External 111-word comparison noted in Section 7; external word list is not bundled or imported in this formalization.
+
+status:
+  scope: >-
+    The ten statements cover these results of the r2 report, including Theorem 1 (existential and
+    explicit 307-word witness constructed from 1 + P(A - 1)Q, maximal binary
+    code with Kraft sum 1, max length 21, and no commutatively equivalent prefix
+    set), Section 5 (unique negative quotient coefficient -1 at a^5 b^4),
+    Section 6 (codeC is synchronized and neither prefix nor suffix, contains
+    aaa and bbbb; Theorem 2 complete factorization into two non-associated
+    irreducible degree-10 polynomials p, q in ℤ[a, b]; letter-probability mean
+    length identity and nonnegative representative polyQPos on a + b = 1),
+    Section 7 (the 39-word subset requiring 127 > 126 places with finite maximal
+    completion codeC and no superset commutatively equivalent to a prefix set;
+    failure of positive factorization in ℤ⟨a, b⟩), and Corollary 3 (explicit
+    amplified family C_r with exact negative coefficients -12^i at (5 + 6i, 4 + 9i)
+    for 0 ≤ i ≤ r, and unboundedness of both count and magnitude). The optional
+    external comparison against Li's 111-word file in Section 7 is outside the
+    self-contained proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: Standalone Lean v4.37.1 formalization with module headers, verified binary trie, word convolution, Frobenius/Bézout irreducibility certificates, Audit.lean, and lake comparator --paranoid.
+  notes: >-
+    The source report credits AI for the original mathematics (Astra and Gemini
+    Neon for mathematical development and cross-checking). This standalone Lean
+    v4.37.1 formalization was developed and machine-checked in an isolated
+    Antigravity workspace and verified with clean Lake build, Audit.lean
+    (-DwarningAsError=true), lake comparator --paranoid (Linux bubblewrap), and
+    independent semantic read-back.
+
+fidelity:
+  divergences: >-
+    The formalization checks the construction by a binary trie and counts
+    the prefix extensions of the 39 words directly. Intermediate cancellation
+    and counting tables and cited general theorems are outside the claim map.
+    Synchronization in Section 6 (IsSynchronized codeC) is proved directly from
+    the Berstel–Perrin–Reutenauer synchronizing-pair definition via the explicit
+    zero-straddle pair (aabaaa, baba) ∈ codeC × codeC, avoiding any external
+    citation of BPR Theorem 13.5.8 (while also verifying aaa, bbbb ∈ codeC).
+    Letter probabilities in Section 6 are proved for arbitrary commutative rings
+    R (hence in particular for real probabilities a, b > 0 with a + b = 1).
+    Li's external 111-word comparison in Section 7 is omitted as noted in the
+    report's CLAIM_MAP.txt because it is third-party data unnecessary for
+    Theorem 1.
+
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    Machine-checked in Lean v4.37.1 with clean lake build, Audit.lean
+    (-DwarningAsError=true), and independent-kernel lake comparator --paranoid
+    (Linux bubblewrap), plus independent semantic read-back of all 10
+    Challenge/Solution declarations against the r2 report. An independent
+    check compared the compiled statements with the published definitions
+    and the ten results, including the external comparison exclusion.
+    Details are recorded
+    in verification/VERIFICATION.md. Independent human expert review is
+    unrecorded.
+
+alignment:
+  namespace: CommutativeEquivalenceCounterexamplePalomar
+  statements:
+    - source: Theorem 1 (existential statement)
+      lean: CommutativeEquivalenceCounterexamplePalomar.theorem_1_exists
+      module: Solution
+      status: proved
+    - source: Theorem 1 & Sections 3–5 (explicit 307-word witness from eq. (1))
+      lean: CommutativeEquivalenceCounterexamplePalomar.theorem_1_witness
+      module: Solution
+      status: proved
+    - source: Section 5 (unique negative quotient coefficient -1 at a^5 b^4)
+      lean: CommutativeEquivalenceCounterexamplePalomar.section_5_quotient_negativity
+      module: Solution
+      status: proved
+    - source: Section 6 preamble (neither prefix nor suffix, synchronized, aaa/bbbb)
+      lean: CommutativeEquivalenceCounterexamplePalomar.section_6_code_properties
+      module: Solution
+      status: proved
+    - source: Theorem 2 (complete factorization into two degree-10 irreducibles in ℤ[a, b])
+      lean: CommutativeEquivalenceCounterexamplePalomar.theorem_2_irreducible_factors
+      module: Solution
+      status: proved
+    - source: Section 6 (letter probabilities mean length and nonnegative qPos)
+      lean: CommutativeEquivalenceCounterexamplePalomar.section_6_letter_probabilities
+      module: Solution
+      status: proved
+    - source: Section 7 (39-word finite completion requiring 127 > 126 places)
+      lean: CommutativeEquivalenceCounterexamplePalomar.section_7_finite_completion_39
+      module: Solution
+      status: proved
+    - source: Section 7 (failure of positive factorization in ℤ⟨a, b⟩)
+      lean: CommutativeEquivalenceCounterexamplePalomar.section_7_no_positive_factorization
+      module: Solution
+      status: proved
+    - source: Corollary 3 proof (exact amplified family C_r with -12^i at (5+6i, 4+9i))
+      lean: CommutativeEquivalenceCounterexamplePalomar.corollary_3_exact_family
+      module: Solution
+      status: proved
+    - source: Corollary 3 (unbounded count and magnitude of negative coefficients)
+      lean: CommutativeEquivalenceCounterexamplePalomar.corollary_3_unbounded_negatives
+      module: Solution
+      status: proved
