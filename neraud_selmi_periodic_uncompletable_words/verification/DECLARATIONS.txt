@@ -1,0 +1,1149 @@
+CodeDegree.Periodic.t : CodeDegree.Periodic.Word
+CodeDegree.Periodic.dictionary : List CodeDegree.Periodic.Word
+CodeDegree.Periodic.excludedPower : CodeDegree.Periodic.Word
+CodeDegree.Periodic.all_powers_factor (s : CodeDegree.Periodic.Word) (h : List.length s ≤ 5) (n : ℕ) :
+  CodeDegree.Periodic.factor (CodeDegree.Periodic.repetition (CodeDegree.Periodic.t ++ s) n)
+CodeDegree.Periodic.t_root_uncompletable : ¬∃ right, CodeDegree.Periodic.generated (CodeDegree.Periodic.t ++ right)
+CodeDegree.Periodic.dictionary_prefix_free {x y : CodeDegree.Periodic.Word} (hx : x ∈ CodeDegree.Periodic.dictionary)
+  (hy : y ∈ CodeDegree.Periodic.dictionary) (hxy : List.take (List.length x) y = x) : x = y
+CodeDegree.Periodic.height_five : List.foldl Max.max 0 (List.map List.length CodeDegree.Periodic.dictionary) = 5
+CodeDegree.Periodic.excluded_power_missing : ¬CodeDegree.Periodic.factor CodeDegree.Periodic.excludedPower
+'CodeDegree.Periodic.all_powers_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CodeDegree.Periodic.t_root_uncompletable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CodeDegree.Periodic.dictionary_prefix_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CodeDegree.Periodic.height_five' does not depend on any axioms
+'CodeDegree.Periodic.excluded_power_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+NeraudSelmiPeriodic.Pref.{u_1} {A : Type u_1} (L : Set (List A)) : Set (List A)
+NeraudSelmiPeriodic.Fact.{u_1} {A : Type u_1} (L : Set (List A)) : Set (List A)
+NeraudSelmiPeriodic.Uncompletable.{u_1} {A : Type u_1} (X : Set (List A)) (w : List A) : Prop
+NeraudSelmiPeriodic.HasMaxHeight.{u_1} {A : Type u_1} (X : Set (List A)) (h : ℕ) : Prop
+NeraudSelmiPeriodic.Height.{u_1} {A : Type u_1} (X : Finset (List A)) (hX : X.Nonempty) : ℕ
+NeraudSelmiPeriodic.streamLetter.{u_1} {A : Type u_1} (v : List A) (hv : v ≠ []) (i : ℕ) : A
+NeraudSelmiPeriodic.streamBlock.{u_1} {A : Type u_1} (v : List A) (hv : v ≠ []) (i len : ℕ) : List A
+NeraudSelmiPeriodic.BoundaryEdge.{u_1} {A : Type u_1} (X : Set (List A)) (v : List A) (hv : v ≠ [])
+  (i j : Fin v.length) : Prop
+NeraudSelmiPeriodic.BoundaryWalk.{u_1} {A : Type u_1} (X : Set (List A)) (v : List A) (hv : v ≠ []) :
+  Fin v.length → Fin v.length → ℕ → Prop
+NeraudSelmiPeriodic.HasBoundaryCycle.{u_1} {A : Type u_1} (X : Set (List A)) (v : List A) (hv : v ≠ []) : Prop
+NeraudSelmiPeriodic.ProperPrefixes.{u_1} {A : Type u_1} [DecidableEq A] (X : Finset (List A)) : Finset (List A)
+NeraudSelmiPeriodic.readerStep.{u_1} {A : Type u_1} [DecidableEq A] (X : Finset (List A)) (q : List A) (a : A) :
+  Option (List A)
+NeraudSelmiPeriodic.readerRun.{u_1} {A : Type u_1} [DecidableEq A] (X : Finset (List A)) :
+  List A → List A → Option (List A)
+NeraudSelmiPeriodic.height_le_iff.{u_1} {A : Type u_1} {X : Finset (List A)} {hX : X.Nonempty} {h : ℕ} :
+  NeraudSelmiPeriodic.Height X hX ≤ h ↔ NeraudSelmiPeriodic.HasMaxHeight (↑X) h
+NeraudSelmiPeriodic.streamBlock_wordPower.{u_1} {A : Type u_1} (v : List A) (hv : v ≠ []) (m : ℕ) :
+  NeraudSelmiPeriodic.streamBlock v hv 0 (m * v.length) = NeraudSelmiPeriodic.Foundation.wordPower v m
+NeraudSelmiPeriodic.boundaryWalk_sound.{u_1} {A : Type u_1} {X : Set (List A)} {v : List A} {hv : v ≠ []}
+  {i j : Fin v.length} {n : ℕ} (h : NeraudSelmiPeriodic.BoundaryWalk X v hv i j n) (hne : ∀ x ∈ X, x ≠ []) :
+  ∃ len,
+    NeraudSelmiPeriodic.streamBlock v hv (↑i) len ∈ NeraudSelmiPeriodic.Foundation.WordMonoid X ∧
+      ↑j = (↑i + len) % v.length ∧ (n > 0 → len ≥ n)
+NeraudSelmiPeriodic.readerRun_wordMonoid.{u_1} {A : Type u_1} [DecidableEq A] {X : Finset (List A)}
+  (hprefix : NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑X) {u : List A}
+  (hu : u ∈ NeraudSelmiPeriodic.Foundation.WordMonoid ↑X) : NeraudSelmiPeriodic.readerRun X [] u = Option.some []
+NeraudSelmiPeriodic.mem_pref_wordMonoid_iff_readerRun.{u_1} {A : Type u_1} [DecidableEq A] {X : Finset (List A)}
+  (hX : X.Nonempty) (hprefix : NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑X) (w : List A) :
+  w ∈ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X) ↔
+    (NeraudSelmiPeriodic.readerRun X [] w).isSome = Bool.true
+NeraudSelmiPeriodic.mem_fact_wordMonoid_iff_readerRun.{u_1} {A : Type u_1} [DecidableEq A] {X : Finset (List A)}
+  (hX : X.Nonempty) (hprefix : NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑X) (w : List A) :
+  w ∈ NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X) ↔
+    ∃ q ∈ NeraudSelmiPeriodic.ProperPrefixes X, (NeraudSelmiPeriodic.readerRun X q w).isSome = Bool.true
+NeraudSelmiPeriodic.lemma_2_boundary_cycle_iff.{u_1} {A : Type u_1} (X : Finset (List A)) (hX : X.Nonempty)
+  (hne : ∀ x ∈ X, x ≠ []) (v : List A) (hv : v ≠ []) :
+  NeraudSelmiPeriodic.HasBoundaryCycle (↑X) v hv ↔
+    ∀ (m : ℕ),
+      1 ≤ m →
+        NeraudSelmiPeriodic.Foundation.wordPower v m ∈
+          NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)
+NeraudSelmiPeriodic.lemma_3_prefix_cycle_iff_pow.{u_1} {A : Type u_1} {h : ℕ} (X : Finset (List A)) (hX : X.Nonempty)
+  (hprefix : NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑X) (hheight : NeraudSelmiPeriodic.HasMaxHeight (↑X) h)
+  (t s : List A) (ht_len : t.length = h)
+  (ht_pref : t ∉ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)) :
+  NeraudSelmiPeriodic.HasBoundaryCycle (↑X) (t ++ s) ⋯ ↔
+    NeraudSelmiPeriodic.Foundation.wordPower (t ++ s) h ∈
+      NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)
+'NeraudSelmiPeriodic.height_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.streamBlock_wordPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.boundaryWalk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.readerRun_wordMonoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.mem_pref_wordMonoid_iff_readerRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.mem_fact_wordMonoid_iff_readerRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.lemma_2_boundary_cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.lemma_3_prefix_cycle_iff_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+NeraudSelmiPeriodic.exDict : Finset (List Bool)
+NeraudSelmiPeriodic.exT : List Bool
+NeraudSelmiPeriodic.exSep6 : List Bool
+NeraudSelmiPeriodic.w20 : List Bool
+NeraudSelmiPeriodic.mem_exDict_iff {w : List Bool} : w ∈ NeraudSelmiPeriodic.exDict ↔ w ∈ CodeDegree.Periodic.dictionary
+NeraudSelmiPeriodic.mem_wordMonoid_exDict_iff {w : List Bool} :
+  w ∈ NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.exDict ↔ CodeDegree.Periodic.generated w
+NeraudSelmiPeriodic.mem_fact_exDict_iff {w : List Bool} :
+  w ∈ NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.exDict) ↔
+    CodeDegree.Periodic.factor w
+NeraudSelmiPeriodic.exDict_nonempty : NeraudSelmiPeriodic.exDict.Nonempty
+NeraudSelmiPeriodic.exDict_isPrefixCode : NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑NeraudSelmiPeriodic.exDict
+NeraudSelmiPeriodic.exDict_hasMaxHeight_five : NeraudSelmiPeriodic.HasMaxHeight (↑NeraudSelmiPeriodic.exDict) 5
+NeraudSelmiPeriodic.exDict_height_eq_five :
+  NeraudSelmiPeriodic.Height NeraudSelmiPeriodic.exDict NeraudSelmiPeriodic.exDict_nonempty = 5
+NeraudSelmiPeriodic.exT_length : NeraudSelmiPeriodic.exT.length = 5
+NeraudSelmiPeriodic.exT_not_mem_pref :
+  NeraudSelmiPeriodic.exT ∉
+    NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.exDict)
+NeraudSelmiPeriodic.exT_unique_length_five_outside_pref (w : List Bool) (hw : w.length = 5)
+  (hnot : w ∉ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.exDict)) :
+  w = NeraudSelmiPeriodic.exT
+NeraudSelmiPeriodic.exSep6_length : NeraudSelmiPeriodic.exSep6.length = 6
+NeraudSelmiPeriodic.ex_all_powers_factor (s : List Bool) (hs : s.length ≤ 5) (m : ℕ) :
+  NeraudSelmiPeriodic.Foundation.wordPower (NeraudSelmiPeriodic.exT ++ s) m ∈
+    NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.exDict)
+NeraudSelmiPeriodic.ex_sep6_pow5_not_mem_fact :
+  NeraudSelmiPeriodic.Foundation.wordPower (NeraudSelmiPeriodic.exT ++ NeraudSelmiPeriodic.exSep6) 5 ∉
+    NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.exDict)
+NeraudSelmiPeriodic.theorem_1_complete :
+  NeraudSelmiPeriodic.exDict.Nonempty ∧
+    NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑NeraudSelmiPeriodic.exDict ∧
+      NeraudSelmiPeriodic.Height NeraudSelmiPeriodic.exDict NeraudSelmiPeriodic.exDict_nonempty = 5 ∧
+        NeraudSelmiPeriodic.exT.length = 5 ∧
+          NeraudSelmiPeriodic.exT ∉
+              NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.exDict) ∧
+            (∀ (w : List Bool),
+                w.length = 5 →
+                  w ∉ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.exDict) →
+                    w = NeraudSelmiPeriodic.exT) ∧
+              (∀ (s : List Bool),
+                  s.length ≤ 5 →
+                    ∀ (m : ℕ),
+                      1 ≤ m →
+                        NeraudSelmiPeriodic.Foundation.wordPower (NeraudSelmiPeriodic.exT ++ s) m ∈
+                          NeraudSelmiPeriodic.Fact
+                            (NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.exDict)) ∧
+                (NeraudSelmiPeriodic.exSep6.length = 6 ∧
+                    NeraudSelmiPeriodic.Foundation.wordPower (NeraudSelmiPeriodic.exT ++ NeraudSelmiPeriodic.exSep6) 5 ∉
+                      NeraudSelmiPeriodic.Fact
+                        (NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.exDict)) ∧
+                  ∀ (s : List Bool),
+                    NeraudSelmiPeriodic.Foundation.wordPower (NeraudSelmiPeriodic.exT ++ s) 5 ∉
+                        NeraudSelmiPeriodic.Fact
+                          (NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.exDict) →
+                      6 ≤ s.length
+NeraudSelmiPeriodic.exT_unbordered (b : List Bool) :
+  b ≠ [] → b.length < NeraudSelmiPeriodic.exT.length → ¬(b <+: NeraudSelmiPeriodic.exT ∧ b <:+ NeraudSelmiPeriodic.exT)
+NeraudSelmiPeriodic.exDict_boundaryCycle_of_no_exT (v : List Bool) (hv : v ≠ [])
+  (hno : ∀ (i : Fin v.length), NeraudSelmiPeriodic.streamBlock v hv (↑i) 5 ≠ NeraudSelmiPeriodic.exT) :
+  NeraudSelmiPeriodic.HasBoundaryCycle (↑NeraudSelmiPeriodic.exDict) v hv
+NeraudSelmiPeriodic.corollary_4_shortest_excluded_period :
+  (∀ (v : List Bool),
+      v ≠ [] →
+        v.length < 11 →
+          ∀ (m : ℕ),
+            1 ≤ m →
+              NeraudSelmiPeriodic.Foundation.wordPower v m ∈
+                NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.exDict)) ∧
+    (∀ (v : List Bool) (hv : v ≠ []),
+        v.length < 11 →
+          ∀ (i len : ℕ),
+            NeraudSelmiPeriodic.streamBlock v hv i len ∈
+              NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.exDict)) ∧
+      (NeraudSelmiPeriodic.exT ++ NeraudSelmiPeriodic.exSep6).length = 11 ∧
+        NeraudSelmiPeriodic.Foundation.wordPower (NeraudSelmiPeriodic.exT ++ NeraudSelmiPeriodic.exSep6) 5 ∉
+          NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.exDict)
+NeraudSelmiPeriodic.shortest_missing_factor_eq_20 :
+  NeraudSelmiPeriodic.w20.length = 20 ∧
+    NeraudSelmiPeriodic.w20 ∉
+        NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.exDict) ∧
+      ∀ (w : List Bool),
+        w.length < 20 →
+          w ∈ NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.exDict)
+'NeraudSelmiPeriodic.mem_exDict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.mem_wordMonoid_exDict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.mem_fact_exDict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.exDict_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.exDict_isPrefixCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.exDict_hasMaxHeight_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.exDict_height_eq_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.exT_length' does not depend on any axioms
+'NeraudSelmiPeriodic.exT_not_mem_pref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.exT_unique_length_five_outside_pref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.exSep6_length' does not depend on any axioms
+'NeraudSelmiPeriodic.ex_all_powers_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.ex_sep6_pow5_not_mem_fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.theorem_1_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.exT_unbordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.exDict_boundaryCycle_of_no_exT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.corollary_4_shortest_excluded_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.shortest_missing_factor_eq_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+NeraudSelmiPeriodic.firstOccurrences.{u_1} {α : Type u_1} [DecidableEq α] : List α → List α
+NeraudSelmiPeriodic.isCanonical (t : List (Fin 4)) : Bool
+NeraudSelmiPeriodic.wordsFin4 (m : ℕ) : ℕ → List (List (Fin 4))
+NeraudSelmiPeriodic.canonicalPatterns : List (List (Fin 4))
+NeraudSelmiPeriodic.canonicalizeWord.{u_1} {A : Type u_1} [DecidableEq A] (t w : List A) : List (Fin 4)
+NeraudSelmiPeriodic.canonicalPatterns_count : NeraudSelmiPeriodic.canonicalPatterns.length = 23
+NeraudSelmiPeriodic.Trie4 : Type
+NeraudSelmiPeriodic.RefuteTree : Type
+NeraudSelmiPeriodic.checkRefuteTree (t : List (Fin 4)) (h : ℕ) (cur : NeraudSelmiPeriodic.Trie4) :
+  NeraudSelmiPeriodic.RefuteTree → Bool
+NeraudSelmiPeriodic.trie4_notPref_sound {t : List (Fin 4)} (_ht_ne : t ≠ []) {X : Finset (List (Fin 4))}
+  (ht_pref : t ∉ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X))
+  {tr : NeraudSelmiPeriodic.Trie4} (htr : tr.RepresentsSubset X) : tr.notPref tr t = Bool.true
+NeraudSelmiPeriodic.trie4_insertPF_sound {X : Finset (List (Fin 4))}
+  (hprefix : NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑X) {tr : NeraudSelmiPeriodic.Trie4}
+  (htr : tr.RepresentsSubset X) {w : List (Fin 4)} (hw : w ∈ X) :
+  ∃ tr' changed,
+    tr.insertPF w = Option.some (tr', changed) ∧
+      tr'.RepresentsSubset X ∧ ∀ (u : List (Fin 4)), tr'.contains u = Bool.true ↔ tr.contains u = Bool.true ∨ u = w
+NeraudSelmiPeriodic.checkRefuteTree_sound {t : List (Fin 4)} {h : ℕ} (hh : 1 ≤ h) (ht_len : t.length = h)
+  {X : Finset (List (Fin 4))} (hprefix : NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑X)
+  (hheight : NeraudSelmiPeriodic.HasMaxHeight (↑X) h)
+  (ht_pref : t ∉ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X))
+  {cur : NeraudSelmiPeriodic.Trie4} (hcur : cur.RepresentsSubset X) {tree : NeraudSelmiPeriodic.RefuteTree}
+  (hcheck : NeraudSelmiPeriodic.checkRefuteTree t h cur tree = Bool.true) :
+  ∃ s, ∃ (hv : t ++ s ≠ []), s.length ≤ h ∧ (∀ c ∈ s, c ∈ t) ∧ ¬NeraudSelmiPeriodic.HasBoundaryCycle (↑X) (t ++ s) hv
+NeraudSelmiPeriodic.refutationTrees : List (List (Fin 4) × NeraudSelmiPeriodic.RefuteTree)
+NeraudSelmiPeriodic.refutationTrees_verified :
+  List.map Prod.fst NeraudSelmiPeriodic.refutationTrees = NeraudSelmiPeriodic.canonicalPatterns ∧
+    ∀ p ∈ NeraudSelmiPeriodic.refutationTrees,
+      NeraudSelmiPeriodic.checkRefuteTree p.1 p.1.length NeraudSelmiPeriodic.Trie4.empty p.2 = Bool.true
+NeraudSelmiPeriodic.reduction_to_canonical_pattern.{u_1} {A : Type u_1} [DecidableEq A] {h : ℕ} (hh₁ : 1 ≤ h)
+  (hh₄ : h ≤ 4) (X : Finset (List A)) (hprefix : NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑X)
+  (hheight : NeraudSelmiPeriodic.HasMaxHeight (↑X) h) (t : List A) (ht_len : t.length = h)
+  (ht_pref : t ∉ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)) :
+  have occ := NeraudSelmiPeriodic.firstOccurrences t;
+  have φ := fun a => ⟨List.idxOf a occ % 4, ⋯⟩;
+  have t₀ := List.map φ t;
+  have X₀ := Finset.image (List.map φ) ({x ∈ X | ∀ c ∈ x, c ∈ t});
+  t₀ ∈ NeraudSelmiPeriodic.canonicalPatterns ∧
+    t₀.length = h ∧
+      NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑X₀ ∧
+        NeraudSelmiPeriodic.HasMaxHeight (↑X₀) h ∧
+          t₀ ∉ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X₀) ∧
+            ∀ (s₀ : List (Fin 4)),
+              (∀ c ∈ s₀, c ∈ t₀) →
+                ∃ s,
+                  List.map φ s = s₀ ∧
+                    s.length = s₀.length ∧
+                      (∀ c ∈ s, c ∈ t) ∧
+                        ∀ (hv : t ++ s ≠ []) (hv₀ : t₀ ++ s₀ ≠ []),
+                          NeraudSelmiPeriodic.HasBoundaryCycle (↑X) (t ++ s) hv →
+                            NeraudSelmiPeriodic.HasBoundaryCycle (↑X₀) (t₀ ++ s₀) hv₀
+NeraudSelmiPeriodic.theorem_5_min_height_delay_zero.{u_1} {A : Type u_1} [DecidableEq A] {h : ℕ} (hh₁ : 1 ≤ h)
+  (hh₄ : h ≤ 4) (X : Finset (List A)) (hX : X.Nonempty) (hprefix : NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑X)
+  (hheight : NeraudSelmiPeriodic.HasMaxHeight (↑X) h) (t : List A) (ht_len : t.length = h)
+  (ht_pref : t ∉ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)) :
+  ∃ s,
+    s.length ≤ h ∧
+      (∀ c ∈ s, c ∈ t) ∧
+        NeraudSelmiPeriodic.Foundation.wordPower (t ++ s) h ∉
+          NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)
+NeraudSelmiPeriodic.corollary_6_min_height_five_arbitrary_alphabet.{u_1} {B : Type u_1} [Fintype B] [DecidableEq B]
+  (hcard : 2 ≤ Fintype.card B) :
+  (∀ (h : ℕ),
+      1 ≤ h →
+        h ≤ 4 →
+          ∀ (X : Finset (List B)),
+            X.Nonempty →
+              NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑X →
+                NeraudSelmiPeriodic.HasMaxHeight (↑X) h →
+                  ∀ (t : List B),
+                    t.length = h →
+                      t ∉ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X) →
+                        ∃ s,
+                          s.length ≤ h ∧
+                            (∀ c ∈ s, c ∈ t) ∧
+                              NeraudSelmiPeriodic.Foundation.wordPower (t ++ s) h ∉
+                                NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)) ∧
+    ∃ Y,
+      ∃ (hY : Y.Nonempty),
+        NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑Y ∧
+          NeraudSelmiPeriodic.Height Y hY = 5 ∧
+            (∃ t', t'.length = 5 ∧ t' ∉ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑Y)) ∧
+              ∀ (t' : List B),
+                t'.length = 5 →
+                  t' ∉ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑Y) →
+                    (∀ (s' : List B),
+                        s'.length ≤ 5 →
+                          ∀ (m : ℕ),
+                            1 ≤ m →
+                              NeraudSelmiPeriodic.Foundation.wordPower (t' ++ s') m ∈
+                                NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑Y)) ∧
+                      ∃ s',
+                        s'.length = 6 ∧
+                          NeraudSelmiPeriodic.Foundation.wordPower (t' ++ s') 5 ∉
+                            NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑Y)
+'NeraudSelmiPeriodic.canonicalPatterns_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.trie4_notPref_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.trie4_insertPF_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.checkRefuteTree_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.refutationTrees_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.reduction_to_canonical_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.theorem_5_min_height_delay_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.corollary_6_min_height_five_arbitrary_alphabet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+NeraudSelmiPeriodic.sigma.{u_1} {A : Type u_1} (X : Set (List A)) (t : List A) : ℕ
+NeraudSelmiPeriodic.exists_pow_not_mem_fact_iff_pow_height_not_mem_fact.{u_1} {A : Type u_1} {k : ℕ}
+  (X : Finset (List A)) (hX : X.Nonempty) (hprefix : NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑X)
+  (hheight : NeraudSelmiPeriodic.HasMaxHeight (↑X) k) (t s : List A) (ht_len : t.length = k)
+  (ht_pref : t ∉ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)) :
+  (∃ m,
+      1 ≤ m ∧
+        NeraudSelmiPeriodic.Foundation.wordPower (t ++ s) m ∉
+          NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)) ↔
+    NeraudSelmiPeriodic.Foundation.wordPower (t ++ s) k ∉
+      NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)
+NeraudSelmiPeriodic.sigma_eq_sInf_height_pow.{u_1} {A : Type u_1} {k : ℕ} (X : Finset (List A)) (hX : X.Nonempty)
+  (hprefix : NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑X) (hheight : NeraudSelmiPeriodic.HasMaxHeight (↑X) k)
+  (t : List A) (ht_len : t.length = k)
+  (ht_pref : t ∉ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)) :
+  NeraudSelmiPeriodic.sigma (↑X) t =
+    InfSet.sInf
+      {n |
+        ∃ s,
+          s.length = n ∧
+            NeraudSelmiPeriodic.Foundation.wordPower (t ++ s) k ∉
+              NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)}
+NeraudSelmiPeriodic.sigma_le_of_witness.{u_1} {A : Type u_1} {X : Set (List A)} {t s : List A} {m : ℕ} (hm : 1 ≤ m)
+  (hnot :
+    NeraudSelmiPeriodic.Foundation.wordPower (t ++ s) m ∉
+      NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid X)) :
+  NeraudSelmiPeriodic.sigma X t ≤ s.length
+NeraudSelmiPeriodic.le_sigma_of_forall_lt.{u_1} {A : Type u_1} {X : Set (List A)} {t : List A} {N : ℕ}
+  (hex :
+    ∃ s m,
+      1 ≤ m ∧
+        NeraudSelmiPeriodic.Foundation.wordPower (t ++ s) m ∉
+          NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid X))
+  (hlb :
+    ∀ (s : List A),
+      s.length < N →
+        ∀ (m : ℕ),
+          1 ≤ m →
+            NeraudSelmiPeriodic.Foundation.wordPower (t ++ s) m ∈
+              NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid X)) :
+  N ≤ NeraudSelmiPeriodic.sigma X t
+NeraudSelmiPeriodic.sigma_eq_of_bounds.{u_1} {A : Type u_1} {X : Set (List A)} {t : List A} {N : ℕ}
+  (hlb :
+    ∀ (s : List A),
+      s.length < N →
+        ∀ (m : ℕ),
+          1 ≤ m →
+            NeraudSelmiPeriodic.Foundation.wordPower (t ++ s) m ∈
+              NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid X))
+  (hub :
+    ∃ s,
+      s.length = N ∧
+        ∃ m,
+          1 ≤ m ∧
+            NeraudSelmiPeriodic.Foundation.wordPower (t ++ s) m ∉
+              NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid X)) :
+  NeraudSelmiPeriodic.sigma X t = N
+NeraudSelmiPeriodic.exists_pow_not_mem_fact_of_incomplete.{u_1} {A : Type u_1} {X : Set (List A)} (t : List A) {k : ℕ}
+  (hk : 1 ≤ k) (hincomp : ∃ w, w ∉ NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid X)) :
+  ∃ s,
+    NeraudSelmiPeriodic.Foundation.wordPower (t ++ s) k ∉
+      NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid X)
+NeraudSelmiPeriodic.seedHole : List Bool
+NeraudSelmiPeriodic.seedE : List (List Bool)
+NeraudSelmiPeriodic.seedDictList : List (List Bool)
+NeraudSelmiPeriodic.seedDict : Finset (List Bool)
+NeraudSelmiPeriodic.mem_seedDict_iff {w : List Bool} :
+  w ∈ NeraudSelmiPeriodic.seedDict ↔ w ∈ NeraudSelmiPeriodic.seedDictList
+NeraudSelmiPeriodic.seedDict_nonempty : NeraudSelmiPeriodic.seedDict.Nonempty
+NeraudSelmiPeriodic.seedDict_len_six_or_eight (x : List Bool) :
+  x ∈ NeraudSelmiPeriodic.seedDict → x.length = 6 ∨ x.length = 8
+NeraudSelmiPeriodic.seedDict_hasMaxHeight : NeraudSelmiPeriodic.HasMaxHeight (↑NeraudSelmiPeriodic.seedDict) 8
+NeraudSelmiPeriodic.seedDict_height_eq :
+  NeraudSelmiPeriodic.Height NeraudSelmiPeriodic.seedDict NeraudSelmiPeriodic.seedDict_nonempty = 8
+NeraudSelmiPeriodic.seedDict_isPrefixCode : NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑NeraudSelmiPeriodic.seedDict
+NeraudSelmiPeriodic.seedHole_length : NeraudSelmiPeriodic.seedHole.length = 8
+NeraudSelmiPeriodic.seedHole_unbordered (b : List Bool) :
+  b ≠ [] →
+    b.length < NeraudSelmiPeriodic.seedHole.length →
+      ¬(b <+: NeraudSelmiPeriodic.seedHole ∧ b <:+ NeraudSelmiPeriodic.seedHole)
+NeraudSelmiPeriodic.seedHole_not_mem_pref :
+  NeraudSelmiPeriodic.seedHole ∉
+    NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑NeraudSelmiPeriodic.seedDict)
+NeraudSelmiPeriodic.seedDict_window_edge {w : List Bool} (hw : w.length = 8) (hne : w ≠ NeraudSelmiPeriodic.seedHole) :
+  NeraudSelmiPeriodic.seedE.contains (List.take 6 w) = Bool.true ∧ w ∈ NeraudSelmiPeriodic.seedDict ∨
+    NeraudSelmiPeriodic.seedE.contains (List.take 6 w) = Bool.false ∧ List.take 6 w ∈ NeraudSelmiPeriodic.seedDict
+NeraudSelmiPeriodic.seedDict_boundaryCycle_of_no_seedHole (v : List Bool) (hv : v ≠ [])
+  (hno : ∀ (i : Fin v.length), NeraudSelmiPeriodic.streamBlock v hv (↑i) 8 ≠ NeraudSelmiPeriodic.seedHole) :
+  NeraudSelmiPeriodic.HasBoundaryCycle (↑NeraudSelmiPeriodic.seedDict) v hv
+NeraudSelmiPeriodic.encodeLSB : List Bool → ℕ
+NeraudSelmiPeriodic.seedDict_short_gaps_cycle (s : List Bool) (hs : s.length ≤ 10) :
+  ∃ (hv : NeraudSelmiPeriodic.seedHole ++ s ≠ []),
+    NeraudSelmiPeriodic.HasBoundaryCycle (↑NeraudSelmiPeriodic.seedDict) (NeraudSelmiPeriodic.seedHole ++ s) hv
+NeraudSelmiPeriodic.seedDict_all_short_periods_cycle (v : List Bool) (hv : v ≠ []) (hv_le : v.length ≤ 18) :
+  NeraudSelmiPeriodic.HasBoundaryCycle (↑NeraudSelmiPeriodic.seedDict) v hv
+NeraudSelmiPeriodic.seedTailPairs : List (List Bool × List Bool)
+NeraudSelmiPeriodic.seedTailPairs_acyclic (p : List Bool × List Bool) :
+  p ∈ NeraudSelmiPeriodic.seedTailPairs →
+    p.1.length = 8 ∧
+      p.2.length = 11 ∧
+        p.2.head? = Option.some Bool.true ∧
+          ∃ (hv : p.2 ++ p.1 ≠ []),
+            ¬NeraudSelmiPeriodic.HasBoundaryCycle (↑NeraudSelmiPeriodic.seedDict) (p.2 ++ p.1) hv
+NeraudSelmiPeriodic.computedTail (L : ℕ) : List Bool
+NeraudSelmiPeriodic.computedTail_mem_seedTailPairs (L : ℕ) (hL : 11 ≤ L) :
+  NeraudSelmiPeriodic.computedTail L ∈ List.map Prod.fst NeraudSelmiPeriodic.seedTailPairs
+NeraudSelmiPeriodic.wordsLen : ℕ → Finset (List Bool)
+NeraudSelmiPeriodic.mem_wordsLen_iff {n : ℕ} {w : List Bool} : w ∈ NeraudSelmiPeriodic.wordsLen n ↔ w.length = n
+NeraudSelmiPeriodic.liftL (k : ℕ) : ℕ
+NeraudSelmiPeriodic.liftJ (k : ℕ) : ℕ
+NeraudSelmiPeriodic.liftDelta (L : ℕ) : ℕ
+NeraudSelmiPeriodic.liftM (L : ℕ) : ℕ
+NeraudSelmiPeriodic.lift_params_spec {k : ℕ} (hk : 88 ≤ k) :
+  have L := NeraudSelmiPeriodic.liftL k;
+  have j := NeraudSelmiPeriodic.liftJ k;
+  have δ := NeraudSelmiPeriodic.liftDelta L;
+  have M := NeraudSelmiPeriodic.liftM L;
+  k = 8 * L + j ∧ j < 8 ∧ 11 ≤ L ∧ 2 ≤ δ ∧ δ + 2 ≤ M ∧ M - 1 ≤ 8 * δ ∧ M + δ = L
+NeraudSelmiPeriodic.first11Offset (δ : ℕ) (w : List Bool) : Option ℕ
+NeraudSelmiPeriodic.yTargetLen (δ M : ℕ) (w : List Bool) : ℕ
+NeraudSelmiPeriodic.yCode (δ M : ℕ) : Finset (List Bool)
+NeraudSelmiPeriodic.yProj : List Bool → Bool
+NeraudSelmiPeriodic.yBlockB (δ M : ℕ) (x : Bool) : List Bool
+NeraudSelmiPeriodic.yBlockC (M : ℕ) (x : Bool) : List Bool
+NeraudSelmiPeriodic.yListsOfLen (Y : Finset (List Bool)) : ℕ → Finset (List (List Bool))
+NeraudSelmiPeriodic.mem_yListsOfLen_iff (Y : Finset (List Bool)) (n : ℕ) (ys : List (List Bool)) :
+  ys ∈ NeraudSelmiPeriodic.yListsOfLen Y n ↔ ys.length = n ∧ ∀ y ∈ ys, y ∈ Y
+NeraudSelmiPeriodic.liftCode0 (δ M : ℕ) : Finset (List Bool)
+NeraudSelmiPeriodic.liftRoot0 (δ M : ℕ) : List Bool
+NeraudSelmiPeriodic.liftCode (k : ℕ) : Finset (List Bool)
+NeraudSelmiPeriodic.liftRoot (k : ℕ) : List Bool
+NeraudSelmiPeriodic.uniqueRootCode (k : ℕ) : Finset (List Bool)
+NeraudSelmiPeriodic.yTargetLen_bounds (δ M : ℕ) (w : List Bool) :
+  M ≤ NeraudSelmiPeriodic.yTargetLen δ M w ∧ NeraudSelmiPeriodic.yTargetLen δ M w ≤ M + δ
+NeraudSelmiPeriodic.yTargetLen_depends_take (δ M : ℕ) (u w : List Bool) (_hu : δ + 2 ≤ u.length)
+  (_hw : δ + 2 ≤ w.length) (heq : List.take (δ + 2) u = List.take (δ + 2) w) :
+  NeraudSelmiPeriodic.yTargetLen δ M u = NeraudSelmiPeriodic.yTargetLen δ M w
+NeraudSelmiPeriodic.mem_yCode_iff {δ M : ℕ} (y : List Bool) :
+  y ∈ NeraudSelmiPeriodic.yCode δ M ↔ y.length = NeraudSelmiPeriodic.yTargetLen δ M y
+NeraudSelmiPeriodic.yCode_isPrefixCode {δ M : ℕ} (hM : δ + 2 ≤ M) :
+  NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑(NeraudSelmiPeriodic.yCode δ M)
+NeraudSelmiPeriodic.yBlockB_length {δ M : ℕ} (hδ : 1 ≤ δ) (hM : 2 ≤ M) (x : Bool) :
+  (NeraudSelmiPeriodic.yBlockB δ M x).length = δ + M
+NeraudSelmiPeriodic.yBlockC_length {M : ℕ} (hM : 1 ≤ M) (x : Bool) : (NeraudSelmiPeriodic.yBlockC M x).length = M
+NeraudSelmiPeriodic.yBlockB_mem_yCode {δ M : ℕ} (hδ : 2 ≤ δ) (hM : δ + 2 ≤ M) (x : Bool) :
+  NeraudSelmiPeriodic.yBlockB δ M x ∈ NeraudSelmiPeriodic.yCode δ M
+NeraudSelmiPeriodic.yBlockC_mem_yCode {δ M : ℕ} (hδ : 2 ≤ δ) (hM : δ + 2 ≤ M) (x : Bool) :
+  NeraudSelmiPeriodic.yBlockC M x ∈ NeraudSelmiPeriodic.yCode δ M
+NeraudSelmiPeriodic.yProj_yBlockB {δ M : ℕ} (hδ : 2 ≤ δ) (x : Bool) :
+  NeraudSelmiPeriodic.yProj (NeraudSelmiPeriodic.yBlockB δ M x) = x
+NeraudSelmiPeriodic.yProj_yBlockC {M : ℕ} (hM : 2 ≤ M) (x : Bool) :
+  NeraudSelmiPeriodic.yProj (NeraudSelmiPeriodic.yBlockC M x) = x
+NeraudSelmiPeriodic.yCode_nonempty {δ M : ℕ} (hδ : 2 ≤ δ) (hM : δ + 2 ≤ M) : (NeraudSelmiPeriodic.yCode δ M).Nonempty
+NeraudSelmiPeriodic.mem_liftCode0_iff {δ M : ℕ} (w : List Bool) :
+  w ∈ NeraudSelmiPeriodic.liftCode0 δ M ↔
+    ∃ ys,
+      (∀ y ∈ ys, y ∈ NeraudSelmiPeriodic.yCode δ M) ∧
+        List.map NeraudSelmiPeriodic.yProj ys ∈ NeraudSelmiPeriodic.seedDict ∧ ys.flatten = w
+NeraudSelmiPeriodic.liftCode0_nonempty {δ M : ℕ} (hδ : 2 ≤ δ) (hM : δ + 2 ≤ M) :
+  (NeraudSelmiPeriodic.liftCode0 δ M).Nonempty
+NeraudSelmiPeriodic.liftCode0_isPrefixCode {δ M : ℕ} (_hδ : 2 ≤ δ) (hM : δ + 2 ≤ M) :
+  NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑(NeraudSelmiPeriodic.liftCode0 δ M)
+NeraudSelmiPeriodic.liftCode0_height {δ M : ℕ} (hδ : 2 ≤ δ) (hM : δ + 2 ≤ M)
+  (hne : (NeraudSelmiPeriodic.liftCode0 δ M).Nonempty := ⋯) :
+  NeraudSelmiPeriodic.HasMaxHeight (↑(NeraudSelmiPeriodic.liftCode0 δ M)) (8 * (δ + M)) ∧
+    NeraudSelmiPeriodic.Height (NeraudSelmiPeriodic.liftCode0 δ M) hne = 8 * (δ + M)
+NeraudSelmiPeriodic.liftRoot0_length {δ M : ℕ} (hδ : 1 ≤ δ) (hM : 2 ≤ M) :
+  (NeraudSelmiPeriodic.liftRoot0 δ M).length = 8 * (δ + M)
+NeraudSelmiPeriodic.liftRoot0_not_mem_pref {δ M : ℕ} (hδ : 2 ≤ δ) (hM : δ + 2 ≤ M) :
+  NeraudSelmiPeriodic.liftRoot0 δ M ∉
+    NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.liftCode0 δ M))
+NeraudSelmiPeriodic.liftCode_nonempty {k : ℕ} (hk : 88 ≤ k) : (NeraudSelmiPeriodic.liftCode k).Nonempty
+NeraudSelmiPeriodic.liftCode_isPrefixCode {k : ℕ} (hk : 88 ≤ k) :
+  NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑(NeraudSelmiPeriodic.liftCode k)
+NeraudSelmiPeriodic.liftCode_height {k : ℕ} (hk : 88 ≤ k) (hne : (NeraudSelmiPeriodic.liftCode k).Nonempty := ⋯) :
+  NeraudSelmiPeriodic.HasMaxHeight (↑(NeraudSelmiPeriodic.liftCode k)) k ∧
+    NeraudSelmiPeriodic.Height (NeraudSelmiPeriodic.liftCode k) hne = k
+NeraudSelmiPeriodic.liftRoot_length {k : ℕ} (hk : 88 ≤ k) : (NeraudSelmiPeriodic.liftRoot k).length = k
+NeraudSelmiPeriodic.liftRoot_not_mem_pref {k : ℕ} (hk : 88 ≤ k) :
+  NeraudSelmiPeriodic.liftRoot k ∉
+    NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.liftCode k))
+NeraudSelmiPeriodic.yParseStepLen (δ M : ℕ) (v : List Bool) (hv : v ≠ []) (pos : ℕ) : ℕ
+NeraudSelmiPeriodic.yParsePos (δ M : ℕ) (v : List Bool) (hv : v ≠ []) (pos₀ : ℕ) : ℕ → ℕ
+NeraudSelmiPeriodic.yParseTok (δ M : ℕ) (v : List Bool) (hv : v ≠ []) (pos₀ n : ℕ) : List Bool
+NeraudSelmiPeriodic.yParseTok_mem_yCode {δ M : ℕ} (hM : δ + 2 ≤ M) (v : List Bool) (hv : v ≠ []) (pos₀ n : ℕ) :
+  NeraudSelmiPeriodic.yParseTok δ M v hv pos₀ n ∈ NeraudSelmiPeriodic.yCode δ M
+NeraudSelmiPeriodic.yParse_cross_liftRoot0_alignment {L : ℕ} (hL : 11 ≤ L) (v : List Bool) (hv : v ≠ []) (pos₀ posT : ℕ)
+  (hT :
+    NeraudSelmiPeriodic.streamBlock v hv posT (8 * L) =
+      NeraudSelmiPeriodic.liftRoot0 (NeraudSelmiPeriodic.liftDelta L) (NeraudSelmiPeriodic.liftM L)) :
+  have δ := NeraudSelmiPeriodic.liftDelta L;
+  have M := NeraudSelmiPeriodic.liftM L;
+  (∀ (r : ℕ),
+      NeraudSelmiPeriodic.yParsePos δ M v hv pos₀ r < posT →
+        posT ≤ NeraudSelmiPeriodic.yParsePos δ M v hv pos₀ (r + 1) →
+          NeraudSelmiPeriodic.yParsePos δ M v hv pos₀ (r + 1) - posT ≤ M - 1) ∧
+    ∀ (k₀ a : ℕ),
+      a ≤ M - 1 →
+        NeraudSelmiPeriodic.yParsePos δ M v hv pos₀ k₀ = posT + a →
+          NeraudSelmiPeriodic.yParsePos δ M v hv pos₀ (k₀ + 8) = posT + 8 * L ∧
+            ∀ (i : Fin 8),
+              NeraudSelmiPeriodic.yProj (NeraudSelmiPeriodic.yParseTok δ M v hv pos₀ (k₀ + ↑i)) =
+                Decidable.decide (a - ↑i * δ = δ + 1 ∨ a - ↑i * δ = 0 ∧ NeraudSelmiPeriodic.seedHole[↑i]! = Bool.true)
+NeraudSelmiPeriodic.liftCode0_short_gaps_cycle {L : ℕ} (hL : 11 ≤ L) (s' : List Bool)
+  (hs' : s'.length ≤ 10 * NeraudSelmiPeriodic.liftM L) :
+  have δ := NeraudSelmiPeriodic.liftDelta L;
+  have M := NeraudSelmiPeriodic.liftM L;
+  have T := NeraudSelmiPeriodic.liftRoot0 δ M;
+  ∃ (hv : T ++ s' ≠ []),
+    NeraudSelmiPeriodic.HasBoundaryCycle (↑(NeraudSelmiPeriodic.liftCode0 δ M)) (T ++ s') hv ∧
+      ∀ (m : ℕ),
+        1 ≤ m →
+          NeraudSelmiPeriodic.Foundation.wordPower (T ++ s') m ∈
+            NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.liftCode0 δ M))
+NeraudSelmiPeriodic.liftCode_short_gaps_fact {k : ℕ} (hk : 88 ≤ k) (s : List Bool)
+  (hs : s.length < 10 * NeraudSelmiPeriodic.liftM (NeraudSelmiPeriodic.liftL k) + 1 - NeraudSelmiPeriodic.liftJ k)
+  (m : ℕ) (hm : 1 ≤ m) :
+  NeraudSelmiPeriodic.Foundation.wordPower (NeraudSelmiPeriodic.liftRoot k ++ s) m ∈
+    NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.liftCode k))
+NeraudSelmiPeriodic.seedPrefixForTail (v : List Bool) : List Bool
+NeraudSelmiPeriodic.seedPrefixForTail_spec {L : ℕ} (hL : 11 ≤ L) :
+  (NeraudSelmiPeriodic.computedTail L, NeraudSelmiPeriodic.seedPrefixForTail (NeraudSelmiPeriodic.computedTail L)) ∈
+    NeraudSelmiPeriodic.seedTailPairs
+NeraudSelmiPeriodic.exactGap (k : ℕ) : List Bool
+NeraudSelmiPeriodic.exactGap_concat {k : ℕ} (hk : 88 ≤ k) :
+  have L := NeraudSelmiPeriodic.liftL k;
+  have δ := NeraudSelmiPeriodic.liftDelta L;
+  have M := NeraudSelmiPeriodic.liftM L;
+  have u := NeraudSelmiPeriodic.seedPrefixForTail (NeraudSelmiPeriodic.computedTail L);
+  have fullGap := (List.map (NeraudSelmiPeriodic.yBlockC M) (List.take 10 u)).flatten ++ [u[10]!];
+  (NeraudSelmiPeriodic.exactGap k).length = 10 * M + 1 - NeraudSelmiPeriodic.liftJ k ∧
+    NeraudSelmiPeriodic.liftRoot k ++ NeraudSelmiPeriodic.exactGap k = NeraudSelmiPeriodic.liftRoot0 δ M ++ fullGap
+NeraudSelmiPeriodic.no_extended_root_in_exact_stream {k : ℕ} (hk : 88 ≤ k) (hj : 1 ≤ NeraudSelmiPeriodic.liftJ k) :
+  have L := NeraudSelmiPeriodic.liftL k;
+  have δ := NeraudSelmiPeriodic.liftDelta L;
+  have M := NeraudSelmiPeriodic.liftM L;
+  have T := NeraudSelmiPeriodic.liftRoot0 δ M;
+  have u := NeraudSelmiPeriodic.seedPrefixForTail (NeraudSelmiPeriodic.computedTail L);
+  have fullGap := (List.map (NeraudSelmiPeriodic.yBlockC M) (List.take 10 u)).flatten ++ [u[10]!];
+  ∀ (hv : T ++ fullGap ≠ []) (p : ℕ),
+    NeraudSelmiPeriodic.streamBlock (T ++ fullGap) hv p k ≠ T ++ List.replicate (NeraudSelmiPeriodic.liftJ k) Bool.false
+NeraudSelmiPeriodic.liftCode_exact_gap_missing {k : ℕ} (hk : 88 ≤ k) :
+  NeraudSelmiPeriodic.Foundation.wordPower (NeraudSelmiPeriodic.liftRoot k ++ NeraudSelmiPeriodic.exactGap k) k ∉
+    NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.liftCode k))
+NeraudSelmiPeriodic.uniqueRootCode_nonempty {k : ℕ} (hk : 88 ≤ k) : (NeraudSelmiPeriodic.uniqueRootCode k).Nonempty
+NeraudSelmiPeriodic.uniqueRootCode_isPrefixCode {k : ℕ} (hk : 88 ≤ k) :
+  NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑(NeraudSelmiPeriodic.uniqueRootCode k)
+NeraudSelmiPeriodic.uniqueRootCode_height {k : ℕ} (hk : 88 ≤ k)
+  (hne : (NeraudSelmiPeriodic.uniqueRootCode k).Nonempty := ⋯) :
+  NeraudSelmiPeriodic.HasMaxHeight (↑(NeraudSelmiPeriodic.uniqueRootCode k)) k ∧
+    NeraudSelmiPeriodic.Height (NeraudSelmiPeriodic.uniqueRootCode k) hne = k
+NeraudSelmiPeriodic.uniqueRootCode_root_not_mem_pref {k : ℕ} (hk : 88 ≤ k) :
+  NeraudSelmiPeriodic.liftRoot k ∉
+    NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.uniqueRootCode k))
+NeraudSelmiPeriodic.uniqueRootCode_root_unique {k : ℕ} (hk : 88 ≤ k) (w : List Bool) (hw : w.length = k)
+  (hnot :
+    w ∉ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.uniqueRootCode k))) :
+  w = NeraudSelmiPeriodic.liftRoot k
+NeraudSelmiPeriodic.uniqueRootCode_incomplete {k : ℕ} (hk : 88 ≤ k) :
+  ∃ w, w ∉ NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.uniqueRootCode k))
+NeraudSelmiPeriodic.theorem_7_lift (k : ℕ) (hk : 88 ≤ k) :
+  have L := NeraudSelmiPeriodic.liftL k;
+  have j := NeraudSelmiPeriodic.liftJ k;
+  have M := NeraudSelmiPeriodic.liftM L;
+  have sig := 10 * M + 1 - j;
+  (∃ (hZ : (NeraudSelmiPeriodic.liftCode k).Nonempty),
+      NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑(NeraudSelmiPeriodic.liftCode k) ∧
+        NeraudSelmiPeriodic.Height (NeraudSelmiPeriodic.liftCode k) hZ = k ∧
+          (NeraudSelmiPeriodic.liftRoot k).length = k ∧
+            NeraudSelmiPeriodic.liftRoot k ∉
+                NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.liftCode k)) ∧
+              NeraudSelmiPeriodic.sigma (↑(NeraudSelmiPeriodic.liftCode k)) (NeraudSelmiPeriodic.liftRoot k) = sig ∧
+                (∀ (s : List Bool),
+                    s.length < sig →
+                      ∀ (m : ℕ),
+                        1 ≤ m →
+                          NeraudSelmiPeriodic.Foundation.wordPower (NeraudSelmiPeriodic.liftRoot k ++ s) m ∈
+                            NeraudSelmiPeriodic.Fact
+                              (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.liftCode k))) ∧
+                  (∃ s,
+                      s.length = sig ∧
+                        NeraudSelmiPeriodic.Foundation.wordPower (NeraudSelmiPeriodic.liftRoot k ++ s) k ∉
+                          NeraudSelmiPeriodic.Fact
+                            (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.liftCode k))) ∧
+                    10 * k ≤ 9 * sig + 194 ∧ 9 * sig ≤ 10 * k + 19) ∧
+    ∃ (hZ' : (NeraudSelmiPeriodic.uniqueRootCode k).Nonempty),
+      NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑(NeraudSelmiPeriodic.uniqueRootCode k) ∧
+        NeraudSelmiPeriodic.Height (NeraudSelmiPeriodic.uniqueRootCode k) hZ' = k ∧
+          (∃ w,
+              w ∉
+                NeraudSelmiPeriodic.Fact
+                  (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.uniqueRootCode k))) ∧
+            (NeraudSelmiPeriodic.liftRoot k).length = k ∧
+              NeraudSelmiPeriodic.liftRoot k ∉
+                  NeraudSelmiPeriodic.Pref
+                    (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.uniqueRootCode k)) ∧
+                (∀ (w : List Bool),
+                    w.length = k →
+                      w ∉
+                          NeraudSelmiPeriodic.Pref
+                            (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.uniqueRootCode k)) →
+                        w = NeraudSelmiPeriodic.liftRoot k) ∧
+                  sig ≤
+                      NeraudSelmiPeriodic.sigma (↑(NeraudSelmiPeriodic.uniqueRootCode k))
+                        (NeraudSelmiPeriodic.liftRoot k) ∧
+                    ∀ (s : List Bool),
+                      s.length < sig →
+                        ∀ (m : ℕ),
+                          1 ≤ m →
+                            NeraudSelmiPeriodic.Foundation.wordPower (NeraudSelmiPeriodic.liftRoot k ++ s) m ∈
+                              NeraudSelmiPeriodic.Fact
+                                (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.uniqueRootCode k))
+NeraudSelmiPeriodic.theorem_7_refutes_uniform_additive_bound (C : ℕ) :
+  ∃ k X,
+    ∃ (hX : X.Nonempty),
+      NeraudSelmiPeriodic.Foundation.IsPrefixCode ↑X ∧
+        NeraudSelmiPeriodic.Height X hX = k ∧
+          (∃ t, t.length = k ∧ t ∉ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)) ∧
+            ∀ (t : List Bool),
+              t.length = k →
+                t ∉ NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X) →
+                  ∀ (s : List Bool),
+                    s.length ≤ k + C →
+                      ∀ (m : ℕ),
+                        1 ≤ m →
+                          NeraudSelmiPeriodic.Foundation.wordPower (t ++ s) m ∈
+                            NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)
+NeraudSelmiPeriodic.lift_witness_length_lower_bound {k : ℕ} (hk : 88 ≤ k) (s : List Bool)
+  (hnot :
+    NeraudSelmiPeriodic.Foundation.wordPower (NeraudSelmiPeriodic.liftRoot k ++ s) k ∉
+      NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.uniqueRootCode k))) :
+  19 * k ^ 2 ≤ 9 * (NeraudSelmiPeriodic.Foundation.wordPower (NeraudSelmiPeriodic.liftRoot k ++ s) k).length + 194 * k
+'NeraudSelmiPeriodic.sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.exists_pow_not_mem_fact_iff_pow_height_not_mem_fact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NeraudSelmiPeriodic.sigma_eq_sInf_height_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.sigma_le_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.le_sigma_of_forall_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.sigma_eq_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.exists_pow_not_mem_fact_of_incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.mem_seedDict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.seedDict_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.seedDict_len_six_or_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.seedDict_hasMaxHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.seedDict_height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.seedDict_isPrefixCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.seedHole_length' does not depend on any axioms
+'NeraudSelmiPeriodic.seedHole_unbordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.seedHole_not_mem_pref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.seedDict_window_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.seedDict_boundaryCycle_of_no_seedHole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.seedDict_short_gaps_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.seedDict_all_short_periods_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.seedTailPairs_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.computedTail_mem_seedTailPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.mem_wordsLen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.lift_params_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.mem_yListsOfLen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.yTargetLen_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.yTargetLen_depends_take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.mem_yCode_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.yCode_isPrefixCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.yBlockB_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.yBlockC_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.yBlockB_mem_yCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.yBlockC_mem_yCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.yProj_yBlockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.yProj_yBlockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.yCode_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.mem_liftCode0_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.liftCode0_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.liftCode0_isPrefixCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.liftCode0_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.liftRoot0_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.liftRoot0_not_mem_pref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.liftCode_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.liftCode_isPrefixCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.liftCode_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.liftRoot_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.liftRoot_not_mem_pref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.yParseTok_mem_yCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.yParse_cross_liftRoot0_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.liftCode0_short_gaps_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.liftCode_short_gaps_fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.seedPrefixForTail_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.exactGap_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.no_extended_root_in_exact_stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.liftCode_exact_gap_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.uniqueRootCode_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.uniqueRootCode_isPrefixCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.uniqueRootCode_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.uniqueRootCode_root_not_mem_pref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.uniqueRootCode_root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.uniqueRootCode_incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.theorem_7_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.theorem_7_refutes_uniform_additive_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NeraudSelmiPeriodic.lift_witness_length_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+NeraudSelmiPeriodic.wordPowLang.{u_1} {A : Type u_1} (X : Set (List A)) (e : ℕ) : Set (List A)
+NeraudSelmiPeriodic.HasDecipheringDelay.{u_1} {A : Type u_1} (X : Set (List A)) (e : ℕ) : Prop
+NeraudSelmiPeriodic.HasFiniteDecipheringDelay.{u_1} {A : Type u_1} (X : Set (List A)) : Prop
+NeraudSelmiPeriodic.leastDecipheringDelay.{u_1} {A : Type u_1} (X : Set (List A)) : ℕ
+NeraudSelmiPeriodic.IsRightUncompletable.{u_1} {A : Type u_1} (X : Set (List A)) (d : ℕ) (t : List A) : Prop
+NeraudSelmiPeriodic.interleaveSep.{u_1} {A : Type u_1} (t : List A) : List (List A) → List A
+NeraudSelmiPeriodic.hasDecipheringDelay_zero_iff_isPrefixCode.{u_1} {A : Type u_1} {X : Set (List A)} :
+  NeraudSelmiPeriodic.HasDecipheringDelay X 0 ↔ NeraudSelmiPeriodic.Foundation.IsPrefixCode X
+NeraudSelmiPeriodic.hasDecipheringDelay_mono.{u_1} {A : Type u_1} {X : Set (List A)} {e₁ e₂ : ℕ} (h12 : e₁ ≤ e₂)
+  (h : NeraudSelmiPeriodic.HasDecipheringDelay X e₁) : NeraudSelmiPeriodic.HasDecipheringDelay X e₂
+NeraudSelmiPeriodic.hasDecipheringDelay_isCode.{u_1} {A : Type u_1} {X : Set (List A)} (hX : X.Nonempty) {e : ℕ}
+  (h : NeraudSelmiPeriodic.HasDecipheringDelay X e) : NeraudSelmiPeriodic.Foundation.IsCode X
+NeraudSelmiPeriodic.leastDecipheringDelay_spec.{u_1} {A : Type u_1} {X : Set (List A)}
+  (hfin : NeraudSelmiPeriodic.HasFiniteDecipheringDelay X) :
+  NeraudSelmiPeriodic.HasDecipheringDelay X (NeraudSelmiPeriodic.leastDecipheringDelay X) ∧
+    ∀ (e : ℕ), NeraudSelmiPeriodic.HasDecipheringDelay X e → NeraudSelmiPeriodic.leastDecipheringDelay X ≤ e
+NeraudSelmiPeriodic.missing_pure_power_of_no_pure_codeword.{u_1} {A : Type u_1} (X : Finset (List A)) (hX : X.Nonempty)
+  (hne : ∀ x ∈ X, x ≠ []) {k : ℕ} (hheight : NeraudSelmiPeriodic.HasMaxHeight (↑X) k) (a : A)
+  (hnopure : ∀ (r : ℕ), 1 ≤ r → List.replicate r a ∉ X) :
+  List.replicate (2 * k - 1) a ∉ NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)
+NeraudSelmiPeriodic.exists_unique_pure_codeword.{u_1} {A : Type u_1} (X : Finset (List A))
+  (hcode : NeraudSelmiPeriodic.Foundation.IsCode ↑X) (a : A) (hex : ∃ r, 1 ≤ r ∧ List.replicate r a ∈ X) :
+  ∃ r, 1 ≤ r ∧ List.replicate r a ∈ X ∧ ∀ (r' : ℕ), 1 ≤ r' → List.replicate r' a ∈ X → r' = r
+NeraudSelmiPeriodic.PureTransition.{u_1} {A : Type u_1} (X : Set (List A)) (a : A) (r : ℕ) (w : List A) (p q : Fin r) :
+  Prop
+NeraudSelmiPeriodic.pureCut_on_cycle.{u_1} {A : Type u_1} (X : Finset (List A)) {k : ℕ}
+  (hheight : NeraudSelmiPeriodic.HasMaxHeight (↑X) k) (hcode : NeraudSelmiPeriodic.Foundation.IsCode ↑X) (a : A) {r : ℕ}
+  (hr : 1 ≤ r) (ha : List.replicate r a ∈ X) (ws : List (List A)) (hws : ∀ x ∈ ws, x ∈ ↑X) (w p_ctx s_ctx : List A)
+  (hleft : List.replicate (k - 1) a <:+ p_ctx) (hmid_suf : List.replicate (k - 1) a <:+ w)
+  (hmid_pref : List.replicate (k - 1) a <+: w) (hright : List.replicate (k - 1) a <+: s_ctx)
+  (heq : ws.flatten = p_ctx ++ w ++ s_ctx) : ∃ p q, NeraudSelmiPeriodic.PureTransition (↑X) a r w p q
+NeraudSelmiPeriodic.pureTransition_unique_target.{u_1} {A : Type u_1} (X : Finset (List A)) {d : ℕ}
+  (hdelay : NeraudSelmiPeriodic.HasDecipheringDelay (↑X) d) (hX : X.Nonempty) (a : A) {r : ℕ} (hr : 1 ≤ r)
+  (ha : List.replicate r a ∈ X) (w : List A) (p q₁ q₂ : Fin r) (h₁ : NeraudSelmiPeriodic.PureTransition (↑X) a r w p q₁)
+  (h₂ : NeraudSelmiPeriodic.PureTransition (↑X) a r w p q₂) : q₁ = q₂
+NeraudSelmiPeriodic.pureWordFunc.{u_1} {A : Type u_1} (X : Set (List A)) (a : A) (r : ℕ) (w : List A) (p : Fin r) :
+  Option (Fin r)
+NeraudSelmiPeriodic.pureWordFunc_eq_some_iff.{u_1} {A : Type u_1} (X : Finset (List A)) {d : ℕ}
+  (hdelay : NeraudSelmiPeriodic.HasDecipheringDelay (↑X) d) (hX : X.Nonempty) (a : A) {r : ℕ} (hr : 1 ≤ r)
+  (ha : List.replicate r a ∈ X) (w : List A) (p q : Fin r) :
+  NeraudSelmiPeriodic.pureWordFunc (↑X) a r w p = Option.some q ↔ NeraudSelmiPeriodic.PureTransition (↑X) a r w p q
+NeraudSelmiPeriodic.pureWordFunc_hole_of_add_b_dvd.{u_1} {A : Type u_1} (X : Finset (List A)) {d : ℕ}
+  (hdelay : NeraudSelmiPeriodic.HasDecipheringDelay (↑X) d) (a : A) {k r : ℕ} (hr : 1 ≤ r) (ha : List.replicate r a ∈ X)
+  (t : List A) (ht : NeraudSelmiPeriodic.IsRightUncompletable (↑X) d t) (p : Fin r) (hp : (↑p + (k - 1)) % r = 0) :
+  NeraudSelmiPeriodic.pureWordFunc (↑X) a r (List.replicate (k - 1) a ++ t ++ List.replicate (k - 1) a) p = Option.none
+NeraudSelmiPeriodic.pureTransition_replicate_a_iff.{u_1} {A : Type u_1} (X : Finset (List A))
+  (hcode : NeraudSelmiPeriodic.Foundation.IsCode ↑X) (a : A) {r : ℕ} (hr : 1 ≤ r) (ha : List.replicate r a ∈ X) (j : ℕ)
+  (p q : Fin r) : NeraudSelmiPeriodic.PureTransition (↑X) a r (List.replicate j a) p q ↔ q = ⟨(↑p + j) % r, ⋯⟩
+NeraudSelmiPeriodic.pureTransition_append_shift.{u_1} {A : Type u_1} (X : Finset (List A)) {k d : ℕ}
+  (hheight : NeraudSelmiPeriodic.HasMaxHeight (↑X) k) (hdelay : NeraudSelmiPeriodic.HasDecipheringDelay (↑X) d)
+  (hX : X.Nonempty) (a : A) {r : ℕ} (hr : 1 ≤ r) (ha : List.replicate r a ∈ X) (t : List A) (j p q : Fin r)
+  (hstep :
+    NeraudSelmiPeriodic.PureTransition (↑X) a r
+      (List.replicate (k - 1) a ++ t ++ List.replicate (k - 1) a ++ List.replicate (↑j) a) p q) :
+  Option.map (fun x => x + j)
+      (NeraudSelmiPeriodic.pureWordFunc (↑X) a r (List.replicate (k - 1) a ++ t ++ List.replicate (k - 1) a) p) =
+    Option.some q
+NeraudSelmiPeriodic.applyShift {r : ℕ} (f : Fin r → Option (Fin r)) (j p : Fin r) : Option (Fin r)
+NeraudSelmiPeriodic.applyShifts {r : ℕ} (f : Fin r → Option (Fin r)) : List (Fin r) → Fin r → Option (Fin r)
+NeraudSelmiPeriodic.cyclic_shift_averaging {r : ℕ} (hr : 0 < r) (f : Fin r → Option (Fin r)) (B : Finset (Fin r))
+  (hdom : ∀ i ∈ Finset.univ \ B, (f i).isSome = Bool.true) :
+  have U := Finset.univ \ B;
+  ∑ j, {i ∈ U | ∃ y, f i = Option.some y ∧ y + j ∉ B}.card = U.card ^ 2
+NeraudSelmiPeriodic.exists_shift_palette_log {r : ℕ} (hr : 0 < r) (f : Fin r → Option (Fin r))
+  (hhole : ∃ p₀, f p₀ = Option.none) :
+  ∃ J seq,
+    J.Nonempty ∧
+      J.card ≤ 2 * (Nat.log 2 (r + 1) + 1) ∧
+        seq ≠ [] ∧ (∀ j ∈ seq, j ∈ J) ∧ ∀ (p : Fin r), NeraudSelmiPeriodic.applyShifts f seq p = Option.none
+NeraudSelmiPeriodic.pureWordFunc_injective_of_rev_delay.{u_1} {A : Type u_1} [DecidableEq A] (X : Finset (List A))
+  (hX : X.Nonempty) {d : ℕ} (hdelay : NeraudSelmiPeriodic.HasDecipheringDelay (↑X) d) {d_rev : ℕ}
+  (hdelay_rev : NeraudSelmiPeriodic.HasDecipheringDelay (↑(Finset.image List.reverse X)) d_rev) (a : A) {r : ℕ}
+  (hr : 1 ≤ r) (ha : List.replicate r a ∈ X) (w : List A) (p₁ p₂ q : Fin r)
+  (h₁ : NeraudSelmiPeriodic.pureWordFunc (↑X) a r w p₁ = Option.some q)
+  (h₂ : NeraudSelmiPeriodic.pureWordFunc (↑X) a r w p₂ = Option.some q) : p₁ = p₂
+NeraudSelmiPeriodic.exists_shift_palette_injective {r : ℕ} (hr : 0 < r) (f : Fin r → Option (Fin r))
+  (hhole : ∃ p₀, f p₀ = Option.none)
+  (hinj : ∀ (p₁ p₂ q : Fin r), f p₁ = Option.some q → f p₂ = Option.some q → p₁ = p₂) :
+  ∃ J seq,
+    J.Nonempty ∧
+      J.card ≤ 2 ∧ seq ≠ [] ∧ (∀ j ∈ seq, j ∈ J) ∧ ∀ (p : Fin r), NeraudSelmiPeriodic.applyShifts f seq p = Option.none
+NeraudSelmiPeriodic.missing_interleaveSep_of_killing_shifts.{u_1} {A : Type u_1} [DecidableEq A] (X : Finset (List A))
+  (hX : X.Nonempty) {k d : ℕ} (hheight : NeraudSelmiPeriodic.HasMaxHeight (↑X) k)
+  (hdelay : NeraudSelmiPeriodic.HasDecipheringDelay (↑X) d) (a : A) {r : ℕ} (hr : 1 ≤ r) (ha : List.replicate r a ∈ X)
+  (t : List A) (J : Finset (Fin r)) (j₀ : Fin r) (hj₀ : j₀ ∈ J) (seq : List (Fin r)) (hseq_ne : seq ≠ [])
+  (hseq_mem : ∀ j ∈ seq, j ∈ J)
+  (hkills :
+    ∀ (p : Fin r),
+      NeraudSelmiPeriodic.applyShifts
+          (NeraudSelmiPeriodic.pureWordFunc (↑X) a r (List.replicate (k - 1) a ++ t ++ List.replicate (k - 1) a)) seq
+          p =
+        Option.none) :
+  have gShort := fun j => List.replicate (k - 1 + (k - 1 + ↑j) % r) a;
+  have gaps := List.map gShort (j₀ :: seq);
+  gaps ≠ [] ∧
+    (∀ s ∈ gaps, s.length ≤ 2 * k - 1) ∧
+      gaps.toFinset.card ≤ J.card ∧
+        NeraudSelmiPeriodic.interleaveSep t gaps ∉
+          NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)
+NeraudSelmiPeriodic.theorem_8_small_gap_palette_general.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (X : Finset (List A)) (hX : X.Nonempty) {k d : ℕ} (hheight : NeraudSelmiPeriodic.HasMaxHeight (↑X) k)
+  (hdelay : NeraudSelmiPeriodic.HasDecipheringDelay (↑X) d) (t : List A)
+  (ht : NeraudSelmiPeriodic.IsRightUncompletable (↑X) d t) :
+  ∃ gaps,
+    gaps ≠ [] ∧
+      (∀ s ∈ gaps, s.length ≤ 2 * k - 1) ∧
+        gaps.toFinset.card ≤ 2 * (Nat.log 2 (k + 1) + 1) ∧
+          NeraudSelmiPeriodic.interleaveSep t gaps ∉
+            NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)
+NeraudSelmiPeriodic.theorem_8_small_gap_palette_bidirectional.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (X : Finset (List A)) (hX : X.Nonempty) {k d : ℕ} (hheight : NeraudSelmiPeriodic.HasMaxHeight (↑X) k)
+  (hdelay : NeraudSelmiPeriodic.HasDecipheringDelay (↑X) d)
+  (hdelay_rev : ∃ d_rev, NeraudSelmiPeriodic.HasDecipheringDelay (↑(Finset.image List.reverse X)) d_rev) (t : List A)
+  (ht : NeraudSelmiPeriodic.IsRightUncompletable (↑X) d t) :
+  ∃ gaps,
+    gaps ≠ [] ∧
+      (∀ s ∈ gaps, s.length ≤ 2 * k - 1) ∧
+        gaps.toFinset.card ≤ 2 ∧
+          NeraudSelmiPeriodic.interleaveSep t gaps ∉
+            NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)
+NeraudSelmiPeriodic.theorem_8_small_gap_palette.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (X : Finset (List A))
+  (hX : X.Nonempty) {k d : ℕ} (hheight : NeraudSelmiPeriodic.HasMaxHeight (↑X) k)
+  (hdelay : NeraudSelmiPeriodic.HasDecipheringDelay (↑X) d) (t : List A)
+  (ht : NeraudSelmiPeriodic.IsRightUncompletable (↑X) d t) :
+  (∃ gaps,
+      gaps ≠ [] ∧
+        (∀ s ∈ gaps, s.length ≤ 2 * k - 1) ∧
+          gaps.toFinset.card ≤ 2 * (Nat.log 2 (k + 1) + 1) ∧
+            NeraudSelmiPeriodic.interleaveSep t gaps ∉
+              NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)) ∧
+    ((∃ d_rev, NeraudSelmiPeriodic.HasDecipheringDelay (↑(Finset.image List.reverse X)) d_rev) →
+      ∃ gaps,
+        gaps ≠ [] ∧
+          (∀ s ∈ gaps, s.length ≤ 2 * k - 1) ∧
+            gaps.toFinset.card ≤ 2 ∧
+              NeraudSelmiPeriodic.interleaveSep t gaps ∉
+                NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X))
+NeraudSelmiPeriodic.theorem_8_small_gap_palette_least_delay.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (X : Finset (List A)) (hX : X.Nonempty) {k : ℕ} (hheight : NeraudSelmiPeriodic.HasMaxHeight (↑X) k)
+  (hfin : NeraudSelmiPeriodic.HasFiniteDecipheringDelay ↑X) (t : List A)
+  (ht : NeraudSelmiPeriodic.IsRightUncompletable (↑X) (NeraudSelmiPeriodic.leastDecipheringDelay ↑X) t) :
+  (∃ gaps,
+      gaps ≠ [] ∧
+        (∀ s ∈ gaps, s.length ≤ 2 * k - 1) ∧
+          gaps.toFinset.card ≤ 2 * (Nat.log 2 (k + 1) + 1) ∧
+            NeraudSelmiPeriodic.interleaveSep t gaps ∉
+              NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X)) ∧
+    ((∃ d_rev, NeraudSelmiPeriodic.HasDecipheringDelay (↑(Finset.image List.reverse X)) d_rev) →
+      ∃ gaps,
+        gaps ≠ [] ∧
+          (∀ s ∈ gaps, s.length ≤ 2 * k - 1) ∧
+            gaps.toFinset.card ≤ 2 ∧
+              NeraudSelmiPeriodic.interleaveSep t gaps ∉
+                NeraudSelmiPeriodic.Fact (NeraudSelmiPeriodic.Foundation.WordMonoid ↑X))
+'NeraudSelmiPeriodic.wordPowLang' does not depend on any axioms
+'NeraudSelmiPeriodic.HasDecipheringDelay' does not depend on any axioms
+'NeraudSelmiPeriodic.HasFiniteDecipheringDelay' does not depend on any axioms
+'NeraudSelmiPeriodic.leastDecipheringDelay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.IsRightUncompletable' does not depend on any axioms
+'NeraudSelmiPeriodic.interleaveSep' does not depend on any axioms
+'NeraudSelmiPeriodic.hasDecipheringDelay_zero_iff_isPrefixCode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NeraudSelmiPeriodic.hasDecipheringDelay_mono' depends on axioms: [propext]
+'NeraudSelmiPeriodic.hasDecipheringDelay_isCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.leastDecipheringDelay_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.missing_pure_power_of_no_pure_codeword' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.exists_unique_pure_codeword' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.PureTransition' does not depend on any axioms
+'NeraudSelmiPeriodic.pureCut_on_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.pureTransition_unique_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.pureWordFunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.pureWordFunc_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.pureWordFunc_hole_of_add_b_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.pureTransition_replicate_a_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.pureTransition_append_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.cyclic_shift_averaging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.exists_shift_palette_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.pureWordFunc_injective_of_rev_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.exists_shift_palette_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.missing_interleaveSep_of_killing_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.theorem_8_small_gap_palette_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.theorem_8_small_gap_palette_bidirectional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NeraudSelmiPeriodic.theorem_8_small_gap_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.theorem_8_small_gap_palette_least_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+NeraudSelmiPeriodic.liftRoot_87_prefix_readable :
+  NeraudSelmiPeriodic.liftRoot 87 ∈
+    NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.liftCode 87))
+NeraudSelmiPeriodic.liftConstruction_cutoff :
+  (∀ (k : ℕ),
+      88 ≤ k →
+        NeraudSelmiPeriodic.liftRoot k ∉
+          NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.liftCode k))) ∧
+    ∀ (h : ℕ),
+      (∀ (k : ℕ),
+          h ≤ k →
+            NeraudSelmiPeriodic.liftRoot k ∉
+              NeraudSelmiPeriodic.Pref (NeraudSelmiPeriodic.Foundation.WordMonoid ↑(NeraudSelmiPeriodic.liftCode k))) →
+        88 ≤ h
+'NeraudSelmiPeriodic.liftRoot_87_prefix_readable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodic.liftConstruction_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+NeraudSelmiPeriodicPalomar.theorem_1_complete :
+  ∃ (hX : NeraudSelmiPeriodicPalomar.exDict.Nonempty),
+    NeraudSelmiPeriodicPalomar.IsPrefixCode ↑NeraudSelmiPeriodicPalomar.exDict ∧
+      NeraudSelmiPeriodicPalomar.Height NeraudSelmiPeriodicPalomar.exDict hX = 5 ∧
+        NeraudSelmiPeriodicPalomar.exT.length = 5 ∧
+          NeraudSelmiPeriodicPalomar.exT ∉
+              NeraudSelmiPeriodicPalomar.Pref
+                (NeraudSelmiPeriodicPalomar.WordMonoid ↑NeraudSelmiPeriodicPalomar.exDict) ∧
+            (∀ (w : List Bool),
+                w.length = 5 →
+                  w ∉
+                      NeraudSelmiPeriodicPalomar.Pref
+                        (NeraudSelmiPeriodicPalomar.WordMonoid ↑NeraudSelmiPeriodicPalomar.exDict) →
+                    w = NeraudSelmiPeriodicPalomar.exT) ∧
+              (∀ (s : List Bool),
+                  s.length ≤ 5 →
+                    ∀ (m : ℕ),
+                      1 ≤ m →
+                        NeraudSelmiPeriodicPalomar.wordPower (NeraudSelmiPeriodicPalomar.exT ++ s) m ∈
+                          NeraudSelmiPeriodicPalomar.Fact
+                            (NeraudSelmiPeriodicPalomar.WordMonoid ↑NeraudSelmiPeriodicPalomar.exDict)) ∧
+                (NeraudSelmiPeriodicPalomar.exSep6.length = 6 ∧
+                    NeraudSelmiPeriodicPalomar.wordPower
+                        (NeraudSelmiPeriodicPalomar.exT ++ NeraudSelmiPeriodicPalomar.exSep6) 5 ∉
+                      NeraudSelmiPeriodicPalomar.Fact
+                        (NeraudSelmiPeriodicPalomar.WordMonoid ↑NeraudSelmiPeriodicPalomar.exDict)) ∧
+                  ∀ (s : List Bool),
+                    NeraudSelmiPeriodicPalomar.wordPower (NeraudSelmiPeriodicPalomar.exT ++ s) 5 ∉
+                        NeraudSelmiPeriodicPalomar.Fact
+                          (NeraudSelmiPeriodicPalomar.WordMonoid ↑NeraudSelmiPeriodicPalomar.exDict) →
+                      6 ≤ s.length
+NeraudSelmiPeriodicPalomar.lemma_2_boundary_cycle_iff.{u_1} {A : Type u_1} (X : Finset (List A)) (hX : X.Nonempty)
+  (hne : ∀ x ∈ X, x ≠ []) (v : List A) (hv : v ≠ []) :
+  NeraudSelmiPeriodicPalomar.HasBoundaryCycle (↑X) v hv ↔
+    ∀ (m : ℕ),
+      1 ≤ m →
+        NeraudSelmiPeriodicPalomar.wordPower v m ∈
+          NeraudSelmiPeriodicPalomar.Fact (NeraudSelmiPeriodicPalomar.WordMonoid ↑X)
+NeraudSelmiPeriodicPalomar.lemma_3_prefix_cycle_iff_pow.{u_1} {A : Type u_1} [DecidableEq A] {h : ℕ}
+  (X : Finset (List A)) (hX : X.Nonempty) (hprefix : NeraudSelmiPeriodicPalomar.IsPrefixCode ↑X)
+  (hheight : NeraudSelmiPeriodicPalomar.HasMaxHeight (↑X) h) (t s : List A) (ht_len : t.length = h)
+  (ht_pref : t ∉ NeraudSelmiPeriodicPalomar.Pref (NeraudSelmiPeriodicPalomar.WordMonoid ↑X)) (hv : t ++ s ≠ []) :
+  NeraudSelmiPeriodicPalomar.HasBoundaryCycle (↑X) (t ++ s) hv ↔
+    NeraudSelmiPeriodicPalomar.wordPower (t ++ s) h ∈
+      NeraudSelmiPeriodicPalomar.Fact (NeraudSelmiPeriodicPalomar.WordMonoid ↑X)
+NeraudSelmiPeriodicPalomar.corollary_4_shortest_excluded_period :
+  (∀ (v : List Bool),
+      v ≠ [] →
+        v.length < 11 →
+          ∀ (m : ℕ),
+            1 ≤ m →
+              NeraudSelmiPeriodicPalomar.wordPower v m ∈
+                NeraudSelmiPeriodicPalomar.Fact
+                  (NeraudSelmiPeriodicPalomar.WordMonoid ↑NeraudSelmiPeriodicPalomar.exDict)) ∧
+    (∀ (v : List Bool) (hv : v ≠ []),
+        v.length < 11 →
+          ∀ (i len : ℕ),
+            NeraudSelmiPeriodicPalomar.streamBlock v hv i len ∈
+              NeraudSelmiPeriodicPalomar.Fact
+                (NeraudSelmiPeriodicPalomar.WordMonoid ↑NeraudSelmiPeriodicPalomar.exDict)) ∧
+      (NeraudSelmiPeriodicPalomar.exT ++ NeraudSelmiPeriodicPalomar.exSep6).length = 11 ∧
+        NeraudSelmiPeriodicPalomar.wordPower (NeraudSelmiPeriodicPalomar.exT ++ NeraudSelmiPeriodicPalomar.exSep6) 5 ∉
+          NeraudSelmiPeriodicPalomar.Fact (NeraudSelmiPeriodicPalomar.WordMonoid ↑NeraudSelmiPeriodicPalomar.exDict)
+NeraudSelmiPeriodicPalomar.theorem_5_min_height_delay_zero.{u_1} {A : Type u_1} [DecidableEq A] {h : ℕ} (hh₁ : 1 ≤ h)
+  (hh₄ : h ≤ 4) (X : Finset (List A)) (hX : X.Nonempty) (hprefix : NeraudSelmiPeriodicPalomar.IsPrefixCode ↑X)
+  (hheight : NeraudSelmiPeriodicPalomar.HasMaxHeight (↑X) h) (t : List A) (ht_len : t.length = h)
+  (ht_pref : t ∉ NeraudSelmiPeriodicPalomar.Pref (NeraudSelmiPeriodicPalomar.WordMonoid ↑X)) :
+  ∃ s,
+    s.length ≤ h ∧
+      (∀ c ∈ s, c ∈ t) ∧
+        NeraudSelmiPeriodicPalomar.wordPower (t ++ s) h ∉
+          NeraudSelmiPeriodicPalomar.Fact (NeraudSelmiPeriodicPalomar.WordMonoid ↑X)
+NeraudSelmiPeriodicPalomar.corollary_6_min_height_five_arbitrary_alphabet.{u_1} {B : Type u_1} [Fintype B]
+  [DecidableEq B] (hcard : 2 ≤ Fintype.card B) :
+  (∀ (h : ℕ),
+      1 ≤ h →
+        h ≤ 4 →
+          ∀ (X : Finset (List B)),
+            X.Nonempty →
+              NeraudSelmiPeriodicPalomar.IsPrefixCode ↑X →
+                NeraudSelmiPeriodicPalomar.HasMaxHeight (↑X) h →
+                  ∀ (t : List B),
+                    t.length = h →
+                      t ∉ NeraudSelmiPeriodicPalomar.Pref (NeraudSelmiPeriodicPalomar.WordMonoid ↑X) →
+                        ∃ s,
+                          s.length ≤ h ∧
+                            (∀ c ∈ s, c ∈ t) ∧
+                              NeraudSelmiPeriodicPalomar.wordPower (t ++ s) h ∉
+                                NeraudSelmiPeriodicPalomar.Fact (NeraudSelmiPeriodicPalomar.WordMonoid ↑X)) ∧
+    ∃ Y,
+      ∃ (hY : Y.Nonempty),
+        NeraudSelmiPeriodicPalomar.IsPrefixCode ↑Y ∧
+          NeraudSelmiPeriodicPalomar.Height Y hY = 5 ∧
+            (∃ t', t'.length = 5 ∧ t' ∉ NeraudSelmiPeriodicPalomar.Pref (NeraudSelmiPeriodicPalomar.WordMonoid ↑Y)) ∧
+              ∀ (t' : List B),
+                t'.length = 5 →
+                  t' ∉ NeraudSelmiPeriodicPalomar.Pref (NeraudSelmiPeriodicPalomar.WordMonoid ↑Y) →
+                    (∀ (s' : List B),
+                        s'.length ≤ 5 →
+                          ∀ (m : ℕ),
+                            1 ≤ m →
+                              NeraudSelmiPeriodicPalomar.wordPower (t' ++ s') m ∈
+                                NeraudSelmiPeriodicPalomar.Fact (NeraudSelmiPeriodicPalomar.WordMonoid ↑Y)) ∧
+                      ∃ s',
+                        s'.length = 6 ∧
+                          NeraudSelmiPeriodicPalomar.wordPower (t' ++ s') 5 ∉
+                            NeraudSelmiPeriodicPalomar.Fact (NeraudSelmiPeriodicPalomar.WordMonoid ↑Y)
+NeraudSelmiPeriodicPalomar.theorem_7_lift (k : ℕ) (hk : 88 ≤ k) :
+  have L := NeraudSelmiPeriodicPalomar.liftL k;
+  have j := NeraudSelmiPeriodicPalomar.liftJ k;
+  have M := NeraudSelmiPeriodicPalomar.liftM L;
+  have sig := 10 * M + 1 - j;
+  (∃ (hZ : (NeraudSelmiPeriodicPalomar.liftCode k).Nonempty),
+      NeraudSelmiPeriodicPalomar.IsPrefixCode ↑(NeraudSelmiPeriodicPalomar.liftCode k) ∧
+        NeraudSelmiPeriodicPalomar.Height (NeraudSelmiPeriodicPalomar.liftCode k) hZ = k ∧
+          (NeraudSelmiPeriodicPalomar.liftRoot k).length = k ∧
+            NeraudSelmiPeriodicPalomar.liftRoot k ∉
+                NeraudSelmiPeriodicPalomar.Pref
+                  (NeraudSelmiPeriodicPalomar.WordMonoid ↑(NeraudSelmiPeriodicPalomar.liftCode k)) ∧
+              NeraudSelmiPeriodicPalomar.sigma (↑(NeraudSelmiPeriodicPalomar.liftCode k))
+                    (NeraudSelmiPeriodicPalomar.liftRoot k) =
+                  sig ∧
+                (∀ (s : List Bool),
+                    s.length < sig →
+                      ∀ (m : ℕ),
+                        1 ≤ m →
+                          NeraudSelmiPeriodicPalomar.wordPower (NeraudSelmiPeriodicPalomar.liftRoot k ++ s) m ∈
+                            NeraudSelmiPeriodicPalomar.Fact
+                              (NeraudSelmiPeriodicPalomar.WordMonoid ↑(NeraudSelmiPeriodicPalomar.liftCode k))) ∧
+                  (∃ s,
+                      s.length = sig ∧
+                        NeraudSelmiPeriodicPalomar.wordPower (NeraudSelmiPeriodicPalomar.liftRoot k ++ s) k ∉
+                          NeraudSelmiPeriodicPalomar.Fact
+                            (NeraudSelmiPeriodicPalomar.WordMonoid ↑(NeraudSelmiPeriodicPalomar.liftCode k))) ∧
+                    10 * k ≤ 9 * sig + 194 ∧ 9 * sig ≤ 10 * k + 19) ∧
+    ∃ (hZ' : (NeraudSelmiPeriodicPalomar.uniqueRootCode k).Nonempty),
+      NeraudSelmiPeriodicPalomar.IsPrefixCode ↑(NeraudSelmiPeriodicPalomar.uniqueRootCode k) ∧
+        NeraudSelmiPeriodicPalomar.Height (NeraudSelmiPeriodicPalomar.uniqueRootCode k) hZ' = k ∧
+          (∃ w,
+              w ∉
+                NeraudSelmiPeriodicPalomar.Fact
+                  (NeraudSelmiPeriodicPalomar.WordMonoid ↑(NeraudSelmiPeriodicPalomar.uniqueRootCode k))) ∧
+            (NeraudSelmiPeriodicPalomar.liftRoot k).length = k ∧
+              NeraudSelmiPeriodicPalomar.liftRoot k ∉
+                  NeraudSelmiPeriodicPalomar.Pref
+                    (NeraudSelmiPeriodicPalomar.WordMonoid ↑(NeraudSelmiPeriodicPalomar.uniqueRootCode k)) ∧
+                (∀ (w : List Bool),
+                    w.length = k →
+                      w ∉
+                          NeraudSelmiPeriodicPalomar.Pref
+                            (NeraudSelmiPeriodicPalomar.WordMonoid ↑(NeraudSelmiPeriodicPalomar.uniqueRootCode k)) →
+                        w = NeraudSelmiPeriodicPalomar.liftRoot k) ∧
+                  sig ≤
+                      NeraudSelmiPeriodicPalomar.sigma (↑(NeraudSelmiPeriodicPalomar.uniqueRootCode k))
+                        (NeraudSelmiPeriodicPalomar.liftRoot k) ∧
+                    ∀ (s : List Bool),
+                      s.length < sig →
+                        ∀ (m : ℕ),
+                          1 ≤ m →
+                            NeraudSelmiPeriodicPalomar.wordPower (NeraudSelmiPeriodicPalomar.liftRoot k ++ s) m ∈
+                              NeraudSelmiPeriodicPalomar.Fact
+                                (NeraudSelmiPeriodicPalomar.WordMonoid ↑(NeraudSelmiPeriodicPalomar.uniqueRootCode k))
+NeraudSelmiPeriodicPalomar.theorem_7_refutes_uniform_additive_bound (C : ℕ) :
+  ∃ k X,
+    ∃ (hX : X.Nonempty),
+      NeraudSelmiPeriodicPalomar.IsPrefixCode ↑X ∧
+        NeraudSelmiPeriodicPalomar.Height X hX = k ∧
+          (∃ t, t.length = k ∧ t ∉ NeraudSelmiPeriodicPalomar.Pref (NeraudSelmiPeriodicPalomar.WordMonoid ↑X)) ∧
+            ∀ (t : List Bool),
+              t.length = k →
+                t ∉ NeraudSelmiPeriodicPalomar.Pref (NeraudSelmiPeriodicPalomar.WordMonoid ↑X) →
+                  ∀ (s : List Bool),
+                    s.length ≤ k + C →
+                      ∀ (m : ℕ),
+                        1 ≤ m →
+                          NeraudSelmiPeriodicPalomar.wordPower (t ++ s) m ∈
+                            NeraudSelmiPeriodicPalomar.Fact (NeraudSelmiPeriodicPalomar.WordMonoid ↑X)
+NeraudSelmiPeriodicPalomar.lift_witness_length_lower_bound {k : ℕ} (hk : 88 ≤ k) (s : List Bool)
+  (hnot :
+    NeraudSelmiPeriodicPalomar.wordPower (NeraudSelmiPeriodicPalomar.liftRoot k ++ s) k ∉
+      NeraudSelmiPeriodicPalomar.Fact
+        (NeraudSelmiPeriodicPalomar.WordMonoid ↑(NeraudSelmiPeriodicPalomar.uniqueRootCode k))) :
+  19 * k ^ 2 ≤
+    9 * (NeraudSelmiPeriodicPalomar.wordPower (NeraudSelmiPeriodicPalomar.liftRoot k ++ s) k).length + 194 * k
+NeraudSelmiPeriodicPalomar.theorem_8_small_gap_palette.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (X : Finset (List A)) (hX : X.Nonempty) {k d : ℕ} (hheight : NeraudSelmiPeriodicPalomar.HasMaxHeight (↑X) k)
+  (hdelay : NeraudSelmiPeriodicPalomar.HasDecipheringDelay (↑X) d) (t : List A)
+  (ht : NeraudSelmiPeriodicPalomar.IsRightUncompletable (↑X) d t) :
+  (∃ gaps,
+      gaps ≠ [] ∧
+        (∀ s ∈ gaps, s.length ≤ 2 * k - 1) ∧
+          gaps.toFinset.card ≤ 2 * (Nat.log 2 (k + 1) + 1) ∧
+            NeraudSelmiPeriodicPalomar.interleaveSep t gaps ∉
+              NeraudSelmiPeriodicPalomar.Fact (NeraudSelmiPeriodicPalomar.WordMonoid ↑X)) ∧
+    ((∃ d_rev, NeraudSelmiPeriodicPalomar.HasDecipheringDelay (↑(Finset.image List.reverse X)) d_rev) →
+      ∃ gaps,
+        gaps ≠ [] ∧
+          (∀ s ∈ gaps, s.length ≤ 2 * k - 1) ∧
+            gaps.toFinset.card ≤ 2 ∧
+              NeraudSelmiPeriodicPalomar.interleaveSep t gaps ∉
+                NeraudSelmiPeriodicPalomar.Fact (NeraudSelmiPeriodicPalomar.WordMonoid ↑X))
+NeraudSelmiPeriodicPalomar.theorem_8_small_gap_palette_least_delay.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (X : Finset (List A)) (hX : X.Nonempty) {k : ℕ} (hheight : NeraudSelmiPeriodicPalomar.HasMaxHeight (↑X) k)
+  (hfin : NeraudSelmiPeriodicPalomar.HasFiniteDecipheringDelay ↑X) (t : List A)
+  (ht : NeraudSelmiPeriodicPalomar.IsRightUncompletable (↑X) (NeraudSelmiPeriodicPalomar.leastDecipheringDelay ↑X) t) :
+  (∃ gaps,
+      gaps ≠ [] ∧
+        (∀ s ∈ gaps, s.length ≤ 2 * k - 1) ∧
+          gaps.toFinset.card ≤ 2 * (Nat.log 2 (k + 1) + 1) ∧
+            NeraudSelmiPeriodicPalomar.interleaveSep t gaps ∉
+              NeraudSelmiPeriodicPalomar.Fact (NeraudSelmiPeriodicPalomar.WordMonoid ↑X)) ∧
+    ((∃ d_rev, NeraudSelmiPeriodicPalomar.HasDecipheringDelay (↑(Finset.image List.reverse X)) d_rev) →
+      ∃ gaps,
+        gaps ≠ [] ∧
+          (∀ s ∈ gaps, s.length ≤ 2 * k - 1) ∧
+            gaps.toFinset.card ≤ 2 ∧
+              NeraudSelmiPeriodicPalomar.interleaveSep t gaps ∉
+                NeraudSelmiPeriodicPalomar.Fact (NeraudSelmiPeriodicPalomar.WordMonoid ↑X))
+NeraudSelmiPeriodicPalomar.shortest_missing_factor_eq_20 :
+  NeraudSelmiPeriodicPalomar.w20.length = 20 ∧
+    NeraudSelmiPeriodicPalomar.w20 ∉
+        NeraudSelmiPeriodicPalomar.Fact (NeraudSelmiPeriodicPalomar.WordMonoid ↑NeraudSelmiPeriodicPalomar.exDict) ∧
+      ∀ (w : List Bool),
+        w.length < 20 →
+          w ∈ NeraudSelmiPeriodicPalomar.Fact (NeraudSelmiPeriodicPalomar.WordMonoid ↑NeraudSelmiPeriodicPalomar.exDict)
+NeraudSelmiPeriodicPalomar.liftRoot_87_prefix_readable :
+  NeraudSelmiPeriodicPalomar.liftRoot 87 ∈
+    NeraudSelmiPeriodicPalomar.Pref (NeraudSelmiPeriodicPalomar.WordMonoid ↑(NeraudSelmiPeriodicPalomar.liftCode 87))
+NeraudSelmiPeriodicPalomar.liftConstruction_cutoff :
+  (∀ (k : ℕ),
+      88 ≤ k →
+        NeraudSelmiPeriodicPalomar.liftRoot k ∉
+          NeraudSelmiPeriodicPalomar.Pref
+            (NeraudSelmiPeriodicPalomar.WordMonoid ↑(NeraudSelmiPeriodicPalomar.liftCode k))) ∧
+    ∀ (h : ℕ),
+      (∀ (k : ℕ),
+          h ≤ k →
+            NeraudSelmiPeriodicPalomar.liftRoot k ∉
+              NeraudSelmiPeriodicPalomar.Pref
+                (NeraudSelmiPeriodicPalomar.WordMonoid ↑(NeraudSelmiPeriodicPalomar.liftCode k))) →
+        88 ≤ h
+'NeraudSelmiPeriodicPalomar.theorem_1_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodicPalomar.lemma_2_boundary_cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodicPalomar.lemma_3_prefix_cycle_iff_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodicPalomar.corollary_4_shortest_excluded_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NeraudSelmiPeriodicPalomar.theorem_5_min_height_delay_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodicPalomar.corollary_6_min_height_five_arbitrary_alphabet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NeraudSelmiPeriodicPalomar.theorem_7_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodicPalomar.theorem_7_refutes_uniform_additive_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NeraudSelmiPeriodicPalomar.lift_witness_length_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodicPalomar.theorem_8_small_gap_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodicPalomar.theorem_8_small_gap_palette_least_delay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NeraudSelmiPeriodicPalomar.shortest_missing_factor_eq_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodicPalomar.liftRoot_87_prefix_readable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeraudSelmiPeriodicPalomar.liftConstruction_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]

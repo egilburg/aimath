@@ -1,0 +1,415 @@
+@FiniteMonoidMortality.exists_minimum_rank_word_real_of_finite : ∀ {A : Type u_1} {n : ℕ}
+  (M : A → Matrix (Fin n) (Fin n) ℝ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    ∃ (w : List A),
+      (∀ (v : List A), (FiniteMonoidMortality.matrixWord M w).rank ≤ (FiniteMonoidMortality.matrixWord M v).rank) ∧
+        w.length ≤ FiniteMonoidMortality.minimumRankBound n (FiniteMonoidMortality.matrixWord M w).rank
+'FiniteMonoidMortality.exists_minimum_rank_word_real_of_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteMonoidMortality.exists_minimum_rank_word_rational_of_finite : ∀ {A : Type u_1} {n : ℕ}
+  (M : A → Matrix (Fin n) (Fin n) ℚ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    ∃ (w : List A),
+      (∀ (v : List A), (FiniteMonoidMortality.matrixWord M w).rank ≤ (FiniteMonoidMortality.matrixWord M v).rank) ∧
+        w.length ≤ FiniteMonoidMortality.minimumRankBound n (FiniteMonoidMortality.matrixWord M w).rank
+'FiniteMonoidMortality.exists_minimum_rank_word_rational_of_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteMonoidMortality.exists_improved_short_zero_word_of_finite_real_monoid : ∀ {A : Type u_1} {n : ℕ}
+  (M : A → Matrix (Fin n) (Fin n) ℝ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    (∃ (z : List A), FiniteMonoidMortality.matrixWord M z = 0) →
+      ∃ (z : List A),
+        FiniteMonoidMortality.matrixWord M z = 0 ∧ z.length ≤ FiniteMonoidMortality.improvedMortalityBound n
+'FiniteMonoidMortality.exists_improved_short_zero_word_of_finite_real_monoid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteMonoidMortality.exists_improved_short_zero_word_of_finite_rational_monoid : ∀ {A : Type u_1} {n : ℕ}
+  (M : A → Matrix (Fin n) (Fin n) ℚ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    (∃ (z : List A), FiniteMonoidMortality.matrixWord M z = 0) →
+      ∃ (z : List A),
+        FiniteMonoidMortality.matrixWord M z = 0 ∧ z.length ≤ FiniteMonoidMortality.improvedMortalityBound n
+'FiniteMonoidMortality.exists_improved_short_zero_word_of_finite_rational_monoid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteMonoidMortality.exists_zero_word_length_le_four_real : ∀ {Alphabet : Type u_1}
+  (M : Alphabet → Matrix (Fin 2) (Fin 2) ℝ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    (∃ (w : List Alphabet), FiniteMonoidMortality.matrixWord M w = 0) →
+      ∃ (w : List Alphabet), FiniteMonoidMortality.matrixWord M w = 0 ∧ w.length ≤ 4
+'FiniteMonoidMortality.exists_zero_word_length_le_four_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteMonoidMortality.exists_zero_word_length_le_four_rational : ∀ {Alphabet : Type u_1}
+  (M : Alphabet → Matrix (Fin 2) (Fin 2) ℚ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    (∃ (w : List Alphabet), FiniteMonoidMortality.matrixWord M w = 0) →
+      ∃ (w : List Alphabet), FiniteMonoidMortality.matrixWord M w = 0 ∧ w.length ≤ 4
+'FiniteMonoidMortality.exists_zero_word_length_le_four_rational' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteMonoidMortality.mortalityExample_threshold_four : (Set.range
+      (FiniteMonoidMortality.matrixWord FiniteMonoidMortality.mortalityExample)).Finite ∧
+  (∃ (w : List Bool), FiniteMonoidMortality.matrixWord FiniteMonoidMortality.mortalityExample w = 0 ∧ w.length = 4) ∧
+    ∀ (w : List Bool), FiniteMonoidMortality.matrixWord FiniteMonoidMortality.mortalityExample w = 0 → 4 ≤ w.length
+'FiniteMonoidMortality.mortalityExample_threshold_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteMonoidMortality.exists_zero_word_of_invariant_flag : ∀ {E : Type u_1} {A : Type u_2} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] [FiniteDimensional ℝ E] (T : A → Module.End ℝ E) (V : ℕ → Submodule ℝ E) (n : ℕ),
+  V 0 = ⊥ →
+    V n = ⊤ →
+      (∀ (a : A), ∀ i ≤ n, ∀ x ∈ V i, (T a) x ∈ V i) →
+        (Set.range (FiniteMonoidMortality.endWord T)).Finite →
+          (∃ (w : List A), FiniteMonoidMortality.endWord T w = 0) →
+            ∃ (w : List A),
+              FiniteMonoidMortality.endWord T w = 0 ∧
+                w.length ≤
+                  (List.map
+                      (fun (i : ℕ) =>
+                        FiniteMonoidMortality.factorMortalityBound
+                          (Module.finrank ℝ (FiniteMonoidMortality.flagSection (V (i + 1)) (V i))))
+                      (List.range n)).sum
+'FiniteMonoidMortality.exists_zero_word_of_invariant_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteMonoidMortality.exists_zero_word_prescribed_small_factors : ∀ {E : Type u_1} {A : Type u_2}
+  [inst : AddCommGroup E] [inst_1 : Module ℝ E] [FiniteDimensional ℝ E] (T : A → Module.End ℝ E) (V : ℕ → Submodule ℝ E)
+  (n k1 k2 : ℕ),
+  V 0 = ⊥ →
+    V n = ⊤ →
+      (∀ i < n,
+          Module.finrank ℝ (FiniteMonoidMortality.flagSection (V (i + 1)) (V i)) = 1 ∨
+            Module.finrank ℝ (FiniteMonoidMortality.flagSection (V (i + 1)) (V i)) = 2) →
+        List.count 1
+              (List.map (fun (i : ℕ) => Module.finrank ℝ (FiniteMonoidMortality.flagSection (V (i + 1)) (V i)))
+                (List.range n)) =
+            k1 →
+          List.count 2
+                (List.map (fun (i : ℕ) => Module.finrank ℝ (FiniteMonoidMortality.flagSection (V (i + 1)) (V i)))
+                  (List.range n)) =
+              k2 →
+            (∀ (a : A), ∀ i ≤ n, ∀ x ∈ V i, (T a) x ∈ V i) →
+              (Set.range (FiniteMonoidMortality.endWord T)).Finite →
+                (∃ (w : List A), FiniteMonoidMortality.endWord T w = 0) →
+                  ∃ (w : List A), FiniteMonoidMortality.endWord T w = 0 ∧ w.length ≤ k1 + 4 * k2
+'FiniteMonoidMortality.exists_zero_word_prescribed_small_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteMonoidMortality.exists_zero_word_linear_bound_of_small_factors : ∀ {E : Type u_1} {A : Type u_2}
+  [inst : AddCommGroup E] [inst_1 : Module ℝ E] [FiniteDimensional ℝ E] (T : A → Module.End ℝ E) (V : ℕ → Submodule ℝ E)
+  (n : ℕ),
+  V 0 = ⊥ →
+    V n = ⊤ →
+      (∀ i < n, V i ≤ V (i + 1)) →
+        (∀ i < n,
+            Module.finrank ℝ (FiniteMonoidMortality.flagSection (V (i + 1)) (V i)) = 1 ∨
+              Module.finrank ℝ (FiniteMonoidMortality.flagSection (V (i + 1)) (V i)) = 2) →
+          (∀ (a : A), ∀ i ≤ n, ∀ x ∈ V i, (T a) x ∈ V i) →
+            (Set.range (FiniteMonoidMortality.endWord T)).Finite →
+              (∃ (w : List A), FiniteMonoidMortality.endWord T w = 0) →
+                ∃ (w : List A), FiniteMonoidMortality.endWord T w = 0 ∧ w.length ≤ 2 * Module.finrank ℝ E
+'FiniteMonoidMortality.exists_zero_word_linear_bound_of_small_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteMonoidMortality.sharp_small_block_threshold : ∀ (k1 k2 : ℕ),
+  Fintype.card ((i : FiniteMonoidMortality.smallBlockIndex k1 k2) × Fin (FiniteMonoidMortality.smallBlockDim i)) =
+      k1 + 2 * k2 ∧
+    (Set.range
+          (FiniteMonoidMortality.matrixWord
+            (FiniteMonoidMortality.blockMortalityDigit FiniteMonoidMortality.smallBlockDim
+              FiniteMonoidMortality.smallBlockDigit))).Finite ∧
+      (∃ (w : List (FiniteMonoidMortality.smallBlockIndex k1 k2 × Bool)),
+          FiniteMonoidMortality.matrixWord
+                (FiniteMonoidMortality.blockMortalityDigit FiniteMonoidMortality.smallBlockDim
+                  FiniteMonoidMortality.smallBlockDigit)
+                w =
+              0 ∧
+            w.length = k1 + 4 * k2) ∧
+        ∀ (w : List (FiniteMonoidMortality.smallBlockIndex k1 k2 × Bool)),
+          FiniteMonoidMortality.matrixWord
+                (FiniteMonoidMortality.blockMortalityDigit FiniteMonoidMortality.smallBlockDim
+                  FiniteMonoidMortality.smallBlockDigit)
+                w =
+              0 →
+            k1 + 4 * k2 ≤ w.length
+'FiniteMonoidMortality.sharp_small_block_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteMonoidMortality.mortalityRotation_irreducible : ∀ (U : Submodule ℝ (Fin 2 → ℝ)),
+  (∀ x ∈ U, (FiniteMonoidMortality.mortalityRotation.map ⇑(Int.castRingHom ℝ)).mulVec x ∈ U) → U = ⊥ ∨ U = ⊤
+'FiniteMonoidMortality.mortalityRotation_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteMonoidMortality.bounded_periodic_mortality_no_uniform_bound : ∀ (N : ℕ),
+  Module.finrank ℝ ℂ = 2 ∧
+    ∃ (T : Bool → ℂ →L[ℝ] ℂ),
+      Bornology.IsBounded (Set.range (FiniteMonoidMortality.continuousWord T)) ∧
+        (∀ (a : Bool), (Set.range fun (k : ℕ) => T a ^ k).Finite) ∧
+          (∃ (w : List Bool), FiniteMonoidMortality.continuousWord T w = 0) ∧
+            ∀ (w : List Bool), w.length ≤ N → FiniteMonoidMortality.continuousWord T w ≠ 0
+'FiniteMonoidMortality.bounded_periodic_mortality_no_uniform_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteMonoidMortality.exists_minimum_rank_slp_real_of_finite : ∀ {A : Type u_1} {n : ℕ}
+  (M : A → Matrix (Fin n) (Fin n) ℝ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    ∃ (p : List (FiniteMonoidMortality.WordGate A)),
+      FiniteMonoidMortality.wordProgramValid p ∧
+        0 < p.length ∧
+          (∀ (v : List A),
+              (FiniteMonoidMortality.matrixWord M (FiniteMonoidMortality.wordProgramRoot p)).rank ≤
+                (FiniteMonoidMortality.matrixWord M v).rank) ∧
+            (FiniteMonoidMortality.wordProgramRoot p).length ≤
+                FiniteMonoidMortality.minimumRankBound n
+                  (FiniteMonoidMortality.matrixWord M (FiniteMonoidMortality.wordProgramRoot p)).rank ∧
+              p.length ≤ FiniteMonoidMortality.mortalitySLPGateBound n
+'FiniteMonoidMortality.exists_minimum_rank_slp_real_of_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteMonoidMortality.exists_minimum_rank_slp_rational_of_finite : ∀ {A : Type u_1} {n : ℕ}
+  (M : A → Matrix (Fin n) (Fin n) ℚ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    ∃ (p : List (FiniteMonoidMortality.WordGate A)),
+      FiniteMonoidMortality.wordProgramValid p ∧
+        0 < p.length ∧
+          (∀ (v : List A),
+              (FiniteMonoidMortality.matrixWord M (FiniteMonoidMortality.wordProgramRoot p)).rank ≤
+                (FiniteMonoidMortality.matrixWord M v).rank) ∧
+            (FiniteMonoidMortality.wordProgramRoot p).length ≤
+                FiniteMonoidMortality.minimumRankBound n
+                  (FiniteMonoidMortality.matrixWord M (FiniteMonoidMortality.wordProgramRoot p)).rank ∧
+              p.length ≤ FiniteMonoidMortality.mortalitySLPGateBound n
+'FiniteMonoidMortality.exists_minimum_rank_slp_rational_of_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteMonoidMortality.wordProgramValue_correct : ∀ {A : Type u_1} {R : Type u_2} [inst : Monoid R] (M : A → R)
+  (p : List (FiniteMonoidMortality.WordGate A)),
+  FiniteMonoidMortality.wordProgramValue M p = (List.map M (FiniteMonoidMortality.wordProgramRoot p)).prod
+'FiniteMonoidMortality.wordProgramValue_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteMonoidMortality.mortalitySLPGateBound_le_cubic : ∀ (n : ℕ),
+  FiniteMonoidMortality.mortalitySLPGateBound n ≤ n ^ 3 + n ^ 2 + 3 * n + 1
+'FiniteMonoidMortality.mortalitySLPGateBound_le_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteMonoidMortality.minimumRankBound_full : ∀ (n : ℕ), FiniteMonoidMortality.minimumRankBound n n = 0
+'FiniteMonoidMortality.minimumRankBound_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteMonoidMortality.minimumRankBound_zero : ∀ (n : ℕ),
+  FiniteMonoidMortality.minimumRankBound n 0 = n * 2 ^ n - n * (n + 1) / 2
+'FiniteMonoidMortality.minimumRankBound_zero' depends on axioms: [propext]
+FiniteMonoidMortality.mortalityBudget_comparison : ∀ (n : ℕ),
+  2 ≤ n →
+    2 ^ (n - 1) + (2 ^ (n - 1) - 1) * (n * (n + 1) / 2) =
+      FiniteMonoidMortality.mortalityBudget n n + 2 ^ (n - 2) * (n - 1) * (n - 2)
+'FiniteMonoidMortality.mortalityBudget_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteMonoidMortality.linearWord_nil : ∀ {K : Type u_1} {V : Type u_2} {ι : Type u_3} [inst : Semiring K]
+  [inst_1 : AddCommMonoid V] [inst_2 : Module K V] (T : ι → Module.End K V), FiniteMonoidMortality.linearWord T [] = 1
+'FiniteMonoidMortality.linearWord_nil' depends on axioms: [propext, Quot.sound]
+FiniteMonoidMortality.factorMortalityBound_one : FiniteMonoidMortality.factorMortalityBound 1 = 1
+'FiniteMonoidMortality.factorMortalityBound_one' depends on axioms: [propext]
+@FiniteMonoidMortality.extendProgramLetter_root : ∀ {A : Type u_1} (p : List (FiniteMonoidMortality.WordGate A))
+  (a : A),
+  FiniteMonoidMortality.wordProgramRoot (FiniteMonoidMortality.extendProgramLetter p a) =
+    FiniteMonoidMortality.wordProgramRoot p ++ [a]
+'FiniteMonoidMortality.extendProgramLetter_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteMonoidMortality.exists_short_linearWord_not_mem : ∀ {K : Type u_1} {E : Type u_2} {A : Type u_3} [inst : Field K]
+  [inst_1 : AddCommGroup E] [inst_2 : Module K E] [FiniteDimensional K E] (T : A → Module.End K E) (v : E)
+  (S : Submodule K E),
+  (∃ (w : List A), (FiniteMonoidMortality.linearWord T w) v ∉ S) →
+    ∃ (w : List A), w.length ≤ Module.finrank K ↥S ∧ (FiniteMonoidMortality.linearWord T w) v ∉ S
+'FiniteMonoidMortality.exists_short_linearWord_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteMonoidMortality.exists_invariant_posDef_of_finite_mul_mem : ∀ {n : Type u_1} [inst : Fintype n]
+  [inst_1 : DecidableEq n] [Nonempty n] (R : Set (Matrix n n ℝ)),
+  R.Finite →
+    (∀ ⦃x y : Matrix n n ℝ⦄, x ∈ R → y ∈ R → x * y ∈ R) →
+      ∃ (Q : Matrix n n ℝ), Q.transpose = Q ∧ Q.PosDef ∧ ∀ k ∈ R, IsUnit k → k * Q * k.transpose = Q
+'FiniteMonoidMortality.exists_invariant_posDef_of_finite_mul_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteMonoidMortality.exists_rank_sensitive_sandwich_below_word : ∀ {A : Type u_1} {n : ℕ}
+  (M : A → Matrix (Fin n) (Fin n) ℝ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    ∀ (h : List A),
+      (∃ (z : List A), (FiniteMonoidMortality.matrixWord M z).rank < (FiniteMonoidMortality.matrixWord M h).rank) →
+        ∃ (w : List A),
+          w.length ≤
+              1 + n * (n + 1) / 2 -
+                (FiniteMonoidMortality.matrixWord M h).rank * ((FiniteMonoidMortality.matrixWord M h).rank + 1) / 2 ∧
+            (FiniteMonoidMortality.matrixWord M (h ++ w ++ h)).rank < (FiniteMonoidMortality.matrixWord M h).rank
+'FiniteMonoidMortality.exists_rank_sensitive_sandwich_below_word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteMonoidMortality.mortalityBudget_identity : ∀ (n d : ℕ),
+  d ≤ n →
+    FiniteMonoidMortality.mortalityBudget n d + FiniteMonoidMortality.rankTriangle n + (n - d) =
+      n * 2 ^ d + FiniteMonoidMortality.rankTriangle (n - d)
+'FiniteMonoidMortality.mortalityBudget_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteMonoidMortality.mortalityBudget_at_minimum : ∀ (n s : ℕ),
+  s ≤ n → FiniteMonoidMortality.mortalityBudget n (n - s) = FiniteMonoidMortality.minimumRankBound n s
+'FiniteMonoidMortality.mortalityBudget_at_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteMonoidMortalityPalomar.theorem_minimum_rank_real : ∀ {A : Type u_1} {n : ℕ} (M : A → Matrix (Fin n) (Fin n) ℝ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    ∃ (w : List A),
+      (∀ (v : List A), (FiniteMonoidMortality.matrixWord M w).rank ≤ (FiniteMonoidMortality.matrixWord M v).rank) ∧
+        w.length ≤ FiniteMonoidMortality.minimumRankBound n (FiniteMonoidMortality.matrixWord M w).rank
+'FiniteMonoidMortalityPalomar.theorem_minimum_rank_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteMonoidMortalityPalomar.theorem_minimum_rank_rational : ∀ {A : Type u_1} {n : ℕ}
+  (M : A → Matrix (Fin n) (Fin n) ℚ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    ∃ (w : List A),
+      (∀ (v : List A), (FiniteMonoidMortality.matrixWord M w).rank ≤ (FiniteMonoidMortality.matrixWord M v).rank) ∧
+        w.length ≤ FiniteMonoidMortality.minimumRankBound n (FiniteMonoidMortality.matrixWord M w).rank
+'FiniteMonoidMortalityPalomar.theorem_minimum_rank_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteMonoidMortalityPalomar.theorem_mortality_real : ∀ {A : Type u_1} {n : ℕ} (M : A → Matrix (Fin n) (Fin n) ℝ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    (∃ (z : List A), FiniteMonoidMortality.matrixWord M z = 0) →
+      ∃ (z : List A),
+        FiniteMonoidMortality.matrixWord M z = 0 ∧ z.length ≤ FiniteMonoidMortality.improvedMortalityBound n
+'FiniteMonoidMortalityPalomar.theorem_mortality_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteMonoidMortalityPalomar.theorem_mortality_rational : ∀ {A : Type u_1} {n : ℕ} (M : A → Matrix (Fin n) (Fin n) ℚ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    (∃ (z : List A), FiniteMonoidMortality.matrixWord M z = 0) →
+      ∃ (z : List A),
+        FiniteMonoidMortality.matrixWord M z = 0 ∧ z.length ≤ FiniteMonoidMortality.improvedMortalityBound n
+'FiniteMonoidMortalityPalomar.theorem_mortality_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteMonoidMortalityPalomar.theorem_minimum_rank_boundaries_and_r2_comparison : ∀ (n : ℕ),
+  FiniteMonoidMortality.minimumRankBound n n = 0 ∧
+    FiniteMonoidMortality.minimumRankBound n 0 = n * 2 ^ n - n * (n + 1) / 2 ∧
+      (2 ≤ n →
+        2 ^ (n - 1) + (2 ^ (n - 1) - 1) * (n * (n + 1) / 2) =
+          FiniteMonoidMortality.improvedMortalityBound n + 2 ^ (n - 2) * (n - 1) * (n - 2))
+'FiniteMonoidMortalityPalomar.theorem_minimum_rank_boundaries_and_r2_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteMonoidMortalityPalomar.theorem_plane_upper_real : ∀ {Alphabet : Type u_1}
+  (M : Alphabet → Matrix (Fin 2) (Fin 2) ℝ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    (∃ (w : List Alphabet), FiniteMonoidMortality.matrixWord M w = 0) →
+      ∃ (w : List Alphabet), FiniteMonoidMortality.matrixWord M w = 0 ∧ w.length ≤ 4
+'FiniteMonoidMortalityPalomar.theorem_plane_upper_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteMonoidMortalityPalomar.theorem_plane_upper_rational : ∀ {Alphabet : Type u_1}
+  (M : Alphabet → Matrix (Fin 2) (Fin 2) ℚ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    (∃ (w : List Alphabet), FiniteMonoidMortality.matrixWord M w = 0) →
+      ∃ (w : List Alphabet), FiniteMonoidMortality.matrixWord M w = 0 ∧ w.length ≤ 4
+'FiniteMonoidMortalityPalomar.theorem_plane_upper_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteMonoidMortalityPalomar.theorem_plane_sharp_example : (Set.range
+      (FiniteMonoidMortality.matrixWord FiniteMonoidMortality.mortalityExample)).Finite ∧
+  (∃ (w : List Bool), FiniteMonoidMortality.matrixWord FiniteMonoidMortality.mortalityExample w = 0 ∧ w.length = 4) ∧
+    ∀ (w : List Bool), FiniteMonoidMortality.matrixWord FiniteMonoidMortality.mortalityExample w = 0 → 4 ≤ w.length
+'FiniteMonoidMortalityPalomar.theorem_plane_sharp_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteMonoidMortalityPalomar.theorem_invariant_flag : ∀ {E : Type u_1} {A : Type u_2} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] [FiniteDimensional ℝ E] (T : A → Module.End ℝ E) (V : ℕ → Submodule ℝ E) (n : ℕ),
+  V 0 = ⊥ →
+    V n = ⊤ →
+      (∀ (a : A), ∀ i ≤ n, ∀ x ∈ V i, (T a) x ∈ V i) →
+        (Set.range (FiniteMonoidMortality.endWord T)).Finite →
+          (∃ (w : List A), FiniteMonoidMortality.endWord T w = 0) →
+            ∃ (w : List A),
+              FiniteMonoidMortality.endWord T w = 0 ∧
+                w.length ≤
+                  (List.map
+                      (fun (i : ℕ) =>
+                        FiniteMonoidMortality.factorMortalityBound
+                          (Module.finrank ℝ (FiniteMonoidMortality.flagSection (V (i + 1)) (V i))))
+                      (List.range n)).sum
+'FiniteMonoidMortalityPalomar.theorem_invariant_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteMonoidMortalityPalomar.theorem_invariant_flag_prescribed_small_factors : ∀ {E : Type u_1} {A : Type u_2}
+  [inst : AddCommGroup E] [inst_1 : Module ℝ E] [FiniteDimensional ℝ E] (T : A → Module.End ℝ E) (V : ℕ → Submodule ℝ E)
+  (n k1 k2 : ℕ),
+  V 0 = ⊥ →
+    V n = ⊤ →
+      (∀ i < n,
+          Module.finrank ℝ (FiniteMonoidMortality.flagSection (V (i + 1)) (V i)) = 1 ∨
+            Module.finrank ℝ (FiniteMonoidMortality.flagSection (V (i + 1)) (V i)) = 2) →
+        List.count 1
+              (List.map (fun (i : ℕ) => Module.finrank ℝ (FiniteMonoidMortality.flagSection (V (i + 1)) (V i)))
+                (List.range n)) =
+            k1 →
+          List.count 2
+                (List.map (fun (i : ℕ) => Module.finrank ℝ (FiniteMonoidMortality.flagSection (V (i + 1)) (V i)))
+                  (List.range n)) =
+              k2 →
+            (∀ (a : A), ∀ i ≤ n, ∀ x ∈ V i, (T a) x ∈ V i) →
+              (Set.range (FiniteMonoidMortality.endWord T)).Finite →
+                (∃ (w : List A), FiniteMonoidMortality.endWord T w = 0) →
+                  ∃ (w : List A), FiniteMonoidMortality.endWord T w = 0 ∧ w.length ≤ k1 + 4 * k2
+'FiniteMonoidMortalityPalomar.theorem_invariant_flag_prescribed_small_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteMonoidMortalityPalomar.theorem_invariant_flag_linear_small_factors : ∀ {E : Type u_1} {A : Type u_2}
+  [inst : AddCommGroup E] [inst_1 : Module ℝ E] [FiniteDimensional ℝ E] (T : A → Module.End ℝ E) (V : ℕ → Submodule ℝ E)
+  (n : ℕ),
+  V 0 = ⊥ →
+    V n = ⊤ →
+      (∀ i < n, V i ≤ V (i + 1)) →
+        (∀ i < n,
+            Module.finrank ℝ (FiniteMonoidMortality.flagSection (V (i + 1)) (V i)) = 1 ∨
+              Module.finrank ℝ (FiniteMonoidMortality.flagSection (V (i + 1)) (V i)) = 2) →
+          (∀ (a : A), ∀ i ≤ n, ∀ x ∈ V i, (T a) x ∈ V i) →
+            (Set.range (FiniteMonoidMortality.endWord T)).Finite →
+              (∃ (w : List A), FiniteMonoidMortality.endWord T w = 0) →
+                ∃ (w : List A), FiniteMonoidMortality.endWord T w = 0 ∧ w.length ≤ 2 * Module.finrank ℝ E
+'FiniteMonoidMortalityPalomar.theorem_invariant_flag_linear_small_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteMonoidMortalityPalomar.proposition_sharp_small_blocks : ∀ (k1 k2 : ℕ),
+  Fintype.card ((i : FiniteMonoidMortality.smallBlockIndex k1 k2) × Fin (FiniteMonoidMortality.smallBlockDim i)) =
+      k1 + 2 * k2 ∧
+    (Set.range
+          (FiniteMonoidMortality.matrixWord
+            (FiniteMonoidMortality.blockMortalityDigit FiniteMonoidMortality.smallBlockDim
+              FiniteMonoidMortality.smallBlockDigit))).Finite ∧
+      (∃ (w : List (FiniteMonoidMortality.smallBlockIndex k1 k2 × Bool)),
+          FiniteMonoidMortality.matrixWord
+                (FiniteMonoidMortality.blockMortalityDigit FiniteMonoidMortality.smallBlockDim
+                  FiniteMonoidMortality.smallBlockDigit)
+                w =
+              0 ∧
+            w.length = k1 + 4 * k2) ∧
+        ∀ (w : List (FiniteMonoidMortality.smallBlockIndex k1 k2 × Bool)),
+          FiniteMonoidMortality.matrixWord
+                (FiniteMonoidMortality.blockMortalityDigit FiniteMonoidMortality.smallBlockDim
+                  FiniteMonoidMortality.smallBlockDigit)
+                w =
+              0 →
+            k1 + 4 * k2 ≤ w.length
+'FiniteMonoidMortalityPalomar.proposition_sharp_small_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteMonoidMortalityPalomar.proposition_planar_block_irreducible : ∀ (U : Submodule ℝ (Fin 2 → ℝ)),
+  (∀ x ∈ U, (FiniteMonoidMortality.mortalityRotation.map ⇑(Int.castRingHom ℝ)).mulVec x ∈ U) → U = ⊥ ∨ U = ⊤
+'FiniteMonoidMortalityPalomar.proposition_planar_block_irreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteMonoidMortalityPalomar.proposition_bounded_periodic_no_uniform_bound : ∀ (N : ℕ),
+  Module.finrank ℝ ℂ = 2 ∧
+    ∃ (T : Bool → ℂ →L[ℝ] ℂ),
+      Bornology.IsBounded (Set.range (FiniteMonoidMortality.continuousWord T)) ∧
+        (∀ (a : Bool), (Set.range fun (k : ℕ) => T a ^ k).Finite) ∧
+          (∃ (w : List Bool), FiniteMonoidMortality.continuousWord T w = 0) ∧
+            ∀ (w : List Bool), w.length ≤ N → FiniteMonoidMortality.continuousWord T w ≠ 0
+'FiniteMonoidMortalityPalomar.proposition_bounded_periodic_no_uniform_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteMonoidMortalityPalomar.theorem_slp_real : ∀ {A : Type u_1} {n : ℕ} (M : A → Matrix (Fin n) (Fin n) ℝ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    ∃ (p : List (FiniteMonoidMortality.WordGate A)),
+      FiniteMonoidMortality.wordProgramValid p ∧
+        0 < p.length ∧
+          (∀ (v : List A),
+              (FiniteMonoidMortality.matrixWord M (FiniteMonoidMortality.wordProgramRoot p)).rank ≤
+                (FiniteMonoidMortality.matrixWord M v).rank) ∧
+            (FiniteMonoidMortality.wordProgramRoot p).length ≤
+                FiniteMonoidMortality.minimumRankBound n
+                  (FiniteMonoidMortality.matrixWord M (FiniteMonoidMortality.wordProgramRoot p)).rank ∧
+              p.length ≤ FiniteMonoidMortality.mortalitySLPGateBound n
+'FiniteMonoidMortalityPalomar.theorem_slp_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteMonoidMortalityPalomar.theorem_slp_rational : ∀ {A : Type u_1} {n : ℕ} (M : A → Matrix (Fin n) (Fin n) ℚ),
+  (Set.range (FiniteMonoidMortality.matrixWord M)).Finite →
+    ∃ (p : List (FiniteMonoidMortality.WordGate A)),
+      FiniteMonoidMortality.wordProgramValid p ∧
+        0 < p.length ∧
+          (∀ (v : List A),
+              (FiniteMonoidMortality.matrixWord M (FiniteMonoidMortality.wordProgramRoot p)).rank ≤
+                (FiniteMonoidMortality.matrixWord M v).rank) ∧
+            (FiniteMonoidMortality.wordProgramRoot p).length ≤
+                FiniteMonoidMortality.minimumRankBound n
+                  (FiniteMonoidMortality.matrixWord M (FiniteMonoidMortality.wordProgramRoot p)).rank ∧
+              p.length ≤ FiniteMonoidMortality.mortalitySLPGateBound n
+'FiniteMonoidMortalityPalomar.theorem_slp_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteMonoidMortalityPalomar.theorem_slp_value_correct : ∀ {A : Type u_1} {R : Type u_2} [inst : Monoid R] (M : A → R)
+  (p : List (FiniteMonoidMortality.WordGate A)),
+  FiniteMonoidMortality.wordProgramValue M p = (List.map M (FiniteMonoidMortality.wordProgramRoot p)).prod
+'FiniteMonoidMortalityPalomar.theorem_slp_value_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteMonoidMortalityPalomar.theorem_slp_gate_bound_cubic : ∀ (n : ℕ),
+  FiniteMonoidMortality.mortalitySLPGateBound n = n ^ 3 + n ^ 2 + 3 * n + 1
+'FiniteMonoidMortalityPalomar.theorem_slp_gate_bound_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]

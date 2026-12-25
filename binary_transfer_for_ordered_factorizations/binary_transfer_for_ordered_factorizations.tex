@@ -1,6 +1,10 @@
 \documentclass[11pt]{article}
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
 
 \usepackage[T1]{fontenc}
+\input glyphtounicode
+\pdfgentounicode=1
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
 \usepackage[margin=1in]{geometry}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
@@ -14,8 +18,7 @@
 \title{A binary transfer for ordered factorizations\\
        and a five-factor overlap bound}
 \author{}
-\date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
-      \small Revision r5 \quad 1 December 2026 \quad \href{https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r5/binary_transfer_for_ordered_factorizations}{Archived edition}}
+\date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]\small Revision r6 \(\cdot\) 25 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r6/binary_transfer_for_ordered_factorizations}{Archived edition}}
 
 \begin{document}
 \maketitle
@@ -355,10 +358,14 @@ word outside \(N_i\). Thus \(C(p,q)\) for \(N_i\) implies
 \(C(p,q)\) for \(M_i\).
 
 \section{Lean verification}
-The accompanying Lean project checks all clauses of
+The standalone Lean~4.37.1 project checks all clauses of
 Theorems~\ref{thm:transfer} and~\ref{thm:delay}, including membership in each
 slot under the embedding and the equivalence with \(C(4,4)\). It also checks
-the explicit four-letter and binary examples. The \href{https://github.com/egilburg/aimath/blob/binary_transfer_for_ordered_factorizations-r5/binary_transfer_for_ordered_factorizations/verification/CLAIM_MAP.txt}{claim map}
+the stability criterion, the explicit four-letter and binary examples, unary
+alphabet minimality, and slot-wise overlap pullback. The
+\href{https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/binary_transfer_for_ordered_factorizations/verification/CLAIM_MAP.md}{claim map}
+in the
+\href{https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/binary_transfer_for_ordered_factorizations}{standalone Lean project}
 identifies the declarations and gives reproduction instructions.
 
 \begin{thebibliography}{9}

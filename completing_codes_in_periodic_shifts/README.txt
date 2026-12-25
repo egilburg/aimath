@@ -1,23 +1,23 @@
-COMPLETING CODES IN PERIODIC SHIFTS
-Revision r3 (public-format edition)
-Source: github.com/egilburg/aimath
-Edition archive: https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r3/completing_codes_in_periodic_shifts
+Completing codes in periodic shifts
+Revision r4, 25 December 2026
 
-An ordinary code contained in one periodic orbit's factor language can be
-completed within the orbit by adding at most one word while preserving
-unique decipherability. This answers Béal and Perrin's Remark 2 in the
-irreducible sofic setting at entropy zero. The report gives a length bound
-for finite inputs and extends to finite unions of periodic orbits.
+Theorem 1, Example 2, Lemma 3, the Section 5 length bounds, Corollary 4,
+and the Section 3 bordered counterexample carry over from r3. The
+standalone Lean 4.37.1 project verifies these claims and exposes ten
+statements through Comparator.
 
-Read completing_codes_in_periodic_shifts.pdf.
-Build the report from the two TeX files with sh build_report.sh (Latexmk
-and pdfTeX). The bibliography is included in the main TeX file.
-See citation.bib for the exact edition and public locator.
+Run ./build_report.sh with pdfLaTeX to rebuild the report. The bibliography
+is embedded in the TeX file. See verification/ for statement correspondence
+and verification commands.
 
-Lean 4.33.1 checks the report's core results. The precise scope is in
-verification/CLAIM_MAP.txt. Verification and reproduction instructions
-are in verification/BUILD_AND_AUDITS.txt. No human expert review is recorded.
+Report archive
+https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r4/completing_codes_in_periodic_shifts
 
-See CORRECTIONS.txt for reporting an issue.
-CC BY 4.0 covers the report and included project-created material.
-For dependency and third-party notices see THIRD_PARTY_NOTICES.txt.
+Pinned standalone Lean project
+https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/completing_codes_in_periodic_shifts
+
+Claim map
+https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/completing_codes_in_periodic_shifts/verification/CLAIM_MAP.md
+
+Originally formalized edition r3
+https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r3/completing_codes_in_periodic_shifts

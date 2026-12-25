@@ -1,4 +1,6 @@
 \documentclass[11pt]{article}
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
 \usepackage[T1]{fontenc}
 \input glyphtounicode
 \pdfgentounicode=1
@@ -20,8 +22,7 @@
 
 \title{Completing codes in periodic shifts}
 \author{}
-\date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
-      \small Revision r3 \quad 29 November 2026 \quad \href{https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r3/completing_codes_in_periodic_shifts}{Archived edition}}
+\date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]\small Revision r4 \(\cdot\) 25 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r4/completing_codes_in_periodic_shifts}{Archived edition}}
 
 \begin{document}
 \maketitle
@@ -220,11 +221,13 @@ for a finite union both preserve finiteness and regularity,
 since they add only finitely many words.
 
 \section{Lean verification}
-The accompanying Lean development checks Theorem~\ref{thm:periodic},
+The standalone Lean~4.37.1 project checks Theorem~\ref{thm:periodic},
 Lemma~\ref{lem:power}, the length bound and Corollary~\ref{cor:union}. It also checks
 the code properties in the two examples. The
-\href{https://github.com/egilburg/aimath/blob/completing_codes_in_periodic_shifts-r3/completing_codes_in_periodic_shifts/verification/CLAIM_MAP.txt}{claim map and Lean supplement} give the
-corresponding declarations, scope and reproduction instructions. The auxiliary observations after
+\href{https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/completing_codes_in_periodic_shifts/verification/CLAIM_MAP.md}{claim map}
+in the
+\href{https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/completing_codes_in_periodic_shifts}{standalone Lean project}
+gives the corresponding declarations, scope and reproduction instructions. The auxiliary observations after
 the bordered example and the concluding remarks on regularity and
 positive entropy are given as written arguments.
 

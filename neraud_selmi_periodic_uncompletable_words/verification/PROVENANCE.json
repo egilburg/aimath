@@ -1,14 +1,13 @@
 {
   "edition": "public",
-  "revision": "r5",
-  "edition_date": "2026-12-03",
+  "revision": "r6",
+  "edition_date": "2026-12-25",
   "human_expert_review": {
     "status": "not_recorded_for_this_edition"
   },
   "proof_review": [
     {
       "model": "OpenAI Codex LLM",
-      "model_detail": "Exact runtime model label unconfirmed",
       "role": "Independent adversarial reviewer of the complete written proof",
       "completed_on": "2026-11-30",
       "scope": "All abstracted claims, the exact counterexample, separator and period minima, the proof for arbitrary finite alphabets, and the attribution and quantitative comparisons.",
@@ -19,7 +18,6 @@
     },
     {
       "model": "OpenAI Codex, GPT-6 family",
-      "model_detail": "A GPT 6.2 Astra model selection was requested for the review agent. The reviewer could not verify the exact backend variant.",
       "role": "Independent adversarial reviewer of the complete written proof",
       "completed_on": "2026-12-01",
       "scope": "Retained height-five example and all-alphabet delay-zero minimum height. New all-height binary lift and saturation, the construction-specific 88 cutoff, and the distinct-gap theorem including the reversal case.",
@@ -29,45 +27,51 @@
       "target": {
         "file": "neraud_selmi_periodic_uncompletable_words.tex",
         "sha256": "624851e268cc0029c449435258fb0a51d3ce0883543825c4186ac5c745f4151a",
-        "correspondence": "Proof text identical to the independently reviewed edition. The title block and verification link are rendered in public format."
+        "correspondence": "Proof text identical to the independently reviewed edition. The title block and verification link are rendered in public format.",
+        "edition": "r4",
+        "url": "https://github.com/egilburg/aimath/blob/951a09d1d84f75c2e2a24fa49c375022872e7d4a/neraud_selmi_periodic_uncompletable_words/neraud_selmi_periodic_uncompletable_words.tex"
       }
     }
   ],
   "proof_review_reuse": {
     "edition": "r4 public",
-    "written_proofs": "Same text, with revised title metadata, disclosure and verification scope.",
-    "sha256": "624851e268cc0029c449435258fb0a51d3ce0883543825c4186ac5c745f4151a"
+    "sha256": "624851e268cc0029c449435258fb0a51d3ce0883543825c4186ac5c745f4151a",
+    "url": "https://github.com/egilburg/aimath/blob/951a09d1d84f75c2e2a24fa49c375022872e7d4a/neraud_selmi_periodic_uncompletable_words/neraud_selmi_periodic_uncompletable_words.tex",
+    "written_proofs": "The reviewed arguments, constructions, tables and finite checks are unchanged through r5 and r6. The revised text updates the title block, disclosure and verification references."
   },
   "lean": {
-    "toolchain": "leanprover/lean4:v4.33.1",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "repository": "https://github.com/egilburg/aimath",
+    "revision": "cc8bc2acb329984d563a93e91ade985a69b3c936",
+    "project_path": "neraud_selmi_periodic_uncompletable_words",
     "dependency": {
       "repository": "https://github.com/leanprover-community/mathlib4.git",
-      "revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+      "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
     },
     "commands": [
-      "cd lean",
-      "LAKE_ARTIFACT_CACHE=false lake build NeraudSelmiPeriodic",
-      "lake env lean Audit.lean"
+      "LAKE_ARTIFACT_CACHE=false lake build Challenge",
+      "LAKE_ARTIFACT_CACHE=false lake build",
+      "lake env lean -DwarningAsError=true Audit.lean",
+      "lake comparator --paranoid"
     ],
-    "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
-    "checked_on": "2026-12-03",
-    "environment": "Linux x86_64. The standalone build began with an empty project build directory and reused the pinned public dependency artifacts.",
-    "outcome": "Compilation succeeded. The selected statements match the canonical build after renaming the word foundations and normalizing whitespace.",
+    "checked_on": "2026-12-25",
+    "environment": "Linux x86_64 with bubblewrap sandbox. Clean rebuild from an empty .lake/build directory using pinned Mathlib artifacts.",
+    "outcome": "Clean build succeeded (2,085 jobs, 0 warnings outside Challenge.lean). Audit.lean passed with -DwarningAsError=true. Sandboxed lake comparator --paranoid accepted all 14 endpoints across all 6 independent kernels (Lean paranoid, lean4lean, nanoda, con-leche, con-ron, Lean default).",
     "axiom_audit": {
-      "count": 134,
+      "count": 148,
       "allowed_foundations": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "receipt": "verification/lean-axioms.txt"
+      "receipt": "verification/DECLARATIONS.txt"
     },
-    "scope": "Theorem 1, Lemmas 2–3, Corollary 4, Theorem 5, Corollary 6, Theorems 7–8, both appendix certificates and the construction-specific height-87 endpoint.",
+    "scope": "Theorem 1, Lemmas 2–3, Corollary 4, Theorem 5, Corollary 6, Theorems 7–8 (general and least delay), uniform k+C refutation, quadratic witness lower bound, Appendix A shortest missing factor and 23-pattern certificates, Appendix B 2,047 short seed gaps, 7 tail periods, height-87 endpoint, and exact onset 88.",
     "source_closure": "verification/source_closure.json"
   },
   "computational_checks": [
     {
-      "checked_on": "2026-12-03",
+      "checked_on": "2026-12-25",
       "command": "python3 -I -S -B -W error verification/check_finite_claims.py",
       "sha256": "7fc0b32ffe64048bbd4416c09109eab2c85d612b1c5baf5216f250aefa4dbf60",
       "exit_code": 0,
@@ -80,7 +84,7 @@
       ]
     },
     {
-      "checked_on": "2026-12-03",
+      "checked_on": "2026-12-25",
       "command": "python3 -I -S -B -W error verification/check_lift.py",
       "sha256": "806ea69ed816bc0ae68916a5da5259129ad1c4b1cd4d4ee6cb6897580b53842e",
       "exit_code": 0,
@@ -91,15 +95,31 @@
     }
   ],
   "artifact_validation": {
-    "checked_on": "2026-12-03",
-    "command": "sh build_report.sh",
-    "outcome": "13 pages. Two independent builds produced byte-identical PDFs. Edition label, disclosure, verification scope and PDF links checked.",
-    "pdf_sha256": "64a5457e8041023a20b556a2ca714b5830d55ffd87fbc30e710f0a6824537951",
+    "checked_on": "2026-12-25",
+    "command": "./build_report.sh",
+    "engine": "pdfTeX-1.40.26",
+    "outcome": "Two clean builds produced byte-identical PDFs in the same environment. Checked 13 rendered pages, the disclosure, 15 distinct external link targets and internal references. The final pass had no warnings or overfull boxes.",
+    "pdf_sha256": "06964c8c596b9330f46077119f5787a05d341e9dea683fcdfb0beedd4eef1116",
     "source_sha256": {
-      "neraud_selmi_periodic_uncompletable_words.tex": "8a1cd387b507bd4388e9ad5139f9636fb48393bb252802c3eb43fe72d9f07dc2",
-      "disclosure.tex": "9ba1458ef023b30b0975c98d991cf0a656c8967b1b3afe70e858e539b171f8b0",
-      "verification/check_lift.py": "806ea69ed816bc0ae68916a5da5259129ad1c4b1cd4d4ee6cb6897580b53842e",
-      "build_report.sh": "8af2fac4602b04653b8dc53c94b5023cbca1c9e48dfe7debda5988f959c695f6"
+      "neraud_selmi_periodic_uncompletable_words.tex": "c689c81a3a0304fb6c6fef2e74bff23f6b7d1b506250495f997a3852d2a8c132",
+      "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+      "build_report.sh": "97eb1393c702453e1bb0ea4419a1cb96e498953cabe290650611df8a1abb7ffc",
+      "verification/check_lift.py": "806ea69ed816bc0ae68916a5da5259129ad1c4b1cd4d4ee6cb6897580b53842e"
     }
-  }
+  },
+  "model_credit": {
+    "source": "submitter_reported",
+    "models": [
+      "Astra",
+      "Gemini Neon"
+    ],
+    "scope": "Mathematical development and cross-checking."
+  },
+  "immediate_predecessor": {
+    "edition": "r5 public",
+    "sha256": "8a1cd387b507bd4388e9ad5139f9636fb48393bb252802c3eb43fe72d9f07dc2",
+    "url": "https://github.com/egilburg/aimath/blob/93f2bfc4e950cc16ccddf4e331538d1dad30224a/neraud_selmi_periodic_uncompletable_words/neraud_selmi_periodic_uncompletable_words.tex"
+  },
+  "historical_credit": "The r5 report credits GPT 6.2 Astra and Gemini Neon for mathematical review.",
+  "edition_url": "https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r6/neraud_selmi_periodic_uncompletable_words"
 }

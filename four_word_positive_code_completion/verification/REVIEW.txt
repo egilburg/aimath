@@ -1,17 +1,18 @@
 A sharp four-word obstruction to positive code completion
-Written proof review, 2026-12-13
+Written proof review notes (carried forward from r2 to r3, 2026-12-25)
 
-The edition retains the reviewed construction and cut proof. Codex
-performed adversarial read-back against the cited sources and the
-Lean statements. The review checked the unrestricted extension
-argument, the signed completion identity, unique decipherability,
-maximality, transport to larger alphabets and the six-letter depth.
+Edition r3 preserves the exact mathematical statements, proofs, examples, and
+bibliography reviewed in r2 (2026-12-13). Only the title-block edition line,
+canonical disclosure template, deterministic PDF build script, and Lean
+verification links (pointing to the standalone Lean 4.37.1 proof project) were
+updated.
 
-Exact arithmetic reproduced the written coefficient identities,
-the 111-word binary code, its Kraft sum, and the Sardinas–Patterson
-calculation. The length-five recurrence was checked on 364 words
-over three letters including the empty word.
+The r2 review (Codex adversarial read-back) checked the unrestricted extension
+argument, the signed completion identity, unique decipherability, maximality,
+transport to larger alphabets, the six-letter depth, the 111-word binary code,
+its Kraft sum, Sardinas-Patterson calculation, and the length-five recurrence
+on 364 words over three letters including the empty word.
 
-The at-most-three-word completion theorem and the two prescribed
-length bounds have the exact external scope recorded in CLAIM_MAP.txt.
-No human expert review is recorded for this edition.
+The at-most-three-word completion theorem and the two prescribed length bounds
+have the exact external scope recorded in CLAIM_MAP.txt. No human expert review
+is recorded for this edition.

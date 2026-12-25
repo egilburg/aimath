@@ -397,3 +397,63 @@ D’Alessandro and refutes de Luca’s Conjectures 2 and 3. Lean verifies all
 three theorems.
 Edition archive: https://github.com/egilburg/aimath/tree/commutative_prefix_powers-r1/commutative_prefix_powers
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers
+
+2026-12-25-r4 — Completing codes in periodic shifts
+
+The report carries over the mathematical statements, proofs and examples from
+r3, updating the disclosure template and linking the standalone Lean 4.37.1
+project. Lean verifies Theorem 1, Lemma 3, the Section 5 length bounds,
+Corollary 4 and both examples, exposing ten statements through Comparator.
+Edition archive: https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r4/completing_codes_in_periodic_shifts
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/completing_codes_in_periodic_shifts
+
+2026-12-25-r6 — A binary transfer for ordered factorizations and a five-factor overlap bound
+
+The report carries over the mathematical statements, proofs and examples from
+r5, updating the disclosure template and linking the standalone Lean 4.37.1
+project. Lean verifies Theorems 1 and 2, the stability criterion, the explicit
+four-letter and binary examples, unary alphabet minimality and slot-wise
+overlap pullback, exposing nine statements through Comparator.
+Edition archive: https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r6/binary_transfer_for_ordered_factorizations
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/binary_transfer_for_ordered_factorizations
+
+2026-12-25-r3 — A sharp four-word obstruction to positive code completion
+
+The report carries over the mathematical statements, proofs, examples and
+bibliography from r2, updating the disclosure template and linking the
+standalone Lean 4.37.1 project. Lean verifies Theorem 1 (with the minimum-of-four
+deduction conditional on the explicit SmallCodeCompletion A hypothesis), the
+factorization equivalence, the six-letter cut obstruction, Li's 111-word binary
+completion and alphabet enlargement, unary necessity, sign minimality and
+depth-five consistency, exposing ten statements through Comparator.
+Edition archive: https://github.com/egilburg/aimath/tree/four_word_positive_code_completion-r3/four_word_positive_code_completion
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/four_word_positive_code_completion
+
+2026-12-25-r5 — Minimum-Rank and Mortality Bounds for Finite Real Matrix Monoids
+
+The report carries over the mathematical statements, proofs and examples
+from r4, updating the Lean citation, disclosure template, deterministic PDF build
+script, and links to the standalone Lean 4.37.1 project. Lean verifies the real
+and rational minimum-rank and mortality bounds B(n, s) and B(n, 0), the exact r2
+comparison, the sharp planar threshold four with its integer attaining pair,
+invariant-flag and small-factor bounds, sharp independent integer block systems
+and planar irreducibility, the bounded individually periodic planar boundary
+example, and cubic-size minimum-rank straight-line program existence with monoid
+evaluation correctness, exposing eighteen statements through Comparator.
+Edition archive: https://github.com/egilburg/aimath/tree/mortality-r5/mortality
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/mortality
+
+2026-12-25-r6 — A counterexample to the Néraud–Selmi conjecture on periodic uncompletable words
+
+The report carries over the mathematical statements, proofs, tables, finite
+checks and bibliography from r5, removing the legacy bundled lean/ supplement,
+updating the disclosure template, deterministic pdflatex build script, and
+Section 8 links to the standalone Lean 4.37.1 project. Lean verifies Theorem 1,
+Lemmas 2–3, Corollary 4, Theorem 5, Corollary 6, Theorem 7 with its unique-root
+saturation, uniform k+C refutation and quadratic witness lower bound, Theorem 8
+for arbitrary and least finite deciphering delay (including bidirectional finite
+delay), Appendix A's shortest missing factor 20 and 23 root patterns, and
+Appendix B's 2,047 short seed gaps, 7 tail periods, height-87 endpoint and
+exact onset 88, exposing fourteen statements through Comparator.
+Edition archive: https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r6/neraud_selmi_periodic_uncompletable_words
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words

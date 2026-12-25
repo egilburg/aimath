@@ -4,6 +4,7 @@
 \hypersetup{pdftitle={Minimum-Rank and Mortality Bounds for Finite Real Matrix Monoids}}
 \begin{document}
 \maketitle
+\newcommand{\ReportLeanVerified}{}
 \input{disclosure}
 \begin{abstract}
 For a family of real \(n\times n\) matrices whose entire product monoid is finite, let \(s\) be its minimum rank. We prove that a word attaining rank \(s\) has length at most
@@ -13,7 +14,7 @@ For a family of real \(n\times n\) matrices whose entire product monoid is finit
 In the mortal case this gives \(B(n,0)=\Theta(n2^n)\), improving the \(\Theta(n^2 2^n)\) bound in revision r2 of this report. Over the rationals, it improves Kiefer and Ryzhikov's (2026) bound \(3^{n^2}\) for both mortality and minimum-rank diameter, and Almeida and Steinberg's (2009) universal mortality bound \((2n-1)^{n^2}-1\) for \(n>1\). We also prove the sharp universal mortality threshold four in dimension two, additive bounds along invariant flags with sharp examples for factors of dimensions one and two, and existence of a minimum-rank witness with at most \(n^3+n^2+3n+1\) straight-line-program gates. A bounded, individually periodic pair on the real plane shows why finiteness of the entire monoid matters. These statements have accompanying Lean proofs; the compressed-witness result asserts existence, without a polynomial-time synthesis claim.
 \end{abstract}
 
-\section{Scope, bounds and prior work}
+\section{Scope, bounds and prior work}\label{sec:scope}
 For an arbitrary indexing set \(A\), let \(M_a\in M_n(\R)\) and put
 \[
  M_{a_1\cdots a_m}=M_{a_1}\cdots M_{a_m},\qquad M_\epsilon=I_n,
@@ -33,7 +34,7 @@ The same assertion holds over \(\Q\). In particular, if \(S\) is mortal then a z
 The expression is nonnegative for \(0\leq s\leq n\). Its Lean definition adds the nonnegative terms before natural-number subtraction; Section~\ref{sec:budget} proves an additive identity justifying the displayed integer formula.
 
 \subsection{Mathematical changes from r2 to r3}
-Revision r4 changes presentation and disclosure only; its mathematical content and Lean proof are unchanged from r3. The mathematical comparison below is the change introduced from r2 to r3.
+Revisions r4 and r5 change presentation, disclosure, and standalone Lean verification links only; the mathematical content is unchanged from r3. The mathematical comparison below is the change introduced from r2 to r3.
 
 Revision r2 \cite{PreviousEdition} proved only the mortality bound
 \[
@@ -207,11 +208,11 @@ Start with one empty-word gate. At a rank-descent step retain the old output gat
 The formal representation lists later gates before their dependencies and uses validated relative references into the tail; this is the same acyclic construction in reverse storage order. The empty gate is counted. The theorem establishes a small witness, not a polynomial-time procedure to discover it. In particular, it does not bound the cost of finding the invariant forms, choosing middle words, or representing arbitrary real coefficients. Specialized zero--one monoids have stronger constructive results \cite{KR2025}.
 
 \section{Formal verification and limits}
-The accompanying Lean 4.33.1 project \cite{Lean}, with pinned mathlib \cite{Mathlib}, uses the namespace \texttt{FiniteMonoidMortality}. Its single entry point is \texttt{Publication.lean}; \texttt{Audit.lean} checks endpoint statements and transitive axioms, and \texttt{Specification.lean} checks the advertised source statements after the documented renaming. The module guide and claim map identify the precise formal coverage.
+The accompanying \href{https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/mortality}{standalone Lean 4.37.1 project} \cite{Lean}, with pinned mathlib \cite{Mathlib}, uses the library namespace \texttt{FiniteMonoidMortality} and exports 18 compared statements in the namespace \texttt{FiniteMonoidMortalityPalomar}. Its Mathlib-only statement file is \href{https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/mortality/Challenge.lean}{\texttt{Challenge.lean}}, its proof entrypoint is \href{https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/mortality/Solution.lean}{\texttt{Solution.lean}}, and \href{https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/mortality/Audit.lean}{\texttt{Audit.lean}} checks endpoint statements and transitive axioms. The \href{https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/mortality/verification/CLAIM_MAP.md}{Lean claim map} and \href{https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/mortality/README.md}{project guide} identify the precise formal coverage and build commands.
 
-The development formalizes the real and rational minimum-rank bounds, mortality specialization and comparison with r2; the planar upper bound and the explicit integer lower example; quotient actions and flag bounds; exact thresholds of the independent block construction and irreducibility of its planar component; the bounded plane counterexample; and valid compressed witness existence with evaluation correctness. The real block sharpness interpretation uses scalar extension of the explicitly formalized integer construction. The general representation-image interpretation in Section 1 and bibliographic priority comparisons are prose consequences or historical statements, not separate formal declarations.
+The development formalizes the real and rational minimum-rank bounds, mortality specialization and comparison with r2; the planar upper bound and the explicit integer lower example; quotient actions and flag bounds; exact thresholds of the independent block construction and irreducibility of its planar component; the bounded plane counterexample; and valid compressed witness existence with evaluation correctness. The real block sharpness interpretation uses scalar extension of the explicitly formalized integer construction. The general representation-image interpretation in Section~\ref{sec:scope} and bibliographic priority comparisons are prose consequences or historical statements, not separate formal declarations.
 
-The proof package is extracted at declaration level from shared research code. Its endpoint assumptions and definitions are checked against the pinned source, and the extracted project is rebuilt with an empty project build directory. The endpoint audits allow only Lean's standard propositional extensionality, classical choice and quotient soundness axioms; no project axiom or admitted proof supports these results. These checks concern the encoded propositions. They do not establish global optimality, historical novelty, or the deferred algorithmic claims.
+The standalone proof project ports the 25 focused modules from r4 to the Lean 4.37.1 module system, rebuilds from an empty project build directory, passes \texttt{Audit.lean} with warnings as errors, and passes sandboxed \texttt{lake comparator {-}{-}paranoid} across six independent kernels. The endpoint audits allow only Lean's standard propositional extensionality, classical choice and quotient soundness axioms; no project axiom or admitted proof supports these results. These checks concern the encoded propositions. They do not establish global optimality, historical novelty, or the deferred algorithmic claims.
 
 \bibliographystyle{plain}
 \bibliography{bibliography}

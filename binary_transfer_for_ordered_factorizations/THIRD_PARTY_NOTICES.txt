@@ -1,5 +1,8 @@
 CC BY 4.0 covers the report and included project-created material.
-The works cited in the report retain their own rights. TeX Live inputs,
-Lean 4, Mathlib and Mathlib's dependencies are installed separately and
-retain their licenses and notices. Lean 4 and Mathlib use Apache 2.0.
-Exact Lean dependency revisions are pinned in lean/lake-manifest.json.
+The cited works retain their own rights. TeX Live inputs, Lean 4,
+Mathlib, and the dependencies pinned in the standalone Lean project’s
+lake-manifest.json are installed separately and carry their own licenses
+and notices. Lean 4 and Mathlib use Apache 2.0.
+
+Pinned Lean dependency manifest
+https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/binary_transfer_for_ordered_factorizations/lake-manifest.json

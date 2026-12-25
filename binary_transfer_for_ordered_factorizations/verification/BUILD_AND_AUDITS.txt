@@ -1,23 +1,14 @@
-Verification and reproducibility
-Report revision r5
+Standalone Lean 4.37.1 project
+https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/binary_transfer_for_ordered_factorizations
 
-Build the PDF from the package root with `sh build_report.sh`.
-The mathematical text and bibliography are carried forward from public r3.
+Run from the proof project:
+  LAKE_ARTIFACT_CACHE=false lake build Challenge
+  LAKE_ARTIFACT_CACHE=false lake build
+  lake env lean -DwarningAsError=true Audit.lean
+  lake comparator --paranoid
 
-From lean/, with elan and the pinned public dependencies available:
-
-    LAKE_ARTIFACT_CACHE=false lake build BinaryTransfer
-    lake env lean -DwarningAsError=true Audit.lean
-
-The Lake manifest pins Mathlib to 0df444a360eaa60ab8c11dca51a86af692955474.
-The source and standalone statements agree under the package namespace
-mapping. The standalone audit checks 60 declarations, using only
-propext, Classical.choice and Quot.sound. The build reports linter and
-deprecation warnings in reused support code. The audit passes with
-warnings treated as errors.
-
-Stability.lean defines the overlap condition and proves the stability
-criterion. Transfer.lean proves Theorem 1. FiveFactorOverlap.lean proves
-Theorem 2. Instance.lean checks applications and the overlap pullback.
-The Foundation modules support these results and the explicit examples.
-See CLAIM_MAP.txt for exact scope and PROVENANCE.json for the receipt.
+The pinned public proof and configuration files match the passing v4.37.1
+build, axiom audit and six-kernel paranoid Comparator run. The audit covers
+70 transitive axiom checks (72 #check declarations). Comparator compares 9
+endpoints. The three permitted axioms are Classical.choice, Quot.sound and
+propext. The intentional proof holes are in Challenge.lean.

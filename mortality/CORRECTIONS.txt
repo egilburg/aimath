@@ -1,4 +1,4 @@
-Corrections — mortality, report revision 2026-09-10-r4
+Corrections — mortality, report revision 2026-12-25-r5
 
 Report an error or missing attribution through the Correction report form at
 https://github.com/egilburg/aimath/issues . Include the immutable edition/commit,
@@ -13,4 +13,6 @@ are retained. A central claim found unreliable is identified as such while
 investigated; unaffected claims are distinguished. No professional review is
 implied by public release.
 
-R3 introduced the mathematical improvement; r4 changes presentation and disclosure only. See CHANGES.txt.
+Edition r3 introduced the mathematical improvement; r4 changed presentation and
+disclosure only; r5 updates the disclosure template and links to the standalone
+Lean 4.37.1 proof project. See CHANGES.txt.

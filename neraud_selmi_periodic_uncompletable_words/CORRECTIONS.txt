@@ -1,7 +1,15 @@
 CORRECTIONS
-Revision r5
+Revision r6
 
 Report issues at https://github.com/egilburg/aimath/issues
 Include the edition, page or theorem, and evidence or a minimal
 example. Confirmed corrections can be identified in a dated
 later edition. Earlier editions are retrievable through their tags.
+
+Changes from r5 to r6:
+- Migrated the standalone Lean formalization from Lean 4.33.1 (bundled under
+  lean/) to the shared Lean 4.37.1 module-system / Palomar Comparator format at
+  commit cc8bc2acb329984d563a93e91ade985a69b3c936.
+- Updated Section 8 Verification scope links, disclosure template, and
+  deterministic pdflatex build script. All mathematical statements, proofs,
+  tables, finite checks, and bibliography entries are unchanged from r5.

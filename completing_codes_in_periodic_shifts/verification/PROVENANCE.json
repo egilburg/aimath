@@ -1,39 +1,45 @@
 {
-  "edition": "r3",
-  "proof_review": [
-    {
-      "model": "GPT 6.2 Astra",
-      "completed_on": null,
-      "recorded_on": "2026-11-28",
-      "scope": "Theorem 1, overlap and deletion in Lemma 3, length bound, Corollary 4 and closest cited statements.",
-      "limits": "Published priority remains open."
-    },
-    {
-      "model": "Gemini Neon",
-      "completed_on": null,
-      "recorded_on": "2026-11-28",
-      "scope": "Theorem 1, Lemma 3, finite length bound, Corollary 4 and examples.",
-      "limits": "The reported 335-instance checks are reviewer-reported and were not replayed as part of this archive."
-    }
-  ],
-  "human_expert_review": {
-    "status": "not_recorded"
-  },
-  "lean": {
-    "status": "passed",
-    "checked_on": "2026-11-29",
-    "toolchain": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
-    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "checked_declarations": 35,
-    "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
+  "edition": "r4",
+  "originally_formalized_edition": "https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r3/completing_codes_in_periodic_shifts",
+  "written_proof": {
+    "source_edition": "r3",
+    "edition_check": "The mathematical statements, arguments, examples and references match r3. The r3 record retains the 2026-11-28 written proof review.",
+    "named_review_credit": [
+      "GPT 6.2 Astra",
+      "Gemini Neon"
     ],
-    "scope": "Theorem 1 and its explicit and finite forms, Lemma 3, the Section 5 length bounds, Corollary 4, and central properties of both examples",
-    "limits": "Regularity preservation, positive-entropy synthesis, sofic classification and auxiliary period and phase observations remain written.",
-    "instructions": "verification/BUILD_AND_AUDITS.txt",
-    "source_closure": "verification/source_closure.json",
-    "checked_input_binding": "The standalone proof, compiler pin, dependency lock, build configuration and audit have identical hashes."
-  }
+    "named_review_credit_source": "Retained from the r3 provenance record.",
+    "recorded_on": "2026-11-28"
+  },
+  "model_credit": {
+    "source": "submitter_reported",
+    "models": [
+      "Astra",
+      "Gemini Neon"
+    ],
+    "scope": "Mathematical development and cross-checking."
+  },
+  "human_expert_review": "unrecorded",
+  "proof_revision": "cc8bc2acb329984d563a93e91ade985a69b3c936",
+  "proof_project": "https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/completing_codes_in_periodic_shifts",
+  "scope": "See CLAIM_MAP.txt",
+  "proof_check": "The standalone Lean 4.37.1 project for r4 retains the successful build, strict axiom audit and six-kernel Comparator inputs.",
+  "comparator_targets": 10,
+  "transitive_axiom_checks": 45,
+  "verification_date": "2026-12-25",
+  "source_closure": "verification/source_closure.json",
+  "report_sha256": "3e4f7c6ebd42b4dc77cb443828ba0e9599ea7348d79cb3f540d6b552cec9dc28",
+  "artifact_validation": {
+    "checked_on": "2026-12-25",
+    "command": "./build_report.sh",
+    "engine": "pdfTeX-1.40.26",
+    "outcome": "Two clean builds produced byte-identical PDFs in the same environment. Checked 4 rendered pages, the disclosure, 7 distinct external link targets and internal references. The final pass had no warnings or overfull boxes.",
+    "pdf_sha256": "3e4f7c6ebd42b4dc77cb443828ba0e9599ea7348d79cb3f540d6b552cec9dc28",
+    "source_sha256": {
+      "completing_codes_in_periodic_shifts.tex": "b2decb7450c3ac8b85306d905a3b3ac3de99163ea5b712808f34d7f71ed02ffe",
+      "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+      "build_report.sh": "f4c84586922414051550968eb2b22ec66917a62ae715a1dfa43976025c33c97c"
+    }
+  },
+  "edition_url": "https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r4/completing_codes_in_periodic_shifts"
 }

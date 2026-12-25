@@ -1,9 +1,9 @@
 CORRECTIONS
-Report revision r3
+Report revision r4
 
 Report mathematical, formalization, attribution or exposition issues at
 https://github.com/egilburg/aimath/issues
 
-Include the report and its version, theorem/page/declaration and supporting
-evidence. Confirmed corrections can be identified by a dated later revision.
-Earlier versions remain accessible through edition tags.
+Include the report identifier (completing_codes_in_periodic_shifts),
+revision (r4), and the specific theorem, equation, reference or Lean
+declaration. Corrections are recorded in new forward revisions.

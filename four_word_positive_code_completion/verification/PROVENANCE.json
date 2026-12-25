@@ -1,11 +1,12 @@
 {
-  "date": "2026-12-13",
-  "edition": "r2",
+  "date": "2026-12-25",
+  "edition": "r3",
+  "supersedes_edition": "r2",
   "report": {
     "pdf": "four_word_positive_code_completion.pdf",
-    "pdf_sha256": "91f1a70a9cc2bab1a4e924698a507791c087e462d48a66c0bcff43fda0514ba1",
+    "pdf_sha256": "84d98f5c70b1eda45ee85de22bb00169353916fd2bcaaa9b6e3f2581c97410c7",
     "tex": "four_word_positive_code_completion.tex",
-    "tex_sha256": "900fffee0b6d9860c3e92941bf1479552fda5ac7743d7a9a4d17970498b56022"
+    "tex_sha256": "5177fd57f0ff2638115334ac9eb6825f3f13b5943591268ae379754ad654ba77"
   },
   "scope": "Four prescribed words admit an ordinary finite maximal completion over every finite alphabet containing two distinct letters, and forbid bijective positive decomposition in every code extending them. The minimum size is four using the cited small-code theorem. The cut obstruction is sharp at depth six.",
   "formal_coverage": {
@@ -20,21 +21,29 @@
     ]
   },
   "formal_check": {
-    "lean_version": "v4.33.1",
-    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "toolchain": "lean/lean-toolchain",
-    "dependency_pins": "lean/lake-manifest.json",
-    "entrypoint": "lean/FourWordCompletion.lean",
-    "build_environment": "Isolated package with empty project build directory. LAKE_ARTIFACT_CACHE=false. Existing pinned public dependency artifacts reused.",
-    "compiled_library_modules": 15,
-    "lake_jobs": 1044,
-    "statement_checks": 14,
-    "transitive_axiom_checks": 49,
+    "repository": "https://github.com/egilburg/aimath",
+    "branch": "lean",
+    "revision": "cc8bc2acb329984d563a93e91ade985a69b3c936",
+    "project_path": "four_word_positive_code_completion",
+    "comparator_path": "four_word_positive_code_completion/comparator.json",
+    "metadata_path": "four_word_positive_code_completion/formalization.yaml",
+    "lean_version": "v4.37.1",
+    "lean_commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+    "mathlib_revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "compared_declarations": 10,
+    "transitive_axiom_checks": 59,
     "allowed_axioms": [
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "independent_kernels": [
+      "Lean paranoid",
+      "lean4lean (7817 declarations)",
+      "nanoda",
+      "con-leche (7820 declarations)",
+      "con-ron (7820 declarations)",
+      "Lean default"
     ],
     "commands": "verification/BUILD_AND_AUDITS.txt",
     "claim_map": "verification/CLAIM_MAP.txt",
@@ -43,9 +52,33 @@
   },
   "written_checks": {
     "scope": "Written cut, signed construction, unique decipherability, Kraft maximality, alphabet enlargement, and the cited cardinality and length assumptions.",
-    "method": "Adversarial read-back with exact polynomial, Sardinas-Patterson, Kraft and short-word replays.",
+    "method": "Carried forward unchanged from r2 adversarial read-back; r3 PDF visually inspected on all 4 pages and verified for deterministic build and embedded URIs.",
     "status": "passed",
-    "summary": "verification/REVIEW.txt"
+    "summary": "verification/REVIEW.txt",
+    "source_edition": "r2",
+    "source_url": "https://github.com/egilburg/aimath/tree/four_word_positive_code_completion-r2/four_word_positive_code_completion",
+    "historical_credit": "GPT 6.3 Astra was credited for review of r2."
   },
-  "human_expert_review": "not_recorded"
+  "human_expert_review": "not_recorded",
+  "model_credit": {
+    "source": "submitter_reported",
+    "models": [
+      "Astra",
+      "Gemini Neon"
+    ],
+    "scope": "Mathematical development and cross-checking."
+  },
+  "artifact_validation": {
+    "checked_on": "2026-12-25",
+    "command": "./build_report.sh",
+    "engine": "pdfTeX-1.40.26",
+    "outcome": "Two clean builds produced byte-identical PDFs in the same environment. Checked 4 rendered pages, the disclosure, 7 distinct external link targets and internal references. The final pass had no warnings or overfull boxes.",
+    "pdf_sha256": "84d98f5c70b1eda45ee85de22bb00169353916fd2bcaaa9b6e3f2581c97410c7",
+    "source_sha256": {
+      "four_word_positive_code_completion.tex": "5177fd57f0ff2638115334ac9eb6825f3f13b5943591268ae379754ad654ba77",
+      "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+      "build_report.sh": "403cf45fa41e024b8e439f507a1d75a92536ad3cfae67bd82ad75f7620b647c7"
+    }
+  },
+  "edition_url": "https://github.com/egilburg/aimath/tree/four_word_positive_code_completion-r3/four_word_positive_code_completion"
 }

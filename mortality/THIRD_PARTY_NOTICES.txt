@@ -1,19 +1,24 @@
-# Third-party notices and license coverage
+Third-party notices
 
-LICENSE.txt is the full CC-BY-4.0 text for the report payload, to the extent licensed rights exist. It does not relicense public dependencies or copied license notices. No compiler binary, Mathlib checkout, dependency cache or third-party research PDF is bundled. Public dependency license/notice texts are retained unchanged. Project source comments are condensed into the report and module guide; the public module guide identifies their mathematical roles. The classical planar example is credited to Černý in the report and module guide. Names and bibliographic summaries credit their sources; no ownership of prior mathematics is asserted.
+The report and project-controlled files in this directory are distributed under
+CC BY 4.0. LICENSE.txt contains the full legal code. It does not relicense
+public dependencies or assert ownership of prior mathematics.
 
-The exception path `third_party_licenses/**` contains unmodified third-party license/notice texts, reproduced for attribution and license preservation. Lean is Apache-2.0 with its additional bundled-component notices: [Lean license](third_party_licenses/Lean-LICENSE.txt), [Lean notices](third_party_licenses/Lean-LICENSES.txt). Public dependencies retain their licenses, copied from the installations at the pinned revisions:
+No compiler binary, Mathlib checkout, dependency cache, or third-party research
+PDF is bundled here.
 
-| Dependency | Pinned revision | License / source |
-|---|---|---|
-| mathlib | `0df444a360eaa60ab8c11dca51a86af692955474` | [license](third_party_licenses/mathlib.txt); https://github.com/leanprover-community/mathlib4.git |
-| plausible | `b7eb3304aeae834b12dda98993a37f6a41f6f0bb` | [license](third_party_licenses/plausible.txt); https://github.com/leanprover-community/plausible |
-| LeanSearchClient | `5f4d51b81cbd3f6b32b156bfad9056621a040404` | [license](third_party_licenses/LeanSearchClient.txt); https://github.com/leanprover-community/LeanSearchClient |
-| importGraph | `16f02aa7642864af59f1ff0e384a015994db9118` | [license](third_party_licenses/importGraph.txt); https://github.com/leanprover-community/import-graph |
-| proofwidgets | `4be2e3d5087eeb272cf5a8853b8f9dd025ef5957` | [license](third_party_licenses/proofwidgets.txt); https://github.com/leanprover-community/ProofWidgets4 |
-| aesop | `3448c0bcc5ce01b2d1546e483ec3620e32df3d0e` | [license](third_party_licenses/aesop.txt); https://github.com/leanprover-community/aesop |
-| Qq | `92c15be17b7caf78c2ad767ec40f89052d908d81` | [license](third_party_licenses/Qq.txt); https://github.com/leanprover-community/quote4 |
-| batteries | `4488d40d070b9700d4d5a6aa342f0d40c31b2a2d` | [license](third_party_licenses/batteries.txt); https://github.com/leanprover-community/batteries |
-| Cli | `6130a47896ce867c6a4a55373441e59e565bad0f` | [license](third_party_licenses/Cli.txt); https://github.com/leanprover/lean4-cli |
+The standalone Lean 4.37.1 proof project linked by this edition
+(https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/mortality)
+fetches Lean 4 (v4.37.1) and mathlib4 (58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf)
+together with their pinned transitive dependencies separately at the pins
+declared in lean-toolchain and lake-manifest.json. Their licenses accompany
+those upstream distributions; see THIRD_PARTY_NOTICES.txt in the standalone
+Lean project.
 
-Canonical publication license: https://creativecommons.org/licenses/by/4.0/legalcode.txt and https://creativecommons.org/licenses/by/4.0/legalcode.en . The complete distributed text was obtained on 2026-09-08 from https://raw.githubusercontent.com/spdx/license-list-data/main/text/CC-BY-4.0.txt after the local canonical-URL request was denied. The license file is hashed in SHA256SUMS. This permission grants only rights the licensor can grant; it neither certifies priority nor creates copyright in mathematical facts.
+Mathematical attribution:
+- The invariant-subspace concatenation method follows Almeida and Steinberg
+  (2009), Lemma 2.4 and Proposition 2.5.
+- The planar threshold-four example realizes the classical Černý (1964)
+  three-state construction on its zero-sum plane.
+- Finite-group averaging and symmetric-matrix lifting have antecedents in
+  Protasov and Voynov (2017).
