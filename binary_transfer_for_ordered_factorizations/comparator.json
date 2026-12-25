@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BinaryTransferPalomar.section_1_stability_criterion",
+    "BinaryTransferPalomar.theorem_1_binary_transfer",
+    "BinaryTransferPalomar.section_3_four_letter_factorization",
+    "BinaryTransferPalomar.section_3_explicit_binary_instance",
+    "BinaryTransferPalomar.section_3_binary_instance_from_transfer",
+    "BinaryTransferPalomar.section_3_unary_alphabet_minimality",
+    "BinaryTransferPalomar.theorem_2_five_factor_overlap_equiv",
+    "BinaryTransferPalomar.section_4_overlap_pullback",
+    "BinaryTransferPalomar.section_4_binary_middle_direct_counterexample"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

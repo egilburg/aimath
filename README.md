@@ -39,3 +39,9 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](completing_codes_in_periodic_shifts/) ·
 [Claim map](completing_codes_in_periodic_shifts/verification/CLAIM_MAP.md) ·
 [Report edition r4](https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r4/completing_codes_in_periodic_shifts)
+
+## A binary transfer for ordered factorizations and a five-factor overlap bound
+
+[Lean project and build instructions](binary_transfer_for_ordered_factorizations/) ·
+[Claim map](binary_transfer_for_ordered_factorizations/verification/CLAIM_MAP.md) ·
+[Report edition r6](https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r6/binary_transfer_for_ordered_factorizations)

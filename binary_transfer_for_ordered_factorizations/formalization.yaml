@@ -1,0 +1,173 @@
+version: "v0.4"
+
+project:
+  name: A binary transfer for ordered factorizations and a five-factor overlap bound
+  description: >-
+    Any ordered factorization Σ* = M₁ ⋯ Mₙ (n ≥ 1) over a finite alphabet Σ
+    whose last factor's nonempty words all start with a fixed letter x transfers
+    to a same-arity ordered factorization {a, b}* = N₁ ⋯ Nₙ via an injective
+    monoid morphism e : Σ* → {a, b}* with e⁻¹(Nᵢ) = Mᵢ, preserving and
+    reflecting freeness and regularity in every slot (Theorem 1). Instantiating
+    the transfer on an explicit regular four-letter five-factor product yields a
+    binary ordered factorization into five regular submonoids with free outer
+    factors and a nonfree, infinitely generated middle factor, attaining the
+    minimal alphabet size (every factor on a unary alphabet is free). Over any
+    alphabet, the middle factor M₃ of a five-factor ordered factorization is
+    free if and only if it satisfies Krob's overlap condition C(4, 4), and if
+    and only if it satisfies C(p, q) for some finite pair (Theorem 2).
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [cs.FL, math.CO]
+  msc2020: ["68R15", "20M05", "94A45"]
+
+sources:
+  - title: A binary transfer for ordered factorizations and a five-factor overlap bound, public r5
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/34afb790e98efaf41811554ebca237b507ed4836/binary_transfer_for_ordered_factorizations/binary_transfer_for_ordered_factorizations.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: Codes limités et factorisations finies du monoïde libre
+    type: paper
+    authors: [Daniel Krob]
+    location: https://www.numdam.org/item/ITA_1987__21_4_437_0/
+    relationship: adapts
+    note: >-
+      RAIRO Informatique Théorique et Applications 21(4) (1987), 437-467.
+      Supplies the overlap delay condition C(p, q) (p. 439) and closure lemma
+      (Lemma III.4) used directly in the proof of Theorem 2 (proved internally
+      in BinaryTransfer/FiveFactorOverlap.lean and BinaryTransfer/Stability.lean),
+      as well as the cited positional freeness lower bound (Corollaries III.6,
+      III.8, III.10, III.11).
+  - title: On a factorisation of free monoids
+    type: paper
+    authors: [Marcel-Paul Schützenberger]
+    id: doi:10.2307/2033993
+    location: https://doi.org/10.2307/2033993
+    relationship: background
+    note: >-
+      Proceedings of the American Mathematical Society 16(1) (1965), 21-24.
+      Classical code-factorization framework contrasted with unrestricted
+      submonoid ordered factorizations.
+  - title: Codes and Automata
+    type: book
+    authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
+    location: https://www.cambridge.org/9780521888318
+    relationship: background
+    note: >-
+      Encyclopedia of Mathematics and its Applications, vol. 129, Cambridge
+      University Press, 2010 (p. 592). Background open-problem distinction
+      between free-factor and general submonoid ordered factorizations.
+  - title: A nonfree factor of the binary free monoid
+    type: paper
+    authors: [Astra 6.2, Christophe Cordero]
+    location: https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/1a2dca7c2009207e3e5d6a02bcfeb1d7beb43292/proofs/nonfree-binary-factor/manuscript/nonfree_factor_of_the_binary_free_monoid.pdf
+    relationship: background
+    note: >-
+      Public 2026 construction (Astra 6.2, supervised by C. Cordero) attaining
+      the binary five-factor nonfree-middle threshold directly with four cyclic
+      outer factors; cited for comparison alongside the separate signed-series
+      example used to illustrate Theorem 1.
+
+related_formalizations:
+  - id: https://github.com/egilburg/aimath/tree/34afb790e98efaf41811554ebca237b507ed4836/binary_transfer_for_ordered_factorizations/lean
+    relationship: adapts
+    note: The standalone r5 Lean 4.33.1 supplement supplied the full proof development for this v4.37.1 port.
+
+status:
+  scope: >-
+    Complete mathematical scope of the r5 report's formal claims: the Section 1
+    stability criterion (eq. 1), Theorem 1 (same-arity binary transfer with
+    injective pullback morphism, freeness equivalence, and regularity
+    equivalence, including unary source alphabets), the Section 3 four-letter
+    ordered factorization (eq. 2) and explicit binary instance (regularity,
+    outer freeness, nonfree infinitely generated middle, and failure of every
+    C(p, q)), unary alphabet minimality, Theorem 2 (five-factor middle freeness
+    iff C(4, 4) iff some finite C(p, q)), slot-wise overlap pullback, and the
+    direct overlap counterexample via e(x), e(yz), e(t). Krob's positional
+    five-factor lower bound, Schützenberger's code-factorization framework,
+    Berstel-Perrin-Reutenauer's open-problem discussion, and the cited parallel
+    binary construction remain written background outside the declared formal
+    coverage.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: Lean module-system port, exact statement comparison, and build and axiom checks.
+  notes: >-
+    The source report credits AI for the original mathematics and GPT 6.2 Astra
+    and Gemini Neon for its mathematical review. The Lean port reuses the proof
+    and license from the r5 supplement and ports it to Lean v4.37.1 with module
+    headers and Palomar Comparator entrypoints. The source report contains its
+    full AI disclosure. The public formalization is maintained in
+    https://github.com/egilburg/aimath.
+
+fidelity:
+  divergences: >-
+    In Challenge.lean and Solution.lean, the binary alphabet {a, b} is encoded
+    as Fin 2 (0 = a, 1 = b) and the four-letter alphabet {x, y, z, t} as Fin 4
+    (0 = x, 1 = y, 2 = z, 3 = t) so Challenge.lean imports only Lean core and
+    Mathlib; Solution.lean transports proofs from the inductive types
+    BinaryTransfer.Foundation.AB and BinaryTransfer.Foundation.Sigma4. The
+    four-letter ordered factorization (eq. 2) is proved in Lean directly by
+    existence and uniqueness of cuts rather than through noncommutative formal
+    power series. Written background and comparison items (Krob's five-factor
+    lower bound, Schützenberger's framework, Berstel-Perrin-Reutenauer, and the
+    parallel binary construction) are outside the formalized claim map.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The r5 provenance and claim map record review of the written arguments and
+    the earlier Lean 4.33.1 verification. Machine-checked in Lean v4.37.1 with
+    Audit.lean (-DwarningAsError=true) and sandboxed lake comparator --paranoid
+    across all 6 independent kernels (reproducible in Linux with bubblewrap and
+    verified in CI), plus independent read-back review of all 9
+    Challenge/Solution statements against the r5 report. Details are recorded in
+    verification/PORT.md. Independent human expert review is unrecorded.
+
+alignment:
+  namespace: BinaryTransferPalomar
+  statements:
+    - source: Section 1 stability criterion (eq. 1)
+      lean: BinaryTransferPalomar.section_1_stability_criterion
+      module: Solution
+      status: proved
+    - source: Theorem 1 (thm:transfer, binary transfer)
+      lean: BinaryTransferPalomar.theorem_1_binary_transfer
+      module: Solution
+      status: proved
+    - source: Section 3 four-letter ordered factorization (eq. 2)
+      lean: BinaryTransferPalomar.section_3_four_letter_factorization
+      module: Solution
+      status: proved
+    - source: Section 3 explicit binary instance
+      lean: BinaryTransferPalomar.section_3_explicit_binary_instance
+      module: Solution
+      status: proved
+    - source: Section 3 binary instance from Theorem 1
+      lean: BinaryTransferPalomar.section_3_binary_instance_from_transfer
+      module: Solution
+      status: proved
+    - source: Section 3 unary alphabet minimality
+      lean: BinaryTransferPalomar.section_3_unary_alphabet_minimality
+      module: Solution
+      status: proved
+    - source: Theorem 2 (thm:delay, five-factor overlap bound)
+      lean: BinaryTransferPalomar.theorem_2_five_factor_overlap_equiv
+      module: Solution
+      status: proved
+    - source: Section 4 slot-wise overlap pullback
+      lean: BinaryTransferPalomar.section_4_overlap_pullback
+      module: Solution
+      status: proved
+    - source: Section 4 direct overlap counterexample
+      lean: BinaryTransferPalomar.section_4_binary_middle_direct_counterexample
+      module: Solution
+      status: proved
