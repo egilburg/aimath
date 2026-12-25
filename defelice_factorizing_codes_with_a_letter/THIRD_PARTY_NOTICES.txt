@@ -1,0 +1,37 @@
+Third-party notices
+
+The project-controlled Lean source files, metadata, and verification notes in
+this directory are distributed under CC BY 4.0. LICENSE.txt contains the full
+legal code. It does not relicense external dependencies or assert ownership of
+prior mathematics.
+
+No compiler binary, Mathlib checkout, dependency cache, or third-party research
+PDF is bundled in this directory.
+
+Upstream dependencies (separately fetched at the pins declared in
+lean-toolchain and lake-manifest.json):
+- Lean 4 (v4.37.1): Apache-2.0 with bundled-component notices
+  (https://github.com/leanprover/lean4)
+- mathlib4 (58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) and its pinned
+  transitive Lake dependencies (batteries, aesop, Qq, proofwidgets,
+  importGraph, plausible, LeanSearchClient, Cli): retain their respective
+  upstream licenses in their upstream distributions.
+
+Included local prerequisite libraries (ported from the standalone r5 supplement
+under CC BY 4.0):
+- BinaryNonfreeFactorization, BoundedCodeFactors, ReutenauerFactorization:
+  provide noncommutative formal power series, code definitions, thin-language
+  and Kraft-mass machinery, and Reutenauer's factorization theorem.
+
+Mathematical attribution:
+- Problem 3.1, the composition and integral shared-factor substitution
+  operations (§2.5), and the 256-word obstruction (§3.2) are from Clelia De
+  Felice, "On a complete set of operations for factorizing codes", RAIRO
+  Theoretical Informatics and Applications 40 (2006), 29–52.
+- The two-term-factor theorem proved from scratch in TwoTermFactor.lean is
+  due to Clelia De Felice, "Factorizing codes and Schützenberger conjectures"
+  (2000), recalled in De Felice (2006, §2.5, p. 37).
+- Context comparisons cite J. Berstel, D. Perrin and C. Reutenauer, "Codes and
+  Automata" (Cambridge University Press, 2009, Example 14.1.3 and Exercise
+  14.1.7) and C. De Felice, "Finite completions via factorizing codes", IJAC 17
+  (2007), 715–760.

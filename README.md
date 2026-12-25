@@ -63,3 +63,8 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](neraud_selmi_periodic_uncompletable_words/) ·
 [Claim map](neraud_selmi_periodic_uncompletable_words/verification/CLAIM_MAP.md) ·
 [Report edition r6](https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r6/neraud_selmi_periodic_uncompletable_words)
+## A Counterexample to De Felice's Problem on Factorizing Codes
+
+[Lean project and build instructions](defelice_factorizing_codes_with_a_letter/) ·
+[Claim map](defelice_factorizing_codes_with_a_letter/verification/CLAIM_MAP.md) ·
+[Report edition r6](https://github.com/egilburg/aimath/tree/defelice_factorizing_codes_with_a_letter-r6/defelice_factorizing_codes_with_a_letter)

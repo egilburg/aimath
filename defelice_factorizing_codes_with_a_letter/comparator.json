@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DeFeliceLetterCodePalomar.theorem_1_main",
+    "DeFeliceLetterCodePalomar.theorem_1_sharp_minimum",
+    "DeFeliceLetterCodePalomar.theorem_1_binary_sharp_minimum",
+    "DeFeliceLetterCodePalomar.theorem_1_prescribed_letter",
+    "DeFeliceLetterCodePalomar.theorem_1_unary",
+    "DeFeliceLetterCodePalomar.binary_witness_13",
+    "DeFeliceLetterCodePalomar.lemma_2_unique_factors",
+    "DeFeliceLetterCodePalomar.two_term_factor_generatedPos",
+    "DeFeliceLetterCodePalomar.three_by_three_generatedPos"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
