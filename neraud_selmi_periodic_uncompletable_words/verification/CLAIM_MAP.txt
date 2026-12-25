@@ -1,59 +1,55 @@
 CLAIM COVERAGE
-Revision r5
+Revision r6
 
-The declarations below are in namespace NeraudSelmiPeriodic. The numbered
-statements and their written arguments are in the report. BUILD_AND_AUDITS.txt
-gives the commands for the Lean build, audit and Python replays.
+Standalone Lean 4.37.1 project:
+https://github.com/egilburg/aimath/tree/dfb61be2e40c733d3c6801102ce2fb370741c10a/neraud_selmi_periodic_uncompletable_words
+Detailed map:
+https://github.com/egilburg/aimath/blob/dfb61be2e40c733d3c6801102ce2fb370741c10a/neraud_selmi_periodic_uncompletable_words/verification/CLAIM_MAP.md
 
-Theorem 1. theorem_1_complete checks the explicit binary dictionary, its
-height and unique length-five rooted failure, all positive powers for
-every gap of length at most five, and the successful gap 000001 for the
-fifth power. The dictionary in Certificate.lean uses the same protected
-length-four tokens and excludes the same length-five word. The exact
-minimum separator length of six gives length 55 for the shortest missing
-fifth power of the prescribed form.
+The 14 Comparator endpoints in namespace NeraudSelmiPeriodicPalomar
+(Challenge.lean / Solution.lean) are backed by the 8 modules in
+NeraudSelmiPeriodic/ (plus root NeraudSelmiPeriodic.lean). All 134 original r5
+checks plus all 14 Comparator endpoints are verified in Audit.lean (148 total).
 
-Lemmas 2 and 3. lemma_2_boundary_cycle_iff is the equivalence between a
-boundary cycle and factor membership of every positive power for finite
-dictionaries of nonempty words. lemma_3_prefix_cycle_iff_pow checks the
-single height-th power criterion with the prefix-code, height and rooted
-failure conditions. The reader characterizations check the prefix and
-factor semantics used in the transition arguments.
+Theorem 1 (Section 2). NeraudSelmiPeriodicPalomar.theorem_1_complete checks
+the explicit 25-word binary prefix code exDict of height 5, unique length-5 root
+exT = 00101, all positive powers for |s| <= 5, missing fifth power for
+s = 000001, and exact minimum separator length 6 (giving length 55).
 
-Corollary 4. corollary_4_shortest_excluded_period proves that every finite
-block at every phase of a period of length below eleven is a factor.
-The displayed period of length eleven has a missing fifth power.
+Lemmas 2 and 3 (Section 3). lemma_2_boundary_cycle_iff proves the equivalence
+between a boundary cycle and factor membership of every positive power.
+lemma_3_prefix_cycle_iff_pow proves the height-th power criterion for nonempty
+prefix codes of height <= h and length-h roots outside Pref(X*).
 
-Theorem 5 and Corollary 6. theorem_5_min_height_delay_zero proves the
-separator bound at heights one through four using only letters in the
-root. corollary_6_min_height_five_arbitrary_alphabet proves the lower
-bound and realizes the height-five example over every finite alphabet
-of size at least two, with exact minimum six at each admissible root.
-The scope is delay zero with root length equal to height.
+Corollary 4 (Section 3). corollary_4_shortest_excluded_period proves every
+period of length < 11 has all positive powers and stream blocks in Fact(exDict*)
+while exT ++ exSep6 has length 11 and missing fifth power.
 
-Theorem 7. theorem_7_lift checks the explicit code and root of each
-height k >= 88, the exact minimum 10M+1-j, a matching witness, and both
-scaled bounds giving 10k/9+O(1). The unique-root code is incomplete and
-retains the lower bound. theorem_7_refutes_uniform_additive_bound checks
-every constant additive allowance, and lift_witness_length_lower_bound
-checks the stated quadratic lower bound for the prescribed witnesses.
+Theorem 5 and Corollary 6 (Section 4). theorem_5_min_height_delay_zero proves
+the separator bound at heights 1 through 4 using only letters of t.
+corollary_6_min_height_five_arbitrary_alphabet proves height 5 is minimal at
+delay zero over every finite alphabet of size at least 2.
 
-Theorem 8. theorem_8_small_gap_palette_least_delay checks each root in
-X^d A^+ outside Pref(X*) at the least finite deciphering delay d.
-Every gap has length at most 2k-1. There are at most
-2*(Nat.log 2 (k+1)+1) distinct gaps, and at most two when the reversed
-code has finite delay.
+Theorem 7 and corollaries (Section 5). theorem_7_lift checks the explicit
+binary lift liftCode k and unique-root saturation uniqueRootCode k for every
+k >= 88, exact minimum 10M+1-j, matching witness, and scaled bounds
+10k <= 9*sig + 194 and 9*sig <= 10k + 19. theorem_7_refutes_uniform_additive_bound
+refutes every constant k + C cap even with free choice of root.
+lift_witness_length_lower_bound checks 19*k^2 <= 9*len + 194*k.
 
-Appendix A. shortest_missing_factor_eq_20 checks the explicit missing
-word and every shorter word through the reachable-mask certificate.
-canonicalPatterns_count, refutationTrees_verified, and the associated
-soundness and alphabet-reduction lemmas check the 23 root patterns.
+Theorem 8 (Section 6). theorem_8_small_gap_palette (arbitrary valid delay d)
+and theorem_8_small_gap_palette_least_delay (least deciphering delay d) check
+gaps of length <= 2k-1 with at most 2*(Nat.log 2 (k+1) + 1) distinct gaps, and
+at most 2 when the reversed code also has finite deciphering delay.
 
-Appendix B. seedDict_short_gaps_cycle checks all 2,047 short seed gaps.
-seedTailPairs_acyclic and computedTail_mem_seedTailPairs check the seven
-tail cases. liftRoot_87_prefix_readable supplies the boundary completion
-at height 87. liftConstruction_cutoff checks the resulting exact onset of
-88 for the stipulated construction.
+Appendix A. shortest_missing_factor_eq_20 checks the explicit missing word w20
+of length 20 and every shorter binary word. Audit.lean also checks
+canonicalPatterns_count (23 patterns) and refutationTrees_verified.
+
+Appendix B. liftRoot_87_prefix_readable checks prefix-readability at height 87.
+liftConstruction_cutoff proves exact onset 88. Audit.lean also checks
+seedDict_short_gaps_cycle (2,047 short gaps), seedTailPairs_acyclic (7 acyclic
+19-letter seed periods), and computedTail_mem_seedTailPairs.
 
 The uniform linear one-gap upper bound remains an open question.
 PROVENANCE.json records the exact verification and review scope.

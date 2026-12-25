@@ -442,3 +442,18 @@ example, and cubic-size minimum-rank straight-line program existence with monoid
 evaluation correctness, exposing eighteen statements through Comparator.
 Edition archive: https://github.com/egilburg/aimath/tree/mortality-r5/mortality
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/6ae5ff6bc275642e00411a8ca07b044701bd3269/mortality
+
+2026-12-25-r6 — A counterexample to the Néraud–Selmi conjecture on periodic uncompletable words
+
+The report carries over the mathematical statements, proofs, tables, finite
+checks and bibliography from r5, removing the legacy bundled lean/ supplement,
+updating the disclosure template, deterministic pdflatex build script, and
+Section 8 links to the standalone Lean 4.37.1 project. Lean verifies Theorem 1,
+Lemmas 2–3, Corollary 4, Theorem 5, Corollary 6, Theorem 7 with its unique-root
+saturation, uniform k+C refutation and quadratic witness lower bound, Theorem 8
+for arbitrary and least finite deciphering delay (including bidirectional finite
+delay), Appendix A's shortest missing factor 20 and 23 root patterns, and
+Appendix B's 2,047 short seed gaps, 7 tail periods, height-87 endpoint and
+exact onset 88, exposing fourteen statements through Comparator.
+Edition archive: https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r6/neraud_selmi_periodic_uncompletable_words
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/dfb61be2e40c733d3c6801102ce2fb370741c10a/neraud_selmi_periodic_uncompletable_words

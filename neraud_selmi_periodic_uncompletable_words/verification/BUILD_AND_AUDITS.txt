@@ -1,30 +1,27 @@
 VERIFICATION AND REPRODUCIBILITY
-Revision r5
+Revision r6
 
 From an isolated copy of the package root, run
 
     sh build_report.sh
     python3 -I -S -B -W error verification/check_finite_claims.py
     python3 -I -S -B -W error verification/check_lift.py
-    (cd lean && lake exe cache get)
-    (cd lean && LAKE_ARTIFACT_CACHE=false lake build NeraudSelmiPeriodic)
-    (cd lean && lake env lean Audit.lean)
 
-The report uses Latexmk and pdfTeX with ordinary TeX Live packages and
-Latin Modern. Both Python checks use the standard library. The first
-checks the missing-factor minimum and the 23 root patterns. The second
-checks the short seed gaps and the seven lift tails printed in Appendix B.
+The report uses pdfTeX with ordinary TeX Live packages and Latin Modern.
+Both Python checks use the standard library. The first checks the
+missing-factor minimum and the 23 root patterns. The second checks the
+short seed gaps and the seven lift tails printed in Appendix B.
 
-Lean's toolchain is pinned by lean/lean-toolchain. Its Lake manifest pins
-Mathlib and its dependencies. The cache command fetches compiled public
-dependencies to speed up a clean build. The build command checks the
-included modules. Audit.lean prints their exact selected statements and
-transitive axioms. See lean-axioms.txt for the recorded audit output
-and CLAIM_MAP.txt for correspondence to the report.
+The standalone Lean 4.37.1 formalization (with pinned Mathlib
+58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) is hosted at:
+https://github.com/egilburg/aimath/tree/dfb61be2e40c733d3c6801102ce2fb370741c10a/neraud_selmi_periodic_uncompletable_words
 
-NeraudSelmiPeriodic.lean is the entry point. Certificate and Example
-cover the explicit dictionary, Defs the languages, reader and boundary
-cycles, and MinHeight the smaller-height refutations. LinearExcess and
-Cutoff cover the binary lift and its onset, and SmallGapPalette covers
-the finite-delay theorem. Foundation supplies the word and code
-definitions and elementary lemmas used by those modules.
+From that project directory (on Linux with bubblewrap for Comparator), run:
+
+    LAKE_ARTIFACT_CACHE=false lake build Challenge
+    LAKE_ARTIFACT_CACHE=false lake build
+    lake env lean -DwarningAsError=true Audit.lean
+    lake comparator --paranoid
+
+See verification/DECLARATIONS.txt for the recorded 148-declaration Audit.lean
+output and verification/CLAIM_MAP.txt for correspondence to the report.

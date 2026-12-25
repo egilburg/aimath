@@ -22,6 +22,8 @@ The r3 edition of [*A sharp four-word obstruction to positive code completion*](
 
 The r5 edition of [*Minimum-Rank and Mortality Bounds for Finite Real Matrix Monoids*](https://github.com/egilburg/aimath/tree/mortality-r5/mortality) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/6ae5ff6bc275642e00411a8ca07b044701bd3269/mortality) of the minimum-rank and mortality bounds over `ℝ` and `ℚ`, the sharp planar threshold four, invariant-flag bounds and sharp small-factor blocks, the bounded individually periodic planar counterexample, and cubic-size minimum-rank straight-line programs.
 
+The r6 edition of [*A counterexample to the Néraud–Selmi conjecture on periodic uncompletable words*](https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r6/neraud_selmi_periodic_uncompletable_words) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/dfb61be2e40c733d3c6801102ce2fb370741c10a/neraud_selmi_periodic_uncompletable_words) of Theorem 1, Lemmas 2–3, Corollary 4, Theorem 5, Corollary 6, Theorem 7 with its unique-root saturation and uniform `k + C` refutation, Theorem 8 for finite-delay codes, and both appendix certificates (including the height-87 endpoint and exact onset 88).
+
 The reports are project artifacts for inspection and reproduction. Each opens with a document status and AI disclosure section and credits prior work in the text and bibliography.
 
 [CC BY 4.0](LICENSE.txt) applies to rights that can be granted. Each package records its third-party notices and license exceptions.
