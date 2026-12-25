@@ -1,0 +1,175 @@
+version: "v0.4"
+
+project:
+  name: Completing codes in periodic shifts
+  description: >-
+    For the orbit S of a periodic sequence over a finite alphabet A, every
+    uniquely decipherable code X ⊆ Fact(S) ∩ A⁺ extends to a uniquely
+    decipherable code Y ⊆ Fact(S) ∩ A⁺ complete in S with at most one added
+    word, chosen as a positive power u^m of an unbordered least-period word u
+    whenever X is incomplete. This answers Béal and Perrin's Remark 2 for
+    irreducible sofic shifts of entropy zero. The formalization also proves
+    the unbordered-power adjunction lemma (Lemma 3) and overlap rigidity, the
+    explicit finite-input factor bound h(p + 1) - 2 and added-word length bound
+    |u^m| ≤ (h + 1)p + h - 2 via phase-graph acyclicity, Corollary 4 for finite
+    unions of r periodic orbits with at most r additions, and both binary
+    examples (Example 2 and the Section 3 bordered counterexample).
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [cs.FL, math.CO, math.DS]
+  msc2020: ["94A45", "68R15", "37B10"]
+
+sources:
+  - title: Completing codes in periodic shifts, public r3
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/564ffc01f230a1d7b1abb1d1d96a8881b184f707/completing_codes_in_periodic_shifts/completing_codes_in_periodic_shifts.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: Each regular code is included in a maximal regular code
+    type: paper
+    authors: [Andrzej Ehrenfeucht, Grzegorz Rozenberg]
+    location: https://www.numdam.org/item/ITA_1986__20_1_89_0/
+    relationship: adapts
+    note: >-
+      RAIRO Informatique Théorique et Applications 20 (1986), 89-96 (proof of
+      Theorem 1). Lemma 3 adapts the unbordered-word adjunction method to
+      positive powers u^m of an unbordered word.
+  - title: Completing codes in a sofic shift
+    type: paper
+    authors: [Marie-Pierre Béal, Dominique Perrin]
+    id: doi:10.1016/j.tcs.2009.07.023
+    location: https://doi.org/10.1016/j.tcs.2009.07.023
+    relationship: background
+    note: >-
+      Theoretical Computer Science 410 (2009), 4423-4431. Poses the
+      entropy-zero ordinary-code completion question (Remark 2) answered by
+      Theorem 1, characterizes irreducible zero-entropy sofic shifts as single
+      periodic orbits (Section 2.1), and supplies positive-entropy context.
+  - title: Bifix codes and Sturmian words
+    type: paper
+    authors: [Jean Berstel, Clelia De Felice, Dominique Perrin, Christophe Reutenauer, Giuseppina Rindone]
+    id: arXiv:1011.5369
+    location: https://arxiv.org/abs/1011.5369
+    relationship: background
+    note: >-
+      Journal of Algebra 369 (2012), 146-202 (Theorems 4.2.2 and 4.4.3).
+      Background comparison for finite bifix codes on uniformly recurrent
+      factor languages.
+  - title: Combinatorics on Words
+    type: book
+    authors: [M. Lothaire]
+    relationship: background
+    note: >-
+      Cambridge University Press, 1997 (Proposition 5.1.2, p. 65). Standard
+      result that Lyndon words are unbordered, proved internally in
+      PeriodicShiftCodes/Lyndon.lean (IsLyndon.unbordered).
+
+related_formalizations:
+  - id: https://github.com/egilburg/aimath/tree/564ffc01f230a1d7b1abb1d1d96a8881b184f707/completing_codes_in_periodic_shifts/lean
+    relationship: adapts
+    note: The standalone r3 Lean 4.33.1 supplement supplied the full proof development for this v4.37.1 port.
+
+status:
+  scope: >-
+    Complete mathematical scope of the r3 report's formal claims: Theorem 1
+    (existential completion, explicit unbordered least-period power witness,
+    and finiteness preservation), Example 2 (the alternating orbit (ab)^ℤ and
+    X = {aba}), Section 3 overlap rigidity and Lemma 3 (adjoining a missing
+    positive power of an unbordered word preserves unique decipherability), the
+    Section 3 bordered counterexample ({b, bab} and ababa on (ababa)^ℤ), the
+    Section 5 phase-graph acyclicity, factor length bound h(p + 1) - 2, and
+    added-word length bound |u^m| ≤ (h + 1)p + h - 2, and Corollary 4 (finite
+    unions of r periodic orbits with at most r additions). The classification
+    of irreducible entropy-zero sofic shifts, synthesis with Béal-Perrin at
+    positive entropy, regularity preservation, and auxiliary period/phase
+    observations after the bordered counterexample remain written exposition
+    outside the declared formal coverage.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: Lean module-system port, exact statement comparison, and build and axiom checks.
+  notes: >-
+    The source report credits AI for the original mathematics and GPT 6.2 Astra
+    and Gemini Neon for its mathematical review. The Lean port reuses the proof
+    and license from the r3 supplement and ports it to Lean v4.37.1 with module
+    headers and Palomar Comparator entrypoints. The source report contains its
+    full AI disclosure. The public formalization is maintained in
+    https://github.com/egilburg/aimath.
+
+fidelity:
+  divergences: >-
+    IsCode packages codeword nonemptiness directly alongside unique
+    factorization, matching the report's convention X ⊆ A⁺. In the Section 5
+    length bounds h(p + 1) - 2 and (h + 1)p + h - 2, natural-number subtraction
+    never truncates because nonempty codewords give h ≥ 1 and incompleteness
+    gives p ≥ 2. In Challenge.lean and Solution.lean, the two concrete binary
+    examples (Example 2 and the Section 3 bordered counterexample) are stated
+    directly over Fin 2 (0 = a, 1 = b) and transported from the inductive two-
+    letter alphabet PeriodicShiftCodes.AB in Examples.lean. Written background
+    and discussion items (irreducible entropy-zero sofic classification,
+    positive-entropy synthesis, regularity preservation, and auxiliary period
+    and phase remarks after the bordered counterexample) are outside the
+    formalized claim map.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The r3 provenance and claim map record review of the written arguments and
+    the earlier Lean 4.33.1 verification. Machine-checked in Lean v4.37.1 with
+    Audit.lean (-DwarningAsError=true) and sandboxed lake comparator (with full
+    independent-kernel lake comparator --paranoid reproducible in Linux with
+    bubblewrap and verified in CI), plus independent read-back review of all 10
+    Challenge/Solution statements against the r3 report. Details are recorded in
+    verification/PORT.md. Independent human expert review is unrecorded.
+
+alignment:
+  namespace: PeriodicShiftCodesPalomar
+  statements:
+    - source: Theorem 1 (thm:periodic)
+      lean: PeriodicShiftCodesPalomar.theorem_1_periodic_completion
+      module: Solution
+      status: proved
+    - source: Theorem 1 (explicit unbordered least-period power witness)
+      lean: PeriodicShiftCodesPalomar.theorem_1_periodic_completion_explicit
+      module: Solution
+      status: proved
+    - source: Theorem 1 (finiteness preservation)
+      lean: PeriodicShiftCodesPalomar.theorem_1_periodic_completion_finite
+      module: Solution
+      status: proved
+    - source: Example 2 (alternating orbit and {aba})
+      lean: PeriodicShiftCodesPalomar.example_2_alternating_orbit
+      module: Solution
+      status: proved
+    - source: Section 3 overlap rigidity
+      lean: PeriodicShiftCodesPalomar.section_3_overlap_rigidity
+      module: Solution
+      status: proved
+    - source: Lemma 3 (lem:power)
+      lean: PeriodicShiftCodesPalomar.lemma_3_insert_unbordered_power
+      module: Solution
+      status: proved
+    - source: Section 3 bordered counterexample
+      lean: PeriodicShiftCodesPalomar.section_3_bordered_counterexample
+      module: Solution
+      status: proved
+    - source: Section 5 factor length bound h(p + 1) - 2
+      lean: PeriodicShiftCodesPalomar.section_5_factor_length_bound
+      module: Solution
+      status: proved
+    - source: Section 5 added-word length bound (h + 1)p + h - 2
+      lean: PeriodicShiftCodesPalomar.section_5_length_bound_completion
+      module: Solution
+      status: proved
+    - source: Corollary 4 (cor:union)
+      lean: PeriodicShiftCodesPalomar.corollary_4_finite_union_completion
+      module: Solution
+      status: proved

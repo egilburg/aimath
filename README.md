@@ -33,3 +33,9 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](commutative_prefix_powers/) ·
 [Claim map](commutative_prefix_powers/verification/CLAIM_MAP.md) ·
 [Report edition r1](https://github.com/egilburg/aimath/tree/commutative_prefix_powers-r1/commutative_prefix_powers)
+
+## Completing codes in periodic shifts
+
+[Lean project and build instructions](completing_codes_in_periodic_shifts/) ·
+[Claim map](completing_codes_in_periodic_shifts/verification/CLAIM_MAP.md) ·
+[Report edition r4](https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r4/completing_codes_in_periodic_shifts)

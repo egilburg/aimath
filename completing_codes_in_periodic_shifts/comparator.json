@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PeriodicShiftCodesPalomar.theorem_1_periodic_completion",
+    "PeriodicShiftCodesPalomar.theorem_1_periodic_completion_explicit",
+    "PeriodicShiftCodesPalomar.theorem_1_periodic_completion_finite",
+    "PeriodicShiftCodesPalomar.example_2_alternating_orbit",
+    "PeriodicShiftCodesPalomar.section_3_overlap_rigidity",
+    "PeriodicShiftCodesPalomar.lemma_3_insert_unbordered_power",
+    "PeriodicShiftCodesPalomar.section_3_bordered_counterexample",
+    "PeriodicShiftCodesPalomar.section_5_factor_length_bound",
+    "PeriodicShiftCodesPalomar.section_5_length_bound_completion",
+    "PeriodicShiftCodesPalomar.corollary_4_finite_union_completion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
