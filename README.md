@@ -24,6 +24,8 @@ The r5 edition of [*Minimum-Rank and Mortality Bounds for Finite Real Matrix Mon
 
 The r6 edition of [*A counterexample to the Néraud–Selmi conjecture on periodic uncompletable words*](https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r6/neraud_selmi_periodic_uncompletable_words) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words) of Theorem 1, Lemmas 2–3, Corollary 4, Theorem 5, Corollary 6, Theorem 7 with its unique-root saturation and uniform `k + C` refutation, Theorem 8 for finite-delay codes, and both appendix certificates (including the height-87 endpoint and exact onset 88).
 
+The r3 report [*Sharp Finite Markov Order in Intrinsic Sofic Dimension*](https://github.com/egilburg/aimath/tree/sofic_markov_order-r3/sofic_markov_order) gives the sharp bound for finite Markov order. Version 2 of the [coauthored arXiv preprint *Sofic measures*](https://arxiv.org/abs/2604.11212) shows that three letters suffice to attain it.
+
 The reports are project artifacts for inspection and reproduction. Each opens with a document status and AI disclosure section and credits prior work in the text and bibliography.
 
 [CC BY 4.0](LICENSE.txt) applies to rights that can be granted. Each package records its third-party notices and license exceptions.
