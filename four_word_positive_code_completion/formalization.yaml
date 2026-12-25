@@ -11,13 +11,13 @@ project:
     three-word completion theorem (SmallCodeCompletion A, Theorem 1 of Astra 6.2
     and C. Cordero), four is the exact minimum size on every finite alphabet of
     size at least two (Theorem 1(iii)). The formalization also proves the
-    factorization equivalence 1 - C = P(1 - A)S (Section 1), the sharp depth-six
-    cut obstruction via bababa (Section 2), Siyuan Li's 111-word binary
+    factorization equivalence 1 - C = P(1 - A)S (Section 2), the sharp depth-six
+    cut obstruction via bababa (Section 3), Siyuan Li's 111-word binary
     completion C = 1 - Q₀(1 - A)S₀ of maximum length 15 with Kraft sum 1,
-    alphabet enlargement preserving maximum length 15 (Section 3), unary
+    alphabet enlargement preserving maximum length 15 (Section 4), unary
     alphabet necessity, minimality of the single negative coefficient -1 at aaba
     in Q₀, and consistency of the decomposition conditions through length five
-    (Section 4).
+    (Section 5).
   authors: [egilburg]
   responsible_maintainers: [egilburg]
   license: CC-BY-4.0
@@ -57,7 +57,7 @@ sources:
       is taken as the explicit hypothesis SmallCodeCompletion A in
       theorem_1_least_size_four and is not proved inside this package. Its
       prescribed-length lower bounds (4 on max length, 11 on total length) are
-      cited for context in Section 4.
+      cited for context in Section 5.
   - title: Codes and Automata
     type: book
     authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
@@ -85,11 +85,11 @@ status:
     Theorem 1(i)–(ii) (ordinary finite maximal completion and universal
     obstruction to bijective positive decomposition), Theorem 1(iii)
     (minimum cardinality four) conditional on the explicit
-    SmallCodeCompletion A hypothesis, the Section 1 factorization equivalence
-    1 - C = P(1 - A)S, the Section 2 six-letter cut obstruction, Section 3's
+    SmallCodeCompletion A hypothesis, the Section 2 factorization equivalence
+    1 - C = P(1 - A)S, the Section 3 six-letter cut obstruction, Section 4's
     111-word binary code C = 1 - Q₀(1 - A)S₀ (codehood, maximality, Kraft sum,
     max length 15, containment of W) and alphabet enlargement preserving max
-    length 15, and Section 4's unary alphabet necessity, single negative
+    length 15, and Section 5's unary alphabet necessity, single negative
     coefficient -1 at aaba in Q₀, absence of nonnegative factorization of
     1 - C, and consistency through length five. The external at-most-three-word
     completion theorem and the cited prescribed-length lower bounds (4 and 11)
@@ -154,31 +154,31 @@ alignment:
       lean: FourWordCompletionPalomar.theorem_1_least_size_four
       module: Solution
       status: proved
-    - source: Section 1 (positivity iff factorization 1 - C = P(1 - A)S)
+    - source: Section 2 (positivity iff factorization 1 - C = P(1 - A)S)
       lean: FourWordCompletionPalomar.section_1_is_positive_iff_factorization
       module: Solution
       status: proved
-    - source: Section 2 (six-letter cut obstruction)
+    - source: Section 3 (six-letter cut obstruction)
       lean: FourWordCompletionPalomar.section_2_local_obstruction
       module: Solution
       status: proved
-    - source: Section 3 (Li's 111-word binary completion, Kraft sum, S₀, Q₀)
+    - source: Section 4 (Li's 111-word binary completion, Kraft sum, S₀, Q₀)
       lean: FourWordCompletionPalomar.section_3_li_completion
       module: Solution
       status: proved
-    - source: Section 3 (alphabet enlargement preserving max length 15)
+    - source: Section 4 (alphabet enlargement preserving max length 15)
       lean: FourWordCompletionPalomar.section_3_alphabet_enlargement
       module: Solution
       status: proved
-    - source: Section 4 (unary alphabets always have positive completions)
+    - source: Section 5 (unary alphabets always have positive completions)
       lean: FourWordCompletionPalomar.section_4_two_letters_necessary
       module: Solution
       status: proved
-    - source: Section 4 (no nonnegative factorization of 1 - C)
+    - source: Section 5 (no nonnegative factorization of 1 - C)
       lean: FourWordCompletionPalomar.section_4_no_nonneg_factorization
       module: Solution
       status: proved
-    - source: Section 4 (consistency through length five)
+    - source: Section 5 (consistency through length five)
       lean: FourWordCompletionPalomar.section_4_consistent_through_five
       module: Solution
       status: proved

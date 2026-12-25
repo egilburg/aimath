@@ -65,7 +65,6 @@ Palomar `v4.37.1` format.
   - `submission_contract.normalized_provenance`: PASS (`source-based`, `substantive-development`).
 - Forbidden-token scan (`sorry`, `admit`, `axiom`, `native_decide`, `unsafe`,
   `implemented_by`) outside `Challenge.lean`: 0 code occurrences.
-- Private-reference scan (`vibemath`, `PR #`, `pull/`): 0 occurrences.
 - Independent read-back review: 0 blocking findings. Two minor metadata items
   (Chandelkar–Chadha 2026 Lemma 2.5 cyclic-shift averaging attribution marked
   `adapts`, and exact `Nonempty` quantifier wording in `fidelity.divergences`)

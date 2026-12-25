@@ -78,10 +78,10 @@ related_formalizations:
 
 status:
   scope: >-
-    Complete mathematical scope of the r5 report's formal claims: the Section 1
+    Complete mathematical scope of the r5 report's formal claims: the Section 2
     stability criterion (eq. 1), Theorem 1 (same-arity binary transfer with
     injective pullback morphism, freeness equivalence, and regularity
-    equivalence, including unary source alphabets), the Section 3 four-letter
+    equivalence, including unary source alphabets), the Section 4 four-letter
     ordered factorization (eq. 2) and explicit binary instance (regularity,
     outer freeness, nonfree infinitely generated middle, and failure of every
     C(p, q)), unary alphabet minimality, Theorem 2 (five-factor middle freeness
@@ -135,7 +135,7 @@ review:
 alignment:
   namespace: BinaryTransferPalomar
   statements:
-    - source: Section 1 stability criterion (eq. 1)
+    - source: Section 2 stability criterion (eq. 1)
       lean: BinaryTransferPalomar.section_1_stability_criterion
       module: Solution
       status: proved
@@ -143,19 +143,19 @@ alignment:
       lean: BinaryTransferPalomar.theorem_1_binary_transfer
       module: Solution
       status: proved
-    - source: Section 3 four-letter ordered factorization (eq. 2)
+    - source: Section 4 four-letter ordered factorization (eq. 2)
       lean: BinaryTransferPalomar.section_3_four_letter_factorization
       module: Solution
       status: proved
-    - source: Section 3 explicit binary instance
+    - source: Section 4 explicit binary instance
       lean: BinaryTransferPalomar.section_3_explicit_binary_instance
       module: Solution
       status: proved
-    - source: Section 3 binary instance from Theorem 1
+    - source: Section 4 binary instance from Theorem 1
       lean: BinaryTransferPalomar.section_3_binary_instance_from_transfer
       module: Solution
       status: proved
-    - source: Section 3 unary alphabet minimality
+    - source: Section 4 unary alphabet minimality
       lean: BinaryTransferPalomar.section_3_unary_alphabet_minimality
       module: Solution
       status: proved
@@ -163,11 +163,11 @@ alignment:
       lean: BinaryTransferPalomar.theorem_2_five_factor_overlap_equiv
       module: Solution
       status: proved
-    - source: Section 4 slot-wise overlap pullback
+    - source: Section 5 slot-wise overlap pullback
       lean: BinaryTransferPalomar.section_4_overlap_pullback
       module: Solution
       status: proved
-    - source: Section 4 direct overlap counterexample
+    - source: Section 5 direct overlap counterexample
       lean: BinaryTransferPalomar.section_4_binary_middle_direct_counterexample
       module: Solution
       status: proved

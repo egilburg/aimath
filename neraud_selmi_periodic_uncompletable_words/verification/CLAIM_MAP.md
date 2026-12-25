@@ -8,7 +8,7 @@ Note on section numbering: in the rendered PDF, Section 1 is *Document status an
 
 | Report claim | Comparator endpoint (`NeraudSelmiPeriodicPalomar`) | Backing declaration (`NeraudSelmiPeriodic`) | Notes |
 |---|---|---|---|
-| **Theorem 1** (Section 2) | `theorem_1_complete` | `theorem_1_complete` (`Example.lean`) | Explicit 25-word binary prefix code `exDict` of height 5, unique length-5 root `00101`, all positive powers for `|s| ≤ 5`, missing fifth power for `s = 000001`, exact minimum separator length 6. |
+| **Theorem 1** (Section 2) | `theorem_1_complete` | `theorem_1_complete` (`Example.lean`) | Explicit 25-word binary prefix code `exDict` of height 5, unique length-5 root `00101`, all positive powers for `\|s\| ≤ 5`, missing fifth power for `s = 000001`, exact minimum separator length 6. |
 | **Lemma 2** (Section 3) | `lemma_2_boundary_cycle_iff` | `lemma_2_boundary_cycle_iff` (`Defs.lean`) | Boundary cycle on `v^∞` iff `v^m ∈ Fact(X*)` for every `m ≥ 1`, for any finite nonempty dictionary of nonempty words. |
 | **Lemma 3** (Section 3) | `lemma_3_prefix_cycle_iff_pow` | `lemma_3_prefix_cycle_iff_pow` (`Defs.lean`) | For a nonempty prefix code of height `≤ h` and `t` of length `h` outside `Pref(X*)`, boundary cycle on `t ++ s` iff `(t ++ s)^h ∈ Fact(X*)`. |
 | **Corollary 4** (Section 3) | `corollary_4_shortest_excluded_period` | `corollary_4_shortest_excluded_period` (`Example.lean`) | Every nonempty period of length `< 11` has all positive powers and all stream blocks in `Fact(exDict*)`; `exT ++ exSep6` has length 11 and missing fifth power. |

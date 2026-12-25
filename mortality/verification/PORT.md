@@ -88,8 +88,7 @@ Verified on 2026-12-25 with Lean `v4.37.1` (compiler commit
 
 Comment-stripped forbidden-token scan (`sorry`, `admit`, `axiom`,
 `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque`,
-`ofReduceBool`) returned 0 hits outside `Challenge.lean`; private-reference
-scan returned 0 hits. An independent read-back review returned
+`ofReduceBool`) returned 0 hits outside `Challenge.lean`. An independent read-back review returned
 `PASS WITH MINOR FINDINGS` (zero blocking issues), and all three minor items
 (fixing the package name in `lake-manifest.json`, writing `verification/PORT.md`
 and `verification/PROOF_SHA256SUMS`, and tightening `r4/r5` wording to `r4`)

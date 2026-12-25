@@ -12,7 +12,7 @@ Each Comparator statement in [Challenge.lean](../Challenge.lean) and [Solution.l
 | Lemma 3 (`lem:power`) | `lemma_3_insert_unbordered_power` | `PeriodicShiftCodes/Overlap.lean` (`isCode_insert_wordPower_of_unbordered`) |
 | Section 3 bordered counterexample (`{b, bab}` and `ababa`) | `section_3_bordered_counterexample` | `PeriodicShiftCodes/Examples.lean` (`p5Seq_hasSeqPeriod`, `ex3Code_subset`, `counterexample_*`) |
 | Section 5 factor length bound (`p ≥ 2` and `h(p + 1) - 2`) | `section_5_factor_length_bound` | `PeriodicShiftCodes/LengthBound.lean` (`leastPeriod_ge_two_of_incomplete`, `factor_wordMonoid_length_le`) |
-| Section 5 added-word length bound (`|u^m| ≤ (h + 1)p + h - 2`) | `section_5_length_bound_completion` | `PeriodicShiftCodes/LengthBound.lean` (`theorem_length_bound_completion`) |
+| Section 5 added-word length bound (`\|u^m\| ≤ (h + 1)p + h - 2`) | `section_5_length_bound_completion` | `PeriodicShiftCodes/LengthBound.lean` (`theorem_length_bound_completion`) |
 | Corollary 4 (`cor:union`, union of `r` periodic orbits) | `corollary_4_finite_union_completion` | `PeriodicShiftCodes/Completion.lean` (`corollary_4_finite_union_completion_ncard`) |
 
 ## Key definitions and correspondence notes

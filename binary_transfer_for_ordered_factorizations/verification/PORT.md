@@ -5,9 +5,9 @@
 The source is the standalone Lean 4.33.1 supplement in public r5 at commit
 `34afb790e98efaf41811554ebca237b507ed4836`. The source already includes the
 complete unconditional proof closure for all formalized claims of the r5
-report: the Section 1 stability criterion (eq. 1), Theorem 1 (same-arity binary
+report: the Section 2 stability criterion (eq. 1), Theorem 1 (same-arity binary
 transfer with injective pullback morphism, freeness equivalence, and regularity
-equivalence, including unary source alphabets), the Section 3 four-letter
+equivalence, including unary source alphabets), the Section 4 four-letter
 ordered factorization (eq. 2) and explicit binary instance (regularity, outer
 freeness, nonfree infinitely generated middle, and failure of every `C(p, q)`),
 unary alphabet minimality, Theorem 2 (five-factor middle freeness iff `C(4, 4)`

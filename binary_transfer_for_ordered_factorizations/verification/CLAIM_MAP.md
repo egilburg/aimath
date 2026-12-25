@@ -2,17 +2,22 @@
 
 Each Comparator statement in [Challenge.lean](../Challenge.lean) and [Solution.lean](../Solution.lean) is listed in [comparator.json](../comparator.json) and proved unconditionally by the ported r5 development in [BinaryTransfer/](../BinaryTransfer/).
 
+The printed sections in r5 and r6 count the disclosure as Section 1.
+The original `section_1_*`, `section_3_*` and `section_4_*` Lean names
+and their source comments refer to the mathematical sections in order.
+They correspond to Sections 2, 4 and 5 of the PDF.
+
 | Report claim | Compared declaration (`BinaryTransferPalomar.*`) | Underlying module and theorem |
 |---|---|---|
-| Section 1 stability criterion (eq. 1) | `section_1_stability_criterion` | `BinaryTransfer/Stability.lean` (`isFreeSubmonoid_iff_stable`) |
+| Section 2 stability criterion (eq. 1) | `section_1_stability_criterion` | `BinaryTransfer/Stability.lean` (`isFreeSubmonoid_iff_stable`) |
 | Theorem 1 (`thm:transfer`, binary transfer) | `theorem_1_binary_transfer` | `BinaryTransfer/Transfer.lean` (`theorem_1_binary_transfer`) |
-| Section 3 four-letter factorization (eq. 2) | `section_3_four_letter_factorization` | `BinaryTransfer/Foundation/FourLetter.lean` (`orderedFactorization_fourLetter`, `L4_isRegular`, `L4_not_isFreeSubmonoid`, `L4_infinite_indecomposables`, `L4_not_isFinitelyGenerated`) |
-| Section 3 explicit binary instance | `section_3_explicit_binary_instance` | `BinaryTransfer/Foundation/Binary.lean` (`orderedFactorization_binary`, `K1..K5_isRegular`, `K1..K5_isFree`, `K3_not_isFreeSubmonoid`, `K3_infinite_indecomposables`) |
-| Section 3 binary instance from Theorem 1 | `section_3_binary_instance_from_transfer` | `BinaryTransfer/Instance.lean` (`binary_instance_summary`) |
-| Section 3 unary alphabet minimality | `section_3_unary_alphabet_minimality` | `BinaryTransfer/Foundation/AlphabetLowerBound.lean` (`orderedFactorization_all_free_of_subsingleton`, `orderedFactorization_nontrivial_eq_univ_of_subsingleton`) |
+| Section 4 four-letter factorization (eq. 2) | `section_3_four_letter_factorization` | `BinaryTransfer/Foundation/FourLetter.lean` (`orderedFactorization_fourLetter`, `L4_isRegular`, `L4_not_isFreeSubmonoid`, `L4_infinite_indecomposables`, `L4_not_isFinitelyGenerated`) |
+| Section 4 explicit binary instance | `section_3_explicit_binary_instance` | `BinaryTransfer/Foundation/Binary.lean` (`orderedFactorization_binary`, `K1..K5_isRegular`, `K1_isFree`, `K2_isFree`, `K4_isFree`, `K5_isFree`, `K3_not_isFreeSubmonoid`, `K3_infinite_indecomposables`) |
+| Section 4 binary instance from Theorem 1 | `section_3_binary_instance_from_transfer` | `BinaryTransfer/Instance.lean` (`binary_instance_summary`) |
+| Section 4 unary alphabet minimality | `section_3_unary_alphabet_minimality` | `BinaryTransfer/Foundation/AlphabetLowerBound.lean` (`orderedFactorization_all_free_of_subsingleton`, `orderedFactorization_nontrivial_eq_univ_of_subsingleton`) |
 | Theorem 2 (`thm:delay`, five-factor overlap bound) | `theorem_2_five_factor_overlap_equiv` | `BinaryTransfer/FiveFactorOverlap.lean` (`theorem_2_five_factor_overlap_equiv`) |
-| Section 4 slot-wise overlap pullback | `section_4_overlap_pullback` | `BinaryTransfer/Instance.lean` (`transfer_overlapCond_pullback`) |
-| Section 4 direct overlap counterexample | `section_4_binary_middle_direct_counterexample` | `BinaryTransfer/Instance.lean` (`binary_middle_direct_counterexample`) |
+| Section 5 slot-wise overlap pullback | `section_4_overlap_pullback` | `BinaryTransfer/Instance.lean` (`transfer_overlapCond_pullback`) |
+| Section 5 direct overlap counterexample | `section_4_binary_middle_direct_counterexample` | `BinaryTransfer/Instance.lean` (`binary_middle_direct_counterexample`) |
 
 ## Key definitions and correspondence notes
 
