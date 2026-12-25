@@ -1,0 +1,28 @@
+{
+  "scope": "Public report source files and linked standalone Lean 4.37.1 proof project.",
+  "repository": "egilburg/aimath",
+  "revision": "27b8ca66409f3594095fb91db69469d00b84e16e",
+  "project_path": "deciding_abstract_freeness",
+  "entrypoint": "deciding_abstract_freeness/Challenge.lean",
+  "solution": "deciding_abstract_freeness/Solution.lean",
+  "comparator": "deciding_abstract_freeness/comparator.json",
+  "checksums": "deciding_abstract_freeness/verification/PROOF_SHA256SUMS",
+  "local_mathematical_modules": 10,
+  "compared_declarations": 10,
+  "entry_point": "deciding_abstract_freeness_in_free_associative_algebras.tex",
+  "build": "./build_report.sh",
+  "inputs": [
+    {
+      "file": "deciding_abstract_freeness_in_free_associative_algebras.tex",
+      "sha256": "e32b4a8586fd9a31c43003354b55b15aba3edc5a0a9c139a13152628e36e5545"
+    },
+    {
+      "file": "disclosure.tex",
+      "sha256": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c"
+    },
+    {
+      "file": "build_report.sh",
+      "sha256": "741010abd6cfdfaa6ec9332e5e3065bfc77f6a0379edd7f7489a01c17357f199"
+    }
+  ]
+}

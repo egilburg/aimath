@@ -473,3 +473,22 @@ factor uniqueness), De Felice's two-term-factor theorem, and the 3 x 3 factor
 reduction, exposing nine statements through Comparator.
 Edition archive: https://github.com/egilburg/aimath/tree/defelice_factorizing_codes_with_a_letter-r6/defelice_factorizing_codes_with_a_letter
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/2fab797ab893d70eb2aca65cee3055b1ad269830/defelice_factorizing_codes_with_a_letter
+
+2026-12-25-r5 — Recognizing abstractly free subalgebras
+
+The report carries over the mathematical statements, proofs, 16-row appendix
+transition table, attribution, and bibliography from r4, removing the legacy
+bundled lean/ supplement, updating the disclosure template, deterministic
+pdflatex build script, and Lean verification links to the standalone Lean
+4.37.1 project. Lean verifies the Main Theorem (sharp alphabet cutoff over
+every effective field K, decidable for |A| = 1 and undecidable for |A| >= 2
+even on homogeneous inputs, for both K-algebra and unital ring isomorphism),
+concrete F_2 and Q specializations, the {x, x^2} example, the Section 3
+cycle criterion lemma and one-cell acyclicity necessity, self-contained
+binary Post correspondence undecidability, the 12-marker verifier with all 16
+appendix transition rows, the homogeneous degree-k/2k binary encoding and
+|A| >= 2 embedding, and the unary decision procedure, exposing ten statements
+through Comparator (with 50 audited declarations in Audit.lean).
+Edition archive: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r5/abstract_freeness/deciding_abstract_freeness
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/27b8ca66409f3594095fb91db69469d00b84e16e/deciding_abstract_freeness
+

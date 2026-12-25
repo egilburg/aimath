@@ -13,6 +13,7 @@
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
   \usepackage{textcomp} % provide euro and other symbols
+  \renewcommand{\familydefault}{\sfdefault}
 \else % if luatex or xetex
   \usepackage{unicode-math} % this also loads fontspec
   \defaultfontfeatures{Scale=MatchLowercase}
@@ -64,16 +65,17 @@
 \urlstyle{same}
 \hypersetup{
   pdftitle={Recognizing abstractly free subalgebras},
+  pdfauthor={},
   colorlinks=true,
   linkcolor={NavyBlue},
   filecolor={Maroon},
   citecolor={Blue},
   urlcolor={NavyBlue},
-  pdfcreator={LaTeX via pandoc}}
+  pdfcreator={LaTeX}}
 
 \title{Recognizing abstractly free subalgebras}
 \author{}
-\date{\small Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\\[1em] Revision r4 \textperiodcentered{} 2026-12-19 \textperiodcentered{} \href{https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r4/abstract_freeness/deciding_abstract_freeness}{Archived edition}\\\href{https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness}{Earlier archived edition r2} \quad \href{https://github.com/egilburg/aimath/blob/deciding_abstract_freeness-r4/abstract_freeness/deciding_abstract_freeness/verification/CLAIM_MAP.txt}{Lean verification and claim map}}
+\date{\small Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\\[1em] Revision r5 \textperiodcentered{} 2026-12-25 \textperiodcentered{} \href{https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r5/abstract_freeness/deciding_abstract_freeness}{Archived edition}\\\href{https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r4/abstract_freeness/deciding_abstract_freeness}{Earlier archived edition r4} \quad \href{https://github.com/egilburg/aimath/tree/27b8ca66409f3594095fb91db69469d00b84e16e/deciding_abstract_freeness}{Standalone Lean 4.37.1 proof} \quad \href{https://github.com/egilburg/aimath/blob/27b8ca66409f3594095fb91db69469d00b84e16e/deciding_abstract_freeness/verification/CLAIM_MAP.md}{Claim map}}
 
 \setlength{\emergencystretch}{2em}
 \makeatletter\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}\makeatother
@@ -81,8 +83,9 @@
 \maketitle
 \thispagestyle{plain}
 \newcommand{\ReportLeanVerified}{}
+\newcommand{\ReportAIAttribution}{GPT 6.3 Astra performed the mathematical review of the report.}
 \input{disclosure}
-\par\smallskip\noindent\textit{Revision note.} Revision r4 adds the credit omitted in r2 for the binary undecidability theorem and graph criterion in {[}8{]}. It carries forward the proofs and their Lean verification. The private edition is numbered r3.
+\par\smallskip\noindent\textit{Revision note.} Revision r5 preserves the mathematical text, proofs, appendix table, and bibliography of r4 (which added the credit omitted in r2 for the binary undecidability theorem and graph criterion in {[}8{]}) and links to the standalone Lean~4.37.1 formalization {[}7{]}.
 
 \begin{abstract}
 We prove that deciding whether a generated subalgebra admits a free basis
@@ -148,7 +151,7 @@ For \(1\le j\le m\), test whether \(x^j\) modulo \(R\) is a \(K\)-linear combina
 
 Test whether each \(f_i\) belongs to \(K[h]\) by repeatedly subtracting a scalar multiple of a power of \(h\) with the same leading term. This decides whether \(R=K[h]\). If \(R\) is nonconstant and abstractly free, its commutativity forces rank one, so \(R=K[g]\) for a nonconstant \(g\). An element of least positive degree in \(K[g]\) is an affine change of \(g\), so the test succeeds. Conversely \(K[h]\) is free on \(h\) because a nonconstant polynomial in \(K[x]\) is transcendental over \(K\). This proves the unary assertion, which also follows from univariate SAGBI theory {[}5, 6{]}.
 
-The cycle reduction and the unary decision procedure have a Lean formalization {[}7{]}.
+The cycle reduction and the unary decision procedure have a standalone Lean~4.37.1 formalization {[}7{]}.
 
 \clearpage
 \section*{Appendix. The Post correspondence transition table}\label{appendix.-the-post-correspondence-transition-table}
@@ -203,7 +206,7 @@ Reset & \(L\) & Start & same & stay \\
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  J. Berstel, D. Perrin and C. Reutenauer, \emph{Codes and Automata}, Cambridge University Press, 2010, Appendix ``Research problems,'' p.~593. DOI \href{https://doi.org/10.1017/CBO9781139195768.017}{10.1017/CBO9781139195768.017} · \emph{Corrections and Complements, 23 January 2025}, \url{https://www-igm.univ-mlv.fr/~berstel/LivreCodes/CorrectionsComplements.pdf}
+  J. Berstel, D. Perrin and C. Reutenauer, \emph{Codes and Automata}, Cambridge University Press, 2010, Appendix ``Research problems,'' p.~593. DOI \href{https://doi.org/10.1017/CBO9781139195768.017}{10.1017/CBO9781139195768.017} \textperiodcentered{} \emph{Corrections and Complements, 23 January 2025}, \url{https://www-igm.univ-mlv.fr/~berstel/LivreCodes/CorrectionsComplements.pdf}
 \item
   E. L. Post, ``A variant of a recursively unsolvable problem,'' \emph{Bull. Amer. Math. Soc.} 52 (1946), 264--268. DOI \href{https://doi.org/10.1090/S0002-9904-1946-08555-9}{10.1090/S0002-9904-1946-08555-9}
 \item
@@ -215,7 +218,7 @@ Reset & \(L\) & Start & same & stay \\
 \item
   A. Assi, P. A. García-Sánchez and V. Micale, ``Bases of subalgebras of \(K[[x]]\) and \(K[x]\),'' \emph{J. Symbolic Comput.} 79 (2017), 4--22. HAL \href{https://hal.science/hal-01094629v3/file/Bases-one-dimensional-subalgebras-revised.pdf}{hal-01094629v3}
 \item
-  Lean 4 formalization of the focused reduction and decision algorithm. \href{https://github.com/egilburg/aimath/blob/deciding_abstract_freeness-r4/abstract_freeness/deciding_abstract_freeness/verification/CLAIM_MAP.txt}{Verification and claim map}.
+  Standalone Lean~4.37.1 formalization of the focused reduction and decision algorithm. \href{https://github.com/egilburg/aimath/tree/27b8ca66409f3594095fb91db69469d00b84e16e/deciding_abstract_freeness}{Proof project} \textperiodcentered{} \href{https://github.com/egilburg/aimath/blob/27b8ca66409f3594095fb91db69469d00b84e16e/deciding_abstract_freeness/verification/CLAIM_MAP.md}{Verification and claim map}.
 \item
   Astra~6.2, \emph{Undecidability of freeness for finitely generated subalgebras}. Lean formalization by Opus~5.5 under Christophe Cordero's supervision. Dated 26~November 2026 and deposited on 27~November 2026. \url{https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/pull/2}, merge commit \href{https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/29298d7ff3d46fad106dd46874b8322a883b1f1f/proofs/undecidable-subalgebra-freeness/manuscript/undecidability_of_subalgebra_freeness.tex}{\texttt{29298d7}}.
 \end{enumerate}

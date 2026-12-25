@@ -182,6 +182,21 @@ undecidable_free_ring_of_two_le_card.{u_1} : ∀ (K : Type) [inst : Field.{0} K]
 'DecidingAbstractFreeness.undecidable_free_ring_of_two_le_card' depends on axioms: [propext,
  Classical.choice.{u},
  Quot.sound.{u}]
+binaryHomogEmbed_injective.{u_1} : ∀ (K : Type u_1) [inst : CommSemiring.{u_1} K] (n : ℕ),
+  Function.Injective.{u_1 + 1, u_1 + 1} ⇑(binaryHomogEmbed.{u_1} K n)
+'DecidingAbstractFreeness.binaryHomogEmbed_injective' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@RawPoly.mapAlph.{u_1, u_2,
+    u_3} : {A : Type u_1} → {B : Type u_2} → {K : Type u_3} → (A → B) → RawPoly.{u_1, u_3} A K → RawPoly.{u_2, u_3} B K
+'DecidingAbstractFreeness.RawPoly.mapAlph' does not depend on any axioms
+adjoinRawPolyList_encodeQuadBinomToSignedTwoLetter_eq.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K]
+  (x : QuadBinomInput),
+  Eq.{u_1 + 1}
+    (adjoinRawPolyList.{u_1, 0}
+      (List.map.{0, u_1} (RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1}) ↑(encodeQuadBinomToSignedTwoLetter x)))
+    (Subalgebra.map.{u_1, u_1, u_1} (binaryHomogEmbed.{u_1} K (↑x).1) (adjoinQuadBinom.{u_1} K x))
+'DecidingAbstractFreeness.adjoinRawPolyList_encodeQuadBinomToSignedTwoLetter_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
 decidable_free_one_letter : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K] [inst_2 : Primcodable.{0} K]
   [EffectiveField.{0} K],
   ComputablePred.{0} fun (Y : RawPolyList.{0, 0} (Fin 1) K) =>
@@ -201,21 +216,6 @@ decidable_free_ring_of_card_eq_one.{u_1} : ∀ (K : Type) [inst : Field.{0} K] [
   Eq.{1} (Fintype.card.{0} A) 1 →
     ComputablePred.{0} fun (Y : RawPolyList.{0, 0} A K) => IsFreeRingSubalgebra.{0, 0, u_1} (adjoinRawPolyList.{0, 0} Y)
 'DecidingAbstractFreeness.decidable_free_ring_of_card_eq_one' depends on axioms: [propext,
- Classical.choice.{u},
- Quot.sound.{u}]
-binaryHomogEmbed_injective.{u_1} : ∀ (K : Type u_1) [inst : CommSemiring.{u_1} K] (n : ℕ),
-  Function.Injective.{u_1 + 1, u_1 + 1} ⇑(binaryHomogEmbed.{u_1} K n)
-'DecidingAbstractFreeness.binaryHomogEmbed_injective' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
-@RawPoly.mapAlph.{u_1, u_2,
-    u_3} : {A : Type u_1} → {B : Type u_2} → {K : Type u_3} → (A → B) → RawPoly.{u_1, u_3} A K → RawPoly.{u_2, u_3} B K
-'DecidingAbstractFreeness.RawPoly.mapAlph' does not depend on any axioms
-adjoinRawPolyList_encodeQuadBinomToSignedTwoLetter_eq.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K]
-  (x : QuadBinomInput),
-  Eq.{u_1 + 1}
-    (adjoinRawPolyList.{u_1, 0}
-      (List.map.{0, u_1} (RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1}) ↑(encodeQuadBinomToSignedTwoLetter x)))
-    (Subalgebra.map.{u_1, u_1, u_1} (binaryHomogEmbed.{u_1} K (↑x).1) (adjoinQuadBinom.{u_1} K x))
-'DecidingAbstractFreeness.adjoinRawPolyList_encodeQuadBinomToSignedTwoLetter_eq' depends on axioms: [propext,
  Classical.choice.{u},
  Quot.sound.{u}]
 @stabHNF.{u_1} : {K : Type u_1} →
@@ -295,7 +295,7 @@ adjoinRawPolyList_encodeQuadBinomToSignedTwoLetter_eq.{u_1} : ∀ (K : Type u_1)
                       LE.le.{0} (Polynomial.natDegree.{u_1} h) (Polynomial.natDegree.{u_1} q)
 'DecidingAbstractFreeness.minMonicRel_spec' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
 @inAdjoinPoly.{u_1} : {K : Type u_1} → [Field.{u_1} K] → [DecidableEq.{u_1 + 1} K] → List.{u_1} K → List.{u_1} K → Bool
-'DecidingAbstractFreeness.inAdjoinPoly' depends on axioms: [propext, Quot.sound.{u}]
+'DecidingAbstractFreeness.inAdjoinPoly' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
 @inAdjoinPoly_eq_true_iff.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : DecidableEq.{u_1 + 1} K]
   {h : List.{u_1} K},
   Polynomial.Monic.{u_1} (listToPoly.{u_1} h) →
@@ -318,3 +318,196 @@ adjoinRawPolyList_encodeQuadBinomToSignedTwoLetter_eq.{u_1} : ∀ (K : Type u_1)
   [inst_2 : Primcodable.{u_1} K] (Y : RawPolyList.{0, u_1} (Fin 1) K),
   Eq.{1} (unaryFreeDecider.{u_1} Y) true ↔ IsFreeFinAlgSubalgebra.{u_1, 0} (adjoinRawPolyList.{u_1, 0} Y)
 'DecidingAbstractFreeness.unaryFreeDecider_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+DecidingAbstractFreenessPalomar.main_theorem.{u_1} : ∀ (K : Type) [inst : Field.{0} K] [inst_1 : DecidableEq.{1} K]
+  [inst_2 : Primcodable.{0} K] [DecidingAbstractFreenessPalomar.EffectiveField.{0} K] (A : Type)
+  [inst_4 : Fintype.{0} A] [DecidableEq.{1} A] [inst_6 : Primcodable.{0} A],
+  (Eq.{1} (Fintype.card.{0} A) 1 →
+      (ComputablePred.{0} fun (Y : DecidingAbstractFreenessPalomar.RawPolyList.{0, 0} A K) =>
+          DecidingAbstractFreenessPalomar.IsFreeAlgSubalgebra.{0, 0, u_1}
+            (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} Y)) ∧
+        ComputablePred.{0} fun (Y : DecidingAbstractFreenessPalomar.RawPolyList.{0, 0} A K) =>
+          DecidingAbstractFreenessPalomar.IsFreeRingSubalgebra.{0, 0, u_1}
+            (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} Y)) ∧
+    (LE.le.{0} 2 (Fintype.card.{0} A) →
+      (¬ComputablePred.{0} fun (Y : DecidingAbstractFreenessPalomar.HomogInput.{0, 0} A K) =>
+            DecidingAbstractFreenessPalomar.IsFreeAlgSubalgebra.{0, 0, u_1}
+              (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} ↑Y)) ∧
+        (¬ComputablePred.{0} fun (Y : DecidingAbstractFreenessPalomar.HomogInput.{0, 0} A K) =>
+              DecidingAbstractFreenessPalomar.IsFreeRingSubalgebra.{0, 0, u_1}
+                (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} ↑Y)) ∧
+          (¬ComputablePred.{0} fun (Y : DecidingAbstractFreenessPalomar.RawPolyList.{0, 0} A K) =>
+                DecidingAbstractFreenessPalomar.IsFreeAlgSubalgebra.{0, 0, u_1}
+                  (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} Y)) ∧
+            ¬ComputablePred.{0} fun (Y : DecidingAbstractFreenessPalomar.RawPolyList.{0, 0} A K) =>
+                DecidingAbstractFreenessPalomar.IsFreeRingSubalgebra.{0, 0, u_1}
+                  (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} Y))
+'DecidingAbstractFreenessPalomar.main_theorem' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+DecidingAbstractFreenessPalomar.main_f2_concrete : (ComputablePred.{0}
+    fun (Y : DecidingAbstractFreenessPalomar.RawPolyList.{0, 0} (Fin 1) (ZMod 2)) =>
+    DecidingAbstractFreenessPalomar.IsFreeAlgSubalgebra.{0, 0, 0}
+      (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} Y)) ∧
+  (ComputablePred.{0} fun (Y : DecidingAbstractFreenessPalomar.RawPolyList.{0, 0} (Fin 1) (ZMod 2)) =>
+      DecidingAbstractFreenessPalomar.IsFreeRingSubalgebra.{0, 0, 0}
+        (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} Y)) ∧
+    (¬ComputablePred.{0} fun (Y : DecidingAbstractFreenessPalomar.HomogInput.{0, 0} (Fin 2) (ZMod 2)) =>
+          DecidingAbstractFreenessPalomar.IsFreeAlgSubalgebra.{0, 0, 0}
+            (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} ↑Y)) ∧
+      (¬ComputablePred.{0} fun (Y : DecidingAbstractFreenessPalomar.HomogInput.{0, 0} (Fin 2) (ZMod 2)) =>
+            DecidingAbstractFreenessPalomar.IsFreeRingSubalgebra.{0, 0, 0}
+              (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} ↑Y)) ∧
+        (¬ComputablePred.{0} fun (Y : DecidingAbstractFreenessPalomar.HomogInput.{0, 0} (Fin 3) (ZMod 2)) =>
+              DecidingAbstractFreenessPalomar.IsFreeAlgSubalgebra.{0, 0, 0}
+                (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} ↑Y)) ∧
+          ¬ComputablePred.{0} fun (Y : DecidingAbstractFreenessPalomar.HomogInput.{0, 0} (Fin 3) (ZMod 2)) =>
+              DecidingAbstractFreenessPalomar.IsFreeRingSubalgebra.{0, 0, 0}
+                (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} ↑Y)
+'DecidingAbstractFreenessPalomar.main_f2_concrete' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+DecidingAbstractFreenessPalomar.main_rat_concrete : (ComputablePred.{0}
+    fun (Y : DecidingAbstractFreenessPalomar.RawPolyList.{0, 0} (Fin 1) ℚ) =>
+    DecidingAbstractFreenessPalomar.IsFreeAlgSubalgebra.{0, 0, 0}
+      (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} Y)) ∧
+  (ComputablePred.{0} fun (Y : DecidingAbstractFreenessPalomar.RawPolyList.{0, 0} (Fin 1) ℚ) =>
+      DecidingAbstractFreenessPalomar.IsFreeRingSubalgebra.{0, 0, 0}
+        (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} Y)) ∧
+    (¬ComputablePred.{0} fun (Y : DecidingAbstractFreenessPalomar.HomogInput.{0, 0} (Fin 2) ℚ) =>
+          DecidingAbstractFreenessPalomar.IsFreeAlgSubalgebra.{0, 0, 0}
+            (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} ↑Y)) ∧
+      (¬ComputablePred.{0} fun (Y : DecidingAbstractFreenessPalomar.HomogInput.{0, 0} (Fin 2) ℚ) =>
+            DecidingAbstractFreenessPalomar.IsFreeRingSubalgebra.{0, 0, 0}
+              (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} ↑Y)) ∧
+        (¬ComputablePred.{0} fun (Y : DecidingAbstractFreenessPalomar.HomogInput.{0, 0} (Fin 3) ℚ) =>
+              DecidingAbstractFreenessPalomar.IsFreeAlgSubalgebra.{0, 0, 0}
+                (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} ↑Y)) ∧
+          ¬ComputablePred.{0} fun (Y : DecidingAbstractFreenessPalomar.HomogInput.{0, 0} (Fin 3) ℚ) =>
+              DecidingAbstractFreenessPalomar.IsFreeRingSubalgebra.{0, 0, 0}
+                (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} ↑Y)
+'DecidingAbstractFreenessPalomar.main_rat_concrete' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@DecidingAbstractFreenessPalomar.ring_iso_iff_alg_iso.{u_1, u_2,
+    u_3} : ∀ {K : Type u_1} {A : Type u_2} [inst : Field.{u_1} K]
+  (R : Subalgebra.{u_1, max u_2 u_1} K (FreeAlgebra.{u_1, u_2} K A)),
+  DecidingAbstractFreenessPalomar.IsFreeRingSubalgebra.{u_1, u_2, u_3} R ↔
+    DecidingAbstractFreenessPalomar.IsFreeAlgSubalgebra.{u_1, u_2, u_3} R
+'DecidingAbstractFreenessPalomar.ring_iso_iff_alg_iso' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DecidingAbstractFreenessPalomar.example_x_xSq_free.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K],
+  have x := FreeAlgebra.ι.{u_1, 0} K 0;
+  Eq.{u_1 + 1} K[x, HMul.hMul.{u_1, u_1, u_1} x x] Top.top.{u_1} ∧
+    DecidingAbstractFreenessPalomar.IsFreeFinAlgSubalgebra.{u_1, 0} K[x, HMul.hMul.{u_1, u_1, u_1} x x]
+'DecidingAbstractFreenessPalomar.example_x_xSq_free' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+DecidingAbstractFreenessPalomar.cycle_criterion_lemma.{u_1, u_2, u_3, u_4,
+  u_5} : ∀ (K : Type u_2) [inst : Field.{u_2} K] {Alph : Type u_3} {Z : Type u_4} {RuleIdx : Type u_5}
+  [Fintype.{u_3} Alph] [Fintype.{u_4} Z] [Fintype.{u_5} RuleIdx] [DecidableEq.{u_3 + 1} Alph] [DecidableEq.{u_4 + 1} Z]
+  [DecidableEq.{u_5 + 1} RuleIdx]
+  (W : DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.{u_3, u_4, u_5} Alph Z RuleIdx),
+  DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.OutdegLeOne.{u_3, u_4, u_5} W →
+    DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.OneCellAcyclic.{u_3, u_4, u_5} W →
+      (DecidingAbstractFreenessPalomar.IsFreeAlgSubalgebra.{u_2, max u_3 u_4, u_1}
+            (DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.subalgebra.{u_3, u_4, u_5, u_2} W K) ↔
+          Function.Injective.{max (max (u_2 + 1) (u_3 + 1)) (u_5 + 1), max (max (u_2 + 1) (u_3 + 1)) (u_4 + 1)}
+            ⇑(DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.evalHom.{u_3, u_4, u_5, u_2} W K)) ∧
+        (Function.Injective.{max (max (u_2 + 1) (u_3 + 1)) (u_5 + 1), max (max (u_2 + 1) (u_3 + 1)) (u_4 + 1)}
+            ⇑(DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.evalHom.{u_3, u_4, u_5, u_2} W K) ↔
+          ¬DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.HasCycle.{u_3, u_4, u_5} W)
+'DecidingAbstractFreenessPalomar.cycle_criterion_lemma' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DecidingAbstractFreenessPalomar.one_cell_acyclic_necessary.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K],
+  ∃ (Alph : Type) (Z : Type) (RuleIdx : Type) (x : Fintype.{0} Alph) (x : Fintype.{0} Z) (x : Fintype.{0} RuleIdx) (x :
+    DecidableEq.{1} Alph) (x : DecidableEq.{1} Z) (x : DecidableEq.{1} RuleIdx) (W :
+    DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.{0, 0, 0} Alph Z RuleIdx),
+    DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.OutdegLeOne.{0, 0, 0} W ∧
+      DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.HasCycle.{0, 0, 0} W ∧
+        ¬DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.OneCellAcyclic.{0, 0, 0} W ∧
+          DecidingAbstractFreenessPalomar.IsFreeAlgSubalgebra.{u_1, 0, 0}
+            (DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.subalgebra.{0, 0, 0, u_1} W K)
+'DecidingAbstractFreenessPalomar.one_cell_acyclic_necessary' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DecidingAbstractFreenessPalomar.binary_pcp_undecidable : ¬ComputablePred.{0}
+    DecidingAbstractFreenessPalomar.HasBinaryPCPSolution
+'DecidingAbstractFreenessPalomar.binary_pcp_undecidable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DecidingAbstractFreenessPalomar.pcp12_verifier_and_reduction.{u_1} : Nonempty.{1}
+    (Equiv.{1, 1} DecidingAbstractFreenessPalomar.PCPState (Fin 12)) ∧
+  (∀ (P : DecidingAbstractFreenessPalomar.BinaryPCPInstance),
+      DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.OutdegLeOne.{0, 0, 0}
+          (DecidingAbstractFreenessPalomar.pcp12System P) ∧
+        DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.OneCellAcyclic.{0, 0, 0}
+            (DecidingAbstractFreenessPalomar.pcp12System P) ∧
+          (∀
+              (edges :
+                List.{0}
+                  (Prod.{0, 0} (List.{0} (DecidingAbstractFreenessPalomar.PCPTape P))
+                    (Prod.{0, 0} (DecidingAbstractFreenessPalomar.RuleIdx12 P)
+                      (List.{0} (DecidingAbstractFreenessPalomar.PCPTape P))))),
+              DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.IsCycle.{0, 0, 0}
+                  (DecidingAbstractFreenessPalomar.pcp12System P) edges →
+                ∀
+                  (e :
+                    Prod.{0, 0} (List.{0} (DecidingAbstractFreenessPalomar.PCPTape P))
+                      (Prod.{0, 0} (DecidingAbstractFreenessPalomar.RuleIdx12 P)
+                        (List.{0} (DecidingAbstractFreenessPalomar.PCPTape P)))),
+                  Membership.mem.{0, 0} edges e →
+                    LE.le.{0} 3
+                      (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (List.length.{0} e.1) 1) (List.length.{0} e.2.2))) ∧
+            (DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.HasCycle.{0, 0, 0}
+                  (DecidingAbstractFreenessPalomar.pcp12System P) ↔
+                DecidingAbstractFreenessPalomar.HasBinaryPCPSolution P) ∧
+              ∀ (K : Type u_1) [inst : Field.{u_1} K],
+                DecidingAbstractFreenessPalomar.IsFreeAlgSubalgebra.{u_1, 0, 0}
+                    (DecidingAbstractFreenessPalomar.OneMarkerRewriteSystem.subalgebra.{0, 0, 0, u_1}
+                      (DecidingAbstractFreenessPalomar.pcp12System P) K) ↔
+                  ¬DecidingAbstractFreenessPalomar.HasBinaryPCPSolution P) ∧
+    ∃ (red :
+      DecidingAbstractFreenessPalomar.BinaryPCPInstance → DecidingAbstractFreenessPalomar.RawPolyList.{0, 0} (Fin 2) ℤ),
+      Computable.{0, 0} red ∧
+        ∀ (P : DecidingAbstractFreenessPalomar.BinaryPCPInstance),
+          (∃ (k : ℕ),
+              ∀ (p : DecidingAbstractFreenessPalomar.RawPoly.{0, 0} (Fin 2) ℤ),
+                Membership.mem.{0, 0} (red P) p →
+                  ((∃ (w : List.{0} (Fin 2)),
+                        Eq.{1} (List.length.{0} w) k ∧ Eq.{1} p (List.cons.{0} (Prod.mk.{0, 0} w 1) List.nil.{0})) ∨
+                      ∃ (w₁ : List.{0} (Fin 2)) (w₂ : List.{0} (Fin 2)),
+                        Eq.{1} (List.length.{0} w₁) (HMul.hMul.{0, 0, 0} 2 k) ∧
+                          Eq.{1} (List.length.{0} w₂) (HMul.hMul.{0, 0, 0} 2 k) ∧
+                            Eq.{1} p
+                              (List.cons.{0} (Prod.mk.{0, 0} w₁ 1)
+                                (List.cons.{0} (Prod.mk.{0, 0} w₂ (-1)) List.nil.{0}))) ∧
+                    DecidingAbstractFreenessPalomar.IsSyntacticHomog.{0, 0} p ∧
+                      ∀ (K : Type u_1) [inst : Field.{u_1} K],
+                        DecidingAbstractFreenessPalomar.IsHomogeneous.{u_1, 0}
+                          (DecidingAbstractFreenessPalomar.evalRawPoly.{u_1, 0}
+                            (DecidingAbstractFreenessPalomar.RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1} p))) ∧
+            ∀ (K : Type u_1) [inst : Field.{u_1} K],
+              DecidingAbstractFreenessPalomar.IsFreeFinAlgSubalgebra.{u_1, 0}
+                  (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{u_1, 0}
+                    (List.map.{0, u_1} (DecidingAbstractFreenessPalomar.RawPoly.mapCoeff.{0, 0, u_1} Int.cast.{u_1})
+                      (red P))) ↔
+                ¬DecidingAbstractFreenessPalomar.HasBinaryPCPSolution P
+'DecidingAbstractFreenessPalomar.pcp12_verifier_and_reduction' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DecidingAbstractFreenessPalomar.pcp_homog_reduction_of_two_le_card.{u_1} : ∀ (K : Type) [inst : Field.{0} K]
+  [inst_1 : DecidableEq.{1} K] [inst_2 : Primcodable.{0} K] [DecidingAbstractFreenessPalomar.EffectiveField.{0} K]
+  (A : Type) [inst_4 : Fintype.{0} A] [DecidableEq.{1} A] [inst_6 : Primcodable.{0} A],
+  LE.le.{0} 2 (Fintype.card.{0} A) →
+    ∃ (red : DecidingAbstractFreenessPalomar.BinaryPCPInstance → DecidingAbstractFreenessPalomar.HomogInput.{0, 0} A K),
+      Computable.{0, 0} red ∧
+        (∀ (P : DecidingAbstractFreenessPalomar.BinaryPCPInstance)
+            (p : DecidingAbstractFreenessPalomar.RawPoly.{0, 0} A K),
+            Membership.mem.{0, 0} (↑(red P)) p →
+              DecidingAbstractFreenessPalomar.IsHomogeneous.{0, 0}
+                (DecidingAbstractFreenessPalomar.evalRawPoly.{0, 0} p)) ∧
+          (∀ (P : DecidingAbstractFreenessPalomar.BinaryPCPInstance),
+              DecidingAbstractFreenessPalomar.IsFreeAlgSubalgebra.{0, 0, u_1}
+                  (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} ↑(red P)) ↔
+                ¬DecidingAbstractFreenessPalomar.HasBinaryPCPSolution P) ∧
+            ∀ (P : DecidingAbstractFreenessPalomar.BinaryPCPInstance),
+              DecidingAbstractFreenessPalomar.IsFreeRingSubalgebra.{0, 0, u_1}
+                  (DecidingAbstractFreenessPalomar.adjoinRawPolyList.{0, 0} ↑(red P)) ↔
+                ¬DecidingAbstractFreenessPalomar.HasBinaryPCPSolution P
+'DecidingAbstractFreenessPalomar.pcp_homog_reduction_of_two_le_card' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

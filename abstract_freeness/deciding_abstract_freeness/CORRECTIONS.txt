@@ -1,7 +1,21 @@
-Revision r4, released 2026-12-19.
+CORRECTIONS
+Revision r5
 
-The revision credits the earlier Cordero-supervised report for unrestricted two-letter undecidability and the unweighted graph criterion.
+Report issues at https://github.com/egilburg/aimath/issues
+Include the edition, page or theorem, and evidence or a minimal
+example. Confirmed corrections can be identified in a dated
+later edition. Earlier editions are retrievable through their tags.
 
-Please include the title, edition, affected statement or page and any reproducible evidence when reporting a correction. The corrections route for released editions is https://github.com/egilburg/aimath/issues.
+Changes from r4 to r5:
+- Migrated the standalone Lean formalization from Lean 4.33.1 (bundled under
+  lean/) to the shared Lean 4.37.1 module-system / Palomar Comparator format at
+  commit 27b8ca66409f3594095fb91db69469d00b84e16e.
+- Updated the title block, disclosure template, deterministic pdflatex build
+  script, and Lean verification links. All mathematical statements, proofs,
+  appendix table, and bibliography entries are preserved from r4 (which added
+  attribution for the earlier Cordero-supervised unrestricted binary theorem
+  and unweighted cycle criterion).
 
-Earlier public archive: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness
+Earlier public archives:
+- r4: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r4/abstract_freeness/deciding_abstract_freeness
+- r2: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness

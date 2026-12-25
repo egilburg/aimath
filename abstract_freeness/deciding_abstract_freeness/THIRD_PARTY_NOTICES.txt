@@ -1,25 +1,16 @@
-License and dependencies
-========================
-
-LICENSE.txt contains the full Creative Commons Attribution 4.0
-International legal code for the project-controlled report, companion
-Lean sources and accompanying materials, subject to third-party rights.
-
-The build fetches third-party sources separately. Their upstream licenses
-and notices apply to those sources and are carried in the respective
-checkouts. Lean and Mathlib use the Apache License 2.0.
-
-Lean v4.33.1
-https://github.com/leanprover/lean4/blob/v4.33.1/LICENSE
-
-Mathlib at 0df444a360eaa60ab8c11dca51a86af692955474
-https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/LICENSE
-
-The other fetched repository URLs and revisions appear in
-lean/lake-manifest.json. The report cites third-party mathematical results
-at their uses and reproduces no third-party articles.
+The included report and project-created proof material use CC BY 4.0.
+Cited works retain their own rights. TeX Live, Lean and Lean's standard
+library are installed separately under their respective licenses.
+The pinned Mathlib dependency is fetched separately and includes its
+Apache 2.0 license and third-party dependency notices.
 
 The PDF embeds subsets of Latin Modern under the GUST Font License
-(https://www.gust.org.pl/projects/e-foundry/latin-modern) and a symbol
-from the AMSFonts collection (https://ctan.org/pkg/amsfonts). Full font
-files and their notices are supplied by the TeX distribution.
+(https://www.gust.org.pl/projects/e-foundry/latin-modern) and symbols from
+the AMSFonts collection (https://ctan.org/pkg/amsfonts). Full font files
+and their notices are supplied by the TeX distribution.
+
+Established mathematics and prior work are credited in the report and Lean
+sources, including Berstel, Perrin and Reutenauer (2010, with 2025
+correction), Post (1946), Umirbaev (1993), Casapenko (2002), Robbiano and
+Sweedler (1990), Assi, García-Sánchez and Micale (2017), and Astra 6.2 /
+Opus 5.5 under Christophe Cordero's supervision (2026).
