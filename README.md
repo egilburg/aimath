@@ -45,3 +45,9 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](binary_transfer_for_ordered_factorizations/) ·
 [Claim map](binary_transfer_for_ordered_factorizations/verification/CLAIM_MAP.md) ·
 [Report edition r6](https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r6/binary_transfer_for_ordered_factorizations)
+
+## A sharp four-word obstruction to positive code completion
+
+[Lean project and build instructions](four_word_positive_code_completion/) ·
+[Claim map](four_word_positive_code_completion/verification/CLAIM_MAP.md) ·
+[Report edition r3](https://github.com/egilburg/aimath/tree/four_word_positive_code_completion-r3/four_word_positive_code_completion)
