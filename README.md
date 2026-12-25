@@ -20,6 +20,8 @@ The r6 edition of [*A binary transfer for ordered factorizations and a five-fact
 
 The r3 edition of [*A sharp four-word obstruction to positive code completion*](https://github.com/egilburg/aimath/tree/four_word_positive_code_completion-r3/four_word_positive_code_completion) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/d102e50571776c5f80400957e571cd1f26d75f09/four_word_positive_code_completion) of Theorem 1 (with the minimum-of-four deduction conditional on `SmallCodeCompletion A`), the factorization equivalence, the six-letter cut obstruction, Li's 111-word binary completion and alphabet enlargement, unary necessity, sign minimality, and depth-five consistency.
 
+The r5 edition of [*Minimum-Rank and Mortality Bounds for Finite Real Matrix Monoids*](https://github.com/egilburg/aimath/tree/mortality-r5/mortality) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/6ae5ff6bc275642e00411a8ca07b044701bd3269/mortality) of the minimum-rank and mortality bounds over `ℝ` and `ℚ`, the sharp planar threshold four, invariant-flag bounds and sharp small-factor blocks, the bounded individually periodic planar counterexample, and cubic-size minimum-rank straight-line programs.
+
 The reports are project artifacts for inspection and reproduction. Each opens with a document status and AI disclosure section and credits prior work in the text and bibliography.
 
 [CC BY 4.0](LICENSE.txt) applies to rights that can be granted. Each package records its third-party notices and license exceptions.

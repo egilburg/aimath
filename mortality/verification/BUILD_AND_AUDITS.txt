@@ -1,0 +1,29 @@
+Minimum-Rank and Mortality Bounds for Finite Real Matrix Monoids
+Edition r5 verification (2026-12-25)
+
+Standalone Lean 4.37.1 project:
+  https://github.com/egilburg/aimath/tree/6ae5ff6bc275642e00411a8ca07b044701bd3269/mortality
+Lean toolchain: leanprover/lean4:v4.37.1
+Mathlib pin: 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+
+From a checkout of that standalone project directory:
+
+    LAKE_ARTIFACT_CACHE=false lake build Challenge
+    LAKE_ARTIFACT_CACHE=false lake build
+    lake env lean -DwarningAsError=true Audit.lean
+    lake comparator --paranoid
+
+Summary on 2026-12-25:
+- Challenge.lean built cleanly (4,725 jobs, 18 intentional theorem sorrys only).
+- Full build from an empty .lake/build succeeded (4,975 jobs, 0 errors,
+  0 warnings outside Challenge.lean).
+- Audit.lean (-DwarningAsError=true) passed 46 transitive axiom checks
+  (all strictly within {propext, Classical.choice, Quot.sound}).
+  See verification/DECLARATIONS.txt for exact types and axioms.
+- lake comparator --paranoid passed across all 6 independent kernels:
+  Lean paranoid, lean4lean (28,186 declarations), nanoda,
+  con-leche (28,189 declarations), con-ron (28,189 declarations), and Lean default.
+
+Rebuild the PDF report from this package root with:
+
+    bash build_report.sh

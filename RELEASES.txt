@@ -428,3 +428,17 @@ completion and alphabet enlargement, unary necessity, sign minimality and
 depth-five consistency, exposing ten statements through Comparator.
 Edition archive: https://github.com/egilburg/aimath/tree/four_word_positive_code_completion-r3/four_word_positive_code_completion
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/d102e50571776c5f80400957e571cd1f26d75f09/four_word_positive_code_completion
+
+2026-12-25-r5 — Minimum-Rank and Mortality Bounds for Finite Real Matrix Monoids
+
+The report carries over the mathematical statements, proofs, examples and
+bibliography from r4, updating the disclosure template, deterministic PDF build
+script, and links to the standalone Lean 4.37.1 project. Lean verifies the real
+and rational minimum-rank and mortality bounds B(n, s) and B(n, 0), the exact r2
+comparison, the sharp planar threshold four with its integer attaining pair,
+invariant-flag and small-factor bounds, sharp independent integer block systems
+and planar irreducibility, the bounded individually periodic planar boundary
+example, and cubic-size minimum-rank straight-line program existence with monoid
+evaluation correctness, exposing eighteen statements through Comparator.
+Edition archive: https://github.com/egilburg/aimath/tree/mortality-r5/mortality
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/6ae5ff6bc275642e00411a8ca07b044701bd3269/mortality

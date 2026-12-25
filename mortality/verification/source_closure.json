@@ -1,0 +1,12 @@
+{
+  "scope": "External standalone Lean 4.37.1 proof project linked by edition r5",
+  "repository": "https://github.com/egilburg/aimath",
+  "revision": "6ae5ff6bc275642e00411a8ca07b044701bd3269",
+  "project_path": "mortality",
+  "entrypoint": "mortality/Challenge.lean",
+  "solution": "mortality/Solution.lean",
+  "comparator": "mortality/comparator.json",
+  "checksums": "mortality/verification/PROOF_SHA256SUMS",
+  "local_mathematical_modules": 25,
+  "compared_declarations": 18
+}

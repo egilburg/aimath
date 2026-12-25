@@ -13,7 +13,15 @@ The title is broadened; the publication ID and filename stem remain stable.
 The focused 25-module proof project received a fresh build and exact statement/
 axiom audits. Public transfer reuses those verified bytes and recorded results.
 
-Earlier editions: ../RELEASES.txt and the frozen mortality-r1/mortality-r2 tags.
-The r3 tag is pending; use the exact public snapshot in ../RELEASES.txt.
-2026-09-10 r4: Presentation/disclosure-only report edition. Mathematics and Lean sources are unchanged from the preceding edition. Uses the canonical opening AI disclosure, Source line, sans-serif report styling, and removes the generic AI sentence from the abstract.
-
+Earlier editions: ../RELEASES.txt and the frozen mortality-r1/mortality-r2/
+mortality-r3/mortality-r4 tags.
+2026-09-10 r4: Presentation/disclosure-only report edition. Mathematics and
+Lean sources are unchanged from r3. Uses the canonical opening AI disclosure,
+Source line, sans-serif report styling, and removes the generic AI sentence
+from the abstract.
+2026-12-25 r5: Presentation, disclosure, and standalone Lean link revision.
+Mathematics unchanged from r3/r4. Updates the disclosure template, deterministic
+PDF build script, and Lean verification links to the standalone Lean 4.37.1
+proof project (commit 6ae5ff6bc275642e00411a8ca07b044701bd3269, 18 Comparator
+endpoints verified across 6 independent kernels), removing the legacy bundled
+Lean 4.33.1 directory.
