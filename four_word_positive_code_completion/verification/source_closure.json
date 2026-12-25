@@ -1,7 +1,7 @@
 {
-  "scope": "External standalone Lean 4.37.1 proof project linked by edition r3",
+  "scope": "Public report source files and linked standalone Lean 4.37.1 proof project.",
   "repository": "https://github.com/egilburg/aimath",
-  "revision": "d102e50571776c5f80400957e571cd1f26d75f09",
+  "revision": "cc8bc2acb329984d563a93e91ade985a69b3c936",
   "project_path": "four_word_positive_code_completion",
   "entrypoint": "four_word_positive_code_completion/Challenge.lean",
   "solution": "four_word_positive_code_completion/Solution.lean",
@@ -11,5 +11,21 @@
     "path": "four_word_positive_code_completion/FourWordCompletion/Li/",
     "source": "https://github.com/SatoriYoukai/schutzenberger-counterexample/tree/23a117132fbbf41099a13ebc510beecc0a87f773",
     "license": "MIT"
-  }
+  },
+  "entry_point": "four_word_positive_code_completion.tex",
+  "build": "./build_report.sh",
+  "inputs": [
+    {
+      "file": "four_word_positive_code_completion.tex",
+      "sha256": "5177fd57f0ff2638115334ac9eb6825f3f13b5943591268ae379754ad654ba77"
+    },
+    {
+      "file": "disclosure.tex",
+      "sha256": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c"
+    },
+    {
+      "file": "build_report.sh",
+      "sha256": "403cf45fa41e024b8e439f507a1d75a92536ad3cfae67bd82ad75f7620b647c7"
+    }
+  ]
 }

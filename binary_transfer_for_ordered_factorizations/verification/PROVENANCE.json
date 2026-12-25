@@ -16,20 +16,30 @@
     "models": [
       "Astra",
       "Gemini Neon"
-    ]
+    ],
+    "scope": "Mathematical development and cross-checking."
   },
   "human_expert_review": "unrecorded",
-  "proof_revision": "11f8f71bbd35013a255dedaa913d4d36eed5d584",
-  "proof_project": "https://github.com/egilburg/aimath/tree/11f8f71bbd35013a255dedaa913d4d36eed5d584/binary_transfer_for_ordered_factorizations",
+  "proof_revision": "cc8bc2acb329984d563a93e91ade985a69b3c936",
+  "proof_project": "https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/binary_transfer_for_ordered_factorizations",
   "scope": "See CLAIM_MAP.txt",
-  "proof_check": "The r6 proof tree matches the passing v4.37.1 build, warning-as-error axiom audit and six-kernel paranoid Comparator comparison.",
+  "proof_check": "The standalone Lean 4.37.1 project for r6 retains the successful build, strict axiom audit and six-kernel Comparator inputs.",
   "comparator_targets": 9,
   "transitive_axiom_checks": 70,
   "verification_date": "2026-12-25",
   "source_closure": "verification/source_closure.json",
-  "report_sha256": "ddba09e503a12d53f25ef7df57882281b5010bfbf314abad8c4d041c4f50ed18",
+  "report_sha256": "73cc39f89997184988386754e128a67f8d589fe851ee0f9711899d1871cda8cc",
   "artifact_validation": {
     "checked_on": "2026-12-25",
-    "method": "Two byte-identical pdfLaTeX builds, page rendering, and source and link checks."
-  }
+    "command": "./build_report.sh",
+    "engine": "pdfTeX-1.40.26",
+    "outcome": "Two clean builds produced byte-identical PDFs in the same environment. Checked 5 rendered pages, the disclosure, 8 distinct external link targets and internal references. The final pass had no warnings or overfull boxes.",
+    "pdf_sha256": "73cc39f89997184988386754e128a67f8d589fe851ee0f9711899d1871cda8cc",
+    "source_sha256": {
+      "binary_transfer_for_ordered_factorizations.tex": "7ad9e54c24a3d0592269add9d19805195498c38e59422ab83730a70202efac7e",
+      "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+      "build_report.sh": "acb162a78714cbc75de99f2b02e64adfb737e0762e1a1ed8e1896e1533e8726b"
+    }
+  },
+  "edition_url": "https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r6/binary_transfer_for_ordered_factorizations"
 }

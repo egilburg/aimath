@@ -8,7 +8,7 @@ No compiler binary, Mathlib checkout, dependency cache, or third-party research
 PDF is bundled here.
 
 The standalone Lean 4.37.1 proof project linked by this edition
-(https://github.com/egilburg/aimath/tree/6ae5ff6bc275642e00411a8ca07b044701bd3269/mortality)
+(https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/mortality)
 fetches Lean 4 (v4.37.1) and mathlib4 (58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf)
 together with their pinned transitive dependencies separately at the pins
 declared in lean-toolchain and lake-manifest.json. Their licenses accompany

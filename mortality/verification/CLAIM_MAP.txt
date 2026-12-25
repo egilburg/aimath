@@ -1,9 +1,9 @@
 Manuscript-to-formal claim map
 Current report edition: 2026-12-25-r5
 Standalone Lean 4.37.1 project:
-  https://github.com/egilburg/aimath/tree/6ae5ff6bc275642e00411a8ca07b044701bd3269/mortality
+  https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/mortality
 Full Markdown claim map:
-  https://github.com/egilburg/aimath/blob/6ae5ff6bc275642e00411a8ca07b044701bd3269/mortality/verification/CLAIM_MAP.md
+  https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/mortality/verification/CLAIM_MAP.md
 
 Section-numbering note: in the rendered r4/r5 PDF, Section 1 is "Document status
 and AI disclosure", so the mathematical sections are Sections 2-10. Headline

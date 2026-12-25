@@ -2,9 +2,9 @@ CLAIM COVERAGE
 Revision r6
 
 Standalone Lean 4.37.1 project:
-https://github.com/egilburg/aimath/tree/dfb61be2e40c733d3c6801102ce2fb370741c10a/neraud_selmi_periodic_uncompletable_words
+https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words
 Detailed map:
-https://github.com/egilburg/aimath/blob/dfb61be2e40c733d3c6801102ce2fb370741c10a/neraud_selmi_periodic_uncompletable_words/verification/CLAIM_MAP.md
+https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words/verification/CLAIM_MAP.md
 
 The 14 Comparator endpoints in namespace NeraudSelmiPeriodicPalomar
 (Challenge.lean / Solution.lean) are backed by the 8 modules in

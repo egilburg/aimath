@@ -4,7 +4,7 @@ The report and project-controlled files are distributed under CC BY 4.0.
 LICENSE.txt contains the full legal code.
 
 The standalone Lean 4.37.1 proof project linked by this edition
-(https://github.com/egilburg/aimath/tree/d102e50571776c5f80400957e571cd1f26d75f09/four_word_positive_code_completion)
+(https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/four_word_positive_code_completion)
 contains FourWordCompletion/Li/, adapted from Siyuan Li's MIT-licensed binary
 counterexample formalization, copyright (c) 2026 Siyuan Li:
 https://github.com/SatoriYoukai/schutzenberger-counterexample/tree/23a117132fbbf41099a13ebc510beecc0a87f773

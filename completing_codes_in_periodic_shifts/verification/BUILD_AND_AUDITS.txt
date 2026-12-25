@@ -1,5 +1,5 @@
 Standalone Lean 4.37.1 project
-https://github.com/egilburg/aimath/tree/2060232d4cd7332c6bdc5fbb30a2a37f0d8ef9a6/completing_codes_in_periodic_shifts
+https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/completing_codes_in_periodic_shifts
 
 Run from the proof project:
   LAKE_ARTIFACT_CACHE=false lake build Challenge

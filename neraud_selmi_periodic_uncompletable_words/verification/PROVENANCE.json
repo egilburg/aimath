@@ -8,7 +8,6 @@
   "proof_review": [
     {
       "model": "OpenAI Codex LLM",
-      "model_detail": "Exact runtime model label unconfirmed",
       "role": "Independent adversarial reviewer of the complete written proof",
       "completed_on": "2026-11-30",
       "scope": "All abstracted claims, the exact counterexample, separator and period minima, the proof for arbitrary finite alphabets, and the attribution and quantitative comparisons.",
@@ -19,29 +18,31 @@
     },
     {
       "model": "OpenAI Codex, GPT-6 family",
-      "model_detail": "A GPT 6.2 Astra model selection was requested for the review agent. The reviewer could not verify the exact backend variant.",
       "role": "Independent adversarial reviewer of the complete written proof",
       "completed_on": "2026-12-01",
       "scope": "Retained height-five example and all-alphabet delay-zero minimum height. New all-height binary lift and saturation, the construction-specific 88 cutoff, and the distinct-gap theorem including the reversal case.",
-      "method": "Read the complete report and attempted counterexamples. Used independent literal bit and flower decoders, finite partial-map controls, and the supplied executable replays. Inspected the original N\u00e9raud\u2013Selmi and Chandelkar\u2013Chadha sections.",
-      "outcome": "Pass after clarifying the forward-closed set in the reversal argument and the cited N\u00e9raud\u2013Selmi bounds. No outstanding defect was found in the advertised proof scope. Independent controls checked 648 exact lift witnesses, 192 short-gap controls, the height-87 parse, 5063 phase maps, 452 admissible readable roots, and the height-five periods.",
+      "method": "Read the complete report and attempted counterexamples. Used independent literal bit and flower decoders, finite partial-map controls, and the supplied executable replays. Inspected the original Néraud–Selmi and Chandelkar–Chadha sections.",
+      "outcome": "Pass after clarifying the forward-closed set in the reversal argument and the cited Néraud–Selmi bounds. No outstanding defect was found in the advertised proof scope. Independent controls checked 648 exact lift witnesses, 192 short-gap controls, the height-87 parse, 5063 phase maps, 452 admissible readable roots, and the height-five periods.",
       "limits": "Bounded comparisons and tests complement the written proof. The reviewer did not assign a novelty score or claim publication priority. No human expert review is recorded.",
       "target": {
         "file": "neraud_selmi_periodic_uncompletable_words.tex",
         "sha256": "624851e268cc0029c449435258fb0a51d3ce0883543825c4186ac5c745f4151a",
-        "correspondence": "Proof text identical to the independently reviewed edition. The title block and verification link are rendered in public format."
+        "correspondence": "Proof text identical to the independently reviewed edition. The title block and verification link are rendered in public format.",
+        "edition": "r4",
+        "url": "https://github.com/egilburg/aimath/blob/951a09d1d84f75c2e2a24fa49c375022872e7d4a/neraud_selmi_periodic_uncompletable_words/neraud_selmi_periodic_uncompletable_words.tex"
       }
     }
   ],
   "proof_review_reuse": {
-    "edition": "r5 public",
-    "written_proofs": "Identical mathematical statements, proofs, tables, finite checks, and bibliography; updated disclosure template, deterministic pdflatex build script, and links to the standalone Lean 4.37.1 project.",
-    "sha256": "624851e268cc0029c449435258fb0a51d3ce0883543825c4186ac5c745f4151a"
+    "edition": "r4 public",
+    "sha256": "624851e268cc0029c449435258fb0a51d3ce0883543825c4186ac5c745f4151a",
+    "url": "https://github.com/egilburg/aimath/blob/951a09d1d84f75c2e2a24fa49c375022872e7d4a/neraud_selmi_periodic_uncompletable_words/neraud_selmi_periodic_uncompletable_words.tex",
+    "written_proofs": "The reviewed arguments, constructions, tables and finite checks are unchanged through r5 and r6. The revised text updates the title block, disclosure and verification references."
   },
   "lean": {
     "toolchain": "leanprover/lean4:v4.37.1",
     "repository": "https://github.com/egilburg/aimath",
-    "revision": "dfb61be2e40c733d3c6801102ce2fb370741c10a",
+    "revision": "cc8bc2acb329984d563a93e91ade985a69b3c936",
     "project_path": "neraud_selmi_periodic_uncompletable_words",
     "dependency": {
       "repository": "https://github.com/leanprover-community/mathlib4.git",
@@ -65,7 +66,7 @@
       ],
       "receipt": "verification/DECLARATIONS.txt"
     },
-    "scope": "Theorem 1, Lemmas 2\u20133, Corollary 4, Theorem 5, Corollary 6, Theorems 7\u20138 (general and least delay), uniform k+C refutation, quadratic witness lower bound, Appendix A shortest missing factor and 23-pattern certificates, Appendix B 2,047 short seed gaps, 7 tail periods, height-87 endpoint, and exact onset 88.",
+    "scope": "Theorem 1, Lemmas 2–3, Corollary 4, Theorem 5, Corollary 6, Theorems 7–8 (general and least delay), uniform k+C refutation, quadratic witness lower bound, Appendix A shortest missing factor and 23-pattern certificates, Appendix B 2,047 short seed gaps, 7 tail periods, height-87 endpoint, and exact onset 88.",
     "source_closure": "verification/source_closure.json"
   },
   "computational_checks": [
@@ -95,14 +96,30 @@
   ],
   "artifact_validation": {
     "checked_on": "2026-12-25",
-    "command": "sh build_report.sh",
-    "outcome": "13 pages. Two independent builds produced byte-identical PDFs. Zero pass-2 warnings or overfull boxes. Edition label, disclosure, verification scope, --paranoid typography, all 13 rendered pages, and all 15 embedded PDF URIs checked.",
-    "pdf_sha256": "c3d041b62e4c6d8503bcaadcd2daee7c60d8fb2d34a2f1242f1d58cb56cac701",
+    "command": "./build_report.sh",
+    "engine": "pdfTeX-1.40.26",
+    "outcome": "Two clean builds produced byte-identical PDFs in the same environment. Checked 13 rendered pages, the disclosure, 15 distinct external link targets and internal references. The final pass had no warnings or overfull boxes.",
+    "pdf_sha256": "06964c8c596b9330f46077119f5787a05d341e9dea683fcdfb0beedd4eef1116",
     "source_sha256": {
-      "neraud_selmi_periodic_uncompletable_words.tex": "48e9b712901b79bf4796e45244869ab338609bd4f0bfe64f21bf3f82de2160b3",
+      "neraud_selmi_periodic_uncompletable_words.tex": "c689c81a3a0304fb6c6fef2e74bff23f6b7d1b506250495f997a3852d2a8c132",
       "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
-      "verification/check_lift.py": "806ea69ed816bc0ae68916a5da5259129ad1c4b1cd4d4ee6cb6897580b53842e",
-      "build_report.sh": "97eb1393c702453e1bb0ea4419a1cb96e498953cabe290650611df8a1abb7ffc"
+      "build_report.sh": "97eb1393c702453e1bb0ea4419a1cb96e498953cabe290650611df8a1abb7ffc",
+      "verification/check_lift.py": "806ea69ed816bc0ae68916a5da5259129ad1c4b1cd4d4ee6cb6897580b53842e"
     }
-  }
+  },
+  "model_credit": {
+    "source": "submitter_reported",
+    "models": [
+      "Astra",
+      "Gemini Neon"
+    ],
+    "scope": "Mathematical development and cross-checking."
+  },
+  "immediate_predecessor": {
+    "edition": "r5 public",
+    "sha256": "8a1cd387b507bd4388e9ad5139f9636fb48393bb252802c3eb43fe72d9f07dc2",
+    "url": "https://github.com/egilburg/aimath/blob/93f2bfc4e950cc16ccddf4e331538d1dad30224a/neraud_selmi_periodic_uncompletable_words/neraud_selmi_periodic_uncompletable_words.tex"
+  },
+  "historical_credit": "The r5 report credits GPT 6.2 Astra and Gemini Neon for mathematical review.",
+  "edition_url": "https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r6/neraud_selmi_periodic_uncompletable_words"
 }

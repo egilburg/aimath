@@ -2,7 +2,7 @@ A sharp four-word obstruction to positive code completion
 Edition r3 verification (2026-12-25)
 
 Standalone Lean 4.37.1 project:
-  https://github.com/egilburg/aimath/tree/d102e50571776c5f80400957e571cd1f26d75f09/four_word_positive_code_completion
+  https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/four_word_positive_code_completion
 Lean toolchain: leanprover/lean4:v4.37.1
 Mathlib pin: 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
 

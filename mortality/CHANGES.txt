@@ -22,6 +22,6 @@ from the abstract.
 2026-12-25 r5: Presentation, disclosure, and standalone Lean link revision.
 Mathematics unchanged from r3/r4. Updates the disclosure template, deterministic
 PDF build script, and Lean verification links to the standalone Lean 4.37.1
-proof project (commit 6ae5ff6bc275642e00411a8ca07b044701bd3269, 18 Comparator
+proof project (commit cc8bc2acb329984d563a93e91ade985a69b3c936, 18 Comparator
 endpoints verified across 6 independent kernels), removing the legacy bundled
 Lean 4.33.1 directory.

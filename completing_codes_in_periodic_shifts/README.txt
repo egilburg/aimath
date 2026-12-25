@@ -14,10 +14,10 @@ Report archive
 https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r4/completing_codes_in_periodic_shifts
 
 Pinned standalone Lean project
-https://github.com/egilburg/aimath/tree/2060232d4cd7332c6bdc5fbb30a2a37f0d8ef9a6/completing_codes_in_periodic_shifts
+https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/completing_codes_in_periodic_shifts
 
 Claim map
-https://github.com/egilburg/aimath/blob/2060232d4cd7332c6bdc5fbb30a2a37f0d8ef9a6/completing_codes_in_periodic_shifts/verification/CLAIM_MAP.md
+https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/completing_codes_in_periodic_shifts/verification/CLAIM_MAP.md
 
 Originally formalized edition r3
 https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r3/completing_codes_in_periodic_shifts

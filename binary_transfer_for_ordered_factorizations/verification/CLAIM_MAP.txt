@@ -42,4 +42,4 @@ Original r5 claim map
 https://github.com/egilburg/aimath/blob/34afb790e98efaf41811554ebca237b507ed4836/binary_transfer_for_ordered_factorizations/verification/CLAIM_MAP.txt
 
 Pinned proof project
-https://github.com/egilburg/aimath/tree/11f8f71bbd35013a255dedaa913d4d36eed5d584/binary_transfer_for_ordered_factorizations
+https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/binary_transfer_for_ordered_factorizations

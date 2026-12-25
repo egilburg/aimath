@@ -2,7 +2,7 @@ A sharp four-word obstruction to positive code completion
 Edition r3 manuscript-to-Lean claim map
 
 Standalone Lean 4.37.1 claim map:
-  https://github.com/egilburg/aimath/blob/d102e50571776c5f80400957e571cd1f26d75f09/four_word_positive_code_completion/verification/CLAIM_MAP.md
+  https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/four_word_positive_code_completion/verification/CLAIM_MAP.md
 
 Note on section numbering: in the rendered PDF, disclosure.tex occupies
 Section 1, so mathematical sections are numbered 2-5. The Lean Comparator

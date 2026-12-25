@@ -19,7 +19,7 @@ verification/BUILD_AND_AUDITS.txt for build and replay commands and
 verification/CLAIM_MAP.txt for the precise Lean coverage. This edition
 replaces the bundled r5 Lean 4.33.1 supplement with links to the standalone
 Lean 4.37.1 proof project at:
-https://github.com/egilburg/aimath/tree/dfb61be2e40c733d3c6801102ce2fb370741c10a/neraud_selmi_periodic_uncompletable_words
+https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words
 No human expert review is recorded.
 
 For citation use citation.bib. See CORRECTIONS.txt for versioned corrections.
@@ -27,3 +27,6 @@ LICENSE.txt gives the full license and THIRD_PARTY_NOTICES.txt gives its scope.
 
 Previous public edition r5
 https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r5/neraud_selmi_periodic_uncompletable_words
+
+Archived edition
+https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r6/neraud_selmi_periodic_uncompletable_words

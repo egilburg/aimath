@@ -1,12 +1,32 @@
 {
-  "scope": "External standalone Lean 4.37.1 proof project linked by edition r6",
+  "scope": "Public report source files and linked standalone Lean 4.37.1 proof project.",
   "repository": "https://github.com/egilburg/aimath",
-  "revision": "dfb61be2e40c733d3c6801102ce2fb370741c10a",
+  "revision": "cc8bc2acb329984d563a93e91ade985a69b3c936",
   "project_path": "neraud_selmi_periodic_uncompletable_words",
   "entrypoint": "neraud_selmi_periodic_uncompletable_words/Challenge.lean",
   "solution": "neraud_selmi_periodic_uncompletable_words/Solution.lean",
   "comparator": "neraud_selmi_periodic_uncompletable_words/comparator.json",
   "checksums": "neraud_selmi_periodic_uncompletable_words/verification/PROOF_SHA256SUMS",
   "local_mathematical_modules": 8,
-  "compared_declarations": 14
+  "compared_declarations": 14,
+  "entry_point": "neraud_selmi_periodic_uncompletable_words.tex",
+  "build": "./build_report.sh",
+  "inputs": [
+    {
+      "file": "neraud_selmi_periodic_uncompletable_words.tex",
+      "sha256": "c689c81a3a0304fb6c6fef2e74bff23f6b7d1b506250495f997a3852d2a8c132"
+    },
+    {
+      "file": "disclosure.tex",
+      "sha256": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c"
+    },
+    {
+      "file": "build_report.sh",
+      "sha256": "97eb1393c702453e1bb0ea4419a1cb96e498953cabe290650611df8a1abb7ffc"
+    },
+    {
+      "file": "verification/check_lift.py",
+      "sha256": "806ea69ed816bc0ae68916a5da5259129ad1c4b1cd4d4ee6cb6897580b53842e"
+    }
+  ]
 }

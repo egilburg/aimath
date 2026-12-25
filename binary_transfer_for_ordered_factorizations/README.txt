@@ -15,10 +15,10 @@ Report archive
 https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r6/binary_transfer_for_ordered_factorizations
 
 Pinned standalone Lean project
-https://github.com/egilburg/aimath/tree/11f8f71bbd35013a255dedaa913d4d36eed5d584/binary_transfer_for_ordered_factorizations
+https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/binary_transfer_for_ordered_factorizations
 
 Claim map
-https://github.com/egilburg/aimath/blob/11f8f71bbd35013a255dedaa913d4d36eed5d584/binary_transfer_for_ordered_factorizations/verification/CLAIM_MAP.md
+https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/binary_transfer_for_ordered_factorizations/verification/CLAIM_MAP.md
 
 Originally formalized edition r5
 https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r5/binary_transfer_for_ordered_factorizations

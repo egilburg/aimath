@@ -1,113 +1,45 @@
 {
-  "schema_version": 1,
-  "id": "neraud_selmi_periodic_uncompletable_words",
-  "title": "A counterexample to the N\u00e9raud\u2013Selmi conjecture on periodic uncompletable words",
+  "publication_id": "neraud_selmi_periodic_uncompletable_words",
+  "title": "A counterexample to the Néraud–Selmi conjecture on periodic uncompletable words",
   "version": "r6",
   "edition_date": "2026-12-25",
-  "release_date": "2026-12-25",
+  "edition_url": "https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r6/neraud_selmi_periodic_uncompletable_words",
+  "tag": "neraud_selmi_periodic_uncompletable_words-r6",
   "public_release_status": "released",
-  "public_url": "https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r6/neraud_selmi_periodic_uncompletable_words",
+  "release_date": "2026-12-25",
   "license": "CC-BY-4.0",
-  "source_credit": {
-    "text": "Source: github.com/egilburg/aimath",
-    "url": "https://github.com/egilburg/aimath",
-    "role": null
+  "source": "https://github.com/egilburg/aimath",
+  "citation": "citation.bib",
+  "corrections": "https://github.com/egilburg/aimath/issues",
+  "verification": "verification/PROVENANCE.json",
+  "report": "neraud_selmi_periodic_uncompletable_words.pdf",
+  "formalization": {
+    "project": "https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words",
+    "revision": "cc8bc2acb329984d563a93e91ade985a69b3c936",
+    "claim_map": "https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words/verification/CLAIM_MAP.md",
+    "verification": "https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words/verification/PORT.md",
+    "lean": "leanprover/lean4:v4.37.1",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "proof_hashes": "https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words/verification/PROOF_SHA256SUMS",
+    "comparator_path": "neraud_selmi_periodic_uncompletable_words/comparator.json"
   },
-  "professional_mathematical_review": false,
-  "correction_route": "https://github.com/egilburg/aimath/issues",
-  "verification": {
-    "status": "passed",
-    "provenance": "verification/PROVENANCE.json",
-    "claim_map": "verification/CLAIM_MAP.txt",
-    "checksums": "SHA256SUMS"
-  },
-  "changes": "Migrates the Lean formalization from bundled Lean 4.33.1 to the standalone Lean 4.37.1 / Palomar Comparator project at commit dfb61be2e40c733d3c6801102ce2fb370741c10a and updates Section 8 Verification scope links, disclosure template, and deterministic pdflatex build script.",
-  "inventory_algorithm": "SHA-256 of each package file except PUBLICATION.json itself",
-  "files": [
-    {
-      "path": "CORRECTIONS.txt",
-      "bytes": 728,
-      "sha256": "2ccd8ae7c40d9e56c82d16d8a2f413ed3213b0f25e0ec14ce66a21a1a5abcb00"
-    },
-    {
-      "path": "LICENSE.txt",
-      "bytes": 17023,
-      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
-    },
-    {
-      "path": "README.txt",
-      "bytes": 1661,
-      "sha256": "32a663699f5452f3e26c91c57ce65251afa6c5619722894056f57b1f4f909e48"
-    },
-    {
-      "path": "SHA256SUMS",
-      "bytes": 1471,
-      "sha256": "00c0d2c34e1d750f8353082c219b352c39d57bc88379979dde18c72eec634fd1"
-    },
-    {
-      "path": "THIRD_PARTY_NOTICES.txt",
-      "bytes": 441,
-      "sha256": "3f03fc28b5c7b618edb5edeb87f1e12f54ba987b082dd2d552a508296fb86896"
-    },
-    {
-      "path": "build_report.sh",
-      "bytes": 525,
-      "sha256": "97eb1393c702453e1bb0ea4419a1cb96e498953cabe290650611df8a1abb7ffc"
-    },
-    {
-      "path": "citation.bib",
-      "bytes": 445,
-      "sha256": "bc553dc02f48c0dc2f6b1f49971937cf2203d710a02bf33b063eb28f84f665ff"
-    },
-    {
-      "path": "disclosure.tex",
-      "bytes": 1190,
-      "sha256": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c"
-    },
-    {
-      "path": "neraud_selmi_periodic_uncompletable_words.pdf",
-      "bytes": 335534,
-      "sha256": "c3d041b62e4c6d8503bcaadcd2daee7c60d8fb2d34a2f1242f1d58cb56cac701"
-    },
-    {
-      "path": "neraud_selmi_periodic_uncompletable_words.tex",
-      "bytes": 42046,
-      "sha256": "48e9b712901b79bf4796e45244869ab338609bd4f0bfe64f21bf3f82de2160b3"
-    },
-    {
-      "path": "verification/BUILD_AND_AUDITS.txt",
-      "bytes": 1160,
-      "sha256": "b3a010074a51cda1b3c81ec1020e52d129c7610df749c12b3139e4d7799309dd"
-    },
-    {
-      "path": "verification/CLAIM_MAP.txt",
-      "bytes": 3100,
-      "sha256": "4f76ec8fbdd24178d2e76d44dc560ccebe2d3203e5aa22f483c351b5a23f6f58"
-    },
-    {
-      "path": "verification/DECLARATIONS.txt",
-      "bytes": 83164,
-      "sha256": "6c0237e44552bc2b1fc46fe1f2f4072c56d5bb01b759a1eb3a2f6382a3c55643"
-    },
-    {
-      "path": "verification/PROVENANCE.json",
-      "bytes": 6761,
-      "sha256": "6c416c0aa88ac303cec5eba6640d5f7a29e57beba2bae6f141e5fe51bb410bc8"
-    },
-    {
-      "path": "verification/check_finite_claims.py",
-      "bytes": 3675,
-      "sha256": "7fc0b32ffe64048bbd4416c09109eab2c85d612b1c5baf5216f250aefa4dbf60"
-    },
-    {
-      "path": "verification/check_lift.py",
-      "bytes": 1684,
-      "sha256": "806ea69ed816bc0ae68916a5da5259129ad1c4b1cd4d4ee6cb6897580b53842e"
-    },
-    {
-      "path": "verification/source_closure.json",
-      "bytes": 641,
-      "sha256": "484ccb4ed1d57ca838cf78ea19224baa81196126591f8babbe9447c4a1556d61"
-    }
-  ]
+  "review": "The written arguments carry forward from r5. Lean 4.37.1 verifies 14 mapped statements. No human expert review recorded.",
+  "files_sha256": {
+    "CORRECTIONS.txt": "3fb51064be3cdc6382f6cb6ba135ccfac2811ab361c0a0f6c86f58d027c20a7d",
+    "LICENSE.txt": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+    "README.txt": "431a541846a52ddc7ba5e0327cf08b0beadd66e238ec2b24f177bdbb99a32e51",
+    "THIRD_PARTY_NOTICES.txt": "3f03fc28b5c7b618edb5edeb87f1e12f54ba987b082dd2d552a508296fb86896",
+    "build_report.sh": "97eb1393c702453e1bb0ea4419a1cb96e498953cabe290650611df8a1abb7ffc",
+    "citation.bib": "bc553dc02f48c0dc2f6b1f49971937cf2203d710a02bf33b063eb28f84f665ff",
+    "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+    "neraud_selmi_periodic_uncompletable_words.pdf": "06964c8c596b9330f46077119f5787a05d341e9dea683fcdfb0beedd4eef1116",
+    "neraud_selmi_periodic_uncompletable_words.tex": "c689c81a3a0304fb6c6fef2e74bff23f6b7d1b506250495f997a3852d2a8c132",
+    "verification/BUILD_AND_AUDITS.txt": "c1bc33fd37e5dc42899ab0fd25cf9297891a19b1a066e745d04fa94f6dbc0781",
+    "verification/CLAIM_MAP.txt": "e1048489b015a7a2d39cf425b2d381bf7fd77aa73cfe63d3ae6717fe7a83fbe3",
+    "verification/DECLARATIONS.txt": "6c0237e44552bc2b1fc46fe1f2f4072c56d5bb01b759a1eb3a2f6382a3c55643",
+    "verification/PROVENANCE.json": "98e74f4fd9c8e3ae283d9bff532a1c8b136cd581605c6a2f54b4aefdc00bfff4",
+    "verification/check_finite_claims.py": "7fc0b32ffe64048bbd4416c09109eab2c85d612b1c5baf5216f250aefa4dbf60",
+    "verification/check_lift.py": "806ea69ed816bc0ae68916a5da5259129ad1c4b1cd4d4ee6cb6897580b53842e",
+    "verification/source_closure.json": "48c6a14aaac0cc6e4aca6e40ca3289afda6d634cf15befba124a9bd88dca7be6"
+  }
 }

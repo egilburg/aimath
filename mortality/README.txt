@@ -12,12 +12,12 @@ small blocks, a boundedness/individual-periodicity boundary, and cubic-size
 valid compressed witness existence with evaluator correctness. Edition r4
 updated presentation and disclosure only.
 
-Edition r5 carries over the mathematical statements, proofs, examples, and
-bibliography of r4 unchanged, updates the disclosure template and deterministic
-PDF build script, and replaces the bundled Lean 4.33.1 supplement with links to
+Edition r5 carries over the mathematical statements, proofs and examples
+of r4. It updates the Lean software citation, disclosure template and PDF
+build script, and replaces the bundled Lean 4.33.1 supplement with links to
 the standalone Lean 4.37.1 proof project at commit
-6ae5ff6bc275642e00411a8ca07b044701bd3269:
-https://github.com/egilburg/aimath/tree/6ae5ff6bc275642e00411a8ca07b044701bd3269/mortality
+cc8bc2acb329984d563a93e91ade985a69b3c936:
+https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/mortality
 
 The standalone Lean 4.37.1 project contains 25 focused mathematical modules,
 exposes 18 compared statements through Challenge.lean / Solution.lean /
@@ -40,3 +40,6 @@ License: LICENSE.txt (CC-BY-4.0 for rights that can be granted).
 Third-party notices: THIRD_PARTY_NOTICES.txt.
 Citation: citation.bib. Changes: CHANGES.txt. Corrections: CORRECTIONS.txt.
 Source: https://github.com/egilburg/aimath
+
+Archived edition
+https://github.com/egilburg/aimath/tree/mortality-r5/mortality

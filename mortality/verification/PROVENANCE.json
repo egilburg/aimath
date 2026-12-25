@@ -5,15 +5,15 @@
   "supersedes_edition": "r4",
   "report": {
     "pdf": "exponential_mortality_bound_for_finite_real_matrix_monoids.pdf",
-    "pdf_sha256": "a9a057803557fd0151798f2d8130e5e225c4168634d4a3d0a2d1cdf262afec34",
+    "pdf_sha256": "444e1618d034689a2ff3ffbec2efa634d71fe4d701054c329d16f55800093e3f",
     "tex": "exponential_mortality_bound_for_finite_real_matrix_monoids.tex",
-    "tex_sha256": "a5c0a3afdb1929a72f366853307bcd2b439adace48930186940346eea8354af9"
+    "tex_sha256": "bd6dd4e512d92b8a534e25d51c156a8774e904567a478be5b6973ebe3031457c"
   },
   "scope": "Minimum-rank word-length bound B(n, s) = n*2^(n-s) - n(n+1)/2 + s(s-1)/2 and mortality specialization B(n, 0) over finite entire real/rational matrix monoids, exact r2 comparison, sharp planar threshold 4 with explicit integer witness, invariant-flag additive/small-factor bounds, sharp independent integer block systems and planar irreducibility, bounded individually periodic planar boundary example, and cubic-size valid minimum-rank SLP existence with monoid evaluation correctness.",
   "formal_check": {
     "repository": "https://github.com/egilburg/aimath",
     "branch": "lean",
-    "revision": "6ae5ff6bc275642e00411a8ca07b044701bd3269",
+    "revision": "cc8bc2acb329984d563a93e91ade985a69b3c936",
     "project_path": "mortality",
     "comparator_path": "mortality/comparator.json",
     "metadata_path": "mortality/formalization.yaml",
@@ -44,7 +44,33 @@
   },
   "written_checks": {
     "scope": "Mathematical proofs, attribution, and scope carried unchanged from r3/r4; r5 PDF visually inspected on all 8 pages and verified for byte-identical deterministic build, 0 final-pass warnings, and all 16 embedded URIs.",
-    "status": "passed"
+    "status": "passed",
+    "source_edition": "r4",
+    "source_url": "https://github.com/egilburg/aimath/tree/mortality-r4/mortality",
+    "historical_credit": "GPT-6 Astra was credited for review of r4."
   },
-  "human_expert_review": "not_recorded"
+  "human_expert_review": "not_recorded",
+  "model_credit": {
+    "source": "submitter_reported",
+    "models": [
+      "Astra",
+      "Gemini Neon"
+    ],
+    "scope": "Mathematical development and cross-checking."
+  },
+  "artifact_validation": {
+    "checked_on": "2026-12-25",
+    "command": "./build_report.sh",
+    "engine": "pdfTeX-1.40.26",
+    "outcome": "Two clean builds produced byte-identical PDFs in the same environment. Checked 8 rendered pages, the disclosure, 16 distinct external link targets and internal references. The final pass had no warnings or overfull boxes.",
+    "pdf_sha256": "444e1618d034689a2ff3ffbec2efa634d71fe4d701054c329d16f55800093e3f",
+    "source_sha256": {
+      "exponential_mortality_bound_for_finite_real_matrix_monoids.tex": "bd6dd4e512d92b8a534e25d51c156a8774e904567a478be5b6973ebe3031457c",
+      "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+      "build_report.sh": "8488d9f65d6c5754ab1d8a74855eb1918f3a7001edbb3e3c9e0e4e44db8868fd",
+      "preamble.tex": "38d8cc91b0e441b2132f8fdb72dc9913516d696c12c1ce3eeeb1d4f998e580f7",
+      "bibliography.bib": "1ed46bafb8603d58864bc3d313346b4298b798ce4402288df4b9dc8a3fb9ff40"
+    }
+  },
+  "edition_url": "https://github.com/egilburg/aimath/tree/mortality-r5/mortality"
 }

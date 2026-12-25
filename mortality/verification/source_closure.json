@@ -1,12 +1,36 @@
 {
-  "scope": "External standalone Lean 4.37.1 proof project linked by edition r5",
+  "scope": "Public report source files and linked standalone Lean 4.37.1 proof project.",
   "repository": "https://github.com/egilburg/aimath",
-  "revision": "6ae5ff6bc275642e00411a8ca07b044701bd3269",
+  "revision": "cc8bc2acb329984d563a93e91ade985a69b3c936",
   "project_path": "mortality",
   "entrypoint": "mortality/Challenge.lean",
   "solution": "mortality/Solution.lean",
   "comparator": "mortality/comparator.json",
   "checksums": "mortality/verification/PROOF_SHA256SUMS",
   "local_mathematical_modules": 25,
-  "compared_declarations": 18
+  "compared_declarations": 18,
+  "entry_point": "exponential_mortality_bound_for_finite_real_matrix_monoids.tex",
+  "build": "./build_report.sh",
+  "inputs": [
+    {
+      "file": "exponential_mortality_bound_for_finite_real_matrix_monoids.tex",
+      "sha256": "bd6dd4e512d92b8a534e25d51c156a8774e904567a478be5b6973ebe3031457c"
+    },
+    {
+      "file": "disclosure.tex",
+      "sha256": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c"
+    },
+    {
+      "file": "build_report.sh",
+      "sha256": "8488d9f65d6c5754ab1d8a74855eb1918f3a7001edbb3e3c9e0e4e44db8868fd"
+    },
+    {
+      "file": "preamble.tex",
+      "sha256": "38d8cc91b0e441b2132f8fdb72dc9913516d696c12c1ce3eeeb1d4f998e580f7"
+    },
+    {
+      "file": "bibliography.bib",
+      "sha256": "1ed46bafb8603d58864bc3d313346b4298b798ce4402288df4b9dc8a3fb9ff40"
+    }
+  ]
 }

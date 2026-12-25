@@ -5,4 +5,4 @@ lake-manifest.json are installed separately and carry their own licenses
 and notices. Lean 4 and Mathlib use Apache 2.0.
 
 Pinned Lean dependency manifest
-https://github.com/egilburg/aimath/blob/11f8f71bbd35013a255dedaa913d4d36eed5d584/binary_transfer_for_ordered_factorizations/lake-manifest.json
+https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/binary_transfer_for_ordered_factorizations/lake-manifest.json

@@ -1,110 +1,46 @@
 {
   "publication_id": "mortality",
   "title": "Minimum-Rank and Mortality Bounds for Finite Real Matrix Monoids",
-  "version": "2026-12-25-r5",
-  "edition": "r5",
-  "date": "2026-12-25",
+  "version": "r5",
+  "edition_date": "2026-12-25",
+  "edition_url": "https://github.com/egilburg/aimath/tree/mortality-r5/mortality",
+  "tag": "mortality-r5",
+  "public_release_status": "released",
+  "release_date": "2026-12-25",
   "license": "CC-BY-4.0",
-  "edition_tag": {
-    "name": "mortality-r5",
-    "status": "pending_creation"
-  },
-  "proof_revision": "6ae5ff6bc275642e00411a8ca07b044701bd3269",
-  "proof_url": "https://github.com/egilburg/aimath/tree/6ae5ff6bc275642e00411a8ca07b044701bd3269/mortality",
-  "professional_mathematical_review": false,
+  "source": "https://github.com/egilburg/aimath",
+  "citation": "citation.bib",
   "corrections": "https://github.com/egilburg/aimath/issues",
-  "document_type": "AI-generated mathematical report",
-  "edition_change_class": "presentation_disclosure_and_standalone_lean_links",
-  "mathematics_changed": false,
-  "inventory_excludes": [
-    "PUBLICATION.json",
-    "SHA256SUMS"
-  ],
-  "files": [
-    {
-      "path": "CHANGES.txt",
-      "bytes": 1672,
-      "sha256": "4d79d57896b2fc9e24b2eb3e10fe7d8b55b85a3db35f096b1a1bb74efb60ac88"
-    },
-    {
-      "path": "CORRECTIONS.txt",
-      "bytes": 1043,
-      "sha256": "d75fead3946fdba4bc66514c82fc87ef792e707238eb3016ca29df3d9354883c"
-    },
-    {
-      "path": "LICENSE.txt",
-      "bytes": 17023,
-      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
-    },
-    {
-      "path": "README.txt",
-      "bytes": 2334,
-      "sha256": "114bd757b11fb5b5b8acd91ab810db3d049f20d56463d855d16e7e258d354e5f"
-    },
-    {
-      "path": "THIRD_PARTY_NOTICES.txt",
-      "bytes": 1191,
-      "sha256": "c26cc263bbc0af6357f1ccc345238b39bd12d1e3898c2625bbb2b7b067b0321d"
-    },
-    {
-      "path": "bibliography.bib",
-      "bytes": 3011,
-      "sha256": "1ed46bafb8603d58864bc3d313346b4298b798ce4402288df4b9dc8a3fb9ff40"
-    },
-    {
-      "path": "build_report.sh",
-      "bytes": 564,
-      "sha256": "8488d9f65d6c5754ab1d8a74855eb1918f3a7001edbb3e3c9e0e4e44db8868fd"
-    },
-    {
-      "path": "citation.bib",
-      "bytes": 474,
-      "sha256": "68c79e7f4ca528b38d296c54c3f47f7eeca2528e2bac5cf58b85c5952bda839b"
-    },
-    {
-      "path": "disclosure.tex",
-      "bytes": 1190,
-      "sha256": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c"
-    },
-    {
-      "path": "exponential_mortality_bound_for_finite_real_matrix_monoids.pdf",
-      "bytes": 339257,
-      "sha256": "a9a057803557fd0151798f2d8130e5e225c4168634d4a3d0a2d1cdf262afec34"
-    },
-    {
-      "path": "exponential_mortality_bound_for_finite_real_matrix_monoids.tex",
-      "bytes": 22300,
-      "sha256": "a5c0a3afdb1929a72f366853307bcd2b439adace48930186940346eea8354af9"
-    },
-    {
-      "path": "preamble.tex",
-      "bytes": 1282,
-      "sha256": "38d8cc91b0e441b2132f8fdb72dc9913516d696c12c1ce3eeeb1d4f998e580f7"
-    },
-    {
-      "path": "verification/BUILD_AND_AUDITS.txt",
-      "bytes": 1259,
-      "sha256": "a2f2668874b1cf5deaa0ae4b89778a6fbbeb5b7bd93897defaa9019eae3cddd6"
-    },
-    {
-      "path": "verification/CLAIM_MAP.txt",
-      "bytes": 4529,
-      "sha256": "d746145b738008af23c9ebd5520c8280b8becc4b6760e013bf9cd117c683fef8"
-    },
-    {
-      "path": "verification/DECLARATIONS.txt",
-      "bytes": 28238,
-      "sha256": "9af4fa3f4bd4ae9ca028561cb2b1898743a448fc23ed98ec58ea963bf8dfba85"
-    },
-    {
-      "path": "verification/PROVENANCE.json",
-      "bytes": 2387,
-      "sha256": "b76eca97352f7b87d0142ff9d8958076048848fd718bbc0bb1609914bcc7ec77"
-    },
-    {
-      "path": "verification/source_closure.json",
-      "bytes": 482,
-      "sha256": "85ce71d6eda2c51ad584bc5380bd2b3ac8bee2c330e8139690ccc7df19973321"
-    }
-  ]
+  "verification": "verification/PROVENANCE.json",
+  "report": "exponential_mortality_bound_for_finite_real_matrix_monoids.pdf",
+  "formalization": {
+    "project": "https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/mortality",
+    "revision": "cc8bc2acb329984d563a93e91ade985a69b3c936",
+    "claim_map": "https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/mortality/verification/CLAIM_MAP.md",
+    "verification": "https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/mortality/verification/PORT.md",
+    "lean": "leanprover/lean4:v4.37.1",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "proof_hashes": "https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/mortality/verification/PROOF_SHA256SUMS",
+    "comparator_path": "mortality/comparator.json"
+  },
+  "review": "The written arguments carry forward from r4. Lean 4.37.1 verifies 18 mapped statements. No human expert review recorded.",
+  "files_sha256": {
+    "CHANGES.txt": "44344acf9a20c2e8dc071fdb3cc9b19982f6e4c2d24b8765c38f5e6ddece5ab3",
+    "CORRECTIONS.txt": "d75fead3946fdba4bc66514c82fc87ef792e707238eb3016ca29df3d9354883c",
+    "LICENSE.txt": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+    "README.txt": "f6c883bc7a4f5c49aa45a1bfc37ad63d9f7f5628242467ad53693a5ebdaae1d9",
+    "THIRD_PARTY_NOTICES.txt": "75e8679a8627c72c31198483b5820511563970936dfa9dc2920c16e7e0df61f9",
+    "bibliography.bib": "1ed46bafb8603d58864bc3d313346b4298b798ce4402288df4b9dc8a3fb9ff40",
+    "build_report.sh": "8488d9f65d6c5754ab1d8a74855eb1918f3a7001edbb3e3c9e0e4e44db8868fd",
+    "citation.bib": "a61a3ec63bb72e116651e5c02555dbd5e010104c7734c1560f1c2fbdcb8b93d1",
+    "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+    "exponential_mortality_bound_for_finite_real_matrix_monoids.pdf": "444e1618d034689a2ff3ffbec2efa634d71fe4d701054c329d16f55800093e3f",
+    "exponential_mortality_bound_for_finite_real_matrix_monoids.tex": "bd6dd4e512d92b8a534e25d51c156a8774e904567a478be5b6973ebe3031457c",
+    "preamble.tex": "38d8cc91b0e441b2132f8fdb72dc9913516d696c12c1ce3eeeb1d4f998e580f7",
+    "verification/BUILD_AND_AUDITS.txt": "781eb0b34066091777f41bc0c3b63470112053798f2337b06c810f2463afd645",
+    "verification/CLAIM_MAP.txt": "b43aed4754eb974e9f6b55e4957eddbf5da371da775de88bbc1589ccc991a9a6",
+    "verification/DECLARATIONS.txt": "9af4fa3f4bd4ae9ca028561cb2b1898743a448fc23ed98ec58ea963bf8dfba85",
+    "verification/PROVENANCE.json": "f6ea4b6c530e0844a73ab37f8e43964c0e90562cbe1482be4d342fdb6ccc2a3d",
+    "verification/source_closure.json": "a88b7e2e7768725897f435d26ad905d70d764ae06bdd8c2122e816bac99e16e4"
+  }
 }

@@ -1,5 +1,5 @@
 Standalone Lean 4.37.1 project
-https://github.com/egilburg/aimath/tree/11f8f71bbd35013a255dedaa913d4d36eed5d584/binary_transfer_for_ordered_factorizations
+https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/binary_transfer_for_ordered_factorizations
 
 Run from the proof project:
   LAKE_ARTIFACT_CACHE=false lake build Challenge

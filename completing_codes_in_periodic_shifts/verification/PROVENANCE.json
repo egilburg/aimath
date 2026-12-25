@@ -16,20 +16,30 @@
     "models": [
       "Astra",
       "Gemini Neon"
-    ]
+    ],
+    "scope": "Mathematical development and cross-checking."
   },
   "human_expert_review": "unrecorded",
-  "proof_revision": "2060232d4cd7332c6bdc5fbb30a2a37f0d8ef9a6",
-  "proof_project": "https://github.com/egilburg/aimath/tree/2060232d4cd7332c6bdc5fbb30a2a37f0d8ef9a6/completing_codes_in_periodic_shifts",
+  "proof_revision": "cc8bc2acb329984d563a93e91ade985a69b3c936",
+  "proof_project": "https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/completing_codes_in_periodic_shifts",
   "scope": "See CLAIM_MAP.txt",
-  "proof_check": "The r4 proof tree matches the passing v4.37.1 build, warning-as-error axiom audit and six-kernel paranoid Comparator comparison.",
+  "proof_check": "The standalone Lean 4.37.1 project for r4 retains the successful build, strict axiom audit and six-kernel Comparator inputs.",
   "comparator_targets": 10,
   "transitive_axiom_checks": 45,
   "verification_date": "2026-12-25",
   "source_closure": "verification/source_closure.json",
-  "report_sha256": "3fe55ca4cb66ba970a28a589a899c6ca39cd7f18b7d4a25a6a0ae994e9edfada",
+  "report_sha256": "3e4f7c6ebd42b4dc77cb443828ba0e9599ea7348d79cb3f540d6b552cec9dc28",
   "artifact_validation": {
     "checked_on": "2026-12-25",
-    "method": "Two byte-identical pdfLaTeX builds, page rendering, and source and link checks."
-  }
+    "command": "./build_report.sh",
+    "engine": "pdfTeX-1.40.26",
+    "outcome": "Two clean builds produced byte-identical PDFs in the same environment. Checked 4 rendered pages, the disclosure, 7 distinct external link targets and internal references. The final pass had no warnings or overfull boxes.",
+    "pdf_sha256": "3e4f7c6ebd42b4dc77cb443828ba0e9599ea7348d79cb3f540d6b552cec9dc28",
+    "source_sha256": {
+      "completing_codes_in_periodic_shifts.tex": "b2decb7450c3ac8b85306d905a3b3ac3de99163ea5b712808f34d7f71ed02ffe",
+      "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+      "build_report.sh": "f4c84586922414051550968eb2b22ec66917a62ae715a1dfa43976025c33c97c"
+    }
+  },
+  "edition_url": "https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r4/completing_codes_in_periodic_shifts"
 }

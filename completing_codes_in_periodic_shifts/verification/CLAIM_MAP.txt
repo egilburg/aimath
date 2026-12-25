@@ -42,4 +42,4 @@ Original r3 claim map
 https://github.com/egilburg/aimath/blob/564ffc01f230a1d7b1abb1d1d96a8881b184f707/completing_codes_in_periodic_shifts/verification/CLAIM_MAP.txt
 
 Pinned proof project
-https://github.com/egilburg/aimath/tree/2060232d4cd7332c6bdc5fbb30a2a37f0d8ef9a6/completing_codes_in_periodic_shifts
+https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/completing_codes_in_periodic_shifts

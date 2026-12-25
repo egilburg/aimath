@@ -26,7 +26,6 @@
 \begin{document}
 \maketitle
 \newcommand{\ReportLeanVerified}{}
-\newcommand{\ReportAIAttribution}{GPT 6.2 Astra and Gemini Neon jointly performed the mathematical review of the report.}
 \input{disclosure}
 
 
@@ -647,7 +646,7 @@ missing factor. The example in Theorem~\ref{thm:counterexample}
 measures the cost of prescribing the periodic form.
 
 \section{Verification scope}
-The accompanying \href{https://github.com/egilburg/aimath/tree/dfb61be2e40c733d3c6801102ce2fb370741c10a/neraud_selmi_periodic_uncompletable_words}{standalone Lean 4.37.1 project}
+The accompanying \href{https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words}{standalone Lean 4.37.1 project}
 (with pinned mathlib \texttt{58f6e1ab}) checks the numbered statements, from
 the boundary-cycle lemmas and the minimum-height theorem through the exact
 binary lift and both varying-gap bounds, together with the finite certificates
@@ -657,18 +656,18 @@ exact onset \(88\)).
 
 The project exports \(14\) compared statements in the namespace
 \texttt{NeraudSelmiPeriodicPalomar} via the Mathlib-only statement file
-\href{https://github.com/egilburg/aimath/blob/dfb61be2e40c733d3c6801102ce2fb370741c10a/neraud_selmi_periodic_uncompletable_words/Challenge.lean}{\texttt{Challenge.lean}}
+\href{https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words/Challenge.lean}{\texttt{Challenge.lean}}
 and proof entrypoint
-\href{https://github.com/egilburg/aimath/blob/dfb61be2e40c733d3c6801102ce2fb370741c10a/neraud_selmi_periodic_uncompletable_words/Solution.lean}{\texttt{Solution.lean}},
+\href{https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words/Solution.lean}{\texttt{Solution.lean}},
 backed by the library modules under \texttt{NeraudSelmiPeriodic/}.
 It rebuilds from an empty project build directory, passes
-\href{https://github.com/egilburg/aimath/blob/dfb61be2e40c733d3c6801102ce2fb370741c10a/neraud_selmi_periodic_uncompletable_words/Audit.lean}{\texttt{Audit.lean}}
+\href{https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words/Audit.lean}{\texttt{Audit.lean}}
 with warnings as errors (\(148\) transitive axiom checks using only standard
 Lean axioms), and passes sandboxed \texttt{lake comparator {-}{-}paranoid}
 across six independent kernels. The
-\href{https://github.com/egilburg/aimath/blob/dfb61be2e40c733d3c6801102ce2fb370741c10a/neraud_selmi_periodic_uncompletable_words/verification/CLAIM_MAP.md}{claim map}
+\href{https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words/verification/CLAIM_MAP.md}{claim map}
 and
-\href{https://github.com/egilburg/aimath/blob/dfb61be2e40c733d3c6801102ce2fb370741c10a/neraud_selmi_periodic_uncompletable_words/README.md}{project guide}
+\href{https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words/README.md}{project guide}
 identify the checked declarations and reproduction commands.
 
 \appendix

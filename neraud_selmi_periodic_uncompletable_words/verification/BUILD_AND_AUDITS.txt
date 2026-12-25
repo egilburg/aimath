@@ -3,7 +3,7 @@ Revision r6
 
 From an isolated copy of the package root, run
 
-    sh build_report.sh
+    ./build_report.sh
     python3 -I -S -B -W error verification/check_finite_claims.py
     python3 -I -S -B -W error verification/check_lift.py
 
@@ -14,7 +14,7 @@ short seed gaps and the seven lift tails printed in Appendix B.
 
 The standalone Lean 4.37.1 formalization (with pinned Mathlib
 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) is hosted at:
-https://github.com/egilburg/aimath/tree/dfb61be2e40c733d3c6801102ce2fb370741c10a/neraud_selmi_periodic_uncompletable_words
+https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words
 
 From that project directory (on Linux with bubblewrap for Comparator), run:
 

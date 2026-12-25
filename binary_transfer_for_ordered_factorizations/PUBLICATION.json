@@ -1,91 +1,42 @@
 {
-  "schema_version": 1,
-  "id": "binary_transfer_for_ordered_factorizations",
-  "version": "r6",
-  "edition": "r6",
+  "publication_id": "binary_transfer_for_ordered_factorizations",
   "title": "A binary transfer for ordered factorizations and a five-factor overlap bound",
-  "status": "released",
-  "cover_date": "2026-12-25",
+  "version": "r6",
+  "edition_date": "2026-12-25",
+  "edition_url": "https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r6/binary_transfer_for_ordered_factorizations",
+  "tag": "binary_transfer_for_ordered_factorizations-r6",
+  "public_release_status": "released",
   "release_date": "2026-12-25",
-  "licence": "CC-BY-4.0",
-  "proof_revision": "11f8f71bbd35013a255dedaa913d4d36eed5d584",
-  "proof_url": "https://github.com/egilburg/aimath/tree/11f8f71bbd35013a255dedaa913d4d36eed5d584/binary_transfer_for_ordered_factorizations",
-  "manuscript_files": [
-    "binary_transfer_for_ordered_factorizations.tex",
-    "disclosure.tex",
-    "binary_transfer_for_ordered_factorizations.pdf"
-  ],
-  "files": [
-    {
-      "path": "CORRECTIONS.txt",
-      "bytes": 356,
-      "sha256": "0ec3060fd606b504b375fb58a736bbebf1ca98321c7cc20f57752bde50e40776"
-    },
-    {
-      "path": "LICENSE.txt",
-      "bytes": 17023,
-      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
-    },
-    {
-      "path": "README.txt",
-      "bytes": 1256,
-      "sha256": "12b73a432a355b842cb12de33d0511fea72d908a4305cd181a7282a07eae0e15"
-    },
-    {
-      "path": "SHA256SUMS",
-      "bytes": 1182,
-      "sha256": "5f2ba169e104a23ab5ea052f17e23d0a2b4751784605c6698012bca07d175f3d"
-    },
-    {
-      "path": "THIRD_PARTY_NOTICES.txt",
-      "bytes": 502,
-      "sha256": "018e8a7f898b2adadacd608319798fa7f204b022575e2a5d4af0b2ca46cc4c9d"
-    },
-    {
-      "path": "binary_transfer_for_ordered_factorizations.pdf",
-      "bytes": 246477,
-      "sha256": "ddba09e503a12d53f25ef7df57882281b5010bfbf314abad8c4d041c4f50ed18"
-    },
-    {
-      "path": "binary_transfer_for_ordered_factorizations.tex",
-      "bytes": 18387,
-      "sha256": "9eb29f2d53d5b03c00b5666bc41772cb5ac845753000bd352304a89c878f3b55"
-    },
-    {
-      "path": "build_report.sh",
-      "bytes": 512,
-      "sha256": "acb162a78714cbc75de99f2b02e64adfb737e0762e1a1ed8e1896e1533e8726b"
-    },
-    {
-      "path": "citation.bib",
-      "bytes": 427,
-      "sha256": "64769c92918ffb385b36d7c58a1a036c0ebf40383014c3a0e840a47ed2ef9c32"
-    },
-    {
-      "path": "disclosure.tex",
-      "bytes": 1190,
-      "sha256": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c"
-    },
-    {
-      "path": "verification/BUILD_AND_AUDITS.txt",
-      "bytes": 711,
-      "sha256": "8ae3e1afaf6a1318fc73dc8c88903893fe98065879a494db8c7c0c1fe726209f"
-    },
-    {
-      "path": "verification/CLAIM_MAP.txt",
-      "bytes": 3422,
-      "sha256": "1e5a12fe190ccc47cb63dfddbf6ff77c4b1538ee3b0ea211c0f495702fde1459"
-    },
-    {
-      "path": "verification/PROVENANCE.json",
-      "bytes": 1569,
-      "sha256": "4f78c6e313b34e1c8ef6d802d12461eb457e90ba583541785060aa0ce8529ff1"
-    },
-    {
-      "path": "verification/source_closure.json",
-      "bytes": 537,
-      "sha256": "2ca7776cdfca7759b6f7774fb1ee5644d027e761b63fde43f07da015724ea93d"
-    }
-  ],
-  "public_url": "https://github.com/egilburg/aimath/tree/binary_transfer_for_ordered_factorizations-r6/binary_transfer_for_ordered_factorizations"
+  "license": "CC-BY-4.0",
+  "source": "https://github.com/egilburg/aimath",
+  "citation": "citation.bib",
+  "corrections": "https://github.com/egilburg/aimath/issues",
+  "verification": "verification/PROVENANCE.json",
+  "report": "binary_transfer_for_ordered_factorizations.pdf",
+  "formalization": {
+    "project": "https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/binary_transfer_for_ordered_factorizations",
+    "revision": "cc8bc2acb329984d563a93e91ade985a69b3c936",
+    "claim_map": "https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/binary_transfer_for_ordered_factorizations/verification/CLAIM_MAP.md",
+    "verification": "https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/binary_transfer_for_ordered_factorizations/verification/PORT.md",
+    "lean": "leanprover/lean4:v4.37.1",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "proof_hashes": "https://github.com/egilburg/aimath/blob/cc8bc2acb329984d563a93e91ade985a69b3c936/binary_transfer_for_ordered_factorizations/verification/PROOF_SHA256SUMS",
+    "comparator_path": "binary_transfer_for_ordered_factorizations/comparator.json"
+  },
+  "review": "The written arguments carry forward from r5. Lean 4.37.1 verifies 9 mapped statements. No human expert review recorded.",
+  "files_sha256": {
+    "CORRECTIONS.txt": "0ec3060fd606b504b375fb58a736bbebf1ca98321c7cc20f57752bde50e40776",
+    "LICENSE.txt": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+    "README.txt": "036c5f8b65e35a8a9baf8f0e26c8c624240a35608df7aed0b19e995fd55b7ac7",
+    "THIRD_PARTY_NOTICES.txt": "8e4b3385ada5e18e32155569ab576223c79371146f68c09147305ca03b66a9ca",
+    "binary_transfer_for_ordered_factorizations.pdf": "73cc39f89997184988386754e128a67f8d589fe851ee0f9711899d1871cda8cc",
+    "binary_transfer_for_ordered_factorizations.tex": "7ad9e54c24a3d0592269add9d19805195498c38e59422ab83730a70202efac7e",
+    "build_report.sh": "acb162a78714cbc75de99f2b02e64adfb737e0762e1a1ed8e1896e1533e8726b",
+    "citation.bib": "64769c92918ffb385b36d7c58a1a036c0ebf40383014c3a0e840a47ed2ef9c32",
+    "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+    "verification/BUILD_AND_AUDITS.txt": "6252049414239ec467373687a996fd2c0ae908da10046e7ab106368d52723be7",
+    "verification/CLAIM_MAP.txt": "fc20ce063a493e05f20d4d4d2fd2f3765e47172f9df59d7be50cb7d8bc40e3ba",
+    "verification/PROVENANCE.json": "15fc03a1cf29e763df9cc51cdeab6245f5ed55fe565102fd2f2e9c023c46f95e",
+    "verification/source_closure.json": "7b886cc3e8ec94966f65c279c2157df2aec8aa99ffa2ccd5e204ca4d1716f4c2"
+  }
 }
