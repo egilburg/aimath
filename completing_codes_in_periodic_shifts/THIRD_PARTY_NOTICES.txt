@@ -1,11 +1,8 @@
-THIRD-PARTY NOTICES
+CC BY 4.0 covers the report and included project-created material.
+The cited works retain their own rights. TeX Live inputs, Lean 4,
+Mathlib, and the dependencies pinned in the standalone Lean project’s
+lake-manifest.json are installed separately and carry their own licenses
+and notices. Lean 4 and Mathlib use Apache 2.0.
 
-Lean 4 and Mathlib are obtained separately under their upstream licenses.
-The package pins the Lean toolchain in lean/lean-toolchain and Mathlib and
-its dependencies in lean/lake-manifest.json. Their individual license and
-notice files belong to their respective upstream distributions.
-Lean 4: https://github.com/leanprover/lean4
-Mathlib: https://github.com/leanprover-community/mathlib4
-
-LICENSE.txt applies to the project-controlled report and proof source.
-Cited works retain their own rights. The report includes citations only.
+Pinned Lean dependency manifest
+https://github.com/egilburg/aimath/blob/2060232d4cd7332c6bdc5fbb30a2a37f0d8ef9a6/completing_codes_in_periodic_shifts/lake-manifest.json

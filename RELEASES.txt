@@ -397,3 +397,12 @@ D’Alessandro and refutes de Luca’s Conjectures 2 and 3. Lean verifies all
 three theorems.
 Edition archive: https://github.com/egilburg/aimath/tree/commutative_prefix_powers-r1/commutative_prefix_powers
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers
+
+2026-12-25-r4 — Completing codes in periodic shifts
+
+The report carries over the mathematical statements, proofs and examples from
+r3, updating the disclosure template and linking the standalone Lean 4.37.1
+project. Lean verifies Theorem 1, Lemma 3, the Section 5 length bounds,
+Corollary 4 and both examples, exposing ten statements through Comparator.
+Edition archive: https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r4/completing_codes_in_periodic_shifts
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/2060232d4cd7332c6bdc5fbb30a2a37f0d8ef9a6/completing_codes_in_periodic_shifts

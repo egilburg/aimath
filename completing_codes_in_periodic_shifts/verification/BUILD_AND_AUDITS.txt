@@ -1,21 +1,14 @@
-BUILD AND VERIFICATION
-Report revision r3
+Standalone Lean 4.37.1 project
+https://github.com/egilburg/aimath/tree/2060232d4cd7332c6bdc5fbb30a2a37f0d8ef9a6/completing_codes_in_periodic_shifts
 
-Run from lean/:
+Run from the proof project:
+  LAKE_ARTIFACT_CACHE=false lake build Challenge
+  LAKE_ARTIFACT_CACHE=false lake build
+  lake env lean -DwarningAsError=true Audit.lean
+  lake comparator --paranoid
 
-  LAKE_ARTIFACT_CACHE=false lake --wfail build PeriodicShiftCodes
-  lake env lean Audit.lean
-
-lean/PeriodicShiftCodes.lean is the Lean entry point.
-Lean 4.33.1 and the exact public dependencies are pinned in lean/.
-The Mathlib commit is 0df444a360eaa60ab8c11dca51a86af692955474.
-
-The recorded standalone build on 29 November 2026 started with empty
-project build outputs and used compatible public dependency artifacts.
-The same proof files, configuration and audit are included with this
-report. The 35 declaration checks reported only propext,
-Classical.choice and Quot.sound.
-
-See verification/CLAIM_MAP.txt for scope, verification/source_closure.json
-for file hashes, and verification/standalone-build.log and
-verification/standalone-axioms.log for the original output.
+The pinned public proof and configuration files match the passing v4.37.1
+build, axiom audit and six-kernel paranoid Comparator run. The audit covers
+45 transitive axiom checks. Comparator compares 10 endpoints. The three
+permitted axioms are Classical.choice, Quot.sound and propext. The
+intentional proof holes are in Challenge.lean.

@@ -14,6 +14,8 @@ The r3 edition of [*A counterexample to the commutative equivalence conjecture*]
 
 The [report on commutatively prefix powers](https://github.com/egilburg/aimath/tree/commutative_prefix_powers-r1/commutative_prefix_powers) includes a [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers) of all three theorems, including failure at every positive exponent for a single complete binary code.
 
+The r4 edition of [*Completing codes in periodic shifts*](https://github.com/egilburg/aimath/tree/completing_codes_in_periodic_shifts-r4/completing_codes_in_periodic_shifts) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/2060232d4cd7332c6bdc5fbb30a2a37f0d8ef9a6/completing_codes_in_periodic_shifts) of Theorem 1, Lemma 3, the Section 5 length bounds, Corollary 4, and both examples.
+
 The reports are project artifacts for inspection and reproduction. Each opens with a document status and AI disclosure section and credits prior work in the text and bibliography.
 
 [CC BY 4.0](LICENSE.txt) applies to rights that can be granted. Each package records its third-party notices and license exceptions.
