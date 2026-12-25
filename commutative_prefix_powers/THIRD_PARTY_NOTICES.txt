@@ -1,0 +1,7 @@
+The binary code used in Sections 3 and 8 is the reversal of the code
+of Siyuan Li [6]. Section 7 uses the 307-word example published in [8],
+revision 2. The report also cites the research note [7] and the related
+counterexample of Chen Yanxi [9]. The checker implements the formulas
+in the report directly. No external code, downloaded word lists or
+copies of the cited works are distributed here. The cited works retain
+their own rights and terms.

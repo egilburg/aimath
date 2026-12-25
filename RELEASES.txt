@@ -387,3 +387,13 @@ test and the exact negative coefficients throughout the amplified family.
 The earlier editions and their conclusions stand.
 Edition archive: https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r3/commutative_equivalence_counterexample
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample
+
+2026-12-25-r1 — Commutatively prefix powers of finite codes
+
+A finite complete binary code can fail to be commutatively equivalent to a
+prefix code at every positive power. A different complete binary code fails
+at the first power and succeeds at the second. The report answers Carpi and
+D’Alessandro and refutes de Luca’s Conjectures 2 and 3. Lean verifies all
+three theorems.
+Edition archive: https://github.com/egilburg/aimath/tree/commutative_prefix_powers-r1/commutative_prefix_powers
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers

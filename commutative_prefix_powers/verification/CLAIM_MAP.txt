@@ -1,0 +1,116 @@
+Commutatively prefix powers of finite codes · r1
+
+Theorem 1 · Sections 2–6
+Carpi and D'Alessandro ask whether every finite code has a commutatively
+prefix power. The counterexample is a finite incomplete ternary code X.
+Equivalence preserves all letter counts with their multiplicities.
+
+Section 3 constructs 342 words of maximum length 18. Section 4 proves
+unique decipherability using two identities for the words between markers.
+Section 5 counts unused positions in a prefix tree. Section 6 obtains
+coefficient −1 at (8r−2, 3r, 1) for every positive r. No power can have
+a prefix representative. The obstruction survives every extension that
+is a code. The uniform choice of right part instead gives a 331-word
+code that already succeeds at exponent one.
+
+verify.py checks the products, overlap table, decoding, the extension by
+zzabzb, the comparison and five sample deficits. The algebra in Section 6
+is necessary for the assertion about infinitely many powers.
+
+Theorem 2 · Section 7
+De Luca's Conjecture 2 concerns finite complete codes. For the binary
+307-word code E of [8], the coefficient at (5,4) is −1 at exponent one.
+At exponent two only 94 positions could inherit a negative contribution.
+The column minima in Section 7 show that each is positive. The criterion
+in Section 5 now applies to E squared.
+
+verify.py checks all 454 nonempty decoding remainders, Kraft equality,
+the negative coefficient, the 94 positions and all 14 column minima.
+A second calculation counts unused positions through length 42, when
+none remain. The earlier counterexample to ordinary commutative
+equivalence is credited separately in [8].
+
+Theorem 3 · Sections 8–10
+De Luca's Conjecture 3 asks whether some power of exponent greater
+than one succeeds for every finite complete code. Section 8 constructs
+a complete ternary code Z. It changes the single-marker words of X.
+Cancellations in a signed product leave nonnegative coefficients. The
+word zz then gives a bound of one on the number of factorizations.
+Kraft equality proves completeness. Section 9 extracts coefficient −1
+at (8r−2, 3r, 1) of (1−Z^r)/(1−a−b−z) for every positive r.
+
+Section 10 encodes a, b by xx, yy and allows xy or yx independently
+at each z. In the binary quotient (1−W^r)/(1−x−y), parity and the
+weight bound exclude all contributions at (16r−3, 6r+1) except the
+two copies of the ternary deficit. The coefficient is exactly −2.
+This answers Carpi and D'Alessandro even for complete binary codes.
+
+verify.py expands both dictionaries, checks decoding (5,829 and 147,940
+nonempty remainders), Kraft equality and the highest-weight terms in
+Section 9. It independently counts prefix positions for five exponents
+of each code. The proof for all exponents is also verified in Lean.
+
+Scope
+Section 2 credits [8] and [9] for counterexamples to Conjecture 1.
+Theorem 2 uses the code of [8] to disprove Conjecture 2. Theorem 3
+disproves Conjecture 3 over every finite alphabet of size at least two.
+The unary case is immediate. No minimality or priority claim is made.
+See PROVENANCE.json for review coverage and computational evidence.
+No human expert review is recorded.
+
+Lean 4.37.1
+
+Project and build instructions
+https://github.com/egilburg/aimath/tree/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers
+
+Proofs
+https://github.com/egilburg/aimath/blob/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers/Solution.lean
+
+Detailed correspondence
+https://github.com/egilburg/aimath/blob/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers/verification/CLAIM_MAP.md
+
+Axiom audit
+https://github.com/egilburg/aimath/blob/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers/Audit.lean
+
+The accompanying proof project contains ten statements in Solution.lean
+under CommutativePrefixPowersPalomar. The definitions in Challenge.lean
+use a bijection preserving all letter counts, including multiplicities.
+Its ten intentionally empty proof bodies serve only for comparison.
+The checked proofs import the library directly. The construction lemmas
+in the modules below specify the witnesses for the existential statements.
+
+Sections 3–6 · TernaryExample, PersistentObstruction and PrefixTree
+  theorem_1_no_commutatively_prefix_power
+  theorem_1_obstruction_and_extensions
+  prefix_tree_criterion
+  section_6_uniform_right_part_comparison
+
+The second statement supplies incompleteness and the extension by zzabzb.
+For any ternary code containing X, failure at every power follows. The
+exact value −1 concerns X itself. The prefix-tree criterion needs only
+a finite set of nonempty words. The comparison code succeeds at all powers.
+
+Section 7 · BinarySquare
+  theorem_2_complete_binary_code_square_prefix
+  theorem_2_explicit_307_properties
+
+The square has nonnegative excess at every count vector. Its prefix
+representative is obtained from the criterion.
+
+Sections 8–10 · CompleteTernary and CompleteBinary
+  theorem_3_complete_permanent_deficit
+  theorem_3_complete_ternary_properties
+  theorem_3_complete_binary_properties
+  section_10_larger_alphabets_and_unary
+
+The witnesses precede the quantifier on the exponent. Each of Z and W
+works for all r ≥ 1. The formalization also proves the lift to every
+larger finite alphabet and the singleton conclusion on one letter.
+
+The accompanying proof project's verification/CLAIM_MAP.md gives the
+internal declarations. The Section 3 overlap multiplicities and Section 8
+word-list comparison are checked by verify.py. Lean proves the Section 6
+simplex identities given the scalar generator identities. The derivative
+observation and the comparison coefficient r−1 are written calculations.
+Historical attribution, priority and the interpretation of earlier sources
+remain matters for readers.

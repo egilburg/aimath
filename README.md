@@ -12,6 +12,8 @@ The r5 edition of [*Exact mortality at half rank*](https://github.com/egilburg/a
 
 The r3 edition of [*A counterexample to the commutative equivalence conjecture*](https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r3/commutative_equivalence_counterexample) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample) of both theorems and Corollary 3.
 
+The [report on commutatively prefix powers](https://github.com/egilburg/aimath/tree/commutative_prefix_powers-r1/commutative_prefix_powers) includes a [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers) of all three theorems, including failure at every positive exponent for a single complete binary code.
+
 The reports are project artifacts for inspection and reproduction. Each opens with a document status and AI disclosure section and credits prior work in the text and bibliography.
 
 [CC BY 4.0](LICENSE.txt) applies to rights that can be granted. Each package records its third-party notices and license exceptions.

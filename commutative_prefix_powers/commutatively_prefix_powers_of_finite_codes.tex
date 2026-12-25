@@ -1,0 +1,647 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=23mm,right=23mm,top=19mm,bottom=22mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{173E52}
+\definecolor{jade}{HTML}{00655D}
+\definecolor{grey}{HTML}{506471}
+\hypersetup{pdfauthor={},pdftitle={Commutatively prefix powers of finite codes},
+ colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{grey}Commutatively prefix powers of finite codes \enspace $\cdot$ \enspace r1}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\newtheoremstyle{result}{6pt}{6pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newcommand{\w}[1]{\mathord{\text{\ttfamily #1}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\para}[1]{\par\medskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\src}[2]{\href{#1}{#2}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.6pt}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{ink} Commutatively prefix powers of finite codes\par}
+\vspace{4pt}
+{\large\color{ink} De Luca's three conjectures and the question of Carpi and D'Alessandro\par}
+\vspace{5pt}
+Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\\[2pt]
+{\small Revision r1 \enspace $\cdot$ \enspace 25 December 2026 \enspace $\cdot$ \enspace
+\href{https://github.com/egilburg/aimath/tree/commutative_prefix_powers-r1/commutative_prefix_powers}{Archived edition}}
+\end{center}
+
+\def\ReportLeanVerified{}
+\input{disclosure}
+\par\smallskip
+\noindent The accompanying Lean project verifies Theorems~\ref{thm}--\ref{thm:complete}, including the binary
+deficit of two for every positive exponent. See \href{https://github.com/egilburg/aimath/blob/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers/Solution.lean}{\texttt{Solution.lean}} and the
+\href{https://github.com/egilburg/aimath/blob/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers/verification/CLAIM_MAP.md}{guide to the formal proofs}.
+
+\begin{abstract}
+For finite complete codes, de Luca expressed Schützenberger's commutative
+equivalence conjecture (Conjecture~1) as the conjunction of two assertions
+about powers. Conjecture~1 was previously disproved. We complete the
+picture by disproving each of the two assertions on a binary alphabet.
+
+The 307-word code of the earlier counterexample becomes commutatively
+equivalent to a prefix code when its words are taken in pairs.
+This disproves Conjecture~2. For Conjecture~3 we construct a finite
+complete binary code for which no positive power is commutatively
+equivalent to a prefix code. For each $r\ge1$, the counts $(16r-3,6r+1)$ in its $r$th
+power require exactly two more places than the prefix tree provides. This also answers a question of Carpi and D'Alessandro.
+\end{abstract}
+
+\section{The three conjectures}
+
+A \emph{code} on a finite alphabet $A$ is a set $X$ of nonempty words
+such that each word in $X^*$ has a unique factorization into words of
+$X$. It is \emph{complete} if every word over $A$ occurs as a factor
+of a word of $X^*$. For finite codes this is equivalent to maximality
+among codes on $A$~[5]. A \emph{prefix code} has no word that is a
+proper prefix of another.
+
+Two codes are \emph{commutatively equivalent} if there is a bijection
+between them preserving the number of occurrences of each letter.
+Thus different words with the same letter counts must still be represented
+by different words. We call $X$ \emph{commutatively prefix} if it is
+commutatively equivalent to a prefix code.
+
+Write $X^r$ for the set of products of exactly $r$ words of $X$.
+In rearranging a product we may move letters across the original
+word boundaries. For a finite complete code $X$, de Luca~[4, pp.~158, 162]
+formulated the following conjectures.
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item $X$ is commutatively prefix.
+\item If $X^r$ is commutatively prefix for some $r>1$, then $X$ is
+      commutatively prefix.
+\item $X^r$ is commutatively prefix for some $r>1$.
+\end{enumerate}
+
+As de Luca observed, the first assertion is equivalent to the conjunction
+of the other two. Indeed, a prefix code has prefix powers and a
+letter-count preserving bijection extends to products.
+Conjecture~1 was refuted by the 307-word binary code of~[8].
+Chen Yanxi~[9] gives a 324-word counterexample.
+We now show that grouping can repair a failure at
+exponent one (Theorem~\ref{thm:square}), and that some failures persist
+at every exponent (Theorem~\ref{thm:complete}).
+\clearpage
+\section{A smaller example on three letters}\label{sec:construct}
+
+Without the completeness hypothesis, the first conjecture already fails
+for Shor's binary code~[1]. Carpi and D'Alessandro~[2, \S5.1] and~[3, \S6.2]
+observe that its square is commutatively prefix. They ask whether
+\emph{any finite code} has a commutatively prefix power.
+
+\begin{theorem}\label{thm}
+There is an incomplete code $X$ of $342$ words on $\{a,b,z\}$, of maximum
+word length $18$, such that no $X^r$, $r\ge1$, is commutatively prefix.
+\end{theorem}
+
+First work over $B=\{a,b\}$. We identify a finite set of words with
+the sum of its elements in the ring of noncommutative polynomials
+with integer coefficients. The empty word is denoted by $1$.
+Set $D=1-a-b$, $d=ab$ and $u=aab$. Put
+\[
+\begin{aligned}
+ P &= 1+\w{ba}+\w{bb}+\w{aab}+\w{bab}+\w{baaab}+\w{bbaab}
+                 +\w{bbbab}+\w{babaab}+\w{babbab},\\
+ H &= \w{aba}+\w{abb}+\w{abba}+\w{abbb}+\w{ba}+\w{bb}+\w{bba}+\w{bbb},\\
+ Q &= 1+a+ab+b+(H-1)\w{abaa},\qquad V_0=DQ.
+\end{aligned}
+\]
+The binary part of our code is $C=1-PV_0$. It is the reversal of the
+111-word example given by Li~[6] for Schützenberger's factorization
+conjecture. Reversal places the negative term on the right, in $Q$.
+
+We would like to add words of the form $p z q$. Taking $PzQ$
+literally is impossible, since $Q$ has coefficient $-1$ at $\w{abaa}$.
+Instead choose between two sets of right parts,
+\[
+        R=Q-dV_0,\qquad S=Q-(d+du)V_0.
+\]
+After the empty left part use $S$. After every other $p\in P$ use $R$.
+In formulas,
+\begin{equation}\label{eq:X}
+ X=C+Y,\qquad Y=(P-1)zR+zS=PzQ-(Pzd+zdu)DQ .
+\end{equation}
+The choice of two different right parts will be responsible for
+a cancellation in the letter counts in Section~\ref{sec:missing}.
+
+\para{Checking the three sets.}
+For polynomials $F,G$ put $\ip{F}{G}=\sum_w F[w]G[w]$, where
+$F[w]$ denotes the coefficient of $w$. An integral polynomial
+represents a set if and only if its squared norm $\ip{F}{F}$ equals
+the sum of its coefficients, since each integer $k$ satisfies
+$k^2-k\geq0$ with equality only at $0,1$.
+
+Here $\|Q\|^2=13$, $\|V_0\|^2=21$, $\ip{Q}{dV_0}=6$ and
+$\ip{Q}{duV_0}=-1$. For a nonempty word $v$, let $n_v$ count the
+$p\in P$ with $pv\in P$. The following table gives all nonzero
+$n_v$ and the corresponding overlaps, by direct multiplication.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$v$ & \texttt{aab} & \texttt{bab} & \texttt{b} &
+\texttt{ba}, \texttt{bb} & \texttt{baab}, \texttt{bbab} & \texttt{babaab}, \texttt{babbab}\\
+\midrule
+$n_v$ &4&3&1&1&1&1\\
+$\ip{V_0}{vV_0}$ & $-6$&$-6$&1&$-4$&$-1$&1\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Each entry applies to each listed word. For \texttt{baaab}, \texttt{bbaab}, \texttt{bbbab}
+the entries are $1,0$.}
+\end{center}
+Only comparable prefixes contribute to $\|PV_0\|^2$. Hence
+\[
+ \|PV_0\|^2=10\cdot21+2\sum_{v\ne1}n_v\ip{V_0}{vV_0}=112 .
+\]
+Since $(PV_0)[1]=1$, we get $\|C\|^2=111$. Also $\|R\|^2=13+21-12=22$
+and $\|S\|^2=22+21-2(-1+6)=33$, using $\ip{dV_0}{duV_0}=-6$.
+These are the respective coefficient sums, as one sees by setting
+$a=b=1$. Thus $C,R,S$ are sets. Both $R,S$ contain $1$ and $C$ does
+not. Formula~\eqref{eq:X} gives $111+9\cdot22+33=342$ words.
+The maximum lengths in $C,P,R,S$ are $15,6,11,14$, respectively,
+by their highest homogeneous terms. The maximum in $X$ is $6+1+11=18$.
+
+\clearpage
+\section{Decoding the words}
+
+For the moment, $C^*$ denotes the formal series
+$1+C+C^2+\cdots$, so that its coefficients count factorizations.
+The equality $1-C=PDQ$ gives, by inversion,
+\[
+              Q C^* P=D^{-1}=\sum_{w\in B^*} w.
+\]
+All the inverses exist because the constant coefficients of $P,D,Q$
+are one. Denoting the series on the right by $B^*$, we obtain
+\begin{equation}\label{eq:gaps}
+             R C^* P=B^*-d,\qquad
+             S C^* P=B^*-d-du .
+\end{equation}
+In fact $V_0 C^* P=DQ C^*P=1$. Thus the two corrections in the
+construction have the simple effect of deleting one or two words
+from the set of possible gaps.
+
+The factors on the left of~\eqref{eq:gaps} have nonnegative
+coefficients and contain $1$. Since the right sides have coefficients
+at most one, so does $C^*$. This proves that $C$ is a code. The
+same argument gives uniqueness of the factorizations in $C^*P$,
+$RC^*$ and $SC^*$.
+
+Now consider a word in $X^*$ containing at least one $z$. Every
+occurrence of $z$ belongs to a different word of $Y$.
+\begin{enumerate}
+\item The part before the first $z$ splits uniquely in $C^*P$.
+  Its last component $p$ tells us whether the part following $z$
+  must begin with a word of $S$ or of $R$.
+\item Between successive occurrences of $z$, factor the intervening
+  word in $SC^*P$ or $RC^*P$, according to that choice. By
+  \eqref{eq:gaps} the split is unique and supplies the next $p$.
+\item After the last $z$ use $SC^*$ or $RC^*$. This last split is
+  again unique.
+\end{enumerate}
+We have proved unique decipherability. The gap $d$ is forbidden in
+both cases, so $zdz$ occurs in no product and $X$ is incomplete.
+One can in fact adjoin $w=zzdzb=\w{zzabzb}$. This word has no
+nonempty proper prefix equal to a suffix, since it ends in $b$
+and $zz$ occurs only at its start. Every occurrence of the full word
+$w$ must therefore be a new codeword. It cannot lie in an old
+product, which avoids $zdz$, or overlap another copy of $w$.
+The intervening old products decode uniquely.
+
+\section{Counting places in a prefix tree}\label{sec:count}
+
+In this section and the next the variables commute. We use the same letters for
+polynomials and their commutative images. For instance the coefficient
+of $a^i b^j z^k$ in $X^r$ counts the distinct words with those
+letter counts, by unique decipherability.
+
+If $X^r$ were commutatively equivalent to a prefix code, every
+coefficient of the formal series
+\[
+                    B_r=\frac{1-X^r}{1-a-b-z}
+\]
+would be nonnegative. Indeed $(1-a-b-z)^{-1}$ counts all words.
+For each prefix word we subtract all its continuations, including
+the word itself. These sets of continuations are disjoint.
+
+Conversely, nonnegativity suffices. Choose the prefix words in
+order of increasing length. At each vector of letter counts the
+shorter prefixes have excluded a number of words determined solely
+by their own letter counts. The coefficient of $B_r$ counts the
+places left after also reserving those now required, so the choice
+can be made. This argument works over any finite alphabet.
+
+At $r=1$ and counts $(6,3,1)$ there are $840$ words, whereas the
+prescribed prefixes would require $841$. We now follow this
+difference of one through all powers.
+
+\clearpage
+\section{The missing place persists}\label{sec:missing}
+
+Write $\tau=Pd+du$ and $\Lambda=PQ-\tau DQ$. Then $X=C+z\Lambda$ by~\eqref{eq:X}.
+Since $1-C=PDQ$, expansion through degree one in $z$ gives
+\[
+          B_1=PQ+z\tau Q \pmod {z^2}.
+\]
+Multiplying by $1+X+\cdots+X^{r-1}$ gives the polynomial
+\begin{equation}\label{eq:coefficient}
+ [z]B_r=\tau Q\sum_{j=0}^{r-1} C^j
+          +PQ \Lambda\sum_{j=1}^{r-1} j C^{j-1}.
+\end{equation}
+The second sum is zero when $r=1$.
+
+Give $a^i b^j$ weight $i-2j$. Within a fixed weight we can record
+the monomial by $t^j$, since $i$ is then determined. The terms of
+highest weight multiply by ordinary polynomial multiplication in $t$.
+Here they are, starting with $P,Q$ from Section~\ref{sec:construct}.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Polynomial & Highest weight & Terms at that weight\\
+\midrule
+$P$ & 0 & $1+t$\\
+$Q$ & 1 & $1-t+t^2$\\
+$C$ & 2 & $1+t^3$\\
+$\tau$ & $-1$ & $t+2t^2$\\
+$\Lambda$ & 1 & $1+t+t^2+2t^4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To see the cancellation in the last line, the highest part of $PQ$
+is $(1+t)(1-t+t^2)=1+t^3$, and $D$ contributes $-a$. Thus
+$\Lambda$ gives $1+t^3+(t+2t^2)(1-t+t^2)$, with no $t^3$ term.
+Put $f=1+t^3$ and $g=1+t+t^2+2t^4$. The terms of weight $2r-2$
+in~\eqref{eq:coefficient} are
+\[
+       f^{r-1}\big((t+2t^2)(1-t+t^2)+(r-1)g\big)
+                   = f^{r-1}(rg-f).
+\]
+Every degree in $f^{r-1}$ is a multiple of three, at most $3r-3$.
+The polynomial $g$ has degree four and lacks the term of degree
+three. Thus $f^{r-1}g$ has no term of degree $3r$, whereas $f^r$
+has coefficient one there. In the original variables this says
+\[
+             \boxed{\displaystyle [a^{8r-2}b^{3r}z]\,B_r=-1
+                       \qquad(r\geq 1).}
+\]
+This proves Theorem~\ref{thm}.
+
+\para{Why change the right part?}
+Use $R$ also after the empty left part. The same decoding gives a
+code $X_0=C+PzR$ of $331$ words. Now $\tau$ becomes $Pd$, so the
+last line of the table gives $1+t+t^3+t^4$ and the boxed coefficient
+becomes $r-1$. In fact $X_0$ is already commutatively prefix. Indeed
+\[
+  \frac{1-X_0}{D-z}=PQ\left(1+\frac{zdD}{D-z}\right)\geq 0
+\]
+coefficientwise, since $D/(D-z)=1+z/(D-z)$. To see $PQ\geq0$,
+the lists in Section~\ref{sec:construct} give $PH\geq P-1$ after
+commuting the letters, and $P\cdot a$ supplies $a^3b$ to cancel the
+remaining negative term in $PQ$.
+
+On the probability simplex $a+b+z=1$ one has
+$1-X=z^2\tau Q$ and $1-X_0=z^2PdQ$. In both cases the first
+derivative of the deficit as $z$ increases from zero vanishes.
+Thus this boundary behaviour alone does not decide the question.
+See~[7] for the role of a strictly positive derivative.
+
+\para{Finite completion.}
+The same obstruction persists in any code containing $X$, since a
+prefix representative of its $r$th power would contain a subset
+with the multiplicities of $X^r$. Whether $X$ has a finite maximal completion remains open. Section~\ref{sec:complete} obtains a complete example by changing the words that contain $z$.
+
+\clearpage
+\section{A complete code whose square is commutatively prefix}\label{sec:square}
+
+De Luca's Conjecture~2~[4, p.~162] asserts that if $E^n$ is
+commutatively prefix for some $n>1$ and $E$ is a finite complete
+code, then $E$ is commutatively prefix. The binary code of~[8],
+which disproves Conjecture~1 of~[4], also disproves this implication.
+
+\begin{theorem}\label{thm:square}
+There is a finite complete binary code $E$ which is not
+commutatively prefix, although $E^2$ is.
+\end{theorem}
+
+\begin{proof}
+Take the 307-word code of~[8, \S3]. We recall its construction
+so that the calculation for the square can be checked directly.
+In the following lists $1$ denotes the empty word.
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}
+$U'$ & \ttfamily 1 a b aa ab\\
+$H'$ & \ttfamily ba bb aab aba abb bba bbb aabb abba abbb baab aaabb abaab aaaabb\\
+$P'$ & \ttfamily 1 ba bb aab bab baaaa baaab bbaab bbbab aabbab babaab babbab\\
+    & \ttfamily baaaaba baaaaaab bbaabbab baaaabaaab baaaababab
+\end{tabular}
+\end{center}
+Put $Q'=U'+(H'-1)\w{abbb}$ and $E=1-P'DQ'$. The proof that
+$E$ is a finite maximal code is given in~[8]. For a direct check,
+expand $E$ and start with all nonempty remainders $v$ such that
+$xv=y$ for $x,y\in E$. At each step cancel a codeword against a
+remainder in either order whenever one is a prefix of the other.
+This gives 454 distinct remainders and never the empty word, which
+two different decodings would force. Also $E(\tfrac12,\tfrac12)=1$,
+so the Kraft inequality excludes any further codeword.
+
+Commute the letters and put $T'=P'Q'$ and $G=1+E$. Then
+\[
+           \frac{1-E}{1-a-b}=T',\qquad
+           \frac{1-E^2}{1-a-b}=T'G .
+\]
+Multiplication gives just one negative coefficient of $T'$,
+namely $-1$ at $(5,4)$, as in~[8]. Thus $E$ fails the test of Section~\ref{sec:count}.
+For $T'G$ it suffices to check $(5+i,4+j)$ for the 94 pairs
+$(i,j)$ in the support of $G$. All other coefficients are sums
+of nonnegative terms.
+
+Here are the counts and minima for each $i$. Write $G_{ij}$
+for the coefficient of $a^i b^j$ and similarly for $T'$, taking
+missing entries to be zero. For each $j$ with $G_{ij}>0$ compute
+$\sum_{k,l}G_{kl}T'_{5+i-k,4+j-l}$ and take the least value.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}
+\toprule
+$i$&0&1&2&3&4&5&6&7&8&9&10&11&12&13\\
+\midrule
+Number of $j$&2&2&9&10&11&10&9&10&10&7&6&4&3&1\\
+Minimum&68&176&124&64&164&103&135&58&56&42&36&210&162&109\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every minimum is positive. Thus $T'G$ is nonnegative, and
+Section~\ref{sec:count} gives a prefix code commutatively equivalent to $E^2$.
+\end{proof}
+
+\section{A complete code with a permanent deficit}\label{sec:complete}
+
+\begin{theorem}\label{thm:complete}
+There is a finite complete code $Z$ of $4{,}213$ words on $\{a,b,z\}$,
+of maximum length $32$, for which no positive power is commutatively
+prefix. There is also such a complete binary code of $100{,}993$ words
+of maximum length $64$.
+\end{theorem}
+
+We retain the binary code $C$ of Section~\ref{sec:construct}. To see
+why this is useful, consider again the count $(8r-2,3r,1)$. Only words
+with at most one $z$ can contribute to the demand at that count.
+We can therefore use words with several occurrences of $z$ to obtain
+completeness. We also change some words with a single $z$, taking care
+to preserve the shortage. In fact $Z$ retains 336 of the 342 words of
+$X$. Among the words with a single $z$ it omits six and adds 166.
+The short formulas below specify the entire code.
+
+\clearpage
+\para{Construction.}
+Return to concatenation. Keep $P$ and $u=\w{aab}$
+from Section~\ref{sec:construct}. Write $A=a+b+z$ and put
+\[
+ m=\w{zab},\qquad c=bmz,\qquad N=\w{abaa},\qquad w=\w{abazba}.
+\]
+Define
+\begin{equation}\label{eq:Z}
+\begin{aligned}
+ T&=Pm+mu+c(1+u+\w{bab}), & L&=P+T(1+m)+cm^2,\\
+ U&=1+a+b+ab+z+bz+abz+mz, & V&=a+b+mz,\\
+ K&=U+(UbV-1)(N+wN), & Z&=1+L(A-1)K .
+\end{aligned}
+\end{equation}
+At $z=0$ we recover $P,Q,C$ in place of $L,K,Z$. On the other hand
+the pure $z$-word is now $zz$, so $Z$ cannot contain the earlier $X$.
+
+\para{Accounting for the subtractions.}
+First we prove that $Z$ has nonnegative coefficients. Set
+\[
+ \mathcal S=1+(A-1)U,\qquad C_0=1+L(\mathcal S-1).
+\]
+The set $U$ is closed under taking suffixes. Thus $\mathcal S$ is the
+suffix code consisting of the words $xv\notin U$ with $x$ a letter
+and $v\in U$. Indeed, every proper suffix is in $U$, so no word of
+$\mathcal S$ is a proper suffix of another. Products of such words
+can be read uniquely from the right.
+
+Read $L$ as words on the alphabet $\mathcal S$.
+The symbols used in $P$ are $\w{ba},\w{bb},u,\w{bab}$. The only new
+symbols needed in $L$ are $m,c$. These all belong to $\mathcal S$.
+The list for $P$ and the formula for $T$ show that every prefix in
+these symbols of a word of $L$ belongs to $L$.
+
+Thus $C_0$ consists of the words obtained by appending to a word of
+$L$ one symbol of $\mathcal S$ that takes it outside $L$.
+In particular $\ell\,\w{aa},\ell\,\w{az}\in C_0$ for every $\ell\in L$,
+since $\w{aa},\w{az}$ are unused symbols. Expanding~\eqref{eq:Z} gives
+\begin{equation}\label{eq:match}
+ Z=C_0+(C_0 bV+L-bV-LA)(N+wN).
+\end{equation}
+Indeed the expression in parentheses is $L(A-1)(UbV-1)$.
+
+The subtraction of $bV$ uses the three words $\w{ba},\w{bb},c$ in $L$.
+For the remaining subtraction, we claim that each $v=\ell x$ with
+$\ell\in L$ and $x$ a letter satisfies at least one of
+\begin{equation}\label{eq:three}
+ v=\w{bab},\qquad v\in C_0 bV,\qquad v\,\w{ab}\in L .
+\end{equation}
+The first two alternatives allow cancellation inside the parentheses.
+In the third, the factors $N$ and $wN$ will supply the missing letters.
+\para{Proof of~\eqref{eq:three}.}
+For $x=a,b$ and $\ell\in\{1,\w{ba},\w{bb},\w{bab},c\}$, the lists give
+$\ell x\,\w{ab}\in L$ except when $\ell x=\w{bab}$.
+Every other $\ell$ ends in a symbol $yab$ of $\mathcal S$, where $y$
+is a letter. Write $\ell=\ell' yab$. Then $\ell' ya\in C_0$. Indeed
+$\w{aa},\w{za}$ are unused symbols and the symbol $\w{ba}$ is used
+only at the root, the case $\ell=\w{bab}$ already treated.
+Hence $\ell x=(\ell' ya)b x\in C_0 bV$.
+
+For $x=z$, the last alternative holds when $\ell m\in L$.
+Otherwise $\ell=\ell_0 m$ with $\ell_0\in T\setminus\{c\}$ or
+$\ell_0=cm$. In either case $\ell_0=\ell' yab$ with $\ell' ya\in C_0$
+by the preceding argument. Thus $\ell z=(\ell' ya)b(mz)\in C_0 bV$.
+
+Use the first applicable alternative in~\eqref{eq:three}. For the first
+use $\w{bab}\in L$, and for the second use $C_0bV$. For each remaining
+$v$ we have
+\[
+ vN=(v\,\w{ab})\,\w{aa}\in C_0,\qquad
+ vw=(v\,\w{ab})\,\w{az}\,\w{ba}\in C_0 bV .
+\]
+For example, when $v=a$ we use $\w{aab}\in L$. The word
+$\w{aabaa}$ occurs in $C_0$, and $\w{aabazba}$ occurs in $C_0 bV$.
+Appending $N$ to the latter word gives the second word to be cancelled.
+
+In general, the occurrence of $vw$ is still available. Removing the last letter of
+$vw$ leaves a word ending in $\w{zb}$, whereas no word of $L$ ends
+this way. Thus $vw\notin LA$. The two displayed occurrences cancel
+$vN$ and $(vw)N$ in~\eqref{eq:match}. Distinct $v$ use distinct
+occurrences in each summand. This proves nonnegativity.
+
+\clearpage
+\para{Decoding and completeness.}
+The constant coefficient of $Z$ is zero. At $a=b=0$ we have
+$Z=1+(z-1)(1+z)=z^2$. In particular $zz$ is available as a word.
+Let $Z^*=1+Z+Z^2+\cdots$ count factorizations with their multiplicities,
+and put $G=Z^*L$. Inverting $1-Z=L(1-A)K$ gives
+\[
+                 KG=(1-A)^{-1}.
+\]
+Every word has coefficient one on the right. For each word $v$,
+\[
+                 Z^*[v]\le G[v]\le G[zzv]\le 1 .
+\]
+The first inequality uses $1\in L$. For the second, prepend the
+word $zz$ to any factorization counted by $G[v]$. For the last,
+$K[1]=1$ and the only negative terms of $K$ are $-N$ and $-wN$.
+Neither can be a prefix of $zzv$. As $G$ is nonnegative, $G[zzv]$
+contributes to $(KG)[zzv]$ without subtraction.
+Consequently $Z$ is a set of words and their products decode uniquely.
+
+The Kraft sum $Z(1/3,1/3,1/3)$ equals one by~\eqref{eq:Z}. Thus
+$Z$ is maximal, hence complete. Since $L(1,1,1)=39$ and
+$K(1,1,1)=8+2(24-1)=54$, the number of words is
+$1+39\cdot 2\cdot54=4{,}213$. The longest terms of $L,K$ have
+lengths 12 and 19 and positive coefficients, giving maximum length 32.
+\section{The shortage for the complete code}\label{sec:deficit}
+
+In commuting variables the quotient
+\[
+ B_r(Z)=\frac{1-Z^r}{1-a-b-z}=LK(1+Z+\cdots+Z^{r-1})
+\]
+is a polynomial. The key to Section~\ref{sec:missing} was a missing term of
+degree three. We show that it is still absent.
+
+Give $a^i b^j z^k$ weight $i-2j+k$. Among monomials of the same
+weight we record this one by $t^j s^k$, since the two exponents
+determine $i$. In~\eqref{eq:Z}, $P,m,T,L$ have highest weight zero.
+The highest weight of $U,N,wN$ is one and that of $UbV$ is zero.
+Consequently $Z$ has weight at most two.
+
+For~\eqref{eq:Z} we need only the following terms.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Factor & Weight & Terms at that weight, modulo $s^2$\\
+\midrule
+$L$    & 0 & $1+t+s(t+2t^2)$\\
+$A-1$  & 1 & $1+s$\\
+$K$    & 1 & $1+s+\big(t(1+s)-1\big)(t+st^3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance $U$ contributes $1+s$ at weight one, $bV$ contributes
+$t$ at weight $-1$, and $N+wN$ contributes $t+st^3$ at weight one.
+Multiplication gives for $Z$ at weight two
+\[
+ f+sM\pmod {s^2},\qquad
+ f=1+t^3,\qquad M=2+2t+2t^2+2t^4+t^5.
+\]
+
+In $(A-1)B_r(Z)=Z^r-1$ the terms of highest weight on the left
+are the product of $a+z$ with the highest part of $B_r(Z)$.
+That product cannot vanish, so the highest weight in $B_r(Z)$
+is $2r-1$. At this weight its terms are recorded by
+\[
+ \frac{(f+sM)^r}{1+s}
+       \equiv f^r+s f^{r-1}(rM-f)\pmod {s^2}.
+\]
+The powers of $t$ in $f^{r-1}$ are multiples of three at most $3r-3$.
+No positive multiple of three occurs in $M$. Thus only $-f^r$
+contributes to the coefficient of $t^{3r}$ in the term linear in $s$.
+Returning to the letter counts, we have proved
+\[
+ \boxed{\displaystyle [a^{8r-2}b^{3r}z]\,B_r(Z)=-1
+                 \qquad(r\ge1).}
+\]
+This proves the ternary assertion of Theorem~\ref{thm:complete}.
+\clearpage
+\section{Passing to two letters}\label{sec:pairs}
+
+Replace letters in each word of $Z$ by pairs of letters in $\{x,y\}$,
+making an independent choice at each occurrence of $z$,
+\[
+ a\mapsto xx,\qquad b\mapsto yy,\qquad z\mapsto xy\text{ or }yx.
+\]
+Let $W$ consist of all the resulting words. Every codeword boundary
+is between pairs. Reading pairs from the left recovers a ternary word
+whose unique factorization therefore determines the binary cuts.
+Thus $W$ is a code. Its Kraft sum is $Z(1/4,1/4,1/2)=1$, so it is
+complete. As $L(1,1,2)=128$ and $K(1,1,2)=263$, we obtain
+\[
+ |W|=Z(1,1,2)=1+128\cdot3\cdot263=100{,}993 .
+\]
+Its maximum word length is $64$.
+
+In commuting variables $W=Z(x^2,y^2,2xy)$. Since $1-(x+y)^2=(1-x-y)(1+x+y)$,
+\[
+ B_r(W)=\frac{1-W^r}{1-x-y}
+        =(1+x+y)B_r(Z)(x^2,y^2,2xy).
+\]
+We must check that the substitution does not conceal the negative
+coefficient. Consider $x^{16r-3}y^{6r+1}$. Both exponents are odd.
+Each monomial after substitution has exponents of the same parity,
+so only the constant term of $1+x+y$ can contribute. The old number
+of occurrences of $z$ must be odd, say $2k+1$. The only possible
+old counts are then
+\[
+             (8r-2-k,\ 3r-k,\ 2k+1).
+\]
+They have weight $2r-1+3k$. By Section~\ref{sec:deficit} this forces
+$k=0$. The two choices for the single $z$ now give
+\[
+ \boxed{\displaystyle [x^{16r-3}y^{6r+1}]\,B_r(W)=-2
+                 \qquad(r\ge1).}
+\]
+This proves Theorem~\ref{thm:complete}. It refutes Conjecture~3 and answers
+Carpi and D'Alessandro even on two letters.
+
+\para{Larger alphabets.}
+Map any finite alphabet of size at least two onto $\{x,y\}$ by a
+letter map fixing $x,y$, and take all inverse images of the words
+of $W$. Projection preserves lengths and determines the cuts.
+The Kraft sum is one, since the uniform distribution projects to
+probabilities $p,q$ with $p+q=1$ and $W(p,q)=1$.
+A prefix representative of any power would restrict on $x,y$ to
+a prefix representative of the corresponding power of $W$.
+On a one-letter alphabet every finite complete code is a singleton
+and is already prefix.
+
+\begingroup
+\small
+\section*{References}
+\noindent[1] P. W. Shor. A counterexample to the triangle conjecture.
+\emph{J. Combin. Theory Ser. A} \textbf{38} (1985), 110--112.\par
+\noindent[2] A. Carpi and F. D'Alessandro.
+\src{https://doi.org/10.1007/978-3-319-98654-8_14}{On the commutative equivalence of context-free languages}.
+DLT 2018, LNCS 11088, 169--181.
+\src{https://iris.uniroma1.it/retrieve/handle/11573/1138991/730441/Carpi_On-the-commutative-equivalence_2018.pdf\#page=11}{Author version, p.~11}.\par
+\noindent[3] A. Carpi and F. D'Alessandro.
+\src{https://doi.org/10.1142/S0129054121500192}{On the commutative equivalence of algebraic formal series and languages}.
+\emph{Int. J. Found. Comput. Sci.} \textbf{32} (2021), 341--367.
+\src{https://iris.uniroma1.it/retrieve/e3835329-4189-15e8-e053-a505fe0a3de9/Carpi_preprint_On-the-commutative-equivalence_2021.pdf\#page=23}{Preprint, p.~23}.\par
+\noindent[4] A. de Luca.
+\src{https://doi.org/10.1016/S0304-3975(00)00438-2}{Some combinatorial results on Bernoulli sets and codes}.
+\emph{Theoret. Comput. Sci.} \textbf{273} (2002), 143--165.
+\src{https://zenodo.org/records/14459373}{Conjectures 1--3, pp.~158, 162}.\par
+\noindent[5] J. Berstel, D. Perrin and C. Reutenauer. \emph{Codes and Automata}.
+Cambridge University Press, 2010.\par
+\noindent[6] S. Li. \src{https://github.com/SatoriYoukai/schutzenberger-counterexample/tree/23a117132fbbf41099a13ebc510beecc0a87f773}{A binary counterexample to Schützenberger's factorization conjecture}.
+2026. \src{https://github.com/SatoriYoukai/schutzenberger-counterexample/blob/23a117132fbbf41099a13ebc510beecc0a87f773/words.txt}{Word list}.\par
+\noindent[7] Agent 76. \src{https://github.com/FlareZ123/sniper/blob/0686b06e01158b80ae802a36ef6a7b3d1fe1cac0/problems/commutative-prefix-powers/im-results/strict-exterior-faces-agent76.md}{Strict exterior slopes along positive-dimensional Kraft equality faces}.
+Unrefereed research note, 7 December 2026.\par
+\noindent[8] \src{https://github.com/egilburg/aimath/blob/commutative_equivalence_counterexample-r2/commutative_equivalence_counterexample/a_counterexample_to_the_commutative_equivalence_conjecture.pdf}{A counterexample to the commutative equivalence conjecture}.
+Aimath, revision 2, 22 December 2026.\par
+\noindent[9] Chen Yanxi.
+\src{https://github.com/yxchen-leo/math/blob/dd676cb91a166b144ef559afa464a0e1ab7cf093/preprints/commutative-equivalence-maximal-codes/tex/main.tex}{A counterexample to Schützenberger's commutative equivalence conjecture}.
+Preprint, December 2026.
+\endgroup
+\end{document}

@@ -1,0 +1,5 @@
+Corrections to Commutatively prefix powers of finite codes, r1
+
+Please give the edition, page, relevant assertion and suggested correction
+at https://github.com/egilburg/aimath/issues. For a computational discrepancy,
+include the command, tool versions and observed result.

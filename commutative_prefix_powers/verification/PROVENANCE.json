@@ -1,0 +1,114 @@
+{
+  "publication_id": "commutative_prefix_powers",
+  "version": "r1",
+  "files_sha256": {
+    "commutatively_prefix_powers_of_finite_codes.tex": "5ba45fd61aa878a3b01467244e302bad2b0146fb18415b82f1f56b883992199c",
+    "commutatively_prefix_powers_of_finite_codes.pdf": "70ebbd43f0f174d985679c2f1546f41da267bc14889fd743c4746a39dd29eb8c",
+    "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+    "verify.py": "ca8febc03ee59c7e072efb1ce3713bc9a5b0794445e75be88b2dfe017019a3ed",
+    "build_report.sh": "191c3d7189ce3c82a370b246a30307ec29803ea42743e19ed621720e5b2d47dc"
+  },
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "model": "Gemini Neon",
+      "method": "Adversarial review of the earlier construction and original source passages, with independent finite replay.",
+      "scope": "Original source passages, the incomplete ternary construction and earlier binary comparison. The complete all-powers construction of Sections 8–10 was added later.",
+      "outcome": "Supports the general finite-alphabet reading. The exposition clarifies the unbordered word argument. No binary-only conclusion or priority determination."
+    },
+    {
+      "date": "2026-12-24",
+      "model": "Astra (submitter credit)",
+      "method": "Mathematical development and cross-checking with Gemini Neon.",
+      "scope": "Reported model contribution. The specific model version for the earlier independent arithmetic check was not recorded.",
+      "outcome": "The review of the two examples preserved the completeness and alphabet restrictions."
+    },
+    {
+      "date": "2026-12-24",
+      "model": "GPT-6",
+      "method": "Independent adversarial reading of the earlier five-page version and reconstruction from the printed lists.",
+      "scope": "Decoding, permanent deficit, comparison and square calculation.",
+      "outcome": "Passed. The square has 94,249 distinct words. The independent check recovered 454 remainders, all 14 column minima and 417 positive coefficients. A subsequent wording clarification confines commuting variables to Sections 5 and 6 before the binary construction."
+    },
+    {
+      "date": "2026-12-25",
+      "model": "GPT-6",
+      "method": "Independent adversarial review of the eight-page report and separate arithmetic reconstruction, followed by a check of final attribution edits and PDF layout.",
+      "scope": "Earlier eight-page text before the verification disclosure update. Full proof of Theorems 1–3, cited conjectures, complete ternary construction, decoding, all-exponents argument and binary transfer.",
+      "outcome": "Accepted. Recovered the overlap tables, 94 square checks, 117 cancellation matches, dictionary sizes and highest-weight terms. No priority determination."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Python 3.12.14",
+      "method": "python3 -B verify.py and the --words, --binary, --complete-ternary and --complete-binary exports",
+      "scope": "Exact finite calculations described in CLAIM_MAP.txt",
+      "outcome": "Passed for the finite computations. The Lean verification is recorded separately.",
+      "sorted_word_lists_sha256": {
+        "342": "947372535f35b89224a4b2301f7959d208848f9eb973cb356ecb53a207f89fc9",
+        "307": "4d8bcbed543661d0f1769c0b460cc31308e3e050ee608135fdf528b7743ceabd",
+        "4213": "29924c27784a220752e862a107cd24ca503089e2db1e298e3293f4801d32fe1c",
+        "100993": "33527e3117c04eb398d9c358169b8e6ffd5984d2a79fde71f5b5e4158f798ffa"
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "pdfTeX 1.40.26, TeX Live 2025/dev Debian",
+      "method": "sh build_report.sh",
+      "scope": "Report PDF",
+      "outcome": "Eight pages. Layout, source, disclosure and references checked."
+    },
+    {
+      "date": "2026-12-25",
+      "model": "GPT-6",
+      "method": "Independent translation of the ten rendered statements, separate source-to-report review and finite reconstruction.",
+      "scope": "Definitions, quantifiers, generator formulas, example sizes, exact deficits and comparison claims.",
+      "outcome": "Theorems 1–3 match the proofs. Limits on supporting computations are recorded in CLAIM_MAP.txt. The report changes only the verification disclosure and guide."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "pdfTeX and Python",
+      "method": "Two builds with different incoming time zones, followed by comparison against the reviewed text and proof file manifest.",
+      "scope": "Public links, reproducible PDF, proof and configuration identity.",
+      "outcome": "The PDF includes permanent links to the proof and its claim map. Both builds agree. All 17 verified inputs and the mathematics are unchanged."
+    }
+  ],
+  "formalization": {
+    "date": "2026-12-25",
+    "scope": "Theorems 1–3, prefix-tree criterion, supercode obstruction, uniform comparison, alphabet lift and unary case. See CLAIM_MAP.txt.",
+    "project": "https://github.com/egilburg/aimath/tree/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers",
+    "entry": "https://github.com/egilburg/aimath/blob/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers/Solution.lean",
+    "guide": "https://github.com/egilburg/aimath/blob/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers/verification/CLAIM_MAP.md",
+    "lean": "leanprover/lean4:v4.37.1",
+    "lean_commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+    "mathlib_commit": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "proof_file_manifest": "https://github.com/egilburg/aimath/blob/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers/verification/PROOF_SHA256SUMS",
+    "proof_manifest_sha256": "97e476f668762be1cf915e1b363981b59769837a5893321013fe9b66efebb571",
+    "checks": [
+      "sha256sum -c verification/PROOF_SHA256SUMS",
+      "LAKE_ARTIFACT_CACHE=false lake build Challenge",
+      "LAKE_ARTIFACT_CACHE=false lake build",
+      "lake env lean -DwarningAsError=true Audit.lean",
+      "lake comparator --paranoid"
+    ],
+    "result": "Passed. Clean hosted build and source-mode comparison. The 17 proof and configuration files match the independently inspected verification records. Documentation and disclosure changes preserve the checked inputs.",
+    "checked_types": 136,
+    "transitive_axiom_checks": 120,
+    "compared_statements": 10,
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "commit": "756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e",
+    "audit": "https://github.com/egilburg/aimath/blob/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers/Audit.lean",
+    "statement": "https://github.com/egilburg/aimath/blob/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers/Challenge.lean",
+    "comparator": "https://github.com/egilburg/aimath/blob/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers/comparator.json",
+    "build": "https://github.com/egilburg/aimath/blob/756b58aef7edfb6d5d2fd7a2ec0bc7554f40b89e/commutative_prefix_powers/README.md"
+  },
+  "human_expert_review": "None recorded",
+  "limitations": "Lean establishes the encoded claims under the stated assumptions. It does not establish the historical interpretation, attribution, priority or the correctness of every expository calculation.",
+  "original_proof_target_sha256": {
+    "commutatively_prefix_powers_of_finite_codes.tex": "8a77f4c2ce00cc6d594b9b013545bbf2307f7bbc67661b79caf7f5c98cb4058e",
+    "commutatively_prefix_powers_of_finite_codes.pdf": "725e5b144c271ec8c14efd1d84ff0f1bf72c2195804ed2ff5ee9c943df96fb69"
+  }
+}
