@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CommutativePrefixPowersPalomar.theorem_1_no_commutatively_prefix_power",
+    "CommutativePrefixPowersPalomar.prefix_tree_criterion",
+    "CommutativePrefixPowersPalomar.theorem_1_obstruction_and_extensions",
+    "CommutativePrefixPowersPalomar.section_6_uniform_right_part_comparison",
+    "CommutativePrefixPowersPalomar.theorem_2_complete_binary_code_square_prefix",
+    "CommutativePrefixPowersPalomar.theorem_2_explicit_307_properties",
+    "CommutativePrefixPowersPalomar.theorem_3_complete_permanent_deficit",
+    "CommutativePrefixPowersPalomar.theorem_3_complete_ternary_properties",
+    "CommutativePrefixPowersPalomar.theorem_3_complete_binary_properties",
+    "CommutativePrefixPowersPalomar.section_10_larger_alphabets_and_unary"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

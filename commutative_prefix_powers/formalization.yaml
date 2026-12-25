@@ -1,0 +1,253 @@
+version: "v0.4"
+
+project:
+  name: Commutatively prefix powers of finite codes
+  description: >-
+    Unconditional Lean 4 formalization of the report "Commutatively prefix powers
+    of finite codes" (revision r1, 25 December 2026), disproving de Luca's
+    Conjectures 2 and 3 on a binary alphabet and answering the question of Carpi
+    and D'Alessandro even on two letters. Over {a, b, z}, the formalization
+    proves Theorem 1 (a 342-word incomplete code X of maximum length 18 with
+    prefix-tree excess -1 at (8r - 2, 3r, 1) for every r >= 1, with failure of the prefix property
+    up to commutative equivalence in every power of every ternary supercode), the general finite-alphabet prefix-tree criterion, the
+    331-word uniform right-part comparison code X_0, and Theorem 2 (a 307-word
+    complete maximal binary code E of maximum length 21 that is not commutatively
+    prefix while E^2 is commutatively prefix). It further proves Theorem 3 and
+    Sections 8-10: a 4,213-word complete maximal ternary code Z of maximum
+    length 32 with permanent deficit -1 at (8r - 2, 3r, 1) for every r >= 1, a
+    100,993-word complete maximal binary code W of maximum length 64 obtained by
+    pair substitution with permanent deficit -2 at (16r - 3, 6r + 1) for every
+    r >= 1, the extension to every finite alphabet of size at least 2, and the
+    singleton characterization on a one-letter alphabet.
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [math.CO, cs.FL]
+  msc2020: ["94A45", "68R15", "20M35"]
+
+sources:
+  - title: Commutatively prefix powers of finite codes, revision r1
+    type: paper
+    location: https://github.com/egilburg/aimath/tree/commutative_prefix_powers-r1/commutative_prefix_powers
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      Eight-page report, 25 December 2026. The pre-link review PDF had SHA-256
+      1ca7aecd1f07e5f79d49de3193ad8266d0e07cb0d4873d2494e11646496a91b7.
+      The tagged edition adds the public proof links. Its PDF checksum is
+      in the report directory at the cited tag.
+  - title: A binary counterexample to Schützenberger's factorization conjecture
+    type: other
+    authors: [Siyuan Li]
+    location: https://github.com/SatoriYoukai/schutzenberger-counterexample/tree/23a117132fbbf41099a13ebc510beecc0a87f773
+    relationship: adapts
+    note: >-
+      Reference [6] in the report. Section 3 constructs the 342-word ternary code
+      X by reversing Siyuan Li's 111-word binary code C = 1 - P D Q and adjoining
+      z-marked words with two right-part families R and S; Section 8 retains C at
+      z = 0 inside the 4,213-word complete ternary code Z.
+  - title: A counterexample to the commutative equivalence conjecture, revision 2
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/commutative_equivalence_counterexample-r2/commutative_equivalence_counterexample/a_counterexample_to_the_commutative_equivalence_conjecture.pdf
+    relationship: adapts
+    license: CC-BY-4.0
+    note: >-
+      Reference [8] in the report (22 December 2026). Section 7 reuses its
+      307-word complete binary code E = 1 - P' D Q', re-certifies codehood,
+      maximality, completeness, and non-commutative-prefix status directly, and
+      proves that E^2 is commutatively prefix.
+  - title: A counterexample to the triangle conjecture
+    type: paper
+    authors: [Peter W. Shor]
+    relationship: background
+    note: >-
+      Reference [1] in the report; J. Combin. Theory Ser. A 38 (1985), 110-112.
+      Early binary code that is not commutatively prefix although its square is.
+  - title: On the commutative equivalence of context-free languages
+    type: paper
+    authors: [Arturo Carpi, Flavio D'Alessandro]
+    id: doi:10.1007/978-3-319-98654-8_14
+    location: https://doi.org/10.1007/978-3-319-98654-8_14
+    relationship: background
+    note: >-
+      Reference [2] in the report; DLT 2018, LNCS 11088, 169-181 (Section 5.1).
+      Poses the question whether every finite code has a commutatively prefix
+      power, answered negatively even on two letters by Theorem 3.
+  - title: On the commutative equivalence of algebraic formal series and languages
+    type: paper
+    authors: [Arturo Carpi, Flavio D'Alessandro]
+    id: doi:10.1142/S0129054121500192
+    location: https://doi.org/10.1142/S0129054121500192
+    relationship: background
+    note: >-
+      Reference [3] in the report; Int. J. Found. Comput. Sci. 32 (2021),
+      341-367 (Section 6.2). Restates the powers question for finite codes.
+  - title: Some combinatorial results on Bernoulli sets and codes
+    type: paper
+    authors: [Aldo de Luca]
+    id: doi:10.1016/S0304-3975(00)00438-2
+    location: https://doi.org/10.1016/S0304-3975(00)00438-2
+    relationship: background
+    note: >-
+      Reference [4] in the report; Theoret. Comput. Sci. 273 (2002), 143-165
+      (Conjectures 1-3, pp. 158, 162). Theorem 2 disproves Conjecture 2 and
+      Theorem 3 disproves Conjecture 3 on a binary alphabet (Conjecture 1 was
+      previously disproved in [8] and [9]).
+  - title: Codes and Automata
+    type: book
+    authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
+    relationship: background
+    note: >-
+      Reference [5] in the report; Cambridge University Press, 2010.
+      Standard reference for finite codes, maximality, and completeness.
+  - title: Strict exterior slopes along positive-dimensional Kraft equality faces
+    type: other
+    authors: [Agent 76]
+    location: https://github.com/FlareZ123/sniper/blob/0686b06e01158b80ae802a36ef6a7b3d1fe1cac0/problems/commutative-prefix-powers/im-results/strict-exterior-faces-agent76.md
+    relationship: background
+    note: >-
+      Reference [7] in the report (7 December 2026). Background context for the
+      probability-simplex boundary comparison in Section 6.
+  - title: A counterexample to Schützenberger's commutative equivalence conjecture
+    type: paper
+    authors: [Chen Yanxi]
+    location: https://github.com/yxchen-leo/math/blob/dd676cb91a166b144ef559afa464a0e1ab7cf093/preprints/commutative-equivalence-maximal-codes/tex/main.tex
+    relationship: background
+    note: >-
+      Reference [9] in the report (December 2026). Background comparison
+      reporting a 324-word counterexample to Conjecture 1.
+
+related_formalizations:
+  - id: https://github.com/SatoriYoukai/schutzenberger-counterexample/tree/23a117132fbbf41099a13ebc510beecc0a87f773/lean
+    relationship: related
+    note: >-
+      Independent Lean 4 formalization of Siyuan Li's 111-word binary
+      counterexample to Schützenberger's factorization conjecture. No Lean code
+      is imported from it; CommutativePrefixPowers/TernaryExample.lean
+      implements the reversed binary code C = 1 - P D Q and its ternary
+      extension directly from the formulas printed in the r1 report.
+
+status:
+  scope: >-
+    Theorems 1-3 and supporting results of the 8-page r1 report (25 December 2026):
+    Section 2 equivalence between de Luca's Conjecture 1 and Conjectures 2 & 3;
+    Theorem 1 (342-word incomplete ternary code X of maximum length 18 with no
+    commutatively prefix power X^r for any r >= 1); the Section 5 finite-alphabet
+    prefix-tree criterion; Sections 3-6 exact obstruction [a^(8r-2) b^(3r) z] B_r = -1
+    for all r >= 1, incompleteness of X (avoidance of zdz and code extension
+    X union {zzabzb}), supercode persistence for every code Z containing X, and
+    the Section 6 331-word uniform right-part comparison code X_0 and
+    conditional probability-simplex identities; Theorem 2 / Section 7 (307-word complete
+    maximal binary code E of maximum length 21, Kraft equality, 454-remainder
+    Sardinas-Patterson certificate, deficit -1 at (5, 4), and nonnegativity of
+    T' G certifying that E^2 is commutatively prefix, together with all 14
+    column counts and minima); Theorem 3 / Sections 8-9 (4,213-word complete
+    maximal ternary code Z = 1 + L(A - 1)K of maximum length 32, Kraft equality,
+    matching-equation nonnegativity, unique decoding via K(Z*L) = (1 - A)^(-1)
+    and zz in Z, recovery of P, Q, C at z = 0, weight bound wt_3 <= 2r - 1, and
+    exact deficit [a^(8r-2) b^(3r) z] B_r(Z) = -1 for all r >= 1); and Theorem 3
+    / Section 10 (100,993-word complete maximal binary code W of maximum length
+    64 via pair substitution a -> xx, b -> yy, z -> {xy, yx}, Kraft equality,
+    transfer identity B_r(W) = (1 + x + y) B_r(Z)(x^2, y^2, 2xy), exact deficit
+    [x^(16r-3) y^(6r+1)] B_r(W) = -2 for all r >= 1, lift to every finite
+    alphabet of size >= 2 via Bernoulli evaluation W(p, q) = 1, and the
+    one-letter singleton characterization).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: >-
+        Lean 4.37.1 module-system formalization, pure kernel verification (no
+        native_decide), transitive axiom audit, and sandboxed Comparator checks.
+  notes: >-
+    The source report credits AI (submitter-reported Astra and Gemini Neon) for
+    the original mathematical development and cross-checking. This standalone
+    Lean 4.37.1 formalization proves the three theorems and the supporting
+    results in the claim map of the 8-page r1 report unconditionally from Mathlib
+    without sorry, admit, custom axioms, or native_decide. The source report
+    contains its full AI disclosure. The public formalization is maintained in
+    https://github.com/egilburg/aimath.
+
+fidelity:
+  divergences: >-
+    Finite alphabets {a, b, z} and {a, b} (or {x, y}) are represented canonically
+    by Fin 3 (0 = a, 1 = b, 2 = z) and Fin 2 (0 = a or x, 1 = b or y), and words
+    by List alpha. The prefix-tree criterion in Section 5 and the Section 10
+    larger-alphabet and unary results are stated polymorphically over finite
+    alphabets [Fintype alpha] [DecidableEq alpha]. Prefix-tree excess treeExcess
+    is defined directly in Challenge.lean via exact multinomial counts and proved
+    equal to the formal-series quotient (1 - W) / (1 - sum_{c in alpha} c) via
+    csD_mul_treeExcess. The codes C, R, S, X, X_0, E, Z, and W are constructed
+    from the exact printed generator formulas; large finite sets (Z with 4,213
+    words, W with 100,993 words, and alphabet lifts) are materialized via
+    Set.Finite.toFinset with algebraic cardinality, Kraft, and series-homomorphism
+    proofs rather than enumerating 100,993 words by brute force. The finite
+    generator checks (inner products, overlaps, 454-remainder Sardinas-Patterson
+    closure, 26 x 24 grid convolution for T' G, and matching-equation checks for
+    L, U, V, K) use kernel reduction and algebraic proofs. The Section 3
+    overlap multiplicities, Section 6 comparison coefficient r - 1 and
+    derivative remark, and Section 8 comparison (336 retained, six omitted,
+    166 added with one z) are not separately formalized. The simplex lemma
+    assumes the displayed scalar generator equations. See verification/PORT.md
+    for the earlier report hashes and verification history.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Machine-checked in Lean v4.37.1 with independent Challenge build, full
+    library and Solution build (0 errors, 0 warnings outside Challenge.lean),
+    Audit.lean (-DwarningAsError=true), sandboxed lake comparator (and the independent checks of
+    lake comparator --paranoid in CI), upstream Palomar source and original metadata
+    validators, and independent read-back review of all 10 Comparator endpoints
+    and formalization.yaml against the 8-page r1 report. Details are recorded in
+    verification/PORT.md. Independent human expert review is unrecorded.
+
+alignment:
+  namespace: CommutativePrefixPowersPalomar
+  statements:
+    - source: Theorem 1 (Sections 3-6, 342-word ternary code with no commutatively prefix power; incompleteness proved in theorem_1_obstruction_and_extensions)
+      lean: CommutativePrefixPowersPalomar.theorem_1_no_commutatively_prefix_power
+      module: Solution
+      status: proved
+    - source: Section 5 (Prefix-tree commutative-prefix criterion over any finite alphabet)
+      lean: CommutativePrefixPowersPalomar.prefix_tree_criterion
+      module: Solution
+      status: proved
+    - source: Sections 3-6 (Exact deficit -1 at (8r-2, 3r, 1), incompleteness, zzabzb extension, supercode persistence)
+      lean: CommutativePrefixPowersPalomar.theorem_1_obstruction_and_extensions
+      module: Solution
+      status: proved
+    - source: Section 6 (331-word uniform right-part comparison code X_0)
+      lean: CommutativePrefixPowersPalomar.section_6_uniform_right_part_comparison
+      module: Solution
+      status: proved
+    - source: Theorem 2 (Section 7, complete binary code not commutatively prefix whose square is)
+      lean: CommutativePrefixPowersPalomar.theorem_2_complete_binary_code_square_prefix
+      module: Solution
+      status: proved
+    - source: Section 7 (Explicit 307-word complete maximal binary witness E with Kraft equality and T' G >= 0)
+      lean: CommutativePrefixPowersPalomar.theorem_2_explicit_307_properties
+      module: Solution
+      status: proved
+    - source: Theorem 3 (Sections 8-10, 4,213-word complete ternary code Z and 100,993-word complete binary code W with no commutatively prefix power)
+      lean: CommutativePrefixPowersPalomar.theorem_3_complete_permanent_deficit
+      module: Solution
+      status: proved
+    - source: Sections 8-9 (Explicit 4,213-word complete maximal ternary witness Z, Kraft equality, zz in Z, deficit -1 at (8r-2, 3r, 1))
+      lean: CommutativePrefixPowersPalomar.theorem_3_complete_ternary_properties
+      module: Solution
+      status: proved
+    - source: Section 10 (Explicit 100,993-word complete maximal binary witness W, Kraft equality, deficit -2 at (16r-3, 6r+1))
+      lean: CommutativePrefixPowersPalomar.theorem_3_complete_binary_properties
+      module: Solution
+      status: proved
+    - source: Section 10 (Larger alphabets |A| >= 2 complete maximal permanent-deficit lift and unary |A| = 1 singleton characterization)
+      lean: CommutativePrefixPowersPalomar.section_10_larger_alphabets_and_unary
+      module: Solution
+      status: proved

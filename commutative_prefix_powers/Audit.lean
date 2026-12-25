@@ -1,0 +1,324 @@
+module
+
+public import Solution
+
+@[expose] public section
+
+set_option autoImplicit false
+
+/-!
+# Full Verification Audit for `CommutativePrefixPowers`
+
+Typechecks and inspects transitive axiom footprints for all public definitions,
+lemmas, and theorems across:
+- `CommutativePrefixPowers.Defs`
+- `CommutativePrefixPowers.BinTrie`
+- `CommutativePrefixPowers.CodeCriteria`
+- `CommutativePrefixPowers.PrefixTree`
+- `CommutativePrefixPowers.TernaryExample`
+- `CommutativePrefixPowers.PersistentObstruction`
+- `CommutativePrefixPowers.BinarySquare`
+- `CommutativePrefixPowers.CompleteTernary`
+- `CommutativePrefixPowers.CompleteBinary`
+- `CommutativePrefixPowersPalomar` (`Solution.lean` Comparator endpoints)
+-/
+
+section DefsAudit
+
+#check @CommutativePrefixPowers.IsCode
+#check @CommutativePrefixPowers.IsPrefixCode
+#check @CommutativePrefixPowers.IsCommutativelyEquiv
+#check @CommutativePrefixPowers.IsCommutativelyPrefix
+#check @CommutativePrefixPowers.codePow
+#check @CommutativePrefixPowers.codePowFinset
+#check @CommutativePrefixPowers.IsCompleteCode
+#check @CommutativePrefixPowers.IsMaximalCode
+#check @CommutativePrefixPowers.treeExcess
+
+#check @CommutativePrefixPowers.codePowFinset_coe
+#check @CommutativePrefixPowers.IsPrefixCode.isCode
+#check @CommutativePrefixPowers.IsPrefixCode.mono
+#check @CommutativePrefixPowers.IsPrefixCode.codePow
+#check @CommutativePrefixPowers.codePow_mono
+#check @CommutativePrefixPowers.IsCommutativelyPrefix.mono
+#check @CommutativePrefixPowers.IsCommutativelyPrefix.codePow
+
+#print axioms CommutativePrefixPowers.codePowFinset_coe
+#print axioms CommutativePrefixPowers.IsPrefixCode.isCode
+#print axioms CommutativePrefixPowers.IsPrefixCode.mono
+#print axioms CommutativePrefixPowers.IsPrefixCode.codePow
+#print axioms CommutativePrefixPowers.codePow_mono
+#print axioms CommutativePrefixPowers.IsCommutativelyPrefix.mono
+#print axioms CommutativePrefixPowers.IsCommutativelyPrefix.codePow
+
+end DefsAudit
+
+section CodeCriteriaAndPrefixTreeAudit
+
+#check @CommutativePrefixPowers.binary_factorization_identities
+#check @CommutativePrefixPowers.isCode_of_starCount_le_one
+#check @CommutativePrefixPowers.unique_split_of_mul_starCount_le_one
+#check @CommutativePrefixPowers.isCode_of_sardinas_patterson
+#check @CommutativePrefixPowers.isCode_insert_unbordered
+#check @CommutativePrefixPowers.complete_of_maximal
+#check @CommutativePrefixPowers.kraft_ineq_of_isCode
+#check @CommutativePrefixPowers.maximal_of_kraft_eq_one
+#check @CommutativePrefixPowers.prefix_tree_criterion
+#check @CommutativePrefixPowers.csD_mul_csMult
+#check @CommutativePrefixPowers.csD_mul_treeExcess
+#check @CommutativePrefixPowers.csHist_codePowFinset
+
+#print axioms CommutativePrefixPowers.binary_factorization_identities
+#print axioms CommutativePrefixPowers.isCode_of_starCount_le_one
+#print axioms CommutativePrefixPowers.unique_split_of_mul_starCount_le_one
+#print axioms CommutativePrefixPowers.isCode_of_sardinas_patterson
+#print axioms CommutativePrefixPowers.isCode_insert_unbordered
+#print axioms CommutativePrefixPowers.complete_of_maximal
+#print axioms CommutativePrefixPowers.kraft_ineq_of_isCode
+#print axioms CommutativePrefixPowers.maximal_of_kraft_eq_one
+#print axioms CommutativePrefixPowers.prefix_tree_criterion
+#print axioms CommutativePrefixPowers.csD_mul_csMult
+#print axioms CommutativePrefixPowers.csD_mul_treeExcess
+#print axioms CommutativePrefixPowers.csHist_codePowFinset
+
+end CodeCriteriaAndPrefixTreeAudit
+
+section TernaryExampleAndObstructionAudit
+
+#check @CommutativePrefixPowers.sec3_norms
+#check @CommutativePrefixPowers.sec3_overlap_table
+#check @CommutativePrefixPowers.P_card
+#check @CommutativePrefixPowers.C_card
+#check @CommutativePrefixPowers.R_card
+#check @CommutativePrefixPowers.S_card
+#check @CommutativePrefixPowers.C_isCode
+#check @CommutativePrefixPowers.sec4_QCstarP
+#check @CommutativePrefixPowers.sec4_RCstarP
+#check @CommutativePrefixPowers.sec4_SCstarP
+#check @CommutativePrefixPowers.X_isCode
+#check @CommutativePrefixPowers.X0_isCode
+#check @CommutativePrefixPowers.X_card
+#check @CommutativePrefixPowers.X0_card
+#check @CommutativePrefixPowers.X_len_le
+#check @CommutativePrefixPowers.X_has_len_18
+#check @CommutativePrefixPowers.X_avoids_zdz
+#check @CommutativePrefixPowers.X_not_complete
+#check @CommutativePrefixPowers.word_zzabzb_not_mem_X
+#check @CommutativePrefixPowers.word_zzabzb_unbordered
+#check @CommutativePrefixPowers.X_insert_zzabzb_isCode
+
+#check @CommutativePrefixPowers.sec6_weight_P
+#check @CommutativePrefixPowers.sec6_weight_Q
+#check @CommutativePrefixPowers.sec6_weight_C
+#check @CommutativePrefixPowers.sec6_weight_tau
+#check @CommutativePrefixPowers.sec6_weight_L
+#check @CommutativePrefixPowers.slice0_treeExcess_X_pow
+#check @CommutativePrefixPowers.slice1_treeExcess_X_pow
+#check @CommutativePrefixPowers.slice1_treeExcess_X_pow_leadingWeight
+#check @CommutativePrefixPowers.treeExcess_X_pow_neg_one
+#check @CommutativePrefixPowers.sec5_multinomial_6_3_1
+#check @CommutativePrefixPowers.sec5_treeExcess_X_6_3_1
+#check @CommutativePrefixPowers.X_pow_not_commutativelyPrefix
+#check @CommutativePrefixPowers.PQ_comm_nonneg
+#check @CommutativePrefixPowers.treeExcess_X0_eq
+#check @CommutativePrefixPowers.treeExcess_X0_nonneg
+#check @CommutativePrefixPowers.X0_commutativelyPrefix
+#check @CommutativePrefixPowers.sec6_simplex_identities
+#check @CommutativePrefixPowers.theorem_1_obstruction_and_extensions_proof
+
+#print axioms CommutativePrefixPowers.sec3_norms
+#print axioms CommutativePrefixPowers.sec3_overlap_table
+#print axioms CommutativePrefixPowers.C_isCode
+#print axioms CommutativePrefixPowers.sec4_QCstarP
+#print axioms CommutativePrefixPowers.sec4_RCstarP
+#print axioms CommutativePrefixPowers.sec4_SCstarP
+#print axioms CommutativePrefixPowers.X_isCode
+#print axioms CommutativePrefixPowers.X0_isCode
+#print axioms CommutativePrefixPowers.X_card
+#print axioms CommutativePrefixPowers.X0_card
+#print axioms CommutativePrefixPowers.X_len_le
+#print axioms CommutativePrefixPowers.X_has_len_18
+#print axioms CommutativePrefixPowers.X_avoids_zdz
+#print axioms CommutativePrefixPowers.X_not_complete
+#print axioms CommutativePrefixPowers.X_insert_zzabzb_isCode
+#print axioms CommutativePrefixPowers.sec6_weight_P
+#print axioms CommutativePrefixPowers.sec6_weight_Q
+#print axioms CommutativePrefixPowers.sec6_weight_C
+#print axioms CommutativePrefixPowers.sec6_weight_tau
+#print axioms CommutativePrefixPowers.sec6_weight_L
+#print axioms CommutativePrefixPowers.slice0_treeExcess_X_pow
+#print axioms CommutativePrefixPowers.slice1_treeExcess_X_pow
+#print axioms CommutativePrefixPowers.slice1_treeExcess_X_pow_leadingWeight
+#print axioms CommutativePrefixPowers.treeExcess_X_pow_neg_one
+#print axioms CommutativePrefixPowers.sec5_multinomial_6_3_1
+#print axioms CommutativePrefixPowers.sec5_treeExcess_X_6_3_1
+#print axioms CommutativePrefixPowers.X_pow_not_commutativelyPrefix
+#print axioms CommutativePrefixPowers.PQ_comm_nonneg
+#print axioms CommutativePrefixPowers.treeExcess_X0_eq
+#print axioms CommutativePrefixPowers.treeExcess_X0_nonneg
+#print axioms CommutativePrefixPowers.X0_commutativelyPrefix
+#print axioms CommutativePrefixPowers.sec6_simplex_identities
+#print axioms CommutativePrefixPowers.theorem_1_obstruction_and_extensions_proof
+
+end TernaryExampleAndObstructionAudit
+
+section BinarySquareAudit
+
+#check @CommutativePrefixPowers.E_card
+#check @CommutativePrefixPowers.E_len_le
+#check @CommutativePrefixPowers.E_has_len_21
+#check @CommutativePrefixPowers.E_kraft_eq
+#check @CommutativePrefixPowers.tR_count
+#check @CommutativePrefixPowers.E_isCode
+#check @CommutativePrefixPowers.E_isMaximal
+#check @CommutativePrefixPowers.E_isComplete
+#check @CommutativePrefixPowers.treeExcess_E_eq
+#check @CommutativePrefixPowers.treeExcess_E_pow2_eq
+#check @CommutativePrefixPowers.treeExcess_E_5_4
+#check @CommutativePrefixPowers.T_grid_unique_neg
+#check @CommutativePrefixPowers.E_not_commutativelyPrefix
+#check @CommutativePrefixPowers.TG_grid_all_nonneg
+#check @CommutativePrefixPowers.treeExcess_E_pow2_nonneg
+#check @CommutativePrefixPowers.E_pow2_commutativelyPrefix
+#check @CommutativePrefixPowers.sec7_quantitative_table
+
+#print axioms CommutativePrefixPowers.E_card
+#print axioms CommutativePrefixPowers.E_len_le
+#print axioms CommutativePrefixPowers.E_has_len_21
+#print axioms CommutativePrefixPowers.E_kraft_eq
+#print axioms CommutativePrefixPowers.tR_count
+#print axioms CommutativePrefixPowers.E_isCode
+#print axioms CommutativePrefixPowers.E_isMaximal
+#print axioms CommutativePrefixPowers.E_isComplete
+#print axioms CommutativePrefixPowers.treeExcess_E_eq
+#print axioms CommutativePrefixPowers.treeExcess_E_pow2_eq
+#print axioms CommutativePrefixPowers.treeExcess_E_5_4
+#print axioms CommutativePrefixPowers.T_grid_unique_neg
+#print axioms CommutativePrefixPowers.E_not_commutativelyPrefix
+#print axioms CommutativePrefixPowers.TG_grid_all_nonneg
+#print axioms CommutativePrefixPowers.treeExcess_E_pow2_nonneg
+#print axioms CommutativePrefixPowers.E_pow2_commutativelyPrefix
+#print axioms CommutativePrefixPowers.sec7_quantitative_table
+
+end BinarySquareAudit
+
+section CompleteTernaryAudit
+
+#check @CommutativePrefixPowers.Z3_ws_nonneg
+#check @CommutativePrefixPowers.Z3_ws_zz
+#check @CommutativePrefixPowers.Z3_mem_zz
+#check @CommutativePrefixPowers.Z3_isCode
+#check @CommutativePrefixPowers.Z3_card
+#check @CommutativePrefixPowers.Z3_weighted_card
+#check @CommutativePrefixPowers.Z3_length_le
+#check @CommutativePrefixPowers.Z3_has_length_32
+#check @CommutativePrefixPowers.Z3_kraft_eq
+#check @CommutativePrefixPowers.Z3_isMaximal
+#check @CommutativePrefixPowers.Z3_isComplete
+#check @CommutativePrefixPowers.Z3_bernoulli_eval
+#check @CommutativePrefixPowers.L3_z_free_eq_P
+#check @CommutativePrefixPowers.K3_z_free_eq_Q
+#check @CommutativePrefixPowers.Z3_z_free_eq_C
+#check @CommutativePrefixPowers.csZ3_eq
+#check @CommutativePrefixPowers.treeExcess_Z3_pow_eq
+#check @CommutativePrefixPowers.treeExcess_Z3_pow_wtLe
+#check @CommutativePrefixPowers.csZ3_lead
+#check @CommutativePrefixPowers.csZ3_pow_lead
+#check @CommutativePrefixPowers.treeExcess_Z3_pow_exact_deficit
+#check @CommutativePrefixPowers.Z3_pow_not_commutatively_prefix
+#check @CommutativePrefixPowers.theorem_3_complete_ternary_properties_proof
+
+#print axioms CommutativePrefixPowers.Z3_ws_nonneg
+#print axioms CommutativePrefixPowers.Z3_mem_zz
+#print axioms CommutativePrefixPowers.Z3_isCode
+#print axioms CommutativePrefixPowers.Z3_card
+#print axioms CommutativePrefixPowers.Z3_weighted_card
+#print axioms CommutativePrefixPowers.Z3_length_le
+#print axioms CommutativePrefixPowers.Z3_has_length_32
+#print axioms CommutativePrefixPowers.Z3_kraft_eq
+#print axioms CommutativePrefixPowers.Z3_isMaximal
+#print axioms CommutativePrefixPowers.Z3_isComplete
+#print axioms CommutativePrefixPowers.Z3_bernoulli_eval
+#print axioms CommutativePrefixPowers.L3_z_free_eq_P
+#print axioms CommutativePrefixPowers.K3_z_free_eq_Q
+#print axioms CommutativePrefixPowers.Z3_z_free_eq_C
+#print axioms CommutativePrefixPowers.csZ3_eq
+#print axioms CommutativePrefixPowers.treeExcess_Z3_pow_eq
+#print axioms CommutativePrefixPowers.treeExcess_Z3_pow_wtLe
+#print axioms CommutativePrefixPowers.csZ3_lead
+#print axioms CommutativePrefixPowers.csZ3_pow_lead
+#print axioms CommutativePrefixPowers.treeExcess_Z3_pow_exact_deficit
+#print axioms CommutativePrefixPowers.Z3_pow_not_commutatively_prefix
+#print axioms CommutativePrefixPowers.theorem_3_complete_ternary_properties_proof
+
+end CompleteTernaryAudit
+
+section CompleteBinaryAudit
+
+#check @CommutativePrefixPowers.de_luca_conjecture_1_iff_2_and_3
+#check @CommutativePrefixPowers.W2_isCode
+#check @CommutativePrefixPowers.W2_card
+#check @CommutativePrefixPowers.W2_length_le
+#check @CommutativePrefixPowers.W2_has_length_64
+#check @CommutativePrefixPowers.W2_bernoulli_eval
+#check @CommutativePrefixPowers.W2_kraft_eq
+#check @CommutativePrefixPowers.W2_isMaximal
+#check @CommutativePrefixPowers.W2_isComplete
+#check @CommutativePrefixPowers.subPair_csD
+#check @CommutativePrefixPowers.csHist_W2_eq_subPair
+#check @CommutativePrefixPowers.treeExcess_W2_pow_eq
+#check @CommutativePrefixPowers.treeExcess_W2_pow_exact_deficit
+#check @CommutativePrefixPowers.W2_pow_not_commutatively_prefix
+#check @CommutativePrefixPowers.exists_complete_permanent_deficit_of_card_ge_two
+#check @CommutativePrefixPowers.unary_complete_code_singleton
+#check @CommutativePrefixPowers.theorem_3_complete_binary_properties_proof
+#check @CommutativePrefixPowers.theorem_3_complete_permanent_deficit_proof
+#check @CommutativePrefixPowers.section_10_larger_alphabets_and_unary_proof
+
+#print axioms CommutativePrefixPowers.de_luca_conjecture_1_iff_2_and_3
+#print axioms CommutativePrefixPowers.W2_isCode
+#print axioms CommutativePrefixPowers.W2_card
+#print axioms CommutativePrefixPowers.W2_length_le
+#print axioms CommutativePrefixPowers.W2_has_length_64
+#print axioms CommutativePrefixPowers.W2_bernoulli_eval
+#print axioms CommutativePrefixPowers.W2_kraft_eq
+#print axioms CommutativePrefixPowers.W2_isMaximal
+#print axioms CommutativePrefixPowers.W2_isComplete
+#print axioms CommutativePrefixPowers.subPair_csD
+#print axioms CommutativePrefixPowers.csHist_W2_eq_subPair
+#print axioms CommutativePrefixPowers.treeExcess_W2_pow_eq
+#print axioms CommutativePrefixPowers.treeExcess_W2_pow_exact_deficit
+#print axioms CommutativePrefixPowers.W2_pow_not_commutatively_prefix
+#print axioms CommutativePrefixPowers.exists_complete_permanent_deficit_of_card_ge_two
+#print axioms CommutativePrefixPowers.unary_complete_code_singleton
+#print axioms CommutativePrefixPowers.theorem_3_complete_binary_properties_proof
+#print axioms CommutativePrefixPowers.theorem_3_complete_permanent_deficit_proof
+#print axioms CommutativePrefixPowers.section_10_larger_alphabets_and_unary_proof
+
+end CompleteBinaryAudit
+
+section ComparatorEndpointsAudit
+
+#check @CommutativePrefixPowersPalomar.theorem_1_no_commutatively_prefix_power
+#check @CommutativePrefixPowersPalomar.prefix_tree_criterion
+#check @CommutativePrefixPowersPalomar.theorem_1_obstruction_and_extensions
+#check @CommutativePrefixPowersPalomar.section_6_uniform_right_part_comparison
+#check @CommutativePrefixPowersPalomar.theorem_2_complete_binary_code_square_prefix
+#check @CommutativePrefixPowersPalomar.theorem_2_explicit_307_properties
+#check @CommutativePrefixPowersPalomar.theorem_3_complete_permanent_deficit
+#check @CommutativePrefixPowersPalomar.theorem_3_complete_ternary_properties
+#check @CommutativePrefixPowersPalomar.theorem_3_complete_binary_properties
+#check @CommutativePrefixPowersPalomar.section_10_larger_alphabets_and_unary
+
+#print axioms CommutativePrefixPowersPalomar.theorem_1_no_commutatively_prefix_power
+#print axioms CommutativePrefixPowersPalomar.prefix_tree_criterion
+#print axioms CommutativePrefixPowersPalomar.theorem_1_obstruction_and_extensions
+#print axioms CommutativePrefixPowersPalomar.section_6_uniform_right_part_comparison
+#print axioms CommutativePrefixPowersPalomar.theorem_2_complete_binary_code_square_prefix
+#print axioms CommutativePrefixPowersPalomar.theorem_2_explicit_307_properties
+#print axioms CommutativePrefixPowersPalomar.theorem_3_complete_permanent_deficit
+#print axioms CommutativePrefixPowersPalomar.theorem_3_complete_ternary_properties
+#print axioms CommutativePrefixPowersPalomar.theorem_3_complete_binary_properties
+#print axioms CommutativePrefixPowersPalomar.section_10_larger_alphabets_and_unary
+
+end ComparatorEndpointsAudit

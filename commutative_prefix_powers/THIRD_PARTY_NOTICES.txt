@@ -1,0 +1,19 @@
+The report and project-created Lean proof files are licensed under CC BY 4.0.
+
+The construction of the 342-word ternary code X in Section 3 of the report
+(CommutativePrefixPowers/TernaryExample.lean) and the z-free slice C of the
+4,213-word complete ternary code Z in Section 8
+(CommutativePrefixPowers/CompleteTernary.lean) use the reversal of the 111-word
+binary code of Siyuan Li (2026), "A binary counterexample to Schützenberger's
+factorization conjecture" (reference [6] of the report). The 307-word complete
+binary code E in Section 7 (CommutativePrefixPowers/BinarySquare.lean) is the
+code published in "A counterexample to the commutative equivalence conjecture",
+revision 2 (2026, CC BY 4.0, reference [8] of the report). The Lean modules
+implement the algebraic formulas printed in the report directly; no external
+code, downloaded word lists, or copies of cited works are distributed here.
+Cited works retain their own rights and terms.
+
+Lean 4 and its standard library are installed separately under their own
+licenses. Mathlib and its public dependencies are fetched at the pinned
+revisions in lake-manifest.json. Mathlib is licensed under Apache 2.0. See the
+pinned dependency sources for their licenses and notices.
