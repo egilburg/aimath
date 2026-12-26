@@ -1,5 +1,14 @@
-#!/bin/sh
-set -eu
+#!/usr/bin/env bash
+set -euo pipefail
 cd "$(dirname "$0")"
-export SOURCE_DATE_EPOCH=1796428800 FORCE_SOURCE_DATE=1 TZ=UTC
-exec latexmk -norc -pdf -interaction=nonstopmode -halt-on-error sharp_cubic_code_completion.tex
+export SOURCE_DATE_EPOCH=1798243200 FORCE_SOURCE_DATE=1 TZ=UTC
+stem=sharp_cubic_code_completion
+scratch=$(mktemp -d)
+trap 'rm -rf "$scratch"' EXIT
+cp "$stem.tex" disclosure.tex "$scratch/"
+(
+  cd "$scratch"
+  pdflatex -interaction=nonstopmode -halt-on-error "$stem.tex"
+  pdflatex -interaction=nonstopmode -halt-on-error "$stem.tex"
+)
+cp "$scratch/$stem.pdf" "$stem.pdf"

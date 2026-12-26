@@ -1,25 +1,33 @@
-BUILD AND AUDIT INSTRUCTIONS
-Revision r4
+VERIFICATION AND REPRODUCIBILITY
+Revision r5
 
-From the package root, build the PDF with sh build_report.sh.
+From an isolated copy of the package root, run
 
-Install the pinned Lean toolchain with Elan. The lean/ directory contains all
-project-specific proofs, dependency pins, and audits. Run these commands from
-lean/.
+    ./build_report.sh
+
+The report uses pdfTeX with ordinary TeX Live packages and Latin Modern.
+Two clean builds produce byte-identical 14-page PDFs with zero pass-2 warnings
+or overfull boxes and empty Author metadata.
+
+The standalone Lean 4.37.1 formalization (with pinned Mathlib
+58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) is hosted at:
+https://github.com/egilburg/aimath/tree/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion
+
+From that project directory (on Linux with bubblewrap for Comparator), run:
 
     lake exe cache get
-    LAKE_ARTIFACT_CACHE=false LEAN_NUM_THREADS=3 lake build SharpCubicCodeCompletion
+    LAKE_ARTIFACT_CACHE=false lake build Challenge
+    LAKE_ARTIFACT_CACHE=false lake build
     lake env lean -DwarningAsError=true Audit.lean
-    lake env lean -DwarningAsError=true ReviewChecks.lean
+    LAKE_ARTIFACT_CACHE=false lake comparator --paranoid
+    sha256sum -c verification/PROOF_SHA256SUMS
 
-The optional cache command retrieves artifacts for the pinned public
-dependencies. Both audits print statement types and transitive axioms.
-The allowed axioms are propext, Classical.choice, and Quot.sound.
+See verification/DECLARATIONS.txt for the recorded 101-declaration Audit.lean
+output and verification/CLAIM_MAP.txt for correspondence to the report. The
+detailed standalone claim map and port notes live in the Lean project at:
+https://github.com/egilburg/aimath/blob/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion/verification/CLAIM_MAP.md
+https://github.com/egilburg/aimath/blob/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion/verification/PORT.md
 
-Run the Python controls from the verification directory.
+Run the independent finite Python controls from verification/:
 
     python3 -I -S -B -W error cubic_replay.py
-
-CLAIM_MAP.txt maps the written results to their declarations.
-PROVENANCE.json records the check dates and scope. The written proof is
-included in the report.
