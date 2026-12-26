@@ -1,0 +1,73 @@
+Preimage ranks of syntactic groups: A counterexample and a sharp bound for finite prefix codes
+Revision r1 · 26 December 2026
+
+Disproof of the rank conjecture in Perrin and Rindone, On syntactic groups (2003), eq. (1)
+
+Standalone Lean 4.37.1 proof (commit 401fd10466ba94045a21e1b87850ec7182e8fa2d)
+Project:   https://github.com/egilburg/aimath/tree/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks
+Claim map: https://github.com/egilburg/aimath/blob/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks/verification/CLAIM_MAP.md
+Port log:  https://github.com/egilburg/aimath/blob/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks/verification/PORT.md
+Package:   SyntacticGroupPreimageRanksPalomar (Lean v4.37.1, Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf)
+
+Section numbers below refer to the published r1 PDF (Section 1 is the Document
+status and AI disclosure; Sections 2–5 correspond to Sections 1–4 of the
+unnumbered-disclosure source numbering used in the Lean endpoint names).
+
+Section 2 · Which rank is bounded? · p. 1
+Prefix and bifix codes, trim minimal partial deterministic decoder of X*
+(omitting the dead state), syntactic monoid M with morphism phi : A* -> M,
+idempotent e^2 = e with image I and degree d = |I| > 0, faithful permutation
+action of maximal subgroup H = H_e on I, and preimage subgroup
+K_G = <phi^{-1}(G)> <= F(A) with free rank r_G.
+
+Lean Comparator target (SyntacticGroupPreimageRanksPalomar):
+  - section_1_syntactic_monoid_and_faithful_action  (arbitrary alphabet α; also covers X = ∅)
+
+Section 3 · Five words, degree three, rank three · p. 2
+Explicit binary bifix code X = {a^7, ba^3, aba, a^2ba^2, a^3b}, minimal
+7-state decoder on Z/7, idempotent e = phi(u^2v^2) with I = {0,1,2} (d = 3),
+H_e = S_I ≅ S_3, folded 7-vertex 9-edge graph, K_H = <t, u, v>, free basis
+{a^7, ba^{-4}, aba^{-5}} with invertible basis change to {t, u, v}, r_H = 3,
+and n - 1 = 4 < 6 = d(r_H - 1).
+
+Lean Comparator target (SyntacticGroupPreimageRanksPalomar):
+  - section_2_five_word_counterexample
+
+Section 4 · Counting branching sets · p. 3
+Directed-loop generation, spanning-tree rank bound r <= E - V + 1 (equality
+for folded graphs), Nielsen–Schreier freeness, Schreier's index-rank formula,
+trim minimal decoder existence, index bound [K_H : K_G] <= [H : G], main upper
+bound (r_G : Z) - 1 <= [H : G] * C(n - 1, d) <= [S_d : G] * C(n - 1, d), and
+minimality corollary (n = 5 is smallest among prefix counterexamples with
+noncyclic maximal subgroup).
+
+Lean Comparator targets (SyntacticGroupPreimageRanksPalomar):
+  - section_3_graph_rank_and_schreier
+  - section_3_prefix_code_upper_bound
+  - section_3_minimality_corollary
+
+Section 5 · One binary code attains all the maxima · p. 4
+Explicit binary bifix code X_m = {b^m} U {b^i a b^{m-1-sigma(i)} : i in Z/m}
+for every m = n - 1 >= 2, minimal (2m-1)-state decoder, deletion word
+L = a b^{m-2} v^2 b v, H_e = S_I on every nonempty I subset Z/m (1 <= d <= m),
+and simultaneous equality (r_G : Z) - 1 = [F(a,b) : K_G] = [S_D : B_G] =
+C(m, d) * [S_I : G] for every G <= S_I. Includes the X_4 instance (d = 3,
+r_H = 5, 4 < 12) and boundary sharpness cases m = d = 1 ({a, b}, r_H = 2) and
+d > m >= 0 ({a^d, b_1, ..., b_m}, r_H = 1).
+
+Lean Comparator targets (SyntacticGroupPreimageRanksPalomar):
+  - section_4_simultaneous_sharpness_family
+  - section_4_x4_instance
+  - section_4_boundary_sharpness
+
+Out of scope
+The open remark "Beyond prefix codes" at the end of Section 5 (extending the
+rank bound beyond prefix codes to arbitrary finite codes) is not proved in
+the report and is not formalized.
+
+All 8 Comparator targets in Challenge.lean / Solution.lean and 25 supporting
+internal lemmas (33 declarations in Audit.lean) are proved unconditionally
+using only standard Lean axioms {propext, Classical.choice, Quot.sound} and
+pass sandboxed `lake comparator --paranoid` across six independent kernels
+(Lean paranoid, lean4lean, nanoda, con-leche, con-ron, Lean default).
+No independent human expert review is claimed.

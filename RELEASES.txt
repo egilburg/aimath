@@ -577,3 +577,25 @@ Twelve pages.
 Edition archive: https://github.com/egilburg/aimath/tree/analytic_prefix_frequency_laws-r3/analytic_prefix_frequency_laws
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/3e7de5d662e2ef51fc741d9270158c1cb11fc71d/analytic_prefix_frequency_laws
 Claim map: https://github.com/egilburg/aimath/blob/6f2d5a5dbb1ce07451122ea09a2795fa7ba5f77a/analytic_prefix_frequency_laws/verification/CLAIM_MAP.md
+
+2026-12-26-r1 — Preimage ranks of syntactic groups: A counterexample and a sharp bound for finite prefix codes
+
+Initial public edition. Disproves the rank conjecture in Perrin and Rindone,
+On syntactic groups (2003), equation (1). Exhibits the 5-word binary bifix
+counterexample X = {a^7, ba^3, aba, a^2ba^2, a^3b} (d = 3, H = S_3, r_H = 3,
+4 < 6), proves the sharp binomial bound r_G - 1 <= [H : G] C(n - 1, d) <=
+[S_d : G] C(n - 1, d) for every nonempty finite prefix code of size n and
+subgroup G <= H of degree d > 0, shows n = 5 is smallest among prefix
+counterexamples with a noncyclic maximal subgroup, and constructs a single
+binary bifix code X_{n-1} attaining equality simultaneously for every
+1 <= d < n and every G <= S_d (including X_4 with d = 3, r_H = 5, 4 < 12),
+together with the boundary sharpness cases m = d = 1 and d > m >= 0. Links the
+standalone Lean 4.37.1 / Palomar formalization on the lean branch
+(SyntacticGroupPreimageRanksPalomar, 10 tracked .lean files, Mathlib
+58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf). All 8 Comparator endpoints and 25
+supporting internal lemmas (33 transitive checks strictly within {propext,
+Classical.choice, Quot.sound}) passed Audit.lean (-DwarningAsError=true) and
+all six independent Comparator kernels (`lake comparator --paranoid`). Four pages.
+Edition archive: https://github.com/egilburg/aimath/tree/syntactic_group_preimage_ranks-r1/syntactic_group_preimage_ranks
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks
+Claim map: https://github.com/egilburg/aimath/blob/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks/verification/CLAIM_MAP.md
