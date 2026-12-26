@@ -45,9 +45,9 @@ Palomar `v4.37.1` format.
      and `TM2Algorithms.lean`, and cleared all 82 linter warnings).
 4. **Comparator interface (`Challenge.lean`, `Solution.lean`, `comparator.json`, `Audit.lean`):**
    - Created Mathlib-only `Challenge.lean` (733 lines, 34,530 bytes, tactic-free
-     definitions, 19 deliberate theorem `sorry`s covering Lemma 1 + pins, Theorem 1
-     all four variants + length-30 input bound + quartic length-61 positive witness +
-     superalphabet exclusion, Lemma 2 degrees + low-slice locking, Theorem 2 all four
+     definitions, 19 deliberate theorem `sorry`s covering PDF Lemma 3 + pins, Theorem 1
+     all four variants + length-30 input bound + quartic size bound and maximum length at most 61 +
+     superalphabet exclusion, PDF Lemma 4 degrees + low-slice locking, Theorem 2 all four
      variants + duplicate-singleton distinct-word guards, and unconditional `FinTM2`
      Cook–Levin `nae3sat_npComplete` and `graph3Colorable_npComplete`).
    - Created `Solution.lean` (byte-identical vocabulary definitions from `Challenge.lean`
@@ -64,7 +64,7 @@ Palomar `v4.37.1` format.
 - `LAKE_ARTIFACT_CACHE=false lake build` from clean `.lake/build`:
   PASS (6,902 jobs, 0 errors, 0 warnings outside `Challenge.lean`).
 - `lake env lean -DwarningAsError=true Audit.lean`:
-  PASS (exit 0, 74 transitive axiom checks, all strictly subsets of
+  PASS (exit 0, 74 transitive axiom checks, each using only
   `{propext, Classical.choice, Quot.sound}`, 0 disallowed).
 - `lake comparator --paranoid` (bubblewrap sandbox, total wall time 7,255s):
   PASS (`Your solution is okay!`) across all 6 independent kernels:

@@ -9,16 +9,16 @@ public import Solution
 
 Checks the exact exported types (with `pp.funBinderTypes true`) and transitive
 axioms of every numbered theorem, lemma, complexity foundation, and guard check
-in `ComplexityFMCInclusion` (all 56 original `r6` audit declarations) plus all
+in `ComplexityFMCInclusion` (all 55 original `r6` audit declarations) plus all
 19 Comparator endpoints in `ComplexityFMCInclusionPalomar`.
 
-Expected axioms for every declaration: strictly a subset of
-`[propext, Classical.choice, Quot.sound]`.
+Every declaration uses only the permitted axioms
+`propext`, `Classical.choice` and `Quot.sound`.
 -/
 
 set_option pp.funBinderTypes true
 
--- === Section 1: Lemma 1 (`lem:fiber`) & Pins Orientation (`eq:pins`) ===
+-- === Audit group 1: PDF Lemma 3 (`lem:fiber`) & Pins Orientation (`eq:pins`) ===
 #check @ComplexityFMCInclusion.univariate_cyclotomic_split
 #check @ComplexityFMCInclusion.square_code_split
 #check @ComplexityFMCInclusion.lemma_1_fiber_marker_unique
@@ -38,7 +38,7 @@ set_option pp.funBinderTypes true
 #print axioms ComplexityFMCInclusion.lemma_1_fiber_nomarker_poly
 #print axioms ComplexityFMCInclusion.pins_orientation
 
--- === Section 2: Order-30 Core, 1,571 Local Profiles, & Unbounded Math Core ===
+-- === Audit group 2: Order-30 Core, 1,571 Local Profiles, & Unbounded Math Core ===
 #check @ComplexityFMCInclusion.order30_clause_nae
 #check @ComplexityFMCInclusion.localTemplate_char
 #check @ComplexityFMCInclusion.all_local_profiles_verified
@@ -56,7 +56,7 @@ set_option pp.funBinderTypes true
 #print axioms ComplexityFMCInclusion.Unbounded.unbounded_yes_positive_completion
 #print axioms ComplexityFMCInclusion.Unbounded.unbounded_yes_superalphabet
 
--- === Section 3: Theorem 1 (`thm:unbounded`) ===
+-- === Audit group 3: Theorem 1 (`thm:unbounded`) ===
 #check @ComplexityFMCInclusion.unboundedReduction_correct
 #check @ComplexityFMCInclusion.theorem_1_unbounded_ordinary_hard
 #check @ComplexityFMCInclusion.theorem_1_unbounded_positive_hard
@@ -70,7 +70,7 @@ set_option pp.funBinderTypes true
 #print axioms ComplexityFMCInclusion.theorem_1_fixed_cap_positive_np_complete
 #print axioms ComplexityFMCInclusion.theorem_1_unbounded
 
--- === Section 4: Binary Construction, Positive Completion, Lemma 2 (`lem:lock`), & Color Recovery ===
+-- === Audit group 4: Binary Construction, Positive Completion, PDF Lemma 4 (`lem:lock`), & Color Recovery ===
 #check @ComplexityFMCInclusion.D_bin_isCode
 #check @ComplexityFMCInclusion.D_bin_max_length
 #check @ComplexityFMCInclusion.D_bin_log_bound
@@ -92,7 +92,7 @@ set_option pp.funBinderTypes true
 #print axioms ComplexityFMCInclusion.binary_no_color_recovery
 #print axioms ComplexityFMCInclusion.binary_no_color_recovery_edges
 
--- === Section 5: Theorem 2 (`thm:binary`) ===
+-- === Audit group 5: Theorem 2 (`thm:binary`) ===
 #check @ComplexityFMCInclusion.binaryReduction_correct
 #check @ComplexityFMCInclusion.theorem_2_binary_samelen_ordinary_np_complete
 #check @ComplexityFMCInclusion.theorem_2_binary_samelen_positive_np_complete
@@ -106,7 +106,7 @@ set_option pp.funBinderTypes true
 #print axioms ComplexityFMCInclusion.theorem_2_binary_cap_positive_np_complete
 #print axioms ComplexityFMCInclusion.theorem_2_binary
 
--- === Section 6: FinTM2 Complexity Foundation, Cook–Levin, & Source NP-Completeness ===
+-- === Audit group 6: FinTM2 Complexity Foundation, Cook–Levin, & Source NP-Completeness ===
 #check @ComplexityFMCInclusion.inP_iff_isPolyTimeDecidable
 #check @ComplexityFMCInclusion.PolyManyOneReducible.trans
 #check @ComplexityFMCInclusion.inNP_of_polyManyOneReducible
@@ -140,7 +140,7 @@ set_option pp.funBinderTypes true
 #print axioms ComplexityFMCInclusion.graph3Colorable_npComplete
 #print axioms ComplexityFMCInclusion.duplicate_singleton_not_mem_binaryFMCInclusionSameLen
 
--- === Section 7: All 19 Palomar Comparator Endpoints (`ComplexityFMCInclusionPalomar`) ===
+-- === Audit group 7: All 19 Palomar Comparator Endpoints (`ComplexityFMCInclusionPalomar`) ===
 #check @ComplexityFMCInclusionPalomar.lemma_1_fiber_marker_unique
 #check @ComplexityFMCInclusionPalomar.lemma_1_fiber_marker_poly
 #check @ComplexityFMCInclusionPalomar.lemma_1_fiber_nomarker_unique

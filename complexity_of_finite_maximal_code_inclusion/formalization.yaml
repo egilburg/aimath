@@ -14,12 +14,12 @@ project:
     length at most 61 and cardinality at most 20,000,000 (N + M + 1)^4,
     certified in-kernel across all 1,571 local equality profiles; on
     unsatisfiable instances it excludes all finite maximal completions over
-    every finite superalphabet via residue-class factorization (Lemma 1) and an
+    every finite superalphabet via residue-class factorization (Lemma 3) and an
     order-30 clause core. Over the binary alphabet, ordinary and positive finite
     maximal code inclusion are NP-complete both at maximum output length
     max_{w ∈ D} |w| under 2^(maxLen D) ≤ |D|^15 and with a supplied positive
     integer cap L satisfying 2^L ≤ |D|^15 (Theorem 2), proved via exact factor
-    degree forcing and low-slice locking below the r-th b-slice (Lemma 2). Both
+    degree forcing and low-slice locking below the r-th b-slice (Lemma 4). Both
     encoded source problems (NAE-3SAT and Graph 3-Colorability) are proved
     NP-complete from scratch via Cook–Levin for the FinTM2 verifier model.
   authors: [egilburg]
@@ -132,7 +132,7 @@ related_formalizations:
 
 status:
   scope: >-
-    Complete mathematical scope of the r6 report's formal claims: Lemma 1
+    Complete mathematical scope of the r6 report's formal claims: Lemma 3
     (marker and marker-free residue-class uniqueness and bivariate congruences
     plus pins orientation), Theorem 1 (unconditional NP-hardness of ordinary
     and positive variable-alphabet inclusion including the length-30 input
@@ -141,7 +141,7 @@ status:
     cardinality ≤ 20,000,000 (N + M + 1)^4 on satisfiable instances via
     in-kernel verification of all 1,571 local equality profiles, and exclusion
     over every finite superalphabet on unsatisfiable instances via the order-30
-    clause core), Lemma 2 (forced factor degrees deg P = p + 2k - 1,
+    clause core), Lemma 4 (forced factor degrees deg P = p + 2k - 1,
     deg Q = p + k - 1 and coefficient/code locking to (P°, Q°, G) below the
     r-th b-slice), Theorem 2 (unconditional NP-completeness of all four
     logarithmically capped binary inclusion variants with distinct-codeword
@@ -174,8 +174,9 @@ automation:
 fidelity:
   divergences: >-
     Challenge.lean defines noncommutative formal power series directly as
-    WordSeries A := List A → ℤ (definitionally equivalent to the library's
-    1-field structure FPS A ℤ) and defines a standalone binary alphabet BinLet
+    WordSeries A := List A → ℤ. Solution.lean wraps this function in the
+    library's single-field structure FPS A ℤ. Challenge.lean also defines
+    a standalone binary alphabet BinLet
     bridged via equivalence to BinaryNonfreeFactorization.AB in Solution.lean so
     Challenge.lean depends only on Mathlib. To satisfy the 10,000-line per-file
     source cap, r6's ComplexityFMCInclusion/TM2Algorithms.lean (11,436 lines) is
@@ -198,19 +199,19 @@ review:
 alignment:
   namespace: ComplexityFMCInclusionPalomar
   statements:
-    - source: Lemma 1 (marker residue-pair uniqueness)
+    - source: Lemma 3 (marker residue-pair uniqueness)
       lean: ComplexityFMCInclusionPalomar.lemma_1_fiber_marker_unique
       module: Solution
       status: proved
-    - source: Lemma 1 (marker bivariate polynomial congruence)
+    - source: Lemma 3 (marker bivariate polynomial congruence)
       lean: ComplexityFMCInclusionPalomar.lemma_1_fiber_marker_poly
       module: Solution
       status: proved
-    - source: Lemma 1 (marker-free residue-pair uniqueness)
+    - source: Lemma 3 (marker-free residue-pair uniqueness)
       lean: ComplexityFMCInclusionPalomar.lemma_1_fiber_nomarker_unique
       module: Solution
       status: proved
-    - source: Lemma 1 (marker-free bivariate polynomial congruence)
+    - source: Lemma 3 (marker-free bivariate polynomial congruence)
       lean: ComplexityFMCInclusionPalomar.lemma_1_fiber_nomarker_poly
       module: Solution
       status: proved
@@ -242,7 +243,7 @@ alignment:
       lean: ComplexityFMCInclusionPalomar.theorem_1_unbounded_reduction
       module: Solution
       status: proved
-    - source: Lemma 2 & Eq. (11) (forced factor degrees and low-slice locking below r-th b-slice)
+    - source: Lemma 4 & Eq. (11) (forced factor degrees and low-slice locking below r-th b-slice)
       lean: ComplexityFMCInclusionPalomar.lemma_2_binary_locking
       module: Solution
       status: proved
