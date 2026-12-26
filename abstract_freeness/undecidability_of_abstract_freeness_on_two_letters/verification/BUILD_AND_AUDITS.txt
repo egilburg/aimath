@@ -1,0 +1,24 @@
+VERIFICATION AND REPRODUCIBILITY
+Revision r5
+
+From an isolated copy of the package root, run
+
+    ./build_report.sh
+
+The report uses pdfTeX with ordinary TeX Live packages and Latin Modern.
+Two clean builds produce byte-identical PDFs (18 pages) with zero pass-2
+warnings.
+
+The standalone Lean 4.37.1 formalization (with pinned Mathlib
+58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) is hosted at:
+https://github.com/egilburg/aimath/tree/ae9b9c9b87d56c590ca2a128d27a2bbeeb8d18d6/undecidability_of_abstract_freeness_on_two_letters
+
+From that project directory (on Linux with bubblewrap for Comparator), run:
+
+    LAKE_ARTIFACT_CACHE=false lake build Challenge
+    LAKE_ARTIFACT_CACHE=false lake build
+    lake env lean -DwarningAsError=true Audit.lean
+    lake comparator --paranoid
+
+See verification/DECLARATIONS.txt for the recorded 193-declaration Audit.lean
+output and verification/CLAIM_MAP.txt for correspondence to the report.

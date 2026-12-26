@@ -492,3 +492,26 @@ through Comparator (with 50 audited declarations in Audit.lean).
 Edition archive: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r5/abstract_freeness/deciding_abstract_freeness
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/27b8ca66409f3594095fb91db69469d00b84e16e/deciding_abstract_freeness
 
+2026-12-25-r5 — Abstract freeness, finite presentability, and growth in free associative algebras
+
+The report carries over the mathematical statements, proofs, appendices,
+attribution, and bibliography from r4, removing the legacy bundled lean/
+supplement, updating the disclosure template, deterministic pdflatex build
+script, and Lean verification links to the standalone Lean 4.37.1 project.
+Lean verifies Theorem 1 (sharp freeness cutoffs by alphabet, degree,
+codimension, and fixed vs varying finite field extensions), Pi^0_1-completeness
+of homogeneous freeness, Theorem 2 (Sigma^0_2-completeness and nonfree-promised
+separation of finite presentability, Hilbert-series rationality, and
+algebraicity across variable degree-2 alphabets, two letters over F_2, fixed
+degree over Q, and fixed degree over varying extensions of F_2), binary
+quadratic FP decision and rationality over F_2, binary quadratic free-basis
+classification over Q, Proposition 3 (rank-2 weighted one-marker cycles),
+Proposition 5 (canonical core relations, FP equivalence, reciprocal Hilbert
+series, and minimal four-rule example), Proposition 6 (one-marker
+presentations and binary cubic specialization), Corollary 4 (no computable
+relation-degree bound for the exact 12-marker PCP outputs), and the exact
+12-marker PCP reductions, exposing sixteen statements through Comparator (with
+193 audited declarations in Audit.lean).
+Edition archive: https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r5/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/ae9b9c9b87d56c590ca2a128d27a2bbeeb8d18d6/undecidability_of_abstract_freeness_on_two_letters
+

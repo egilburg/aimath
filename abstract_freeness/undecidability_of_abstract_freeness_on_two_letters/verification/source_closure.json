@@ -1,0 +1,28 @@
+{
+  "scope": "Public report source files and linked standalone Lean 4.37.1 proof project.",
+  "repository": "egilburg/aimath",
+  "revision": "ae9b9c9b87d56c590ca2a128d27a2bbeeb8d18d6",
+  "project_path": "undecidability_of_abstract_freeness_on_two_letters",
+  "entrypoint": "undecidability_of_abstract_freeness_on_two_letters/Challenge.lean",
+  "solution": "undecidability_of_abstract_freeness_on_two_letters/Solution.lean",
+  "comparator": "undecidability_of_abstract_freeness_on_two_letters/comparator.json",
+  "checksums": "undecidability_of_abstract_freeness_on_two_letters/verification/PROOF_SHA256SUMS",
+  "local_mathematical_modules": 23,
+  "compared_declarations": 16,
+  "entry_point": "undecidability_of_abstract_freeness_on_two_letters.tex",
+  "build": "./build_report.sh",
+  "inputs": [
+    {
+      "file": "undecidability_of_abstract_freeness_on_two_letters.tex",
+      "sha256": "1bbf9e8d1da7b725ddd108d5c12b972c70f64416ef7873e1e6202fdb6e001a20"
+    },
+    {
+      "file": "disclosure.tex",
+      "sha256": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c"
+    },
+    {
+      "file": "build_report.sh",
+      "sha256": "3bc18a603735ea4e074b3b0b17adbad7a47af41fef1e77bd574343cdd1f63c73"
+    }
+  ]
+}

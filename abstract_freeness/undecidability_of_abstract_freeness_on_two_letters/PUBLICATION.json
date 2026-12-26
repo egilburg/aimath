@@ -1,10 +1,11 @@
 {
   "id": "undecidability_of_abstract_freeness_on_two_letters",
   "title": "Abstract freeness, finite presentability, and growth in free associative algebras",
-  "edition": "r4",
+  "edition": "r5",
   "license": "CC-BY-4.0",
   "verification": "verification/PROVENANCE.json",
-  "claim_map": "https://github.com/egilburg/aimath/blob/undecidability_of_abstract_freeness_on_two_letters-r4/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters/verification/CLAIM_MAP.txt",
+  "claim_map": "https://github.com/egilburg/aimath/blob/ae9b9c9b87d56c590ca2a128d27a2bbeeb8d18d6/undecidability_of_abstract_freeness_on_two_letters/verification/CLAIM_MAP.md",
+  "lean_project": "https://github.com/egilburg/aimath/tree/ae9b9c9b87d56c590ca2a128d27a2bbeeb8d18d6/undecidability_of_abstract_freeness_on_two_letters",
   "review": "verification/REVIEW.txt",
   "corrections": "https://github.com/egilburg/aimath/issues",
   "manuscript": "undecidability_of_abstract_freeness_on_two_letters.pdf",
@@ -38,128 +39,16 @@
       "classification": "manuscript/source"
     },
     {
-      "path": "lean/.gitignore",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/Audit.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/BinaryQuadraticClassification.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/BinaryQuadraticDecision.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/CodimensionOne.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/Computability.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/CyclePresentation.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/Definitions.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/FiniteTapeVerifier.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/FixedDegreeFreeness.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/FixedDegreeMachines.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/FreeAlgebraBasics.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/HilbertSeries.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/HomogeneousUpperBounds.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/Kolotov.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/OneMarkerPaths.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/OneMarkerPathsCore.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/PostCorrespondence.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/PowerOfTwoClock.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/PresentationAndGrowth.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/RewriteCriterion.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/TwelveMarkerPCP.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/TwelveMarkerPresentation.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/DecidingAbstractFreenessFull/UnaryAlgorithm.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/StatementCheck.lean",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/lake-manifest.json",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/lakefile.toml",
-      "classification": "proof/dependency"
-    },
-    {
-      "path": "lean/lean-toolchain",
-      "classification": "proof/dependency"
-    },
-    {
       "path": "undecidability_of_abstract_freeness_on_two_letters.pdf",
       "classification": "manuscript/source"
     },
     {
       "path": "undecidability_of_abstract_freeness_on_two_letters.tex",
       "classification": "manuscript/source"
+    },
+    {
+      "path": "verification/BUILD_AND_AUDITS.txt",
+      "classification": "artifact verification"
     },
     {
       "path": "verification/CLAIM_MAP.txt",
@@ -170,25 +59,21 @@
       "classification": "artifact verification"
     },
     {
-      "path": "verification/DEFINITIONS.txt",
-      "classification": "artifact verification"
-    },
-    {
-      "path": "verification/ENDPOINTS.txt",
-      "classification": "artifact verification"
-    },
-    {
       "path": "verification/PROVENANCE.json",
       "classification": "artifact verification"
     },
     {
       "path": "verification/REVIEW.txt",
       "classification": "artifact verification"
+    },
+    {
+      "path": "verification/source_closure.json",
+      "classification": "artifact verification"
     }
   ],
   "status": "released",
-  "prepared_on": "2026-12-19",
-  "previous_archive_url": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters",
-  "date": "2026-12-19",
-  "archive_url": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r4/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters"
+  "prepared_on": "2026-12-25",
+  "previous_archive_url": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r4/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters",
+  "date": "2026-12-25",
+  "archive_url": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r5/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters"
 }
