@@ -93,6 +93,12 @@ The [project instructions](AGENTS.md) and
 [Claim map](complexity_of_finite_maximal_code_inclusion/verification/CLAIM_MAP.md) ·
 [Report edition r7](https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r7/complexity_of_finite_maximal_code_inclusion)
 
+## Analytic laws for recognizable prefix frequencies
+
+[Lean project and build instructions](analytic_prefix_frequency_laws/) ·
+[Claim map](analytic_prefix_frequency_laws/verification/CLAIM_MAP.md) ·
+[Report edition r3](https://github.com/egilburg/aimath/tree/analytic_prefix_frequency_laws-r3/analytic_prefix_frequency_laws)
+
 ## Sharp order bounds and a complexity transition for finite maximal code completion
 
 [Lean project and build instructions](sharp_cubic_code_completion/) ·
