@@ -1,0 +1,295 @@
+version: "v0.4"
+
+project:
+  name: Abstract freeness, finite presentability, and growth in free associative algebras
+  description: >-
+    For a finite nonempty alphabet A and an effective field K (including 𝔽₂ and
+    ℚ), this formalization studies abstract freeness, finite presentability, and
+    Hilbert-series growth (rationality and algebraicity) for finitely generated
+    unital subalgebras K⟨Y⟩ of the free associative algebra K⟨A⟩. It proves
+    Theorem 1 (Section 2): sharp freeness decidability/undecidability cutoffs
+    by alphabet size, polynomial degree, linear codimension, and fixed versus
+    varying finite field extensions, together with Π⁰₁-completeness on
+    homogeneous inputs (Section 6). It proves Proposition 3 on weighted
+    one-marker rewrite cycles (Section 3), the 12-marker PCP reduction,
+    homogeneous binary encoding, and Corollary 4 showing no computable relation
+    degree bound (Section 4 and Appendix A), the binary quadratic classification
+    with ambient-filtered free bases and characteristic-two finite
+    presentability/rationality decision (Section 5), Proposition 5 on canonical
+    core relations, reciprocal Hilbert series, and the minimal four-rule
+    example, Proposition 6 on one-marker presentations and their binary cubic
+    specialization (Section 7), and Theorem 2 establishing Σ⁰₂-completeness and
+    nonfree-promised separation of finite presentability, Hilbert-series
+    rationality, and Hilbert-series algebraicity (Section 8 and Appendix B).
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [math.RA, cs.LO, cs.FL]
+  msc2020: ["16S10", "03D40", "68Q45"]
+
+sources:
+  - title: Abstract freeness, finite presentability, and growth in free associative algebras, public r4
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/2338deb3d32a7c1e2fdc067958a61c13ead26324/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters/undecidability_of_abstract_freeness_on_two_letters.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: Undecidability of freeness for finitely generated subalgebras
+    type: paper
+    location: https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/29298d7ff3d46fad106dd46874b8322a883b1f1f/proofs/undecidable-subalgebra-freeness/manuscript/undecidability_of_subalgebra_freeness.tex
+    relationship: independently-proves
+    note: >-
+      Produced by Astra 6.2 with Lean formalization by Opus 5.5 under Christophe
+      Cordero's supervision (dated 26 November 2026, deposited 27 November 2026
+      at pull request 2, merge commit 29298d7). Proves two-letter undecidability
+      over every field for words and differences of words of arbitrary lengths
+      (both K-algebra and unital ring isomorphism) and the unweighted one-marker
+      forest criterion. This formalization strengthens two-letter undecidability
+      to homogeneous inputs, fixed-degree bounds, Π⁰₁-completeness, and
+      Σ⁰₂-completeness of finite presentability and Hilbert-series growth.
+  - title: A variant of a recursively unsolvable problem
+    type: paper
+    authors: [Emil L. Post]
+    location: https://doi.org/10.1090/S0002-9904-1946-08555-9
+    relationship: independently-proves
+    note: >-
+      Bull. Amer. Math. Soc. 52 (1946), 264–268. PostCorrespondence.lean gives a
+      self-contained Lean proof of undecidability of nonempty binary Post
+      correspondence from Mathlib's halting predicate and counter machines.
+  - title: Codes and Automata
+    type: book
+    authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
+    location: https://doi.org/10.1017/CBO9781139195768.017
+    relationship: background
+    note: >-
+      Cambridge University Press, 2010, Appendix "Research problems", p. 593
+      (Question 9), together with Corrections and Complements (23 January 2025).
+  - title: Free subalgebras of free associative algebras
+    type: paper
+    authors: [A. T. Kolotov]
+    location: https://doi.org/10.1007/BF00970504
+    relationship: background
+    note: >-
+      Siberian Math. J. 19 (1978), 229–234. The anti-ideal obstruction used in
+      the quadratic codimension-one proof is formalized in Kolotov.lean.
+  - title: Algorithmic problems in associative algebras
+    type: paper
+    authors: [Ualbai U. Umirbaev]
+    location: https://doi.org/10.1007/BF02261749
+    relationship: background
+    note: Algebra and Logic 32 (1993), 244–255.
+  - title: Subalgebra bases and recognizable properties
+    type: paper
+    authors: [L. U. Casapenko]
+    location: https://www.emis.de/journals/AMAPN/vol18_1/amapn18_1.pdf
+    relationship: background
+    note: Acta Math. Acad. Paedagog. Nyíregyháziensis 18 (2002), 1–6.
+  - title: Subalgebra bases
+    type: paper
+    authors: [Lorenzo Robbiano, Moss Sweedler]
+    location: https://doi.org/10.1007/BFb0085537
+    relationship: background
+    note: Lecture Notes in Mathematics 1430, Springer, 1990, 61–87.
+  - title: Bases of subalgebras of K[[x]] and K[x]
+    type: paper
+    authors: [Abdallah Assi, Pedro A. García-Sánchez, Vincenzo Micale]
+    location: https://hal.science/hal-01094629v3/file/Bases-one-dimensional-subalgebras-revised.pdf
+    relationship: background
+    note: J. Symbolic Comput. 79 (2017), 4–22.
+  - title: Diophantine equations, Hilbert series, and undecidable spaces
+    type: paper
+    authors: [David J. Anick]
+    location: https://doi.org/10.2307/1971370
+    relationship: background
+    note: Ann. of Math. 122 (1985), 87–112 (and J. Algebra 78, 1982, 120–140).
+  - title: Differentiably finite power series
+    type: paper
+    authors: [Richard P. Stanley]
+    location: https://doi.org/10.1016/S0195-6698(80)80051-5
+    relationship: background
+    note: European J. Combin. 1 (1980), 175–188.
+  - title: Subalgebras of Golod-Shafarevich algebras
+    type: paper
+    authors: [T. Voden]
+    location: https://doi.org/10.1142/S0218196709005196
+    relationship: background
+    note: Internat. J. Algebra Comput. 19 (2009), 423–442.
+  - title: Presentations for subrings and subalgebras of finite co-rank
+    type: paper
+    authors: [Peter Mayr, Nik Ruškuc]
+    location: https://arxiv.org/abs/1709.04435
+    relationship: background
+    note: Q. J. Math. 71 (2020), 53–71.
+  - title: On finitely generated subsemigroups of a free semigroup
+    type: paper
+    authors: [Al. A. Markov]
+    location: https://eudml.org/doc/133864
+    relationship: background
+    note: Semigroup Forum 3 (1971), 251–258.
+
+related_formalizations:
+  - id: https://github.com/egilburg/aimath/tree/2338deb3d32a7c1e2fdc067958a61c13ead26324/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters/lean
+    relationship: adapts
+    note: >-
+      The standalone r4 Lean 4.33.1 supplement supplied the 23 library modules
+      across DecidingAbstractFreenessFull/ and DecidingAbstractFreenessFull.lean
+      for this v4.37.1 module-system port.
+  - id: https://github.com/egilburg/aimath/tree/27b8ca66409f3594095fb91db69469d00b84e16e/deciding_abstract_freeness
+    relationship: extends
+    note: >-
+      The companion focused Public Lean proof covers the sharp alphabet cutoff
+      and 12-marker PCP reduction; this full proof shares the core modules and
+      extends coverage to weighted cycles, binary quadratic classification,
+      fixed-degree/finite-extension bounds, Π⁰₁-completeness, one-marker and
+      binary cubic presentations, and Σ⁰₂-completeness of finite presentability
+      and Hilbert-series rationality/algebraicity.
+  - id: https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/tree/29298d7ff3d46fad106dd46874b8322a883b1f1f/proofs/undecidable-subalgebra-freeness
+    relationship: independent
+    note: >-
+      Earlier Lean formalization by Opus 5.5 under Christophe Cordero's
+      supervision (deposited 27 November 2026) proving unrestricted two-letter
+      undecidability and the unweighted one-marker forest criterion.
+
+status:
+  scope: >-
+    Complete mathematical scope of the r4 full report's formal endpoints:
+    Theorem 1 (freeness cutoffs by alphabet, degree, codimension, and fixed vs
+    varying finite field extensions), Π⁰₁-completeness of homogeneous freeness,
+    Theorem 2 (Σ⁰₂-completeness and nonfree-promised separation of finite
+    presentability, Hilbert-series rationality, and algebraicity across variable
+    degree-two alphabets, two letters over 𝔽₂, fixed degree over ℚ, and fixed
+    degree over varying extensions of 𝔽₂), binary quadratic FP decision and
+    rationality over 𝔽₂, binary quadratic free-basis classification over ℚ,
+    Proposition 3 (weighted one-marker cycle criterion), Corollary 4 (no
+    computable relation-degree bound for the exact 12-marker PCP outputs),
+    Proposition 5 (canonical core relations, FP equivalence, reciprocal Hilbert
+    series, and minimal four-rule example over 𝔽₂), Proposition 6 (one-marker
+    presentations and binary cubic specialization over 𝔽₂), and the exact
+    12-marker PCP presentation reductions. All 174 original r4 audit checks
+    plus the 3 concrete fixture endpoints from r4's StatementCheck.lean
+    (core_path_coordinate_check, affine_closing_slot_check,
+    affine_coefficient_bit_length_check) and all 16 Comparator endpoints remain
+    checked in Audit.lean (193 transitive axiom checks).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: Lean module-system port, exact statement comparison, and build and axiom checks.
+  notes: >-
+    The source report credits AI for the original mathematics and GPT 6.3 Astra
+    for mathematical review of the report. This Lean port reuses the 23 library
+    modules across DecidingAbstractFreenessFull/ and
+    DecidingAbstractFreenessFull.lean and the CC BY 4.0 license from the r4
+    supplement and ports them to Lean v4.37.1 with module headers and Palomar
+    Comparator entrypoints. The source report contains its full AI disclosure.
+    The public formalization is maintained in https://github.com/egilburg/aimath.
+
+fidelity:
+  divergences: >-
+    In the rendered PDF, Section 1 is Document status and AI disclosure, so
+    manuscript §§1–7 appear as Sections 2–8 (Appendices A–C unchanged).
+    Challenge.lean states all 16 headline theorem endpoints using only Mathlib
+    imports, with Encodable-based computability/completeness predicates
+    (ComputablePredEnc, ComputableEnc, IsPi01CompleteEnc, IsSigma02CompleteEnc)
+    and explicit index-based cycle definitions (WeightedRewriteSystem.IsCycle,
+    OneCellAcyclic); Solution.lean bridges these to the library's Primcodable
+    and zip/Forall definitions via exact equivalences. Three concrete fixture
+    checks from r4's StatementCheck.lean (core_path_coordinate,
+    affine_closing_slot, affine_coefficient_bit_length) are retained directly in
+    Audit.lean as *_check theorems alongside all 174 original r4 audit
+    declarations and all 16 Comparator endpoints. The IsSigma02CompleteEnc
+    hardness quantifier requires full Σ⁰₂ inputs (∃ m, ∀ n, R y m n), and
+    HasBinaryPCPSolution includes the nonempty-pair condition
+    (∀ p ∈ inst, p.1 ≠ [] ∧ p.2 ≠ []) matching the library definition.
+    Consistent with r4's StatementCheck.lean, IsFreeRingSubalgebra is defined in
+    Challenge.lean while the ring-isomorphism equivalences and theorems
+    (isFreeRingSubalgebra_iff_isFreeAlgSubalgebra, undecidable_free_ring_two_letter,
+    decidable_free_ring_one_letter, oneMarker_isFreeRing_iff,
+    binaryCubic_isFreeRing_iff) and oneMarker_minimal_presentation are audited
+    directly in Audit.lean; EffectiveField includes an explicit computable_eq
+    field; and Appendix C prose mentions Smith normal form while
+    UnaryAlgorithm.lean computes Hermite normal form (stabHNF).
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The r4 provenance and claim map record review of the written arguments and
+    the earlier Lean 4.33.1 verification. Machine-checked in Lean v4.37.1 with
+    Audit.lean (-DwarningAsError=true) and sandboxed lake comparator --paranoid
+    across all 6 independent kernels (reproducible in Linux with bubblewrap),
+    plus independent read-back review of all 16 Challenge/Solution statements
+    against the r4 report. Details are recorded in verification/PORT.md.
+    Independent human expert review is unrecorded.
+
+alignment:
+  namespace: AbstractFreenessFullPalomar
+  statements:
+    - source: Theorem 1 (manuscript §1 / PDF §2, freeness cutoffs by alphabet, degree, codimension, and infinite-field threshold)
+      lean: AbstractFreenessFullPalomar.freeness_endpoint
+      module: Solution
+      status: proved
+    - source: Theorem 1 (manuscript §1 & §5 / PDF §2 & §6, fixed 𝔽₂ decidability vs varying extensions of 𝔽₂ undecidability)
+      lean: AbstractFreenessFullPalomar.fixed_and_varying_fields
+      module: Solution
+      status: proved
+    - source: Theorem 1 / §5 (PDF §6, Π⁰₁-completeness of homogeneous freeness across codim-12, binary, infinite-field bounded-degree, and varying extensions)
+      lean: AbstractFreenessFullPalomar.pi01_completeness_endpoint
+      module: Solution
+      status: proved
+    - source: Theorem 2 (manuscript §1 & §7 / PDF §2 & §8, Σ⁰₂-completeness and nonfree-promised separation in variable degree-2 alphabets)
+      lean: AbstractFreenessFullPalomar.quadratic_growth_endpoint
+      module: Solution
+      status: proved
+    - source: Theorem 2 (manuscript §7 / PDF §8, Σ⁰₂-completeness and separation on two letters over 𝔽₂)
+      lean: AbstractFreenessFullPalomar.binary_growth_f2
+      module: Solution
+      status: proved
+    - source: Theorem 2 (manuscript §7 / PDF §8, Σ⁰₂-completeness and separation with fixed degree bound over ℚ)
+      lean: AbstractFreenessFullPalomar.bounded_growth_rat
+      module: Solution
+      status: proved
+    - source: Theorem 2 (manuscript §7 / PDF §8, Σ⁰₂-completeness and separation with fixed degree bound over varying extensions of 𝔽₂)
+      lean: AbstractFreenessFullPalomar.bounded_growth_varying_extensions
+      module: Solution
+      status: proved
+    - source: Theorem 2 (manuscript §4 / PDF §5, inhomogeneous binary quadratic FP decision and filtered rationality over 𝔽₂)
+      lean: AbstractFreenessFullPalomar.binary_quadratic_growth_f2
+      module: Solution
+      status: proved
+    - source: Proposition / §4 (PDF §5, free binary quadratic case over ℚ yields ambient-filtered free basis and Hilbert series)
+      lean: AbstractFreenessFullPalomar.binary_quadratic_free_basis_rat
+      module: Solution
+      status: proved
+    - source: Proposition 3 (manuscript §2 / PDF §3, weighted one-marker cycle criterion for rank-2 weights over ℚ)
+      lean: AbstractFreenessFullPalomar.weighted_cycle_endpoint
+      module: Solution
+      status: proved
+    - source: Proposition 5 (manuscript §6 / PDF §7, canonical core relations, FP equivalence, and reciprocal Hilbert series for scalar weights over ℚ)
+      lean: AbstractFreenessFullPalomar.weighted_presentation_endpoint
+      module: Solution
+      status: proved
+    - source: Proposition 5 (manuscript §6 / PDF §7, minimal four-rule example over 𝔽₂)
+      lean: AbstractFreenessFullPalomar.four_rule_presentation_f2
+      module: Solution
+      status: proved
+    - source: Proposition 6 (manuscript §6 / PDF §7, one-marker presentations and filtered growth over ℚ)
+      lean: AbstractFreenessFullPalomar.one_marker_endpoint
+      module: Solution
+      status: proved
+    - source: Proposition 6 (manuscript §6 / PDF §7, binary cubic specialization over 𝔽₂)
+      lean: AbstractFreenessFullPalomar.binary_cubic_endpoint
+      module: Solution
+      status: proved
+    - source: Corollary 4 (manuscript §3 & Appendix A / PDF §4 & Appendix A, no computable relation-degree bound for 12-marker PCP outputs)
+      lean: AbstractFreenessFullPalomar.relation_degree_endpoint
+      module: Solution
+      status: proved
+    - source: §3 & §6 (PDF §4 & §7, exact 12-marker PCP reductions for both freeness and finite presentability)
+      lean: AbstractFreenessFullPalomar.pcp12_presentation_endpoint
+      module: Solution
+      status: proved

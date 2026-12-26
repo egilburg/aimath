@@ -74,3 +74,9 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](deciding_abstract_freeness/) ·
 [Claim map](deciding_abstract_freeness/verification/CLAIM_MAP.md) ·
 [Report edition r5](https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r5/abstract_freeness/deciding_abstract_freeness)
+
+## Abstract freeness, finite presentability, and growth in free associative algebras
+
+[Lean project and build instructions](undecidability_of_abstract_freeness_on_two_letters/) ·
+[Claim map](undecidability_of_abstract_freeness_on_two_letters/verification/CLAIM_MAP.md) ·
+[Report edition r5](https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r5/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters)
