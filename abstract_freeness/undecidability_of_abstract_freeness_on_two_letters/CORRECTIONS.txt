@@ -1,7 +1,19 @@
-Revision r4, released 2026-12-19.
+Revision r5, dated 2026-12-25.
 
-The revision credits the earlier Cordero-supervised report for unrestricted two-letter undecidability and the unweighted graph criterion.
+This edition preserves the mathematical text, proofs, appendices, and
+bibliography of r4 (2026-12-19, which added the credit omitted in r2 for the
+earlier Cordero-supervised unrestricted two-letter undecidability theorem and
+unweighted graph criterion), removes the legacy bundled lean/ supplement,
+updates the disclosure template and deterministic pdflatex build script, and
+links to the standalone Lean 4.37.1 formalization at commit
+bfc66e1165e9bd1462072945d9a2edf3e99caa13.
 
-Please include the title, edition, affected statement or page and any reproducible evidence when reporting a correction. The corrections route for released editions is https://github.com/egilburg/aimath/issues.
+Please include the title, edition, affected statement or page and any
+reproducible evidence when reporting a correction. The corrections route for
+released editions is https://github.com/egilburg/aimath/issues.
 
-Earlier public archive: https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters
+Previous public archive r4:
+https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r4/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters
+
+Earlier public archive r2:
+https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters

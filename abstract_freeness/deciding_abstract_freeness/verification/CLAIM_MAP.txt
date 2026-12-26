@@ -1,87 +1,54 @@
-Recognizing abstractly free subalgebras
-Lean claim map
+CLAIM COVERAGE
+Revision r5
 
-Section numbers follow the mathematical manuscript. The reader report's
-opening disclosure shifts numbered mathematical sections by one.
+Standalone Lean 4.37.1 project:
+https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/deciding_abstract_freeness
+Detailed map:
+https://github.com/egilburg/aimath/blob/bfc66e1165e9bd1462072945d9a2edf3e99caa13/deciding_abstract_freeness/verification/CLAIM_MAP.md
 
-The declarations below are printed with their types and transitive axioms
-by Audit.lean or StatementCheck.lean. The statements of implementation
-helpers specify the relevant constructions and checks.
+The 10 Comparator endpoints in namespace DecidingAbstractFreenessPalomar
+(Challenge.lean / Solution.lean) are backed by the 10 library modules
+(DecidingAbstractFreeness.lean and 9 modules under DecidingAbstractFreeness/).
+All 40 original r4 library checks plus all 10 Comparator endpoints are
+verified in Audit.lean (50 total).
 
-§1 • Main theorem and decision problem
+Note on section numbering: Section 1 of the rendered PDF is Document status
+and AI disclosure, so the mathematical results appear in Sections 2 through 5
+and the Appendix.
 
-The alphabet cutoff and the algebra and ring formulations are proved over
-every effective field. The concrete field instances and dependent list example
-check the stated conventions.
+Main Theorem (Section 2). DecidingAbstractFreenessPalomar.main_theorem proves
+that over every fixed effective field K and finite nonempty alphabet A,
+abstract freeness is computable when |A| = 1 and undecidable when |A| >= 2
+even on homogeneous inputs, for both K-algebra and unital ring isomorphism
+(arbitrary free-basis universe). main_f2_concrete and main_rat_concrete
+specialize directly to ZMod 2 (F_2) and Q on Fin 1, Fin 2, Fin 3 without
+assuming EffectiveField. ring_iso_iff_alg_iso verifies the unital ring vs
+K-algebra isomorphism equivalence. example_x_xSq_free verifies that {x, x^2}
+generates K[x] and is abstractly free on one generator.
 
-  - DecidingAbstractFreeness.focused_main_theorem
-  - DecidingAbstractFreeness.isFreeRingSubalgebra_iff_isFreeAlgSubalgebra
-  - DecidingAbstractFreeness.isFreeAlgSubalgebra_iff_exists_fin_basis
-  - DecidingAbstractFreeness.example_x_xSq_free
-  - DecidingAbstractFreeness.instEffectiveFieldRat
-  - DecidingAbstractFreeness.instEffectiveFieldFintype
-  - FocusedStatementCheck.main_theorem_endpoint
-  - FocusedStatementCheck.main_f2_concrete
-  - FocusedStatementCheck.main_rat_concrete
-  - FocusedStatementCheck.x_xSq_example
+Lemma (Section 3, cycle criterion). cycle_criterion_lemma proves that for a
+finite deterministic 1-cell-acyclic unweighted one-marker rewrite system,
+abstract freeness, injectivity on the displayed generators, and absence of
+directed cycles are equivalent. one_cell_acyclic_necessary exhibits a
+counterexample showing that dropping 1-cell acyclicity invalidates the
+criterion.
 
-§2 • Cycle criterion
+Post correspondence reduction (Section 4 & Appendix). binary_pcp_undecidable
+gives a self-contained proof of undecidability of nonempty binary Post
+correspondence from Mathlib's halting predicate. pcp12_verifier_and_reduction
+verifies all 16 Appendix transition rows, |Z| = 12 markers, determinism,
+1-cell acyclicity, >= 3 tape cells per cycle, cycle/freeness equivalence, and
+the computable degree-k / 2k homogeneous binary encoding with coefficients 1
+and -1. pcp_homog_reduction_of_two_le_card embeds the homogeneous reduction
+into K<A> for every fixed finite alphabet with |A| >= 2.
 
-For unit weights, out-degree at most one and one-cell acyclicity, abstract
-freeness, injectivity on the displayed generators and absence of directed
-cycles agree. The counterexample shows the role of the one-cell hypothesis.
+Decision on one ambient letter (Section 5). Covered by main_theorem and the
+14 audited unary declarations in Audit.lean (decidable_free_one_letter,
+decidable_free_of_card_eq_one, decidable_free_ring_of_card_eq_one,
+unaryFreeDecider, stabHNF, minMonicRel, inAdjoinPoly, and their correctness
+theorems). Section 5 prose describes quotient coordinates via Smith normal
+form; UnaryAlgorithm.lean uses upper-triangular Hermite normal form and
+Gaussian elimination to establish the identical decidability theorem.
 
-  - DecidingAbstractFreeness.quadratic_rewrite_criterion
-  - DecidingAbstractFreeness.quadratic_rewrite_displayed_freeBasis
-  - DecidingAbstractFreeness.oneCell_acyclic_necessary
-  - FocusedStatementCheck.cycle_lemma_endpoint
-
-§3 and Appendix • Post correspondence
-
-The checked results connect the twelve-marker verifier to nonempty binary Post
-correspondence, including determinism, the three-cell lower bound, and
-freeness. The fixed-length encoding preserves the generated algebra and gives
-degrees k and 2k. Relabeling the two letters gives homogeneous undecidability
-on every fixed alphabet with at least two letters.
-
-  - DecidingAbstractFreeness.not_computablePred_hasBinaryPCPSolution
-  - DecidingAbstractFreeness.pcp12WRS_outdegLeOne
-  - DecidingAbstractFreeness.pcp12WRS_oneCellAcyclic
-  - DecidingAbstractFreeness.pcp12WRS_cycle_ge_three_cells
-  - DecidingAbstractFreeness.pcp12WRS_hasCycle_iff
-  - DecidingAbstractFreeness.pcp12WRS_isFreeAlg_iff
-  - DecidingAbstractFreeness.computable_pcp12ToSignedTwoLetter
-  - DecidingAbstractFreeness.pcp12ToSignedTwoLetter_free_iff
-  - DecidingAbstractFreeness.pcp12ToSignedTwoLetter_deg_homog
-  - DecidingAbstractFreeness.pcp12_homog_reduction_of_two_le_card
-  - DecidingAbstractFreeness.undecidable_free_homog_of_two_le_card
-  - DecidingAbstractFreeness.undecidable_free_ring_homog_of_two_le_card
-  - DecidingAbstractFreeness.undecidable_free_of_two_le_card
-  - DecidingAbstractFreeness.undecidable_free_ring_of_two_le_card
-  - DecidingAbstractFreeness.binaryHomogEmbed_injective
-  - DecidingAbstractFreeness.RawPoly.mapAlph
-  - DecidingAbstractFreeness.adjoinRawPolyList_encodeQuadBinomToSignedTwoLetter_eq
-  - FocusedStatementCheck.pcp12_reduction_endpoint
-
-§4 • Decision on one ambient letter
-
-The manuscript describes quotient coordinates via Smith normal form. Lean
-represents the stabilized module with Hermite normal form, finds a monic
-element h of least positive degree and tests membership in K[h]. The
-declarations check these operations, computability, correctness and transport
-to singleton alphabets.
-
-  - DecidingAbstractFreeness.decidable_free_one_letter
-  - DecidingAbstractFreeness.decidable_free_of_card_eq_one
-  - DecidingAbstractFreeness.decidable_free_ring_of_card_eq_one
-  - DecidingAbstractFreeness.unaryFreeDecider
-  - DecidingAbstractFreeness.unaryFreeDeciderSome
-  - DecidingAbstractFreeness.computable_unaryFreeDecider
-  - DecidingAbstractFreeness.unaryFreeDecider_iff
-  - DecidingAbstractFreeness.stabHNF
-  - DecidingAbstractFreeness.stabHNF_coord_mem_iff
-  - DecidingAbstractFreeness.stabHNF_list_mem_iff
-  - DecidingAbstractFreeness.minMonicRel
-  - DecidingAbstractFreeness.minMonicRel_spec
-  - DecidingAbstractFreeness.inAdjoinPoly
-  - DecidingAbstractFreeness.inAdjoinPoly_eq_true_iff
+External literature comparisons remain outside the declared formal endpoints.
+PROVENANCE.json records the exact verification and review scope.

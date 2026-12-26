@@ -1,13 +1,9 @@
-Project-owned report and Lean files use CC BY 4.0. See LICENSE.txt.
-Public dependencies are fetched at the exact source revisions listed
-in lean/lake-manifest.json. Their upstream licenses apply.
+The included report and project-created proof material use CC BY 4.0.
+Cited works retain their own rights. TeX Live, Lean and Lean's standard
+library are installed separately under their respective licenses.
+The pinned Mathlib dependency is fetched separately and includes its
+Apache 2.0 license and third-party dependency notices.
 
-Lean v4.33.1 (Apache 2.0)
-https://github.com/leanprover/lean4/blob/v4.33.1/LICENSE
-
-Mathlib (Apache 2.0)
-https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/LICENSE
-
-The included local prerequisite modules provide noncommutative
-series, code definitions, and factorization and restriction results.
-Established mathematics is credited in the report and Lean sources.
+Established mathematics is credited in the report and Lean sources,
+including De Felice (2000, 2006, 2007) and Berstel, Perrin and
+Reutenauer (2009).

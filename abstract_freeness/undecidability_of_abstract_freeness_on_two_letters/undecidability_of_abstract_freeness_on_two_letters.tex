@@ -13,6 +13,7 @@
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
   \usepackage{textcomp} % provide euro and other symbols
+  \renewcommand{\familydefault}{\sfdefault}
 \else % if luatex or xetex
   \usepackage{unicode-math} % this also loads fontspec
   \defaultfontfeatures{Scale=MatchLowercase}
@@ -73,7 +74,7 @@
 
 \title{Abstract freeness, finite presentability,\\and growth in free associative algebras}
 \author{}
-\date{\small Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\\[1em] Revision r4 \textperiodcentered{} 2026-12-19 \textperiodcentered{} \href{https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r4/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters}{Archived edition}\\\href{https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters}{Earlier archived edition r2} \quad \href{https://github.com/egilburg/aimath/blob/undecidability_of_abstract_freeness_on_two_letters-r4/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters/verification/CLAIM_MAP.txt}{Lean verification and claim map}}
+\date{\small Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\\[1em] Revision r5 \textperiodcentered{} 2026-12-25 \textperiodcentered{} \href{https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r5/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters}{Archived edition}\\\href{https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r4/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters}{Earlier archived edition r4} \quad \href{https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/undecidability_of_abstract_freeness_on_two_letters}{Standalone Lean 4.37.1 proof} \quad \href{https://github.com/egilburg/aimath/blob/bfc66e1165e9bd1462072945d9a2edf3e99caa13/undecidability_of_abstract_freeness_on_two_letters/verification/CLAIM_MAP.md}{Claim map}}
 
 \setlength{\emergencystretch}{2em}
 \makeatletter\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}\makeatother
@@ -81,8 +82,9 @@
 \maketitle
 \thispagestyle{plain}
 \newcommand{\ReportLeanVerified}{}
+\newcommand{\ReportAIAttribution}{GPT 6.3 Astra performed the mathematical review of the report.}
 \input{disclosure}
-\par\smallskip\noindent\textit{Revision note.} Revision r4 adds the credit omitted in r2 for the binary undecidability theorem and graph criterion in {[}14{]}. It carries forward the proofs and their Lean verification. The private edition is numbered r3.
+\par\smallskip\noindent\textit{Revision note.} Revision r5 preserves the mathematical text, proofs, appendices, and bibliography of r4 (which added the credit omitted in r2 for the binary undecidability theorem and graph criterion in {[}14{]}) and links to the standalone Lean~4.37.1 formalization.
 
 \begin{abstract}
 We prove that abstract freeness is undecidable for homogeneous inputs on
@@ -540,11 +542,11 @@ Decide whether every \(f_i\) lies in \(K[h]\) by successively subtracting scalar
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  J. Berstel, D. Perrin and C. Reutenauer, \emph{Codes and Automata}, Cambridge University Press, 2010, Appendix ``Research problems,'' p.~593. DOI \href{https://doi.org/10.1017/CBO9781139195768.017}{10.1017/CBO9781139195768.017} · \emph{Corrections and Complements, 23 January 2025}, \url{https://www-igm.univ-mlv.fr/~berstel/LivreCodes/CorrectionsComplements.pdf}
+  J. Berstel, D. Perrin and C. Reutenauer, \emph{Codes and Automata}, Cambridge University Press, 2010, Appendix ``Research problems,'' p.~593. DOI \href{https://doi.org/10.1017/CBO9781139195768.017}{10.1017/CBO9781139195768.017} \textperiodcentered{} \emph{Corrections and Complements, 23 January 2025}, \url{https://www-igm.univ-mlv.fr/~berstel/LivreCodes/CorrectionsComplements.pdf}
 \item
   U. U. Umirbaev, ``Algorithmic problems in associative algebras,'' \emph{Algebra and Logic} 32 (1993), 244--255. DOI \href{https://doi.org/10.1007/BF02261749}{10.1007/BF02261749}
 \item
-  L. U. Casapenko, ``Subalgebra bases and recognizable properties,'' \emph{Acta Math. Acad. Paedagog. Nyíregyháziensis} 18 (2002), 1--6. L. Yu. Kasapenko, ``Some algorithmic questions of associative algebras,'' \emph{Russian Mathematics} 46(11) (2002), 33--40. \url{https://www.emis.de/journals/AMAPN/vol18_1/amapn18_1.pdf} · \url{https://kpfu.ru/portal/docs/F1832676516/e05_11.pdf}
+  L. U. Casapenko, ``Subalgebra bases and recognizable properties,'' \emph{Acta Math. Acad. Paedagog. Nyíregyháziensis} 18 (2002), 1--6. L. Yu. Kasapenko, ``Some algorithmic questions of associative algebras,'' \emph{Russian Mathematics} 46(11) (2002), 33--40. \url{https://www.emis.de/journals/AMAPN/vol18_1/amapn18_1.pdf} \textperiodcentered{} \url{https://kpfu.ru/portal/docs/F1832676516/e05_11.pdf}
 \item
   E. L. Post, ``A variant of a recursively unsolvable problem,'' \emph{Bull. Amer. Math. Soc.} 52 (1946), 264--268. DOI \href{https://doi.org/10.1090/S0002-9904-1946-08555-9}{10.1090/S0002-9904-1946-08555-9}
 \item
@@ -562,9 +564,9 @@ Decide whether every \(f_i\) lies in \(K[h]\) by successively subtracting scalar
 \item
   T. Voden, ``Subalgebras of Golod--Shafarevich algebras,'' \emph{Internat. J. Algebra Comput.} 19 (2009), 423--442. DOI \href{https://doi.org/10.1142/S0218196709005196}{10.1142/S0218196709005196}
 \item
-  P. Mayr and N. Ruškuc, ``Presentations for subrings and subalgebras of finite co-rank,'' \emph{Q. J. Math.} 71 (2020), 53--71. arXiv \href{https://arxiv.org/abs/1709.04435}{1709.04435}
+  P. Mayr and N. Ru\v{s}kuc, ``Presentations for subrings and subalgebras of finite co-rank,'' \emph{Q. J. Math.} 71 (2020), 53--71. arXiv \href{https://arxiv.org/abs/1709.04435}{1709.04435}
 \item
-  Al. A. Markov, ``On finitely generated subsemigroups of a free semigroup,'' \emph{Semigroup Forum} 3 (1971), 251--258. EuDML \href{https://eudml.org/doc/133864}{133864} · L. G. Budkina and Al. A. Markov, ``On \(F\)-semigroups with three generators,'' \emph{Mat. Zametki} 14 (1973), 267--277 · J.-C. Spehner, ``Quelques constructions et algorithmes relatifs aux sous-monoïdes d'un monoïde libre,'' \emph{Semigroup Forum} 9 (1975), 334--353; ``Présentations et présentations simplifiables d'un monoïde simplifiable,'' \emph{Semigroup Forum} 14 (1977), 295--329.
+  Al. A. Markov, ``On finitely generated subsemigroups of a free semigroup,'' \emph{Semigroup Forum} 3 (1971), 251--258. EuDML \href{https://eudml.org/doc/133864}{133864} \textperiodcentered{} L. G. Budkina and Al. A. Markov, ``On \(F\)-semigroups with three generators,'' \emph{Mat. Zametki} 14 (1973), 267--277 \textperiodcentered{} J.-C. Spehner, ``Quelques constructions et algorithmes relatifs aux sous-monoïdes d'un monoïde libre,'' \emph{Semigroup Forum} 9 (1975), 334--353; ``Présentations et présentations simplifiables d'un monoïde simplifiable,'' \emph{Semigroup Forum} 14 (1977), 295--329.
 \item
   Astra~6.2, \emph{Undecidability of freeness for finitely generated subalgebras}. Lean formalization by Opus~5.5 under Christophe Cordero's supervision. Dated 26~November 2026 and deposited on 27~November 2026. \url{https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/pull/2}, merge commit \href{https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/29298d7ff3d46fad106dd46874b8322a883b1f1f/proofs/undecidable-subalgebra-freeness/manuscript/undecidability_of_subalgebra_freeness.tex}{\texttt{29298d7}}.
 \end{enumerate}

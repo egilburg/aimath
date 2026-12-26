@@ -1,28 +1,28 @@
 A Counterexample to De Felice's Problem on Factorizing Codes
+Revision r6 · 25 December 2026 · CC BY 4.0
 
-Revision r5, 7 December 2026.
+For every finite q-letter alphabet with q >= 2, the exact minimum among
+positively factorizing counterexamples to De Felice's Problem 3.1 is
+1 + 12(q - 1). Lean verifies the universal lower bound for all finite maximal
+positively factorizing codes (without assuming a single-letter codeword) and an
+attaining witness for every prescribed letter, in both positive and integral
+shared-factor substitution regimes and both orientations. The unary singleton
+case, uniqueness of the normalized binary witness factors, De Felice's
+two-term-factor theorem, and the 3 x 3 reduction are also verified.
 
-For every finite q-letter alphabet with q >= 2, the exact minimum
-among positively factorizing counterexamples is 1+12(q-1). Lean
-verifies the lower bound for all finite maximal positively
-factorizing codes and an attaining witness for every prescribed
-letter, in both substitution regimes. The unary case and
-uniqueness of the normalized binary witness factors are also verified.
+The report PDF contains the written proofs. See
+verification/BUILD_AND_AUDITS.txt for build and replay commands and
+verification/CLAIM_MAP.txt for the precise Lean coverage. This edition
+replaces the bundled r5 Lean 4.33.1 supplement with links to the standalone
+Lean 4.37.1 proof project at:
+https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/defelice_factorizing_codes_with_a_letter
+No human expert review is recorded.
 
-Read defelice_factorizing_codes_with_a_letter.pdf. The editable
-source is defelice_factorizing_codes_with_a_letter.tex.
-See verification/CLAIM_MAP.txt and verification/PROVENANCE.json.
+For citation use citation.bib. See CORRECTIONS.txt for versioned corrections.
+LICENSE.txt gives the full license and THIRD_PARTY_NOTICES.txt gives its scope.
 
-At the package root, run sh build_report.sh with pdfLaTeX, Latexmk
-and Latin Modern. The references are embedded in the TeX source.
+Previous public edition r5
+https://github.com/egilburg/aimath/tree/defelice_factorizing_codes_with_a_letter-r5/defelice_factorizing_codes_with_a_letter
 
-With Elan available, run these commands from the lean/ directory:
-
-    LAKE_ARTIFACT_CACHE=false lake build DeFeliceLetterCode
-    lake env lean -DwarningAsError=true Audit.lean
-    lake env lean -DwarningAsError=true StatementCheck.lean
-
-The local import closure is included, with Lean and Mathlib pinned
-to 4.33.1. The isolated build completed 1,936 jobs with 18 project
-modules. Both strict audits passed. Twelve inherited linter
-warnings come from supporting code and factorization modules.
+Archived edition
+https://github.com/egilburg/aimath/tree/defelice_factorizing_codes_with_a_letter-r6/defelice_factorizing_codes_with_a_letter

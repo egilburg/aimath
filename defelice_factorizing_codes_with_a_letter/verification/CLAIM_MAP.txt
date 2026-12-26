@@ -1,37 +1,44 @@
-Report claim map
+CLAIM COVERAGE
+Revision r6
 
-The Lean entry point is lean/DeFeliceLetterCode.lean. The main
-declarations are in the DeFeliceLetterCode namespace.
+Standalone Lean 4.37.1 project:
+https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/defelice_factorizing_codes_with_a_letter
+Detailed map:
+https://github.com/egilburg/aimath/blob/bfc66e1165e9bd1462072945d9a2edf3e99caa13/defelice_factorizing_codes_with_a_letter/verification/CLAIM_MAP.md
 
-- Theorem 1, sharp minimum. thm_main and thm_sharp_minimum give
-  1+12(q-1) for every finite alphabet of size q >= 2. The universal
-  lower bound covers every finite maximal positively factorizing
-  code below that size, including codes containing no letter.
-  Attainment holds for any prescribed letter. The claims use both
-  Generated true (positive) and Generated false (integral),
-  with both orientations of shared-factor substitution.
-- Theorem 1, unary case. unary_letter_code_eq_singleton covers a
-  code with the sole letter as a codeword and also derives positive
-  generation of the singleton.
-- The displayed witness is C₁₃ with factors P₁₃ and S₁₃.
-  StatementCheck.lean checks the printed 13 words and both
-  nongeneration claims. Lemma 2 is lem_unique, also exposed as
-  C₁₃_unique_factorization, for normalized integral factors.
-- The lower-bound proof uses general_lt_min_generatedPos in
-  LowerBound.lean. Three-term factors on both sides give
-  three_by_three_generatedPos. The closure lemmas and the
-  manuscript's composition argument give positive generation.
-  TwoTermFactor.lean proves De Felice's two-term-factor case.
-- LargerAlphabets.lean and Generated.restrict_inj give the
-  prescribed-letter construction. WitnessObstruction.lean checks
-  the binary base cases, composition and both substitutions.
+The 9 Comparator endpoints in namespace DeFeliceLetterCodePalomar
+(Challenge.lean / Solution.lean) are backed by the 18 library modules across
+DeFeliceLetterCode/, ReutenauerFactorization/, BoundedCodeFactors/, and
+BinaryNonfreeFactorization/. All 55 original r5 checks plus all 9 Comparator
+endpoints are verified in Audit.lean (64 total).
 
-From the lean/ directory run:
+Note on section numbering: Section 1 of the rendered PDF is Document status
+and AI disclosure, so the mathematical results appear in Sections 2 through 5.
 
-    LAKE_ARTIFACT_CACHE=false lake build DeFeliceLetterCode
-    lake env lean -DwarningAsError=true Audit.lean
-    lake env lean -DwarningAsError=true StatementCheck.lean
+Theorem 1 (Section 2). DeFeliceLetterCodePalomar.theorem_1_main and
+theorem_1_sharp_minimum prove the sharp minimum 1 + 12(q - 1) for every finite
+alphabet of size q >= 2. The universal lower bound covers every finite maximal
+positively factorizing code below that size (with or without a single-letter
+codeword). Attainment holds for every prescribed letter in both positive
+(Generated true) and integral (Generated false) shared-factor substitution
+regimes in both orientations. theorem_1_binary_sharp_minimum specializes to
+q = 2 (minimum 13). theorem_1_prescribed_letter gives the prescribed-letter
+witness for all q >= 2. theorem_1_unary verifies the unary singleton case
+(q = 1), including positive generation.
 
-Audit.lean prints the exact types and transitive axioms.
-StatementCheck.lean checks the claim endpoints. See PROVENANCE.json
-in this verification directory for the toolchain and check results.
+Section 3 (13-word binary witness). binary_witness_13 verifies that C₁₃ equals
+the 13 printed codewords in the Section 3 table, is finite, maximal, positively
+factorizing, contains [a], has cardinality 13, is neither prefix nor suffix,
+and lies outside both Generated true and Generated false.
+
+Lemma 2 (Section 3.1). lemma_2_unique_factors proves that P₁₃ and S₁₃ are the
+unique normalized integral factors (U [] = V [] = 1) of C₁₃.
+
+Section 4 (Sharp lower bound). two_term_factor_generatedPos gives a
+self-contained proof of De Felice's two-term-factor theorem (2000).
+three_by_three_generatedPos proves positive generation whenever both normalized
+factors have support size 3.
+
+The historical 205-word intermediate example in Section 2 prose and external
+literature comparisons remain outside the declared formal endpoints.
+PROVENANCE.json records the exact verification and review scope.

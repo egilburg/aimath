@@ -457,3 +457,61 @@ Appendix B's 2,047 short seed gaps, 7 tail periods, height-87 endpoint and
 exact onset 88, exposing fourteen statements through Comparator.
 Edition archive: https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r6/neraud_selmi_periodic_uncompletable_words
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/cc8bc2acb329984d563a93e91ade985a69b3c936/neraud_selmi_periodic_uncompletable_words
+
+2026-12-25-r6 — A Counterexample to De Felice's Problem on Factorizing Codes
+
+The report carries over the mathematical statements, proofs, table and
+bibliography from r5, removing the legacy bundled lean/ supplement, updating
+the disclosure template, deterministic pdflatex build script, and Lean
+verification links to the standalone Lean 4.37.1 project. Lean verifies
+Theorem 1 (exact sharp minimum 1+12(q-1) for every finite alphabet q >= 2,
+universal lower bound without a letter-codeword premise, prescribed-letter
+attaining witnesses in both positive and integral substitution regimes and
+both orientations, binary specialization q = 2, and unary singleton boundary
+q = 1), the displayed 13-word binary witness, Lemma 2 (normalized integral
+factor uniqueness), De Felice's two-term-factor theorem, and the 3 x 3 factor
+reduction, exposing nine statements through Comparator.
+Edition archive: https://github.com/egilburg/aimath/tree/defelice_factorizing_codes_with_a_letter-r6/defelice_factorizing_codes_with_a_letter
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/defelice_factorizing_codes_with_a_letter
+
+2026-12-25-r5 — Recognizing abstractly free subalgebras
+
+The report carries over the mathematical statements, proofs, 16-row appendix
+transition table, attribution, and bibliography from r4, removing the legacy
+bundled lean/ supplement, updating the disclosure template, deterministic
+pdflatex build script, and Lean verification links to the standalone Lean
+4.37.1 project. Lean verifies the Main Theorem (sharp alphabet cutoff over
+every effective field K, decidable for |A| = 1 and undecidable for |A| >= 2
+even on homogeneous inputs, for both K-algebra and unital ring isomorphism),
+concrete F_2 and Q specializations, the {x, x^2} example, the Section 3
+cycle criterion lemma and one-cell acyclicity necessity, self-contained
+binary Post correspondence undecidability, the 12-marker verifier with all 16
+appendix transition rows, the homogeneous degree-k/2k binary encoding and
+|A| >= 2 embedding, and the unary decision procedure, exposing ten statements
+through Comparator (with 50 audited declarations in Audit.lean).
+Edition archive: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r5/abstract_freeness/deciding_abstract_freeness
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/deciding_abstract_freeness
+
+2026-12-25-r5 — Abstract freeness, finite presentability, and growth in free associative algebras
+
+The report carries over the mathematical statements, proofs, appendices,
+attribution, and bibliography from r4, removing the legacy bundled lean/
+supplement, updating the disclosure template, deterministic pdflatex build
+script, and Lean verification links to the standalone Lean 4.37.1 project.
+Lean verifies Theorem 1 (sharp freeness cutoffs by alphabet, degree,
+codimension, and fixed vs varying finite field extensions), Pi^0_1-completeness
+of homogeneous freeness, Theorem 2 (Sigma^0_2-completeness and nonfree-promised
+separation of finite presentability, Hilbert-series rationality, and
+algebraicity across variable degree-2 alphabets, two letters over F_2, fixed
+degree over Q, and fixed degree over varying extensions of F_2), binary
+quadratic FP decision and rationality over F_2, binary quadratic free-basis
+classification over Q, Proposition 3 (rank-2 weighted one-marker cycles),
+Proposition 5 (canonical core relations, FP equivalence, reciprocal Hilbert
+series, and one-relation presentation of the four-rule example), Proposition 6 (one-marker
+presentations and binary cubic specialization), Corollary 4 (no computable
+relation-degree bound for the exact 12-marker PCP outputs), and the exact
+12-marker PCP reductions, exposing sixteen statements through Comparator. The 193 checks in Audit.lean
+include the general field, rank and alphabet versions. The claim map identifies
+the specializations used by Comparator.
+Edition archive: https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r5/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/undecidability_of_abstract_freeness_on_two_letters

@@ -2,24 +2,27 @@ License and dependencies
 ========================
 
 LICENSE.txt contains the full Creative Commons Attribution 4.0
-International legal code for the project-controlled report, companion
-Lean sources and accompanying materials, subject to third-party rights.
+International legal code for the project-controlled report and accompanying
+materials, subject to third-party rights.
 
-The build fetches third-party sources separately. Their upstream licenses
-and notices apply to those sources and are carried in the respective
-checkouts. Lean and Mathlib use the Apache License 2.0.
+The standalone Lean 4.37.1 proof project is hosted on the lean branch at:
+https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/undecidability_of_abstract_freeness_on_two_letters
 
-Lean v4.33.1
-https://github.com/leanprover/lean4/blob/v4.33.1/LICENSE
+Its build fetches third-party sources separately under their upstream licenses
+(Apache License 2.0 for Lean and Mathlib):
 
-Mathlib at 0df444a360eaa60ab8c11dca51a86af692955474
-https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/LICENSE
+Lean v4.37.1
+https://github.com/leanprover/lean4/blob/v4.37.1/LICENSE
 
-The other fetched repository URLs and revisions appear in
-lean/lake-manifest.json. The report cites third-party mathematical results
-at their uses and reproduces no third-party articles.
+Mathlib at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/LICENSE
+
+The other fetched repository URLs and revisions appear in lake-manifest.json
+and THIRD_PARTY_NOTICES.txt in the standalone proof project. The report cites
+third-party mathematical results at their uses and reproduces no third-party
+articles.
 
 The PDF embeds subsets of Latin Modern under the GUST Font License
-(https://www.gust.org.pl/projects/e-foundry/latin-modern) and a symbol
-from the AMSFonts collection (https://ctan.org/pkg/amsfonts). Full font
-files and their notices are supplied by the TeX distribution.
+(https://www.gust.org.pl/projects/e-foundry/latin-modern) and symbols from the
+AMSFonts collection (https://ctan.org/pkg/amsfonts). Full font files and their
+notices are supplied by the TeX distribution.

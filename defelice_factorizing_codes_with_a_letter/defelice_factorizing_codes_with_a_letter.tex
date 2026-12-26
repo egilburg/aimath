@@ -5,6 +5,7 @@
 \usepackage[a4paper,hmargin=24mm,vmargin=22mm]{geometry}
 \usepackage{xcolor}
 \usepackage{hyperref}
+\pdftrailerid{}
 \renewcommand{\familydefault}{\sfdefault}
 \definecolor{linkblue}{HTML}{174273}
 \hypersetup{colorlinks=true,allcolors=linkblue,
@@ -23,7 +24,7 @@
   \vspace{.8em}
   {\small Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\par}
   \vspace{.35em}
-  {\small Revision r5 \(\cdot\) 7 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/defelice_factorizing_codes_with_a_letter-r5/defelice_factorizing_codes_with_a_letter}{Archived edition}\par}
+  {\small Revision r6 \(\cdot\) 25 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/defelice_factorizing_codes_with_a_letter-r6/defelice_factorizing_codes_with_a_letter}{Archived edition}\par}
 \end{center}
 
 \newcommand{\ReportLeanVerified}{}
@@ -423,16 +424,34 @@ possible. This proves Theorem~\ref{thm:main}.
 
 \section*{Lean verification}
 
-The accompanying Lean project verifies Theorem~\ref{thm:main}.
+The accompanying
+\href{https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/defelice_factorizing_codes_with_a_letter}{standalone Lean 4.37.1 project}
+(with pinned mathlib \texttt{58f6e1ab}) verifies Theorem~\ref{thm:main}.
 It proves the lower bound for all positively factorizing codes on
 every finite alphabet of size \(q\geq2\). For each prescribed letter
 it verifies a counterexample of size \(1+12(q-1)\) for both positive
 and integral substitutions, with both orientations, and it checks
 the unary case. The project also verifies Lemma~\ref{lem:unique}
-for the displayed binary witness and positive generation in
-De Felice's two-term-factor case. The
-\href{https://github.com/egilburg/aimath/blob/defelice_factorizing_codes_with_a_letter-r5/defelice_factorizing_codes_with_a_letter/verification/CLAIM_MAP.txt}{claim map} gives the declarations and the
-instructions for reproducing the checks.
+for the displayed binary witness, positive generation in
+De Felice's two-term-factor case, and the three-by-three reduction.
+
+The project exports \(9\) compared statements in the namespace
+\texttt{DeFeliceLetterCodePalomar} via the Mathlib-only statement file
+\href{https://github.com/egilburg/aimath/blob/bfc66e1165e9bd1462072945d9a2edf3e99caa13/defelice_factorizing_codes_with_a_letter/Challenge.lean}{\texttt{Challenge.lean}}
+and proof entrypoint
+\href{https://github.com/egilburg/aimath/blob/bfc66e1165e9bd1462072945d9a2edf3e99caa13/defelice_factorizing_codes_with_a_letter/Solution.lean}{\texttt{Solution.lean}},
+backed by the library modules under \texttt{DeFeliceLetterCode/} and
+its bundled prerequisite libraries. It rebuilds cleanly from an empty
+build directory, passes
+\href{https://github.com/egilburg/aimath/blob/bfc66e1165e9bd1462072945d9a2edf3e99caa13/defelice_factorizing_codes_with_a_letter/Audit.lean}{\texttt{Audit.lean}}
+with warnings as errors (\(64\) transitive axiom checks using only
+standard Lean axioms), and passes sandboxed
+\texttt{lake comparator {-}{-}paranoid} across six independent kernels.
+The
+\href{https://github.com/egilburg/aimath/blob/bfc66e1165e9bd1462072945d9a2edf3e99caa13/defelice_factorizing_codes_with_a_letter/verification/CLAIM_MAP.md}{claim map}
+and
+\href{https://github.com/egilburg/aimath/blob/bfc66e1165e9bd1462072945d9a2edf3e99caa13/defelice_factorizing_codes_with_a_letter/README.md}{project guide}
+give the checked declarations and reproduction commands.
 
 \begin{thebibliography}{9}
 \bibitem{DF00}

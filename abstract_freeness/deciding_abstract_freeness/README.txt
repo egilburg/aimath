@@ -1,40 +1,33 @@
 Recognizing abstractly free subalgebras
-
-Revision r4, released 2026-12-19.
-Current edition: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r4/abstract_freeness/deciding_abstract_freeness
-Earlier public edition r2: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness
-
-This attribution revision credits the earlier Cordero-supervised unrestricted binary result and unweighted graph criterion. It identifies the homogeneous theorem and the other refinements in this report.
-Earlier result: https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/pull/2
-
-The review follow-up tightens the scope comparison and prints the pinned
-earlier reference (merge commit 29298d7). The short theorem retains its
-homogeneous hypothesis in the undecidability statement.
-The PDF links to the claim map archived with this edition.
-
-GPT 6.3 Astra independently reviewed the written mathematics on 2026-12-12 UTC and reported no blocking gaps within the stated claims. The review used the written arguments and standard external results, with no independent literature audit. Human expert review is unrecorded.
+Revision r5 · 25 December 2026 · CC BY 4.0
 
 For every fixed effective field and finite nonempty alphabet, abstract
 freeness is decidable on one letter and undecidable on two or more letters,
-even for homogeneous inputs. This holds for both algebra and unital ring
-isomorphism. The proof includes the finite-tape Post correspondence
-reduction, transition table and unary decision procedure.
+even for homogeneous inputs. This holds for both K-algebra and unital ring
+isomorphism. The proof includes the twelve-marker finite-tape Post
+correspondence reduction, full 16-row transition table, and unary decision
+procedure. Earlier unrestricted binary undecidability and the unweighted
+one-marker cycle criterion by Astra 6.2, with Lean formalization by Opus 5.5
+under Christophe Cordero's supervision, are credited in Section 2, Section 3,
+and Reference [8]:
+https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/pull/2
 
-Read deciding_abstract_freeness_in_free_associative_algebras.pdf. The editable TeX source is deciding_abstract_freeness_in_free_associative_algebras.tex.
-Build the report with ./build_report.sh using latexmk, XeLaTeX and Latin Modern fonts.
+The report PDF contains the written proofs. See
+verification/BUILD_AND_AUDITS.txt for build and replay commands and
+verification/CLAIM_MAP.txt for the precise Lean coverage. This edition
+replaces the bundled r4 Lean 4.33.1 supplement with links to the standalone
+Lean 4.37.1 proof project at:
+https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/deciding_abstract_freeness
+No human expert review is recorded.
 
-Lean entrypoint: lean/DecidingAbstractFreeness.lean
-See verification/CLAIM_MAP.txt for declarations and coverage,
-verification/PROVENANCE.json for exact check inputs and results,
-and verification/REVIEW.txt for written-proof review status.
-Use Elan and the compiler and dependency pins in lean/lean-toolchain
-and lean/lake-manifest.json. Reproduction commands:
+For citation use citation.bib. See CORRECTIONS.txt for versioned corrections.
+LICENSE.txt gives the full license and THIRD_PARTY_NOTICES.txt gives its scope.
 
-  cd lean
-  LAKE_ARTIFACT_CACHE=false lake build DecidingAbstractFreeness
-  lake env lean -DwarningAsError=true Audit.lean
-  lake env lean -DwarningAsError=true StatementCheck.lean
+Previous public edition r4
+https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r4/abstract_freeness/deciding_abstract_freeness
 
-Report and supporting material: CC BY 4.0 (LICENSE.txt).
-Lean and Mathlib are separately fetched under their recorded licenses.
-See THIRD_PARTY_NOTICES.txt and CORRECTIONS.txt.
+Earlier public edition r2
+https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r2/abstract_freeness/deciding_abstract_freeness
+
+Archived edition
+https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r5/abstract_freeness/deciding_abstract_freeness
