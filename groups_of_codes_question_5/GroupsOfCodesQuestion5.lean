@@ -1,0 +1,11 @@
+module
+
+public import GroupsOfCodesQuestion5.Defs
+public import GroupsOfCodesQuestion5.AutomatonBasics
+public import GroupsOfCodesQuestion5.Sharpness5b
+public import GroupsOfCodesQuestion5.WordPeriodicity
+public import GroupsOfCodesQuestion5.LocalDegreeBound
+public import GroupsOfCodesQuestion5.PrefixDecoder
+public import GroupsOfCodesQuestion5.ReducedDecoder
+public import GroupsOfCodesQuestion5.CycleAlignment
+public import GroupsOfCodesQuestion5.FrobeniusExclusion

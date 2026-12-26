@@ -81,6 +81,12 @@ The [project instructions](AGENTS.md) and
 [Claim map](undecidability_of_abstract_freeness_on_two_letters/verification/CLAIM_MAP.md) ·
 [Report edition r5](https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r5/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters)
 
+## Groups of codes: Local degree and the Frobenius question
+
+[Lean project and build instructions](groups_of_codes_question_5/) ·
+[Claim map](groups_of_codes_question_5/verification/CLAIM_MAP.md) ·
+[Report edition r2](https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r2/groups_of_codes_question_5)
+
 ## The Complexity of Finite Maximal Code Inclusion
 
 [Lean project and build instructions](complexity_of_finite_maximal_code_inclusion/) ·

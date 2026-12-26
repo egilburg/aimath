@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GroupsOfCodesQuestion5Palomar.local_group_faithful_action",
+    "GroupsOfCodesQuestion5Palomar.theorem_A_local_degree_bound",
+    "GroupsOfCodesQuestion5Palomar.theorem_A_empty_code_and_small_sharpness",
+    "GroupsOfCodesQuestion5Palomar.theorem_A_explicit_sharpness_family",
+    "GroupsOfCodesQuestion5Palomar.section_5_flower_decoder_identification",
+    "GroupsOfCodesQuestion5Palomar.section_6_kraft_mcmillan_maximality",
+    "GroupsOfCodesQuestion5Palomar.theorem_B_no_frobenius_group_ge_four",
+    "GroupsOfCodesQuestion5Palomar.section_9_degree_three_sharpness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
