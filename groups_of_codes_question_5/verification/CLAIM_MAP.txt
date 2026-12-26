@@ -1,7 +1,13 @@
 Groups of codes: Local degree and the Frobenius question
-Revision r1 · 26 December 2026
+Revision r2 · 26 December 2026
 
 Question 5, “Groups of codes”, Codes and Automata, p. 592
+
+Standalone Lean 4.37.1 proof (commit 6e6ceef650299e8ad0dd7df7f6f084a0cd89e628)
+Project:   https://github.com/egilburg/aimath/tree/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5
+Claim map: https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/verification/CLAIM_MAP.md
+Port log:  https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/verification/PORT.md
+Package:   GroupsOfCodesQuestion5Palomar (Lean v4.37.1, Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf)
 
 5a · Sections 1–2, p. 1
 The abstract and Section 2 report the authors’ withdrawal. See the entries
@@ -12,24 +18,42 @@ assertion about the finiteness of Liu’s counterexample.
 5b · Theorem A, Sections 2–5, pp. 1–4
 Use a trim unambiguous automaton for the code star with one state serving
 as both initial and final. Fix an idempotent whose H-class preimage contains
-two noncommuting words. The degree counts fixed states, including the empty
-action of degree zero. Section 3 handles the empty and small codes and
-constructs the two periods. Section 4 uses equation (1) and the unique
-maximal term to exclude n fixed points for n ≥ 1. Section 5 gives equality
-over two letters for all n ≥ 3. The maximum is zero at n = 0, where the
-literal bound n−1 fails.
+two noncommuting words (equivalently, is not contained in the powers of a
+single word). The degree counts fixed states, including the empty action of
+degree zero. Section 3 handles the faithful local action, empty and small
+codes, and constructs the two periods. Section 4 uses equation (1) and the
+unique maximal term to exclude n fixed points for n ≥ 1. Section 5 gives
+equality over two letters for all n ≥ 3 via the non-prefix, non-suffix
+family X_d. The maximum is zero at n = 0, where the literal bound n−1 fails.
+
+Lean Comparator targets (GroupsOfCodesQuestion5Palomar):
+  - local_group_faithful_action               (Section 3 faithful action on Fix(e))
+  - theorem_A_local_degree_bound              (Theorem A, Sections 2–4 upper bound)
+  - theorem_A_empty_code_and_small_sharpness  (Theorem A, Section 3 empty-code 0 > -1 and binary equality for all n)
+  - theorem_A_explicit_sharpness_family       (Section 5 explicit binary non-prefix non-suffix family X_d; exact flower idempotent e = φ(u^d) audited in Audit.lean)
 
 5c · Theorem B, Sections 6–10, pp. 4–8
 The action is on a minimum image of the complete prefix decoder. Frobenius
 means transitive with nontrivial stabilizer and at most one fixed point per
 nonidentity element. Section 6 identifies this action with the book’s group.
-Sections 7–9 reduce a counterexample in degree ≥ 4 to a periodic chain in
-degree five. The first-entry sum in Section 10 excludes both remaining
-actions, including the dihedral action. On p. 8 the nine first returns of
-Example 11.6.3 give a maximal bifix code with group S₃ on three points.
-Sharpness refers to this degree-three example. The exclusion concerns the
-global group and says nothing about arbitrary local subgroups.
+Section 7 proves the Kraft–McMillan maximality criterion and reduces the
+decoder to cyclic coordinates. Sections 8–9 reduce a counterexample in
+degree ≥ 4 to a periodic chain in degree five. The first-entry sum in
+Section 10 excludes both remaining actions, including the dihedral action D_5.
+On p. 8 the nine first returns of Example 11.6.3 give a maximal bifix code
+with group S₃ on three points. Sharpness refers to this degree-three example.
+The exclusion concerns the global group and says nothing about arbitrary
+local subgroups.
 
-The manuscript contains the arguments. The checks in PROVENANCE.json cover
-written reasoning, examples and the document build. No formalization or
-professional review is claimed.
+Lean Comparator targets (GroupsOfCodesQuestion5Palomar):
+  - section_5_flower_decoder_identification   (Section 6 flower vs. proper-prefix decoder identification G_e ≅ G(X))
+  - section_6_kraft_mcmillan_maximality       (Section 7 Kraft–McMillan inequality ≤ 1 and equality → IsMaximalCode)
+  - theorem_B_no_frobenius_group_ge_four      (Theorem B, Sections 6–10 Frobenius exclusion for degree d ≥ 4 on decoder & flower, ruling out D_5)
+  - section_9_degree_three_sharpness          (Section 10, p. 8 explicit 9-word binary maximal bifix S₃ code)
+
+All 8 Comparator targets in Challenge.lean / Solution.lean and 19 supporting
+internal lemmas (27 declarations in Audit.lean) are proved unconditionally
+using only standard Lean axioms {propext, Classical.choice, Quot.sound} and
+pass sandboxed `lake comparator --paranoid` across six independent kernels
+(Lean paranoid, lean4lean, nanoda, con-leche, con-ron, Lean default).
+No independent human expert review is claimed.
