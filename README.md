@@ -63,3 +63,20 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](neraud_selmi_periodic_uncompletable_words/) ·
 [Claim map](neraud_selmi_periodic_uncompletable_words/verification/CLAIM_MAP.md) ·
 [Report edition r6](https://github.com/egilburg/aimath/tree/neraud_selmi_periodic_uncompletable_words-r6/neraud_selmi_periodic_uncompletable_words)
+## A Counterexample to De Felice's Problem on Factorizing Codes
+
+[Lean project and build instructions](defelice_factorizing_codes_with_a_letter/) ·
+[Claim map](defelice_factorizing_codes_with_a_letter/verification/CLAIM_MAP.md) ·
+[Report edition r6](https://github.com/egilburg/aimath/tree/defelice_factorizing_codes_with_a_letter-r6/defelice_factorizing_codes_with_a_letter)
+
+## Recognizing abstractly free subalgebras
+
+[Lean project and build instructions](deciding_abstract_freeness/) ·
+[Claim map](deciding_abstract_freeness/verification/CLAIM_MAP.md) ·
+[Report edition r5](https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r5/abstract_freeness/deciding_abstract_freeness)
+
+## Abstract freeness, finite presentability, and growth in free associative algebras
+
+[Lean project and build instructions](undecidability_of_abstract_freeness_on_two_letters/) ·
+[Claim map](undecidability_of_abstract_freeness_on_two_letters/verification/CLAIM_MAP.md) ·
+[Report edition r5](https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r5/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters)

@@ -1,0 +1,222 @@
+version: "v0.4"
+
+project:
+  name: Recognizing abstractly free subalgebras
+  description: >-
+    For a finite nonempty alphabet A and a fixed effective field K (including
+    𝔽₂ and ℚ), a finitely generated unital subalgebra K⟨Y⟩ of the free
+    associative algebra K⟨A⟩ is abstractly free if it is isomorphic as a
+    K-algebra (equivalently, as a unital ring) to K⟨B⟩ for some alphabet B.
+    This formalization proves the sharp alphabet cutoff (Section 2): deciding
+    abstract freeness is computable when |A| = 1 and undecidable when |A| ≥ 2
+    even when every input polynomial is homogeneous. The proof establishes the
+    unweighted one-marker cycle criterion and necessity of one-cell acyclicity
+    (Section 3), proves undecidability of nonempty binary Post correspondence
+    from scratch, compiles a deterministic 12-state finite-tape PCP verifier
+    (all 16 Appendix transition rows, with a three-cell cycle lower bound) into
+    a degree-k/2k homogeneous binary encoding embedded into any alphabet of
+    size at least two (Section 4), and implements a computable Hermite-normal-form
+    decision algorithm on one ambient letter (Section 5).
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [math.RA, cs.LO, cs.FL]
+  msc2020: ["16S10", "03D40", "68Q45"]
+
+sources:
+  - title: Recognizing abstractly free subalgebras, public r4
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/2338deb3d32a7c1e2fdc067958a61c13ead26324/abstract_freeness/deciding_abstract_freeness/deciding_abstract_freeness_in_free_associative_algebras.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: Undecidability of freeness for finitely generated subalgebras
+    type: paper
+    location: https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/blob/29298d7ff3d46fad106dd46874b8322a883b1f1f/proofs/undecidable-subalgebra-freeness/manuscript/undecidability_of_subalgebra_freeness.tex
+    relationship: independently-proves
+    note: >-
+      Produced by Astra 6.2 with Lean formalization by Opus 5.5 under Christophe
+      Cordero's supervision (dated 26 November 2026, deposited 27 November 2026
+      at pull request 2, merge commit 29298d7). Proves two-letter undecidability over
+      every field for words and differences of words of arbitrary lengths (both
+      K-algebra and unital ring isomorphism) and the unweighted one-marker
+      forest criterion. This formalization independently proves the
+      length-preserving unweighted cycle criterion and strengthens binary
+      undecidability to homogeneous inputs via an equal-length binary encoding.
+  - title: A variant of a recursively unsolvable problem
+    type: paper
+    authors: [Emil L. Post]
+    location: https://doi.org/10.1090/S0002-9904-1946-08555-9
+    relationship: independently-proves
+    note: >-
+      Bull. Amer. Math. Soc. 52 (1946), 264–268. BinaryPCP.lean and
+      DecidingAbstractFreenessPalomar.binary_pcp_undecidable give a
+      self-contained Lean proof of undecidability of nonempty binary Post
+      correspondence from Mathlib's halting predicate.
+  - title: Codes and Automata
+    type: book
+    authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
+    location: https://doi.org/10.1017/CBO9781139195768.017
+    relationship: background
+    note: >-
+      Cambridge University Press, 2010, Appendix "Research problems", p. 593
+      (Question 9), together with Corrections and Complements (23 January 2025)
+      specifying "finite subset". States the abstract freeness decision problem.
+  - title: Algorithmic problems in associative algebras
+    type: paper
+    authors: [Ualbai U. Umirbaev]
+    location: https://doi.org/10.1007/BF02261749
+    relationship: background
+    note: >-
+      Algebra and Logic 32 (1993), 244–255, Theorem 2. Context comparison:
+      undecidability of algebraic independence for a supplied generating tuple.
+  - title: Subalgebra bases and recognizable properties
+    type: paper
+    authors: [L. U. Casapenko]
+    location: https://www.emis.de/journals/AMAPN/vol18_1/amapn18_1.pdf
+    relationship: background
+    note: >-
+      Acta Math. Acad. Paedagog. Nyíregyháziensis 18 (2002), 1–6, Theorem 3.
+      Context comparison: recognition assuming a supplied finite SAGBI basis.
+  - title: Subalgebra bases
+    type: paper
+    authors: [Lorenzo Robbiano, Moss Sweedler]
+    location: https://doi.org/10.1007/BFb0085537
+    relationship: background
+    note: >-
+      In Commutative Algebra, Lecture Notes in Mathematics 1430, Springer,
+      1990, 61–87. Univariate SAGBI theory background for one-letter
+      decidability (Section 5).
+  - title: Bases of subalgebras of K[[x]] and K[x]
+    type: paper
+    authors: [Abdallah Assi, Pedro A. García-Sánchez, Vincenzo Micale]
+    location: https://hal.science/hal-01094629v3/file/Bases-one-dimensional-subalgebras-revised.pdf
+    relationship: background
+    note: >-
+      J. Symbolic Comput. 79 (2017), 4–22. Univariate SAGBI theory background
+      for one-letter decidability (Section 5).
+
+related_formalizations:
+  - id: https://github.com/egilburg/aimath/tree/2338deb3d32a7c1e2fdc067958a61c13ead26324/abstract_freeness/deciding_abstract_freeness/lean
+    relationship: adapts
+    note: >-
+      The standalone r4 Lean 4.33.1 supplement supplied the 10 mathematical
+      modules across DecidingAbstractFreeness/ and DecidingAbstractFreeness.lean
+      for this v4.37.1 module-system port.
+  - id: https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/tree/29298d7ff3d46fad106dd46874b8322a883b1f1f/proofs/undecidable-subalgebra-freeness
+    relationship: independent
+    note: >-
+      Earlier Lean formalization by Opus 5.5 under Christophe Cordero's
+      supervision (deposited 27 November 2026) proving unrestricted two-letter
+      undecidability and the unweighted one-marker forest criterion.
+
+status:
+  scope: >-
+    Complete mathematical scope of the r4 report's formal claims: Main Theorem
+    (Section 2: decidable for |A| = 1, undecidable for |A| ≥ 2 even on
+    homogeneous inputs, for both K-algebra and unital ring isomorphism over
+    every effective field K and arbitrary free-basis universe w), concrete
+    specializations over 𝔽₂ (ZMod 2) and ℚ proving EffectiveField instances,
+    unital-ring vs K-algebra isomorphism equivalence, the {x, x²} example,
+    the unweighted one-marker cycle criterion and necessity of one-cell
+    acyclicity (Section 3), undecidability of nonempty binary Post
+    correspondence, the 12-state verifier matching all 16 Appendix transition
+    rows with determinism, 1-cell acyclicity, three-cell cycle lower bound,
+    exact cycle/freeness equivalence, computable degree-k/2k homogeneous binary
+    encoding, and computable homogeneous reduction into any alphabet |A| ≥ 2
+    (Section 4 and Appendix), and the computable one-letter Hermite-normal-form
+    decision algorithm (Section 5). External literature comparisons remain
+    outside the declared formal endpoints.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: Lean module-system port, exact statement comparison, and build and axiom checks.
+  notes: >-
+    The source report credits AI for the original mathematics and GPT 6.3 Astra
+    for mathematical review of the report. This Lean port reuses the 10 library
+    modules across DecidingAbstractFreeness/ and DecidingAbstractFreeness.lean
+    and the CC BY 4.0 license from the r4 supplement and ports them to Lean
+    v4.37.1 with module headers and Palomar Comparator entrypoints. The source
+    report contains its full AI disclosure. The public formalization is
+    maintained in https://github.com/egilburg/aimath.
+
+fidelity:
+  divergences: >-
+    In the rendered r4 PDF, Section 1 is the opening Document status and AI
+    disclosure section, so the mathematical results appear in Sections 2–5 and
+    the Appendix (Main Theorem and problem setup in Section 2, cycle criterion
+    Lemma in Section 3, Post correspondence reduction in Section 4, one-letter
+    decision algorithm in Section 5, and the 16-row verifier transition table
+    in the Appendix). Section 5 of the prose describes computing quotient
+    coordinates via Smith normal form, while Lean's UnaryAlgorithm.lean
+    computes the stabilized K[t]-submodule via upper-triangular Hermite normal
+    form and Gaussian elimination to prove the identical decidability theorem.
+    Challenge.lean states Section 3's cycle criterion directly for unweighted
+    one-marker rewrite systems in FreeAlgebra K (Alph ⊕ Z) (matching the prose)
+    and mirrors the exact 16-row Appendix transition table using delimiters L
+    and E; Solution.lean bridges these to the library's WeightedRewriteSystem
+    with unit 1 × 1 weights and delimiter R via explicit equivalences so
+    Challenge.lean depends only on Mathlib. All 40 original r4 library audit
+    declarations remain checked in Audit.lean alongside all 10 Comparator
+    endpoints.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The r4 provenance and claim map record review of the written arguments and
+    the earlier Lean 4.33.1 verification. Machine-checked in Lean v4.37.1 with
+    Audit.lean (-DwarningAsError=true) and sandboxed lake comparator --paranoid
+    across all 6 independent kernels (reproducible in Linux with bubblewrap),
+    plus independent read-back review of all 10 Challenge/Solution statements
+    against the r4 report. Details are recorded in verification/PORT.md.
+    Independent human expert review is unrecorded.
+
+alignment:
+  namespace: DecidingAbstractFreenessPalomar
+  statements:
+    - source: Main Theorem (Section 2, sharp alphabet cutoff |A| = 1 vs |A| ≥ 2 for homogeneous inputs, algebra and unital ring isomorphism)
+      lean: DecidingAbstractFreenessPalomar.main_theorem
+      module: Solution
+      status: proved
+    - source: Abstract and Section 2 (concrete specialization over 𝔽₂ = ZMod 2 on Fin 1, Fin 2, Fin 3)
+      lean: DecidingAbstractFreenessPalomar.main_f2_concrete
+      module: Solution
+      status: proved
+    - source: Section 2 (concrete specialization over ℚ on Fin 1, Fin 2, Fin 3)
+      lean: DecidingAbstractFreenessPalomar.main_rat_concrete
+      module: Solution
+      status: proved
+    - source: Section 2 (equivalence of unital ring isomorphism and K-algebra isomorphism to K⟨B⟩)
+      lean: DecidingAbstractFreenessPalomar.ring_iso_iff_alg_iso
+      module: Solution
+      status: proved
+    - source: Section 2 (illustrative example {x, x²} generates K[x] on one generator)
+      lean: DecidingAbstractFreenessPalomar.example_x_xSq_free
+      module: Solution
+      status: proved
+    - source: Lemma (Section 3, unweighted one-marker cycle criterion and displayed free basis)
+      lean: DecidingAbstractFreenessPalomar.cycle_criterion_lemma
+      module: Solution
+      status: proved
+    - source: Section 3 (necessity of the one-cell acyclicity hypothesis in the cycle criterion)
+      lean: DecidingAbstractFreenessPalomar.one_cell_acyclic_necessary
+      module: Solution
+      status: proved
+    - source: Section 4 (undecidability of nonempty binary Post correspondence)
+      lean: DecidingAbstractFreenessPalomar.binary_pcp_undecidable
+      module: Solution
+      status: proved
+    - source: Section 4 and Appendix (12-state verifier, 3-cell cycle bound, cycle/freeness equivalence, computable degree-k/2k homogeneous binary encoding)
+      lean: DecidingAbstractFreenessPalomar.pcp12_verifier_and_reduction
+      module: Solution
+      status: proved
+    - source: Section 4 (computable homogeneous reduction from binary PCP into K⟨A⟩ for every fixed |A| ≥ 2)
+      lean: DecidingAbstractFreenessPalomar.pcp_homog_reduction_of_two_le_card
+      module: Solution
+      status: proved

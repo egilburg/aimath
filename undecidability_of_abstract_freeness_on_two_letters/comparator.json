@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AbstractFreenessFullPalomar.freeness_endpoint",
+    "AbstractFreenessFullPalomar.fixed_and_varying_fields",
+    "AbstractFreenessFullPalomar.pi01_completeness_endpoint",
+    "AbstractFreenessFullPalomar.quadratic_growth_endpoint",
+    "AbstractFreenessFullPalomar.binary_growth_f2",
+    "AbstractFreenessFullPalomar.bounded_growth_rat",
+    "AbstractFreenessFullPalomar.bounded_growth_varying_extensions",
+    "AbstractFreenessFullPalomar.binary_quadratic_growth_f2",
+    "AbstractFreenessFullPalomar.binary_quadratic_free_basis_rat",
+    "AbstractFreenessFullPalomar.weighted_cycle_endpoint",
+    "AbstractFreenessFullPalomar.weighted_presentation_endpoint",
+    "AbstractFreenessFullPalomar.four_rule_presentation_f2",
+    "AbstractFreenessFullPalomar.one_marker_endpoint",
+    "AbstractFreenessFullPalomar.binary_cubic_endpoint",
+    "AbstractFreenessFullPalomar.relation_degree_endpoint",
+    "AbstractFreenessFullPalomar.pcp12_presentation_endpoint"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

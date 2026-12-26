@@ -1,0 +1,38 @@
+Third-party notices
+
+The project-controlled Lean source files, metadata, and verification notes in
+this directory are distributed under CC BY 4.0. LICENSE.txt contains the full
+legal code. It does not relicense external dependencies or assert ownership of
+prior mathematics.
+
+No compiler binary, Mathlib checkout, dependency cache, or third-party research
+PDF is bundled in this directory.
+
+Upstream dependencies (separately fetched at the pins declared in
+lean-toolchain and lake-manifest.json):
+- Lean 4 (v4.37.1): Apache-2.0 with bundled-component notices
+  (https://github.com/leanprover/lean4)
+- mathlib4 (58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) and its pinned
+  transitive Lake dependencies (batteries, aesop, Qq, proofwidgets,
+  importGraph, plausible, LeanSearchClient, Cli): retain their respective
+  upstream licenses in their upstream distributions.
+
+Mathematical attribution:
+- Question 9 on recognizing abstractly free finitely generated subalgebras is
+  from J. Berstel, D. Perrin and C. Reutenauer, "Codes and Automata"
+  (Cambridge University Press, 2010, Appendix "Research problems", p. 593,
+  and Corrections and Complements, 23 January 2025).
+- Earlier undecidability of abstract freeness on two ambient letters for words
+  and differences of words of arbitrary lengths (over every field, for both
+  algebra and unital ring isomorphism) and the earlier one-marker forest
+  criterion were proved by Astra 6.2 with Lean formalization by Opus 5.5 under
+  Christophe Cordero's supervision (dated 26 November 2026, deposited
+  27 November 2026, https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/pull/2,
+  merge commit 29298d7ff3d46fad106dd46874b8322a883b1f1f).
+- Undecidability of Post correspondence is due to E. L. Post (1946).
+- Additional background results cited in the report include U. U. Umirbaev
+  (1993), L. U. Casapenko (2002), A. T. Kolotov (1978), L. Robbiano and
+  M. Sweedler (1990), A. Assi, P. A. García-Sánchez and V. Micale (2017),
+  D. J. Anick (1982, 1985), R. P. Stanley (1980), T. Voden (2009), P. Mayr
+  and N. Ruškuc (2020), Al. A. Markov (1971), L. G. Budkina and Al. A. Markov
+  (1973), and J.-C. Spehner (1975, 1977).

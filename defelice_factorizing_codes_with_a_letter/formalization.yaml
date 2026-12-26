@@ -1,0 +1,185 @@
+version: "v0.4"
+
+project:
+  name: A Counterexample to De Felice's Problem on Factorizing Codes
+  description: >-
+    De Felice's Problem 3.1 (2006, p. 39) asks whether every factorizing code
+    containing a letter can be built from prefix and suffix codes by
+    composition and shared-factor substitution. This formalization settles the
+    question for positively factorizing codes over every finite alphabet of
+    size q ≥ 2 by proving that the exact minimum counterexample size is
+    1 + 12(q - 1) codewords (Theorem 1). The lower bound holds for all finite
+    maximal positively factorizing codes below 1 + 12(q - 1) codewords (without
+    assuming a single-letter codeword), using a self-contained proof of De
+    Felice's two-term-factor theorem and a complete 3 × 3 factor reduction to
+    prefix- or suffix-closed composition. For every prescribed letter, an
+    explicit lifting of a 13-word binary witness C₁₃ attains 1 + 12(q - 1)
+    codewords and evades generation even when integral (signed) shared-factor
+    substitutions are allowed in both orientations. The formalization also
+    verifies uniqueness of the normalized integral factors (P₁₃, S₁₃) of C₁₃
+    (Lemma 2) and the affirmative unary singleton boundary (q = 1).
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [cs.FL, math.CO]
+  msc2020: ["68R15", "94A45", "20M05"]
+
+sources:
+  - title: A Counterexample to De Felice's Problem on Factorizing Codes, public r5
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/b8997bed4405d345560e0d44026f3a4bdf360f6d/defelice_factorizing_codes_with_a_letter/defelice_factorizing_codes_with_a_letter.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: Factorizing codes and Schützenberger conjectures
+    type: paper
+    authors: [Clelia De Felice]
+    location: https://doi.org/10.1007/3-540-44612-5_25
+    relationship: independently-proves
+    note: >-
+      De Felice (2000), recalled in De Felice (2006, §2.5, p. 37). States that
+      every factorizing code with a two-term factor 1 + w is generated from
+      prefix and suffix codes. DeFeliceLetterCode/TwoTermFactor.lean and
+      DeFeliceLetterCodePalomar.two_term_factor_generatedPos provide a
+      self-contained formal proof used in the sharp lower bound.
+  - title: On a complete set of operations for factorizing codes
+    type: paper
+    authors: [Clelia De Felice]
+    location: https://doi.org/10.1051/ita:2005040
+    relationship: background
+    note: >-
+      RAIRO Theoretical Informatics and Applications 40 (2006), 29–52. States
+      Problem 3.1 (p. 39) refuted by Theorem 1, defines composition and
+      integral shared-factor substitution (§2.5), recalls the two-term-factor
+      theorem (§2.5, p. 37), and gives a 256-word binary obstruction without a
+      letter (§3.2). The proved 13-word witness and minimality argument are
+      independent of the §3.2 construction.
+  - title: Codes and Automata
+    type: book
+    authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
+    location: https://www.cambridge.org/9780521888318
+    relationship: background
+    note: >-
+      Encyclopedia of Mathematics and its Applications 129, Cambridge
+      University Press, 2009. Context comparison for an indecomposable
+      letter-containing code built by substitution (Example 14.1.3 and
+      Exercise 14.1.7) and background for Reutenauer's factorization theorem
+      in the bundled prerequisite modules.
+  - title: Finite completions via factorizing codes
+    type: paper
+    authors: [Clelia De Felice]
+    location: https://doi.org/10.1142/S0218196707003871
+    relationship: background
+    note: >-
+      International Journal of Algebra and Computation 17 (2007), 715–760.
+      Context comparison (p. 715) on realizing a prescribed layer in some
+      factorizing code.
+
+related_formalizations:
+  - id: https://github.com/egilburg/aimath/tree/b8997bed4405d345560e0d44026f3a4bdf360f6d/defelice_factorizing_codes_with_a_letter/lean
+    relationship: adapts
+    note: >-
+      The standalone r5 Lean 4.33.1 supplement supplied the 18 mathematical
+      modules across BinaryNonfreeFactorization, BoundedCodeFactors,
+      ReutenauerFactorization, and DeFeliceLetterCode for this v4.37.1 port.
+
+status:
+  scope: >-
+    Complete mathematical scope of the r5 report's formal claims: Theorem 1
+    (sharp minimum 1 + 12(q - 1) over every finite alphabet of size q ≥ 2,
+    universal lower bound covering all finite maximal positively factorizing
+    codes without assuming a single-letter codeword, prescribed-letter
+    attaining witnesses in both positive and integral shared-factor
+    substitution regimes and both orientations, binary specialization q = 2,
+    and unary singleton characterization q = 1), the displayed 13-word binary
+    witness table and non-prefix/non-suffix/non-generation properties
+    (Section 3), Lemma 2 (uniqueness of normalized integral factors P₁₃ and
+    S₁₃ of C₁₃), De Felice's two-term-factor generation theorem (Section 4),
+    and the 3 × 3 factor reduction to composition (Section 4). The historical
+    205-word intermediate example mentioned in Section 2 prose and external
+    literature comparisons remain outside the declared formal endpoints.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: Lean module-system port, exact statement comparison, and build and axiom checks.
+  notes: >-
+    The source report credits AI for the original mathematics and GPT 6.2 Astra
+    and Gemini Neon for joint mathematical review of the report. This Lean port
+    reuses the 18 library modules across BinaryNonfreeFactorization/,
+    BoundedCodeFactors/, ReutenauerFactorization/, and DeFeliceLetterCode/ and
+    the CC BY 4.0 license from the r5 supplement and ports them to Lean v4.37.1
+    with module headers and Palomar Comparator entrypoints. The source report
+    contains its full AI disclosure. The public formalization is maintained in
+    https://github.com/egilburg/aimath.
+
+fidelity:
+  divergences: >-
+    In the rendered r5 PDF, Section 1 is the opening Document status and AI
+    disclosure section, so the mathematical results appear in Sections 2–5
+    (Theorem 1 in Section 2, the 13-word binary witness and Lemma 2 in
+    Section 3, De Felice's two-term-factor theorem and the 3 × 3 lower bound
+    in Section 4, and the larger-alphabet lift and unary case in Section 5).
+    Challenge.lean defines noncommutative formal power series directly as
+    WordSeries A := List A → ℤ (definitionally equivalent to the library's
+    1-field structure FPS A ℤ) and defines a standalone BinLet inductive type
+    bridged via equivalence in Solution.lean so Challenge.lean depends only on
+    Mathlib. All 55 original r5 library declarations (including constant-term
+    normalization, factor irreducibility, step obstructions, and restriction
+    lemmas) remain audited in Audit.lean alongside all 9 Comparator endpoints.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The r5 provenance and claim map record review of the written arguments and
+    the earlier Lean 4.33.1 verification. Machine-checked in Lean v4.37.1 with
+    Audit.lean (-DwarningAsError=true) and sandboxed lake comparator --paranoid
+    across all 6 independent kernels (reproducible in Linux with bubblewrap),
+    plus independent read-back review of all 9 Challenge/Solution statements
+    against the r5 report. Details are recorded in verification/PORT.md.
+    Independent human expert review is unrecorded.
+
+alignment:
+  namespace: DeFeliceLetterCodePalomar
+  statements:
+    - source: Theorem 1 (complete sharp minimum 1 + 12(q - 1) for q ≥ 2 and unary boundary q = 1)
+      lean: DeFeliceLetterCodePalomar.theorem_1_main
+      module: Solution
+      status: proved
+    - source: Theorem 1 (general sharp minimum 1 + 12(q - 1) for every finite alphabet q ≥ 2)
+      lean: DeFeliceLetterCodePalomar.theorem_1_sharp_minimum
+      module: Solution
+      status: proved
+    - source: Theorem 1 (binary specialization q = 2, sharp minimum 13)
+      lean: DeFeliceLetterCodePalomar.theorem_1_binary_sharp_minimum
+      module: Solution
+      status: proved
+    - source: Theorem 1 / Section 5 (prescribed-letter minimizing witness of size 1 + 12(q - 1) for q ≥ 2)
+      lean: DeFeliceLetterCodePalomar.theorem_1_prescribed_letter
+      module: Solution
+      status: proved
+    - source: Theorem 1 / Section 5 (unary singleton boundary q = 1)
+      lean: DeFeliceLetterCodePalomar.theorem_1_unary
+      module: Solution
+      status: proved
+    - source: Section 3 (displayed 13-word binary witness C₁₃, table match, non-prefix/non-suffix, non-generation)
+      lean: DeFeliceLetterCodePalomar.binary_witness_13
+      module: Solution
+      status: proved
+    - source: Lemma 2 (uniqueness of normalized integral factors P₁₃ and S₁₃ for C₁₃)
+      lean: DeFeliceLetterCodePalomar.lemma_2_unique_factors
+      module: Solution
+      status: proved
+    - source: Section 4 (De Felice's two-term-factor positive generation theorem)
+      lean: DeFeliceLetterCodePalomar.two_term_factor_generatedPos
+      module: Solution
+      status: proved
+    - source: Section 4 (3 × 3 factor reduction to positive generation)
+      lean: DeFeliceLetterCodePalomar.three_by_three_generatedPos
+      module: Solution
+      status: proved
