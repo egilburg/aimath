@@ -11,12 +11,12 @@
   },
   "license": "CC-BY-4.0",
   "professional_mathematical_review": false,
-  "public_url": "https://github.com/egilburg/aimath/tree/fff0f00fe6b7a0b81690667fdec97b86c4da816b/sofic_markov_order",
-  "immutable_snapshot": "fff0f00fe6b7a0b81690667fdec97b86c4da816b",
+  "public_url": "https://github.com/egilburg/aimath/tree/sofic_markov_order-r3/sofic_markov_order",
+  "immutable_snapshot": "eb0992eb84a3eb2ccb7fd224e2fc486fea9d6f81",
   "previous_public_version": {
-    "version": "2026-09-08-r1",
-    "commit": "735383665b012b5b2d30450735ed062fde7bd030",
-    "url": "https://github.com/egilburg/aimath/tree/735383665b012b5b2d30450735ed062fde7bd030/sofic_markov_order"
+    "version": "2026-09-08-r2",
+    "commit": "fff0f00fe6b7a0b81690667fdec97b86c4da816b",
+    "url": "https://github.com/egilburg/aimath/tree/fff0f00fe6b7a0b81690667fdec97b86c4da816b/sofic_markov_order"
   },
   "changes": "Presentation/disclosure-only report edition; mathematical claims and Lean sources unchanged from r2.",
   "verification": {
@@ -25,7 +25,7 @@
     "provenance": "verification/PROVENANCE.json",
     "checksums": "verification/SHA256SUMS"
   },
-  "inventory_algorithm": "SHA-256 of every public package file except PUBLICATION.json itself; no private research archive included.",
+  "inventory_algorithm": "SHA-256 of each package file except PUBLICATION.json and SHA256SUMS. SHA256SUMS also covers PUBLICATION.json.",
   "files": [
     {
       "path": ".gitignore",
@@ -44,8 +44,8 @@
     },
     {
       "path": "README.txt",
-      "bytes": 2256,
-      "sha256": "b1b63bfe365dba91fdc1a116b443ebf7429a763258d27892d1a74ba1f56f311c"
+      "bytes": 2680,
+      "sha256": "b5c43caede3b01be2cecd083d60615e7838f3fda15bb45737ab0582bf5d52ba7"
     },
     {
       "path": "THIRD_PARTY_NOTICES.txt",
@@ -369,17 +369,35 @@
     }
   ],
   "supporting_documentation": {
-    "revision": "2026-09-09",
-    "scope": "Public documentation and inventory cleanup; manuscript and formal proof revision remain r2.",
-    "identity": "The containing Git commit identifies the current supporting files; immutable_snapshot identifies the original r2 publication."
+    "revision": "2026-12-25",
+    "scope": "Linked the coauthored preprint, verified the r3 edition links and refreshed the inventories. The r3 manuscript and Lean sources are unchanged.",
+    "identity": "The containing Git commit identifies these supporting files. The edition tag identifies the original r3 release."
   },
   "document_type": "AI-generated mathematical report",
   "date": "2026-09-10",
   "edition_tag": {
     "name": "sofic_markov_order-r3",
-    "status": "pending_creation"
+    "status": "verified",
+    "target": "eb0992eb84a3eb2ccb7fd224e2fc486fea9d6f81"
   },
   "edition_change_class": "presentation_and_disclosure_only",
   "mathematics_changed": false,
-  "lean_changed": false
+  "lean_changed": false,
+  "earlier_public_versions": [
+    {
+      "version": "2026-09-08-r1",
+      "commit": "735383665b012b5b2d30450735ed062fde7bd030",
+      "url": "https://github.com/egilburg/aimath/tree/735383665b012b5b2d30450735ed062fde7bd030/sofic_markov_order"
+    }
+  ],
+  "related_publications": [
+    {
+      "title": "Sofic measures",
+      "relationship": "coauthored_preprint",
+      "arxiv_id": "2604.11212",
+      "public_url": "https://arxiv.org/abs/2604.11212",
+      "compared_version": "v2",
+      "scope": "Version 2 gives the same sharp finite Markov order bound and attains it on three letters in every dimension n ≥ 2."
+    }
+  ]
 }

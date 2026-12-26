@@ -30,6 +30,8 @@ The r5 edition of [*Recognizing abstractly free subalgebras*](https://github.com
 
 The r5 edition of [*Abstract freeness, finite presentability, and growth in free associative algebras*](https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r5/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/ae9b9c9b87d56c590ca2a128d27a2bbeeb8d18d6/undecidability_of_abstract_freeness_on_two_letters) of Theorems 1 and 2, `Π⁰₁`-completeness of homogeneous freeness, `Σ⁰₂`-completeness and nonfree-promised separation of finite presentability and Hilbert-series rationality/algebraicity, binary quadratic FP decision over `𝔽₂` and free-basis classification over `ℚ`, Propositions 3, 5, and 6, the minimal four-rule example, binary cubic specialization, Corollary 4, and the exact 12-marker PCP reductions.
 
+The r3 report [*Sharp Finite Markov Order in Intrinsic Sofic Dimension*](https://github.com/egilburg/aimath/tree/sofic_markov_order-r3/sofic_markov_order) gives the sharp bound for finite Markov order. Version 2 of the [coauthored arXiv preprint *Sofic measures*](https://arxiv.org/abs/2604.11212) shows that three letters suffice to attain it.
+
 The reports are project artifacts for inspection and reproduction. Each opens with a document status and AI disclosure section and credits prior work in the text and bibliography.
 
 [CC BY 4.0](LICENSE.txt) applies to rights that can be granted. Each package records its third-party notices and license exceptions.
