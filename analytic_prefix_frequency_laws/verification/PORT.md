@@ -3,9 +3,7 @@
 This document records the migration of the standalone `r2` Lean 4.33.1 supplement
 for *Analytic laws for recognizable prefix frequencies* (public edition commit
 `eb0992eb84a3eb2ccb7fd224e2fc486fea9d6f81`, path
-`analytic_prefix_frequency_laws/lean`, plus `SourceInitialGapWeights.lean` from
-the original Lean 4.33.1 development commit
-`73edf1d96438cde89dbac16c70106003b35d2f06`) to the shared Public Lean / Palomar
+`analytic_prefix_frequency_laws/lean`) to the shared Public Lean / Palomar
 `v4.37.1` format.
 
 ## Toolchain and dependency pins
@@ -17,10 +15,9 @@ the original Lean 4.33.1 development commit
 
 ## Key migration adjustments (`v4.33.1` → `v4.37.1` + Palomar module format)
 
-1. Added `SierpinskiFormal/SourceInitialGapWeights.lean` (verified byte-identical
-   to the original Lean 4.33.1 formal source commit
-   `73edf1d96438cde89dbac16c70106003b35d2f06`) alongside the 270 modules from the
-   `r2` standalone closure, plus root `SierpinskiFormal.lean` importing
+1. Ported the 270 modules in the public `r2` closure and adapted the additional
+   `SierpinskiFormal/SourceInitialGapWeights.lean` module from the original
+   Lean 4.33.1 development. The root `SierpinskiFormal.lean` imports
    `SierpinskiFormal.SourceInitialGapWeights` and
    `SierpinskiFormal.ModuleOneMarkerAtomicLaw` (271 library modules + root +
    `Challenge.lean` + `Solution.lean` + `Audit.lean` = 275 tracked `.lean` files).
@@ -58,9 +55,9 @@ the original Lean 4.33.1 development commit
    explicit bridges to `SierpinskiFormal`) and `comparator.json` listing all 11
    endpoints with `permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]`.
 5. Built `Audit.lean` (`module` header) checking all 11
-   `AnalyticPrefixFrequencyLawsPalomar` Comparator endpoints alongside all 17
-   original `r2` `SierpinskiFormal` audited declarations (28 transitive axiom
-   checks total).
+   `AnalyticPrefixFrequencyLawsPalomar` Comparator endpoints alongside 17 library
+   declarations, including all 8 audited in the `r2` supplement `ReportProof.lean`
+   and 9 additional declarations (28 transitive axiom checks in total).
 6. Aligned all section, theorem, and equation references in `Challenge.lean`,
    `Solution.lean`, `README.md`, `formalization.yaml`, and
    `verification/CLAIM_MAP.md` with the rendered PDF numbering (Section 1 =
@@ -73,8 +70,8 @@ the original Lean 4.33.1 development commit
 - **Clean full build**: `rm -rf .lake/build && LAKE_ARTIFACT_CACHE=false lake build`
   PASS (7,835 jobs, 0 errors, **0 warnings** outside `Challenge.lean`).
 - **Strict axiom and type audit**: `lake env lean -DwarningAsError=true Audit.lean`
-  PASS (exit 0, 28 transitive axiom checks — 11 Comparator endpoints + 17 original
-  library declarations — all strictly subsets of
+  PASS (exit 0, 28 transitive axiom checks — 11 Comparator endpoints + 17
+  library declarations — each depending on exactly
   `{propext, Classical.choice, Quot.sound}`, 0 disallowed axioms).
 - **Sandboxed 6-kernel Comparator check**: `lake comparator --paranoid` (Linux
   `bubblewrap` sandbox, 564s wall time):

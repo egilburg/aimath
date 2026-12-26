@@ -173,8 +173,8 @@ fidelity:
     imports, without exposing internal Banach-space BoundedContinuousFunction
     wrappers; Solution.lean bridges these definitions to SierpinskiFormal's
     Banach-space analytic theorems via AnalyticAt.congr on open neighborhoods.
-    All 17 original library audit declarations (including all 8 endpoints from
-    r2 ReportProof.lean) remain checked in Audit.lean alongside all 11
+    Audit.lean checks 17 library declarations (all 8 from the r2 audit in
+    ReportProof.lean and 9 additional declarations) alongside all 11
     Comparator endpoints (28 transitive axiom checks total).
 
 review:
