@@ -14,30 +14,30 @@
   "verification": "verification/PROVENANCE.json",
   "report": "deciding_abstract_freeness_in_free_associative_algebras.pdf",
   "formalization": {
-    "project": "https://github.com/egilburg/aimath/tree/1133851c562ff6070281f6c98276e3193ad1feee/deciding_abstract_freeness",
-    "revision": "1133851c562ff6070281f6c98276e3193ad1feee",
-    "claim_map": "https://github.com/egilburg/aimath/blob/1133851c562ff6070281f6c98276e3193ad1feee/deciding_abstract_freeness/verification/CLAIM_MAP.md",
-    "verification": "https://github.com/egilburg/aimath/blob/1133851c562ff6070281f6c98276e3193ad1feee/deciding_abstract_freeness/verification/PORT.md",
+    "project": "https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/deciding_abstract_freeness",
+    "revision": "bfc66e1165e9bd1462072945d9a2edf3e99caa13",
+    "claim_map": "https://github.com/egilburg/aimath/blob/bfc66e1165e9bd1462072945d9a2edf3e99caa13/deciding_abstract_freeness/verification/CLAIM_MAP.md",
+    "verification": "https://github.com/egilburg/aimath/blob/bfc66e1165e9bd1462072945d9a2edf3e99caa13/deciding_abstract_freeness/verification/PORT.md",
     "lean": "leanprover/lean4:v4.37.1",
     "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-    "proof_hashes": "https://github.com/egilburg/aimath/blob/1133851c562ff6070281f6c98276e3193ad1feee/deciding_abstract_freeness/verification/PROOF_SHA256SUMS",
+    "proof_hashes": "https://github.com/egilburg/aimath/blob/bfc66e1165e9bd1462072945d9a2edf3e99caa13/deciding_abstract_freeness/verification/PROOF_SHA256SUMS",
     "comparator_path": "deciding_abstract_freeness/comparator.json"
   },
   "review": "The written arguments and attribution carry forward from r4. Lean 4.37.1 verifies 10 mapped Comparator statements and 50 audited declarations. No human expert review recorded.",
   "files_sha256": {
-    "CORRECTIONS.txt": "65e15c32bc17cd3c6c267864a0c034c0eeba744216efe97b0bd7f691f91ae179",
+    "CORRECTIONS.txt": "c2bea866ffd523763186c12dce0f852afe4546fb68180e5a91a0201113adfe30",
     "LICENSE.txt": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
-    "README.txt": "ddb50aa0a37251b71a69e69505a819b13329b27a21e8f7c0defba6992439f7f4",
+    "README.txt": "54a8500029889a5833207c5acb12b55dea776dca2f9ea23df5b70fafdd5a13b5",
     "THIRD_PARTY_NOTICES.txt": "c6077310439b2fa9aa83413eb22cf88e72a9470bb496e3c0c128e08e80013c0a",
     "build_report.sh": "741010abd6cfdfaa6ec9332e5e3065bfc77f6a0379edd7f7489a01c17357f199",
     "citation.bib": "d879ab71afbfa3a3aafc9f3c6bfb8c650fe8afd02eb240c6af68d55884768186",
-    "deciding_abstract_freeness_in_free_associative_algebras.pdf": "59eed34051e83511d50514dd7a0ccf3c81881202e9b7f8f573905f95694cd1d1",
-    "deciding_abstract_freeness_in_free_associative_algebras.tex": "99ae4a3b2180c0ec314a163ccd9d5e0a38270a942534e03019c9fc7555a34465",
+    "deciding_abstract_freeness_in_free_associative_algebras.pdf": "1c7c221532e7053c85d32dfb234888dd0211663d620607b3e36f8df875c4122c",
+    "deciding_abstract_freeness_in_free_associative_algebras.tex": "676a75e77e5152857148bc401eb8d0aab044c540bbafa8e17fbfb711c1379e51",
     "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
-    "verification/BUILD_AND_AUDITS.txt": "3d10483dbc29a9635ed36428697fb3fbd9e1632ec71eb51eac9f4e39675f346a",
-    "verification/CLAIM_MAP.txt": "31fb414c4a1ac4eaa34a65067df8e798c2dd8ff0e938c5d066ab7c58523a4904",
+    "verification/BUILD_AND_AUDITS.txt": "2236906919157ae8ed876f5ca16dbaab350088e447f8abeaa5b5cd21f65f3ed8",
+    "verification/CLAIM_MAP.txt": "5bc3f61f7452d017a9ad15cdfe1501f39a608be8af36817e0fd42b5e00c91217",
     "verification/DECLARATIONS.txt": "6f784985cd25abdbb3e4539f4629087768575b007ba2f78eb0924df63d10106c",
-    "verification/PROVENANCE.json": "53f21f8dbd976b60785b2ce946ab8fe7890052807b52dad421d7589221627592",
-    "verification/source_closure.json": "83bbf3101c8969b46609f7a450065a07233c724b284551fc7ef46957603042ba"
+    "verification/PROVENANCE.json": "f1d2cb3550832fd763e8a74972cd17a91188bb1145d08dbb000e3368aecbcfea",
+    "verification/source_closure.json": "5cea423a223f6bbd97b7fe3882bed52d8c3c0e99c3409043c972f8b4d84d0d97"
   }
 }

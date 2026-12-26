@@ -2,12 +2,12 @@
   "id": "undecidability_of_abstract_freeness_on_two_letters",
   "edition": "r5",
   "released_on": "2026-12-26",
-  "manuscript_sha256": "cb9220bf15df56860c3b0a2a1e1355071efb1ccb24eee329512906d400a30b02",
+  "manuscript_sha256": "cc8864aee78fde7ced200936b5cef49faa3af406d0a1e023d5bdc940c38f4cb3",
   "manuscript_pages": 18,
   "standalone_lean": {
     "repository": "egilburg/aimath",
     "branch": "lean",
-    "commit": "1133851c562ff6070281f6c98276e3193ad1feee",
+    "commit": "bfc66e1165e9bd1462072945d9a2edf3e99caa13",
     "path": "undecidability_of_abstract_freeness_on_two_letters",
     "toolchain": "leanprover/lean4:v4.37.1",
     "mathlib_rev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
@@ -69,9 +69,9 @@
     "command": "./build_report.sh",
     "engine": "pdfTeX-1.40.26",
     "outcome": "Two clean builds in the same environment gave identical PDF bytes. All 18 pages matched the staged edition in text and rendering. Checked 21 distinct external links against the staged targets with the updated proof commit. The final pass had no warnings or overfull boxes.",
-    "pdf_sha256": "cb9220bf15df56860c3b0a2a1e1355071efb1ccb24eee329512906d400a30b02",
+    "pdf_sha256": "cc8864aee78fde7ced200936b5cef49faa3af406d0a1e023d5bdc940c38f4cb3",
     "source_sha256": {
-      "undecidability_of_abstract_freeness_on_two_letters.tex": "264046b88a32f21e5da52ddfcc79f0a3fa87af1f3b1a488d7c107e197625d172",
+      "undecidability_of_abstract_freeness_on_two_letters.tex": "8859c9048057d283e4469c028573a880de8ad159f02c25f5dd437ae7f294f57d",
       "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
       "build_report.sh": "3bc18a603735ea4e074b3b0b17adbad7a47af41fef1e77bd574343cdd1f63c73"
     }

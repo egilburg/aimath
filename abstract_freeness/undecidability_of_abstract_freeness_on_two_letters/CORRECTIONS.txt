@@ -6,7 +6,7 @@ earlier Cordero-supervised unrestricted two-letter undecidability theorem and
 unweighted graph criterion), removes the legacy bundled lean/ supplement,
 updates the disclosure template and deterministic pdflatex build script, and
 links to the standalone Lean 4.37.1 formalization at commit
-1133851c562ff6070281f6c98276e3193ad1feee.
+bfc66e1165e9bd1462072945d9a2edf3e99caa13.
 
 Please include the title, edition, affected statement or page and any
 reproducible evidence when reporting a correction. The corrections route for

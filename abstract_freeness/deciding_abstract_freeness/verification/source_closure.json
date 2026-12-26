@@ -1,7 +1,7 @@
 {
   "scope": "Public report source files and linked standalone Lean 4.37.1 proof project.",
   "repository": "egilburg/aimath",
-  "revision": "1133851c562ff6070281f6c98276e3193ad1feee",
+  "revision": "bfc66e1165e9bd1462072945d9a2edf3e99caa13",
   "project_path": "deciding_abstract_freeness",
   "entrypoint": "deciding_abstract_freeness/Challenge.lean",
   "solution": "deciding_abstract_freeness/Solution.lean",
@@ -14,7 +14,7 @@
   "inputs": [
     {
       "file": "deciding_abstract_freeness_in_free_associative_algebras.tex",
-      "sha256": "99ae4a3b2180c0ec314a163ccd9d5e0a38270a942534e03019c9fc7555a34465"
+      "sha256": "676a75e77e5152857148bc401eb8d0aab044c540bbafa8e17fbfb711c1379e51"
     },
     {
       "file": "disclosure.tex",

@@ -1,7 +1,7 @@
 {
   "scope": "Public report source files and linked standalone Lean 4.37.1 proof project.",
   "repository": "egilburg/aimath",
-  "revision": "1133851c562ff6070281f6c98276e3193ad1feee",
+  "revision": "bfc66e1165e9bd1462072945d9a2edf3e99caa13",
   "project_path": "defelice_factorizing_codes_with_a_letter",
   "entrypoint": "defelice_factorizing_codes_with_a_letter/Challenge.lean",
   "solution": "defelice_factorizing_codes_with_a_letter/Solution.lean",
@@ -14,7 +14,7 @@
   "inputs": [
     {
       "file": "defelice_factorizing_codes_with_a_letter.tex",
-      "sha256": "675c748ef81d9fc2e2d0a7c6b3eea44a5d04dbe699d121b9f3848bb6ca188244"
+      "sha256": "5f14a2db0c07de386ccb9e62fbe8300e183d5a212abcd683345a758ecef68528"
     },
     {
       "file": "disclosure.tex",

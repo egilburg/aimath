@@ -2,10 +2,10 @@ CLAIM MAP
 Revision r5 · 2026-12-25
 
 Standalone Lean 4.37.1 proof project:
-https://github.com/egilburg/aimath/tree/1133851c562ff6070281f6c98276e3193ad1feee/undecidability_of_abstract_freeness_on_two_letters
+https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/undecidability_of_abstract_freeness_on_two_letters
 
 Detailed Markdown claim map:
-https://github.com/egilburg/aimath/blob/1133851c562ff6070281f6c98276e3193ad1feee/undecidability_of_abstract_freeness_on_two_letters/verification/CLAIM_MAP.md
+https://github.com/egilburg/aimath/blob/bfc66e1165e9bd1462072945d9a2edf3e99caa13/undecidability_of_abstract_freeness_on_two_letters/verification/CLAIM_MAP.md
 
 Reading the proof. The 16 statements below are the ones independently
 compared. Some specialize the field, rank or tape alphabet. The general

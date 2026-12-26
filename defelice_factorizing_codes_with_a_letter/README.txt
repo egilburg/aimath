@@ -15,7 +15,7 @@ verification/BUILD_AND_AUDITS.txt for build and replay commands and
 verification/CLAIM_MAP.txt for the precise Lean coverage. This edition
 replaces the bundled r5 Lean 4.33.1 supplement with links to the standalone
 Lean 4.37.1 proof project at:
-https://github.com/egilburg/aimath/tree/1133851c562ff6070281f6c98276e3193ad1feee/defelice_factorizing_codes_with_a_letter
+https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/defelice_factorizing_codes_with_a_letter
 No human expert review is recorded.
 
 For citation use citation.bib. See CORRECTIONS.txt for versioned corrections.

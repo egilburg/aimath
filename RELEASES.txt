@@ -472,7 +472,7 @@ q = 1), the displayed 13-word binary witness, Lemma 2 (normalized integral
 factor uniqueness), De Felice's two-term-factor theorem, and the 3 x 3 factor
 reduction, exposing nine statements through Comparator.
 Edition archive: https://github.com/egilburg/aimath/tree/defelice_factorizing_codes_with_a_letter-r6/defelice_factorizing_codes_with_a_letter
-Standalone Lean proof: https://github.com/egilburg/aimath/tree/1133851c562ff6070281f6c98276e3193ad1feee/defelice_factorizing_codes_with_a_letter
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/defelice_factorizing_codes_with_a_letter
 
 2026-12-25-r5 — Recognizing abstractly free subalgebras
 
@@ -490,7 +490,7 @@ appendix transition rows, the homogeneous degree-k/2k binary encoding and
 |A| >= 2 embedding, and the unary decision procedure, exposing ten statements
 through Comparator (with 50 audited declarations in Audit.lean).
 Edition archive: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r5/abstract_freeness/deciding_abstract_freeness
-Standalone Lean proof: https://github.com/egilburg/aimath/tree/1133851c562ff6070281f6c98276e3193ad1feee/deciding_abstract_freeness
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/deciding_abstract_freeness
 
 2026-12-25-r5 — Abstract freeness, finite presentability, and growth in free associative algebras
 
@@ -514,4 +514,4 @@ relation-degree bound for the exact 12-marker PCP outputs), and the exact
 include the general field, rank and alphabet versions. The claim map identifies
 the specializations used by Comparator.
 Edition archive: https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r5/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters
-Standalone Lean proof: https://github.com/egilburg/aimath/tree/1133851c562ff6070281f6c98276e3193ad1feee/undecidability_of_abstract_freeness_on_two_letters
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/undecidability_of_abstract_freeness_on_two_letters
