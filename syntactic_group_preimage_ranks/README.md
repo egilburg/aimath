@@ -2,14 +2,17 @@
 
 Unconditional Lean `v4.37.1` (module-system) formalization of *Preimage ranks of
 syntactic groups: A counterexample and a sharp bound for finite prefix codes*
-(Draft 1, 26 December 2026), disproving the rank conjecture in Perrin–Rindone,
+(r1, 26 December 2026), disproving the rank conjecture in Perrin–Rindone,
 *On syntactic groups* (2003), equation (1).
 
 - **Toolchain:** `leanprover/lean4:v4.37.1`
 - **Mathlib:** `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`
 - **License:** CC BY 4.0 (`LICENSE.txt`; see `THIRD_PARTY_NOTICES.txt`)
-- **Axioms:** strictly a subset of `{propext, Classical.choice, Quot.sound}`
+- **Axioms:** contained in `{propext, Classical.choice, Quot.sound}`
 - **Sorry count:** 0 outside the deliberate theorem holes in `Challenge.lean`
+
+The `section_*` names count only mathematical sections. They correspond to
+Sections 2–5 of r1. See the [claim map](verification/CLAIM_MAP.md).
 
 ## Main results
 
@@ -38,8 +41,8 @@ All 8 headline theorems are unfolded directly from Mathlib primitives in
    `d = |im e| > 0`, and every subgroup `G ≤ H_e`.
 5. `section_3_minimality_corollary` — Noncyclic `H_e` requires `d ≥ 3`; for
    `d = n - 1` (`r_H ≤ 2`) and `d > n - 1` (`r_H ≤ 1`), `n - 1 ≥ d(r_H - 1)`
-   holds, so `n = 5` is smallest among prefix counterexamples with a noncyclic
-   maximal subgroup.
+   holds, so `n = 5` is minimal for prefix counterexamples where the
+   tested group `G = H_e` is itself a noncyclic maximal subgroup.
 6. `section_4_simultaneous_sharpness_family` — For every `m ≥ 2`, the binary
    bifix code `X_m = {b^m} ∪ {b^i a b^{m-1-σ(i)} : i ∈ ZMod m}` of size `m + 1`
    attains equality simultaneously for every nonempty `I ⊆ ZMod m` (`1 ≤ d ≤ m`)
@@ -88,6 +91,6 @@ sha256sum -c verification/PROOF_SHA256SUMS
 
 ## Scope note
 
-The open arbitrary-code extension mentioned at the end of Section 4 (extending
+The open arbitrary-code extension mentioned at the end of Section 5 (extending
 the prefix-code upper bound to arbitrary finite codes beyond prefix codes) is
-not proved in the source draft and is out of scope here.
+not proved in the report and is out of scope here.

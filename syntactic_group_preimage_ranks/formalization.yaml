@@ -5,7 +5,7 @@ project:
   description: >-
     Formalizes the complete unconditional contents of the original proof
     "Preimage ranks of syntactic groups: A counterexample and a sharp bound for
-    finite prefix codes" (Draft 1, 26 December 2026), disproving the rank
+    finite prefix codes" (r1, 26 December 2026), disproving the rank
     conjecture in Perrin and Rindone, "On syntactic groups" (2003), equation (1).
     For any nonempty finite prefix code X of size n, trim minimal partial
     deterministic decoder of X*, idempotent e in its syntactic monoid with image
@@ -15,7 +15,7 @@ project:
     throughout for every 1 ≤ d < n and every G ≤ S_d on a single binary bifix
     code X_{n-1}. Includes the explicit 5-word binary bifix counterexample
     X = {a^7, ba^3, aba, a^2ba^2, a^3b} (d = 3, H = S_3, r_H = 3, 4 < 6),
-    minimality of n = 5 among prefix counterexamples with noncyclic H,
+    minimality of n = 5 among prefix counterexamples with G = H and noncyclic H,
     graph loop-generation, Nielsen-Schreier freeness, Schreier's index-rank
     formula, the concrete X_4 instance (d = 3, r_H = 5, 4 < 12), and the
     boundary sharpness cases m = d = 1 and d > m ≥ 0.
@@ -32,8 +32,8 @@ sources:
     type: original-proof
     relationship: other
     note: >-
-      Original proof developed directly in this project (Draft 1, 26 December
-      2026; not yet published as an external preprint). Proves Sections 1-4
+      Original proof developed directly in this project (r1, 26 December
+      2026). Proves the main results of Sections 2-5
       unconditionally in Lean v4.37.1.
   - title: On syntactic groups
     type: paper
@@ -44,8 +44,8 @@ sources:
     note: >-
       Bull. Belg. Math. Soc. Simon Stevin 10, suppl. (2003), 749-759. States the
       rank conjecture n - 1 ≥ d(r_G - 1) as equation (1) on p. 751 (disproved
-      here by the 5-word binary bifix code in Section 2) and proves d ≤ n - 1
-      for prefix codes in Theorem 5 (p. 752).
+      here by the 5-word binary bifix code in Section 3) and proves d ≤ n - 1
+      for non-special groups of prefix codes in Theorem 5 (p. 752).
   - title: Codes and Automata
     type: book
     authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
@@ -67,16 +67,16 @@ sources:
 status:
   scope: >-
     Complete unconditional formalization of all mathematical claims in Sections
-    1-4 of Draft 1 (26 December 2026): syntactic congruence and faithful local
-    action (Section 1), 5-word binary bifix counterexample with folded 7-vertex
+    2-5 of r1 (26 December 2026): syntactic congruence and faithful local
+    action (Section 2), 5-word binary bifix counterexample with folded 7-vertex
     9-edge graph, basis {a^7, ba^{-4}, aba^{-5}}, invertible basis change to
-    {t, u, v}, and 4 < 6 failure (Section 2), Nielsen-Schreier freeness,
+    {t, u, v}, and 4 < 6 failure (Section 3), Nielsen-Schreier freeness,
     directed-loop generation, spanning-tree rank bound and folded equality,
     Schreier's index-rank formula, prefix-code upper bound in ℤ, and minimality
-    corollary (Section 3), simultaneous sharpness family X_m for all m ≥ 2 with
+    corollary (Section 4), simultaneous sharpness family X_m for all m ≥ 2 with
     arbitrary I and G ≤ S_I, concrete X_4 instance (d = 3, r_H = 5), and
-    boundary sharpness cases m = d = 1 and d > m ≥ 0 (Section 4). The open
-    arbitrary-code extension noted at the end of Section 4 is out of scope.
+    boundary sharpness cases m = d = 1 and d > m ≥ 0 (Section 5). The open
+    arbitrary-code extension noted at the end of Section 5 is out of scope.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [Classical.choice, Quot.sound, propext]
@@ -106,7 +106,7 @@ fidelity:
     and Schreier formula are stated in ℤ so that (r_G : ℤ) - 1 holds even in the
     degenerate case r_H = 0 (e.g., e = id with no nonempty word permuting all
     states), where truncated ℕ subtraction would hide the exact identity.
-    Section 1 also covers the empty finite prefix code X = ∅ without requiring
+    Section 2 also covers the empty finite prefix code X = ∅ without requiring
     X.Nonempty.
 
 review:
@@ -115,41 +115,41 @@ review:
     Machine-checked with Lean v4.37.1, Audit.lean (-DwarningAsError=true), and
     local 6-kernel source-mode lake comparator --paranoid (bubblewrap), plus
     independent read-back review of all 8 Challenge/Solution statements against
-    the draft proof. Verification receipts are recorded in verification/PORT.md.
+    the r1 manuscript. Verification receipts are recorded in verification/PORT.md.
     Independent human expert review is unrecorded.
 
 alignment:
   namespace: SyntacticGroupPreimageRanksPalomar
   statements:
-    - source: Section 1 (Syntactic monoid, minimal decoder, and faithful local action)
+    - source: Section 2 (Syntactic monoid, minimal decoder, and faithful local action)
       lean: SyntacticGroupPreimageRanksPalomar.section_1_syntactic_monoid_and_faithful_action
       module: Solution
       status: proved
-    - source: Section 2 (5-word binary bifix counterexample, r_H = 3, 4 < 6)
+    - source: Section 3 (5-word binary bifix counterexample, r_H = 3, 4 < 6)
       lean: SyntacticGroupPreimageRanksPalomar.section_2_five_word_counterexample
       module: Solution
       status: proved
-    - source: Section 3.1 (Graph loop generation, Nielsen-Schreier, and Schreier's formula)
+    - source: Section 4 (Graph loop generation, Nielsen-Schreier, and Schreier's formula)
       lean: SyntacticGroupPreimageRanksPalomar.section_3_graph_rank_and_schreier
       module: Solution
       status: proved
-    - source: Section 3 (Main Theorem — sharp upper bound for finite prefix codes)
+    - source: Section 4 (Main Theorem — sharp upper bound for finite prefix codes)
       lean: SyntacticGroupPreimageRanksPalomar.section_3_prefix_code_upper_bound
       module: Solution
       status: proved
-    - source: Section 3 (Minimality Corollary — n = 5 is smallest with noncyclic H)
+    - source: Section 4 (Minimality Corollary — n = 5 is smallest with G = H and noncyclic H)
       lean: SyntacticGroupPreimageRanksPalomar.section_3_minimality_corollary
       module: Solution
       status: proved
-    - source: Section 4 (Simultaneous sharpness family X_m for every m ≥ 2)
+    - source: Section 5 (Simultaneous sharpness family X_m for every m ≥ 2)
       lean: SyntacticGroupPreimageRanksPalomar.section_4_simultaneous_sharpness_family
       module: Solution
       status: proved
-    - source: Section 4 (Concrete X_4 instance, d = 3, r_H = 5, 4 < 12)
+    - source: Section 5 (Concrete X_4 instance, d = 3, r_H = 5, 4 < 12)
       lean: SyntacticGroupPreimageRanksPalomar.section_4_x4_instance
       module: Solution
       status: proved
-    - source: Section 4 (Boundary sharpness cases m = d = 1 and d > m ≥ 0)
+    - source: Section 5 (Boundary sharpness cases m = d = 1 and d > m ≥ 0)
       lean: SyntacticGroupPreimageRanksPalomar.section_4_boundary_sharpness
       module: Solution
       status: proved
