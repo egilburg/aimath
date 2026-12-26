@@ -1,0 +1,820 @@
+@ComplexityFMCInclusion.univariate_cyclotomic_split : ∀ {n : ℕ},
+  1 ≤ n →
+    ∀ {P Q : Polynomial ℤ},
+      P * Q = ComplexityFMCInclusion.geomPoly n →
+        P.coeff 0 = 1 →
+          Q.coeff 0 = 1 →
+            ∃ S ⊆ n.divisors.erase 1,
+              P = ∏ d ∈ S, Polynomial.cyclotomic d ℤ ∧ Q = ∏ d ∈ n.divisors.erase 1 \ S, Polynomial.cyclotomic d ℤ
+@ComplexityFMCInclusion.square_code_split : ∀ {A : Type u_1} [Fintype A] {C : Set (List A)},
+  BoundedCodeFactors.IsMaximalCode C →
+    C.Finite →
+      ∀ {P Q : BoundedCodeFactors.WordSeries A ℤ} (hPfin : (BoundedCodeFactors.wsSupport P).Finite)
+        (hQfin : (BoundedCodeFactors.wsSupport Q).Finite),
+        P [] = 1 →
+          Q [] = 1 →
+            BoundedCodeFactors.wsSub (BoundedCodeFactors.wsChar C) BoundedCodeFactors.wsOne =
+                BoundedCodeFactors.wsMul P
+                  (BoundedCodeFactors.wsMul
+                    (BoundedCodeFactors.wsSub (BoundedCodeFactors.wsAlpha A) BoundedCodeFactors.wsOne) Q) →
+              ∀ {x : A},
+                List.replicate 2 x ∈ C →
+                  ReutenauerFactorization.wsEvalUnivariate x hPfin = 1 + Polynomial.X ∧
+                      ReutenauerFactorization.wsEvalUnivariate x hQfin = 1 ∨
+                    ReutenauerFactorization.wsEvalUnivariate x hPfin = 1 ∧
+                      ReutenauerFactorization.wsEvalUnivariate x hQfin = 1 + Polynomial.X
+@ComplexityFMCInclusion.lemma_1_fiber_marker_unique : ∀ {A : Type u_1} {C : Set (List A)},
+  BinaryNonfreeFactorization.IsCode C →
+    ∀ {u v h : A},
+      h ≠ u →
+        h ≠ v →
+          ∀ {n m : ℕ},
+            1 ≤ n →
+              1 ≤ m →
+                List.replicate n u ∈ C →
+                  List.replicate m v ∈ C →
+                    ∀ {i₁ j₁ i₂ j₂ : ℕ},
+                      List.replicate i₁ u ++ [h] ++ List.replicate j₁ v ∈ C →
+                        List.replicate i₂ u ++ [h] ++ List.replicate j₂ v ∈ C →
+                          i₁ % n = i₂ % n → j₁ % m = j₂ % m → i₁ = i₂ ∧ j₁ = j₂
+@ComplexityFMCInclusion.lemma_1_fiber_marker_conv : ∀ {A : Type u_1} [Fintype A] [DecidableEq A] {C : Set (List A)},
+  BoundedCodeFactors.IsMaximalCode C →
+    ∀ (hCfin : C.Finite) {P Q : BoundedCodeFactors.WordSeries A ℤ} (hPfin : (BoundedCodeFactors.wsSupport P).Finite)
+      (hQfin : (BoundedCodeFactors.wsSupport Q).Finite),
+      P [] = 1 →
+        Q [] = 1 →
+          BoundedCodeFactors.wsSub (BoundedCodeFactors.wsChar C) BoundedCodeFactors.wsOne =
+              BoundedCodeFactors.wsMul P
+                (BoundedCodeFactors.wsMul
+                  (BoundedCodeFactors.wsSub (BoundedCodeFactors.wsAlpha A) BoundedCodeFactors.wsOne) Q) →
+            ∀ {u v h : A},
+              h ≠ u →
+                h ≠ v →
+                  ∀ {n m : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m),
+                    List.replicate n u ∈ C →
+                      List.replicate m v ∈ C →
+                        ∀ (r : Fin n) (s : Fin m),
+                          ∑ a : Fin n,
+                              ∑ b : Fin m,
+                                (ComplexityFMCInclusion.coeffMod (ReutenauerFactorization.wsEvalUnivariate u hQfin) n
+                                      a *
+                                    if
+                                        (r - a, s - b) ∈
+                                          ComplexityFMCInclusion.markerFiberSet C hCfin u v h n m hn hm then
+                                      1
+                                    else 0) *
+                                  ComplexityFMCInclusion.coeffMod (ReutenauerFactorization.wsEvalUnivariate v hPfin) m
+                                    b =
+                            1
+@ComplexityFMCInclusion.lemma_1_fiber_marker_poly : ∀ {A : Type u_1} [Fintype A] [DecidableEq A] {C : Set (List A)},
+  BoundedCodeFactors.IsMaximalCode C →
+    ∀ (hCfin : C.Finite) {P Q : BoundedCodeFactors.WordSeries A ℤ} (hPfin : (BoundedCodeFactors.wsSupport P).Finite)
+      (hQfin : (BoundedCodeFactors.wsSupport Q).Finite),
+      P [] = 1 →
+        Q [] = 1 →
+          BoundedCodeFactors.wsSub (BoundedCodeFactors.wsChar C) BoundedCodeFactors.wsOne =
+              BoundedCodeFactors.wsMul P
+                (BoundedCodeFactors.wsMul
+                  (BoundedCodeFactors.wsSub (BoundedCodeFactors.wsAlpha A) BoundedCodeFactors.wsOne) Q) →
+            ∀ {u v h : A},
+              h ≠ u →
+                h ≠ v →
+                  ∀ {n m : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m),
+                    List.replicate n u ∈ C →
+                      List.replicate m v ∈ C →
+                        ∃ (A_poly : Polynomial (Polynomial ℤ)) (B_poly : Polynomial (Polynomial ℤ)),
+                          Polynomial.C (ReutenauerFactorization.wsEvalUnivariate u hQfin) *
+                                  ComplexityFMCInclusion.fiberBivariate
+                                    (ComplexityFMCInclusion.markerFiberSet C hCfin u v h n m hn hm) *
+                                Polynomial.map Polynomial.C (ReutenauerFactorization.wsEvalUnivariate v hPfin) -
+                              Polynomial.C (ComplexityFMCInclusion.geomPoly n) *
+                                Polynomial.map Polynomial.C (ComplexityFMCInclusion.geomPoly m) =
+                            Polynomial.C (Polynomial.X ^ n - 1) * A_poly + (Polynomial.X ^ m - 1) * B_poly
+@ComplexityFMCInclusion.lemma_1_fiber_nomarker_unique : ∀ {A : Type u_1} {C : Set (List A)},
+  BinaryNonfreeFactorization.IsCode C →
+    ∀ {u v : A},
+      u ≠ v →
+        ∀ {n m : ℕ},
+          1 ≤ n →
+            1 ≤ m →
+              List.replicate n u ∈ C →
+                List.replicate m v ∈ C →
+                  ∀ {i₁ j₁ i₂ j₂ : ℕ},
+                    0 < i₁ →
+                      0 < j₁ →
+                        0 < i₂ →
+                          0 < j₂ →
+                            List.replicate i₁ u ++ List.replicate j₁ v ∈ C →
+                              List.replicate i₂ u ++ List.replicate j₂ v ∈ C →
+                                i₁ % n = i₂ % n → j₁ % m = j₂ % m → i₁ = i₂ ∧ j₁ = j₂
+@ComplexityFMCInclusion.lemma_1_fiber_nomarker_conv : ∀ {A : Type u_1} [Fintype A] [DecidableEq A] {C : Set (List A)},
+  BoundedCodeFactors.IsMaximalCode C →
+    ∀ (hCfin : C.Finite) {P Q : BoundedCodeFactors.WordSeries A ℤ} (hPfin : (BoundedCodeFactors.wsSupport P).Finite)
+      (hQfin : (BoundedCodeFactors.wsSupport Q).Finite),
+      P [] = 1 →
+        Q [] = 1 →
+          BoundedCodeFactors.wsSub (BoundedCodeFactors.wsChar C) BoundedCodeFactors.wsOne =
+              BoundedCodeFactors.wsMul P
+                (BoundedCodeFactors.wsMul
+                  (BoundedCodeFactors.wsSub (BoundedCodeFactors.wsAlpha A) BoundedCodeFactors.wsOne) Q) →
+            ∀ {u v : A},
+              u ≠ v →
+                ∀ {n m : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m),
+                  List.replicate n u ∈ C →
+                    List.replicate m v ∈ C →
+                      ∀ (r : Fin n) (s : Fin m),
+                        ∑ a : Fin n,
+                            ∑ b : Fin m,
+                              (ComplexityFMCInclusion.coeffMod (ReutenauerFactorization.wsEvalUnivariate u hQfin) n a *
+                                  if (r - a, s - b) ∈ ComplexityFMCInclusion.nomarkerFiberSet C hCfin u v n m hn hm then
+                                    1
+                                  else 0) *
+                                ComplexityFMCInclusion.coeffMod (ReutenauerFactorization.wsEvalUnivariate v hPfin) m b =
+                          1
+@ComplexityFMCInclusion.lemma_1_fiber_nomarker_poly : ∀ {A : Type u_1} [Fintype A] [DecidableEq A] {C : Set (List A)},
+  BoundedCodeFactors.IsMaximalCode C →
+    ∀ (hCfin : C.Finite) {P Q : BoundedCodeFactors.WordSeries A ℤ} (hPfin : (BoundedCodeFactors.wsSupport P).Finite)
+      (hQfin : (BoundedCodeFactors.wsSupport Q).Finite),
+      P [] = 1 →
+        Q [] = 1 →
+          BoundedCodeFactors.wsSub (BoundedCodeFactors.wsChar C) BoundedCodeFactors.wsOne =
+              BoundedCodeFactors.wsMul P
+                (BoundedCodeFactors.wsMul
+                  (BoundedCodeFactors.wsSub (BoundedCodeFactors.wsAlpha A) BoundedCodeFactors.wsOne) Q) →
+            ∀ {u v : A},
+              u ≠ v →
+                ∀ {n m : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m),
+                  List.replicate n u ∈ C →
+                    List.replicate m v ∈ C →
+                      ∃ (A_poly : Polynomial (Polynomial ℤ)) (B_poly : Polynomial (Polynomial ℤ)),
+                        Polynomial.C (ReutenauerFactorization.wsEvalUnivariate u hQfin) *
+                                ComplexityFMCInclusion.fiberBivariate
+                                  (ComplexityFMCInclusion.nomarkerFiberSet C hCfin u v n m hn hm) *
+                              Polynomial.map Polynomial.C (ReutenauerFactorization.wsEvalUnivariate v hPfin) -
+                            Polynomial.C (ComplexityFMCInclusion.geomPoly n) *
+                              Polynomial.map Polynomial.C (ComplexityFMCInclusion.geomPoly m) =
+                          Polynomial.C (Polynomial.X ^ n - 1) * A_poly + (Polynomial.X ^ m - 1) * B_poly
+@ComplexityFMCInclusion.pins_orientation : ∀ {A : Type u_1} [Fintype A] [DecidableEq A] {C : Set (List A)},
+  BoundedCodeFactors.IsMaximalCode C →
+    C.Finite →
+      ∀ {P Q : BoundedCodeFactors.WordSeries A ℤ} (hPfin : (BoundedCodeFactors.wsSupport P).Finite)
+        (hQfin : (BoundedCodeFactors.wsSupport Q).Finite),
+        P [] = 1 →
+          Q [] = 1 →
+            BoundedCodeFactors.wsSub (BoundedCodeFactors.wsChar C) BoundedCodeFactors.wsOne =
+                BoundedCodeFactors.wsMul P
+                  (BoundedCodeFactors.wsMul
+                    (BoundedCodeFactors.wsSub (BoundedCodeFactors.wsAlpha A) BoundedCodeFactors.wsOne) Q) →
+              ∀ {p q : A},
+                p ≠ q →
+                  [p, p] ∈ C →
+                    [q, q] ∈ C →
+                      [p, q] ∈ C →
+                        [p, p, q] ∈ C →
+                          ReutenauerFactorization.wsEvalUnivariate p hPfin = 1 + Polynomial.X ∧
+                            ReutenauerFactorization.wsEvalUnivariate p hQfin = 1 ∧
+                              ReutenauerFactorization.wsEvalUnivariate q hPfin = 1 ∧
+                                ReutenauerFactorization.wsEvalUnivariate q hQfin = 1 + Polynomial.X
+'ComplexityFMCInclusion.univariate_cyclotomic_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.square_code_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.lemma_1_fiber_marker_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.lemma_1_fiber_marker_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.lemma_1_fiber_marker_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.lemma_1_fiber_nomarker_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.lemma_1_fiber_nomarker_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.lemma_1_fiber_nomarker_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.pins_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ComplexityFMCInclusion.order30_clause_nae : ∀ {A : Type u_1} [Fintype A] [inst : DecidableEq A] {C : Set (List A)},
+  BoundedCodeFactors.IsMaximalCode C →
+    C.Finite →
+      ∀ {P Q : BoundedCodeFactors.WordSeries A ℤ} (hPfin : (BoundedCodeFactors.wsSupport P).Finite)
+        (hQfin : (BoundedCodeFactors.wsSupport Q).Finite),
+        P [] = 1 →
+          Q [] = 1 →
+            BoundedCodeFactors.wsSub (BoundedCodeFactors.wsChar C) BoundedCodeFactors.wsOne =
+                BoundedCodeFactors.wsMul P
+                  (BoundedCodeFactors.wsMul
+                    (BoundedCodeFactors.wsSub (BoundedCodeFactors.wsAlpha A) BoundedCodeFactors.wsOne) Q) →
+              ∀ {p q x₁ x₂ x₃ c s t l₁ l₂ l₃ r₁ r₂ r₃ : A},
+                p ≠ q →
+                  ReutenauerFactorization.wsEvalUnivariate p hPfin = 1 + Polynomial.X →
+                    ReutenauerFactorization.wsEvalUnivariate p hQfin = 1 →
+                      ReutenauerFactorization.wsEvalUnivariate q hPfin = 1 →
+                        ReutenauerFactorization.wsEvalUnivariate q hQfin = 1 + Polynomial.X →
+                          ∀ {b₁ b₂ b₃ : Bool},
+                            ComplexityFMCInclusion.slotOrientation P Q hPfin hQfin x₁ b₁ →
+                              ComplexityFMCInclusion.slotOrientation P Q hPfin hQfin x₂ b₂ →
+                                ComplexityFMCInclusion.slotOrientation P Q hPfin hQfin x₃ b₃ →
+                                  [c, s, t, l₁, l₂, l₃, r₁, r₂, r₃].Nodup →
+                                    (∀ g ∈ [c, s, t, l₁, l₂, l₃, r₁, r₂, r₃],
+                                        g ≠ p ∧ g ≠ q ∧ g ≠ x₁ ∧ g ≠ x₂ ∧ g ≠ x₃) →
+                                      ↑(ComplexityFMCInclusion.clauseWords x₁ x₂ x₃ c s t l₁ l₂ l₃ r₁ r₂ r₃) ⊆ C →
+                                        ¬(b₁ = true ∧ b₂ = false ∧ b₃ = false) ∧ ¬(b₁ = false ∧ b₂ = true ∧ b₃ = true)
+ComplexityFMCInclusion.localTemplate_char : ∀ (b₁ b₂ b₃ : Bool),
+  ComplexityFMCInclusion.isValidNAERow b₁ b₂ b₃ = true →
+    have F :=
+      BoundedCodeFactors.wsAdd BoundedCodeFactors.wsOne
+        (BoundedCodeFactors.wsMul (ComplexityFMCInclusion.listWS (ComplexityFMCInclusion.localTemplateP b₁ b₂ b₃))
+          (BoundedCodeFactors.wsMul
+            (BoundedCodeFactors.wsSub (BoundedCodeFactors.wsAlpha ComplexityFMCInclusion.GateLetter)
+              BoundedCodeFactors.wsOne)
+            (ComplexityFMCInclusion.listWS (ComplexityFMCInclusion.localTemplateQ b₁ b₂ b₃))));
+    (∀ (w : List ComplexityFMCInclusion.GateLetter), F w = 0 ∨ F w = 1) ∧
+      ∀ w ∈ ComplexityFMCInclusion.requiredLocalWords b₁ b₂ b₃, F w = 1
+ComplexityFMCInclusion.all_local_profiles_verified : ∀ k ≤ 2,
+  ∀ prof ∈ ComplexityFMCInclusion.profilesOfCount k,
+    have sys := prof.toGateSystem;
+    sys.Valid ∧
+      ComplexityFMCInclusion.reentrySet sys.P = sys.E ∧
+        (∀ (w : List (Fin prof.alphabetSize)),
+            (ComplexityFMCInclusion.additiveSeries sys.P sys.Q).coeff w = 0 ∨
+              (ComplexityFMCInclusion.additiveSeries sys.P sys.Q).coeff w = 1) ∧
+          (ComplexityFMCInclusion.additiveSeries sys.P sys.Q).coeff [] = 0 ∧
+            (∀ w ∈ sys.D, (ComplexityFMCInclusion.additiveSeries sys.P sys.Q).coeff w = 1) ∧
+              (∀ (w : List (Fin prof.alphabetSize)),
+                  (ComplexityFMCInclusion.additiveSeries sys.P sys.Q).coeff w ≠ 0 → w.length ≤ 61) ∧
+                (ComplexityFMCInclusion.additiveSeries sys.P sys.Q).IsPoly
+ComplexityFMCInclusion.Unbounded.unboundedDict_isCode : ∀ (Φ : ComplexityFMCInclusion.Unbounded.NAE3Formula),
+  BinaryNonfreeFactorization.IsCode ↑(ComplexityFMCInclusion.Unbounded.unboundedDict Φ)
+ComplexityFMCInclusion.Unbounded.unboundedDict_length_le_30 : ∀ (Φ : ComplexityFMCInclusion.Unbounded.NAE3Formula),
+  ∀ w ∈ ComplexityFMCInclusion.Unbounded.unboundedDict Φ, w.length ≤ 30
+ComplexityFMCInclusion.Unbounded.unbounded_no_superalphabet : ∀ (Φ : ComplexityFMCInclusion.Unbounded.NAE3Formula),
+  ¬Φ.Satisfiable →
+    ∀ {A' : Type u_1} [Fintype A'] (ι : ComplexityFMCInclusion.Unbounded.UnboundedAlpha Φ → A'),
+      Function.Injective ι →
+        ¬∃ (C' : Set (List A')),
+            C'.Finite ∧
+              BoundedCodeFactors.IsMaximalCode C' ∧
+                List.map ι '' ↑(ComplexityFMCInclusion.Unbounded.unboundedDict Φ) ⊆ C'
+ComplexityFMCInclusion.Unbounded.unbounded_yes_positive_completion : ∀
+  (Φ : ComplexityFMCInclusion.Unbounded.NAE3Formula),
+  Φ.Satisfiable →
+    ∃ (C : Finset (List (ComplexityFMCInclusion.Unbounded.UnboundedAlpha Φ))) (P :
+      Finset (List (ComplexityFMCInclusion.Unbounded.UnboundedAlpha Φ))) (Q :
+      Finset (List (ComplexityFMCInclusion.Unbounded.UnboundedAlpha Φ))),
+      BoundedCodeFactors.IsMaximalCode ↑C ∧
+        [] ∈ P ∧
+          [] ∈ Q ∧
+            ReutenauerFactorization.FPS.char ↑C - 1 =
+                ReutenauerFactorization.FPS.char ↑P *
+                    (ReutenauerFactorization.FPS.alpha (ComplexityFMCInclusion.Unbounded.UnboundedAlpha Φ) - 1) *
+                  ReutenauerFactorization.FPS.char ↑Q ∧
+              ↑(ComplexityFMCInclusion.Unbounded.unboundedDict Φ) ⊆ ↑C ∧
+                (∀ w ∈ C, w.length ≤ 61) ∧ C.card ≤ 20000000 * (Φ.numVars + Φ.clauses.length + 1) ^ 4
+ComplexityFMCInclusion.Unbounded.unbounded_yes_superalphabet : ∀ (Φ : ComplexityFMCInclusion.Unbounded.NAE3Formula),
+  Φ.Satisfiable →
+    ∀ {A' : Type u_1} [inst : Fintype A'] [DecidableEq A'] (ι : ComplexityFMCInclusion.Unbounded.UnboundedAlpha Φ → A'),
+      Function.Injective ι →
+        ∃ (C' : Finset (List A')) (P' : Finset (List A')) (Q' : Finset (List A')),
+          BoundedCodeFactors.IsMaximalCode ↑C' ∧
+            [] ∈ P' ∧
+              [] ∈ Q' ∧
+                ReutenauerFactorization.FPS.char ↑C' - 1 =
+                    ReutenauerFactorization.FPS.char ↑P' * (ReutenauerFactorization.FPS.alpha A' - 1) *
+                      ReutenauerFactorization.FPS.char ↑Q' ∧
+                  List.map ι '' ↑(ComplexityFMCInclusion.Unbounded.unboundedDict Φ) ⊆ ↑C' ∧
+                    (∀ w ∈ C', w.length ≤ 61) ∧
+                      C'.card ≤ 1000000 * (Φ.numVars + Φ.clauses.length + 1) ^ 3 * (Fintype.card A' + 1)
+'ComplexityFMCInclusion.order30_clause_nae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.localTemplate_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.all_local_profiles_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.Unbounded.unboundedDict_isCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.Unbounded.unboundedDict_length_le_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.Unbounded.unbounded_no_superalphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.Unbounded.unbounded_yes_positive_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityFMCInclusion.Unbounded.unbounded_yes_superalphabet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ComplexityFMCInclusion.unboundedReduction_correct : ∀ (Φ : ComplexityFMCInclusion.NAE3SATInst),
+  let A_size := 20 * Φ.numVars + 9 * Φ.clauses.length + 2;
+  have D := ComplexityFMCInclusion.natWordListToFinSet A_size (ComplexityFMCInclusion.unboundedDict Φ);
+  BinaryNonfreeFactorization.IsCode D ∧
+    (∀ w ∈ D, w.length ≤ 30) ∧
+      (∀ w ∈ ComplexityFMCInclusion.unboundedDict Φ, ∀ a ∈ w, a < A_size) ∧
+        (Φ.Satisfiable ↔ ComplexityFMCInclusion.HasFMCCompletion A_size D) ∧
+          (Φ.Satisfiable ↔ ComplexityFMCInclusion.HasPosFMCCompletion A_size D) ∧
+            (∀ (L : ℕ), 61 ≤ L → (Φ.Satisfiable ↔ ComplexityFMCInclusion.HasFMCCompletionCap L A_size D)) ∧
+              (∀ (L : ℕ), 61 ≤ L → (Φ.Satisfiable ↔ ComplexityFMCInclusion.HasPosFMCCompletionCap L A_size D)) ∧
+                (Φ.Satisfiable →
+                    ∃ (C : Finset (List (Fin A_size))) (P : Finset (List (Fin A_size))) (Q :
+                      Finset (List (Fin A_size))),
+                      BoundedCodeFactors.IsMaximalCode ↑C ∧
+                        [] ∈ P ∧
+                          [] ∈ Q ∧
+                            ReutenauerFactorization.FPS.char ↑C - 1 =
+                                ReutenauerFactorization.FPS.char ↑P *
+                                    (ReutenauerFactorization.FPS.alpha (Fin A_size) - 1) *
+                                  ReutenauerFactorization.FPS.char ↑Q ∧
+                              D ⊆ ↑C ∧
+                                (∀ w ∈ C, w.length ≤ 61) ∧ C.card ≤ 20000000 * (Φ.numVars + Φ.clauses.length + 1) ^ 4) ∧
+                  (¬Φ.Satisfiable →
+                    ∀ {A' : Type} [Fintype A'] (ι : Fin A_size → A'),
+                      Function.Injective ι →
+                        ¬∃ (C' : Set (List A')), C'.Finite ∧ BoundedCodeFactors.IsMaximalCode C' ∧ List.map ι '' D ⊆ C')
+ComplexityFMCInclusion.theorem_1_unbounded_ordinary_hard : ComplexityFMCInclusion.NPHard
+  ComplexityFMCInclusion.VarAlphaFMCInclusion
+ComplexityFMCInclusion.theorem_1_unbounded_positive_hard : ComplexityFMCInclusion.NPHard
+  ComplexityFMCInclusion.VarAlphaPosFMCInclusion
+ComplexityFMCInclusion.theorem_1_fixed_cap_ordinary_np_complete : ∀ (L : ℕ),
+  61 ≤ L → ComplexityFMCInclusion.NPComplete (ComplexityFMCInclusion.VarAlphaFMCInclusionCap L)
+ComplexityFMCInclusion.theorem_1_fixed_cap_positive_np_complete : ∀ (L : ℕ),
+  61 ≤ L → ComplexityFMCInclusion.NPComplete (ComplexityFMCInclusion.VarAlphaPosFMCInclusionCap L)
+ComplexityFMCInclusion.theorem_1_unbounded : ComplexityFMCInclusion.NPHard ComplexityFMCInclusion.VarAlphaFMCInclusion ∧
+  ComplexityFMCInclusion.NPHard ComplexityFMCInclusion.VarAlphaPosFMCInclusion ∧
+    (∀ (L : ℕ), 61 ≤ L → ComplexityFMCInclusion.NPComplete (ComplexityFMCInclusion.VarAlphaFMCInclusionCap L)) ∧
+      (∀ (L : ℕ), 61 ≤ L → ComplexityFMCInclusion.NPComplete (ComplexityFMCInclusion.VarAlphaPosFMCInclusionCap L)) ∧
+        ComplexityFMCInclusion.IsPolyTimeFn ComplexityFMCInclusion.unboundedReductionMap ∧
+          (∀ (x : List Bool),
+              (x ∈ ComplexityFMCInclusion.NAE3SATLanguage ↔
+                  ComplexityFMCInclusion.unboundedReductionMap x ∈ ComplexityFMCInclusion.VarAlphaFMCInclusion) ∧
+                (x ∈ ComplexityFMCInclusion.NAE3SATLanguage ↔
+                    ComplexityFMCInclusion.unboundedReductionMap x ∈ ComplexityFMCInclusion.VarAlphaPosFMCInclusion) ∧
+                  ∀ (L : ℕ),
+                    61 ≤ L →
+                      (x ∈ ComplexityFMCInclusion.NAE3SATLanguage ↔
+                          ComplexityFMCInclusion.unboundedReductionMap x ∈
+                            ComplexityFMCInclusion.VarAlphaFMCInclusionCap L) ∧
+                        (x ∈ ComplexityFMCInclusion.NAE3SATLanguage ↔
+                          ComplexityFMCInclusion.unboundedReductionMap x ∈
+                            ComplexityFMCInclusion.VarAlphaPosFMCInclusionCap L)) ∧
+            ∀ (Φ : ComplexityFMCInclusion.NAE3SATInst),
+              let A_size := 20 * Φ.numVars + 9 * Φ.clauses.length + 2;
+              have D := ComplexityFMCInclusion.natWordListToFinSet A_size (ComplexityFMCInclusion.unboundedDict Φ);
+              ComplexityFMCInclusion.unboundedReductionMap (ComplexityFMCInclusion.encodeNAE3SAT Φ) =
+                  ComplexityFMCInclusion.encodeVarCodeInst A_size (ComplexityFMCInclusion.unboundedDict Φ) ∧
+                BinaryNonfreeFactorization.IsCode D ∧
+                  (∀ w ∈ D, w.length ≤ 30) ∧
+                    (∀ w ∈ ComplexityFMCInclusion.unboundedDict Φ, ∀ a ∈ w, a < A_size) ∧
+                      (Φ.Satisfiable →
+                          ∃ (C : Finset (List (Fin A_size))) (P : Finset (List (Fin A_size))) (Q :
+                            Finset (List (Fin A_size))),
+                            BoundedCodeFactors.IsMaximalCode ↑C ∧
+                              [] ∈ P ∧
+                                [] ∈ Q ∧
+                                  ReutenauerFactorization.FPS.char ↑C - 1 =
+                                      ReutenauerFactorization.FPS.char ↑P *
+                                          (ReutenauerFactorization.FPS.alpha (Fin A_size) - 1) *
+                                        ReutenauerFactorization.FPS.char ↑Q ∧
+                                    D ⊆ ↑C ∧
+                                      (∀ w ∈ C, w.length ≤ 61) ∧
+                                        C.card ≤ 20000000 * (Φ.numVars + Φ.clauses.length + 1) ^ 4) ∧
+                        (¬Φ.Satisfiable →
+                          ∀ {A' : Type} [Fintype A'] (ι : Fin A_size → A'),
+                            Function.Injective ι →
+                              ¬∃ (C' : Set (List A')),
+                                  C'.Finite ∧ BoundedCodeFactors.IsMaximalCode C' ∧ List.map ι '' D ⊆ C')
+'ComplexityFMCInclusion.unboundedReduction_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.theorem_1_unbounded_ordinary_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.theorem_1_unbounded_positive_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.theorem_1_fixed_cap_ordinary_np_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityFMCInclusion.theorem_1_fixed_cap_positive_np_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityFMCInclusion.theorem_1_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ComplexityFMCInclusion.D_bin_isCode : ∀ {P : ComplexityFMCInclusion.BinaryParams} {n m : ℕ}
+  {d : Fin n → List BinaryNonfreeFactorization.AB} {e : Fin m → List BinaryNonfreeFactorization.AB}
+  {src dst : Fin m → Fin n},
+  (∀ (v : Fin n), d v ∈ ComplexityFMCInclusion.tokenPool P.r) →
+    (∀ (i : Fin m), e i ∈ ComplexityFMCInclusion.tokenPool P.r) →
+      Function.Injective d →
+        Function.Injective e →
+          (∀ (v : Fin n) (i : Fin m), d v ≠ e i) →
+            (∀ (i : Fin m), src i ≠ dst i) →
+              BinaryNonfreeFactorization.IsCode ↑(ComplexityFMCInclusion.D_bin P d e src dst)
+@ComplexityFMCInclusion.D_bin_max_length : ∀ {P : ComplexityFMCInclusion.BinaryParams} {n m : ℕ}
+  {d : Fin n → List BinaryNonfreeFactorization.AB} {e : Fin m → List BinaryNonfreeFactorization.AB}
+  {src dst : Fin m → Fin n},
+  (∀ (v : Fin n), d v ∈ ComplexityFMCInclusion.tokenPool P.r) →
+    (∀ (i : Fin m), e i ∈ ComplexityFMCInclusion.tokenPool P.r) →
+      (∀ w ∈ ComplexityFMCInclusion.D_bin P d e src dst, w.length ≤ 2 * P.p + 3 * (2 * P.r) - 1) ∧
+        ∃ w ∈ ComplexityFMCInclusion.D_bin P d e src dst, w.length = 2 * P.p + 3 * (2 * P.r) - 1
+@ComplexityFMCInclusion.D_bin_log_bound : ∀ {P : ComplexityFMCInclusion.BinaryParams} {n m : ℕ}
+  {d : Fin n → List BinaryNonfreeFactorization.AB} {e : Fin m → List BinaryNonfreeFactorization.AB}
+  {src dst : Fin m → Fin n},
+  (∀ (v : Fin n), d v ∈ ComplexityFMCInclusion.tokenPool P.r) →
+    (∀ (i : Fin m), e i ∈ ComplexityFMCInclusion.tokenPool P.r) →
+      Function.Injective d →
+        Function.Injective e →
+          (∀ (v : Fin n) (i : Fin m), d v ≠ e i) →
+            2 ^ (2 * P.p + 3 * (2 * P.r) - 1) ≤ (ComplexityFMCInclusion.D_bin P d e src dst).card ^ 15
+ComplexityFMCInclusion.binary_yes_positive_completion : ∀ (P : ComplexityFMCInclusion.BinaryParams) {n m : ℕ}
+  (assign : ComplexityFMCInclusion.TokenAssignment P n m) (src dst : Fin m → Fin n) (χ : Fin n → Fin 3),
+  (∀ (i : Fin m), χ (src i) ≠ χ (dst i)) →
+    BoundedCodeFactors.IsMaximalCode ↑(ComplexityFMCInclusion.C_pos_set P assign src dst χ) ∧
+      (∃ (P_set : Finset (List BinaryNonfreeFactorization.AB)) (Q_set : Finset (List BinaryNonfreeFactorization.AB)),
+          [] ∈ P_set ∧
+            [] ∈ Q_set ∧
+              ReutenauerFactorization.FPS.char ↑(ComplexityFMCInclusion.C_pos_set P assign src dst χ) - 1 =
+                ReutenauerFactorization.FPS.char ↑P_set *
+                    (ReutenauerFactorization.FPS.alpha BinaryNonfreeFactorization.AB - 1) *
+                  ReutenauerFactorization.FPS.char ↑Q_set) ∧
+        ↑(ComplexityFMCInclusion.D_bin P assign.d assign.e src dst) ⊆
+            ↑(ComplexityFMCInclusion.C_pos_set P assign src dst χ) ∧
+          ∀ w ∈ ComplexityFMCInclusion.C_pos_set P assign src dst χ, w.length ≤ 2 * P.p + 3 * (2 * P.r) - 1
+ComplexityFMCInclusion.binary_yes_positive_completion_edges : ∀ (P : ComplexityFMCInclusion.BinaryParams) {n : ℕ}
+  (edges : List (Fin n × Fin n)) (assign : ComplexityFMCInclusion.TokenAssignment P n edges.length) (χ : Fin n → Fin 3),
+  (∀ e ∈ edges, χ e.1 ≠ χ e.2) →
+    have src := fun (i : Fin edges.length) => edges[i].1;
+    have dst := fun (i : Fin edges.length) => edges[i].2;
+    BoundedCodeFactors.IsMaximalCode ↑(ComplexityFMCInclusion.C_pos_set P assign src dst χ) ∧
+      (∃ (P_set : Finset (List BinaryNonfreeFactorization.AB)) (Q_set : Finset (List BinaryNonfreeFactorization.AB)),
+          [] ∈ P_set ∧
+            [] ∈ Q_set ∧
+              ReutenauerFactorization.FPS.char ↑(ComplexityFMCInclusion.C_pos_set P assign src dst χ) - 1 =
+                ReutenauerFactorization.FPS.char ↑P_set *
+                    (ReutenauerFactorization.FPS.alpha BinaryNonfreeFactorization.AB - 1) *
+                  ReutenauerFactorization.FPS.char ↑Q_set) ∧
+        ↑(ComplexityFMCInclusion.D_bin P assign.d assign.e src dst) ⊆
+            ↑(ComplexityFMCInclusion.C_pos_set P assign src dst χ) ∧
+          ∀ w ∈ ComplexityFMCInclusion.C_pos_set P assign src dst χ, w.length ≤ 2 * P.p + 3 * (2 * P.r) - 1
+@ComplexityFMCInclusion.PF_deg_eq : ∀ {P : ComplexityFMCInclusion.BinaryParams} {n m : ℕ}
+  {assign : ComplexityFMCInclusion.TokenAssignment P n m} {src dst : Fin m → Fin n}
+  {C : Set (List BinaryNonfreeFactorization.AB)},
+  ↑(ComplexityFMCInclusion.D_bin P assign.d assign.e src dst) ⊆ C →
+    (∀ w ∈ C, w.length ≤ 2 * P.p + 3 * (2 * P.r) - 1) →
+      ∀ {PF QF : ReutenauerFactorization.FPS BinaryNonfreeFactorization.AB ℤ},
+        PF.IsPoly →
+          QF.IsPoly →
+            PF.coeff [] = 1 →
+              QF.coeff [] = 1 →
+                ReutenauerFactorization.FPS.char C - 1 =
+                    PF * (ReutenauerFactorization.FPS.alpha BinaryNonfreeFactorization.AB - 1) * QF →
+                  PF.deg = P.p + 2 * (2 * P.r) - 1
+@ComplexityFMCInclusion.QF_deg_eq : ∀ {P : ComplexityFMCInclusion.BinaryParams} {n m : ℕ}
+  {assign : ComplexityFMCInclusion.TokenAssignment P n m} {src dst : Fin m → Fin n}
+  {C : Set (List BinaryNonfreeFactorization.AB)},
+  ↑(ComplexityFMCInclusion.D_bin P assign.d assign.e src dst) ⊆ C →
+    (∀ w ∈ C, w.length ≤ 2 * P.p + 3 * (2 * P.r) - 1) →
+      ∀ {PF QF : ReutenauerFactorization.FPS BinaryNonfreeFactorization.AB ℤ},
+        PF.IsPoly →
+          QF.IsPoly →
+            PF.coeff [] = 1 →
+              QF.coeff [] = 1 →
+                ReutenauerFactorization.FPS.char C - 1 =
+                    PF * (ReutenauerFactorization.FPS.alpha BinaryNonfreeFactorization.AB - 1) * QF →
+                  QF.deg = P.p + 2 * P.r - 1
+@ComplexityFMCInclusion.binary_locking : ∀ {P : ComplexityFMCInclusion.BinaryParams} {n m : ℕ}
+  {assign : ComplexityFMCInclusion.TokenAssignment P n m} {src dst : Fin m → Fin n}
+  {C : Set (List BinaryNonfreeFactorization.AB)},
+  ↑(ComplexityFMCInclusion.D_bin P assign.d assign.e src dst) ⊆ C →
+    (∀ w ∈ C, w.length ≤ 2 * P.p + 3 * (2 * P.r) - 1) →
+      ∀ {PF QF : ReutenauerFactorization.FPS BinaryNonfreeFactorization.AB ℤ},
+        PF.IsPoly →
+          QF.IsPoly →
+            PF.coeff [] = 1 →
+              QF.coeff [] = 1 →
+                ReutenauerFactorization.FPS.char C - 1 =
+                    PF * (ReutenauerFactorization.FPS.alpha BinaryNonfreeFactorization.AB - 1) * QF →
+                  ∀ (w : List BinaryNonfreeFactorization.AB),
+                    List.count BinaryNonfreeFactorization.AB.b w < P.r →
+                      PF.coeff w = (ComplexityFMCInclusion.P0_fps P).coeff w ∧
+                        QF.coeff w = (ComplexityFMCInclusion.Q0_fps P).coeff w ∧
+                          (w ∈ C ↔ w ∈ ComplexityFMCInclusion.G_set P)
+ComplexityFMCInclusion.binary_no_color_recovery : ∀ (P : ComplexityFMCInclusion.BinaryParams) {n m : ℕ}
+  (assign : ComplexityFMCInclusion.TokenAssignment P n m) (src dst : Fin m → Fin n)
+  {C : Set (List BinaryNonfreeFactorization.AB)},
+  C.Finite →
+    BoundedCodeFactors.IsMaximalCode C →
+      ↑(ComplexityFMCInclusion.D_bin P assign.d assign.e src dst) ⊆ C →
+        (∀ w ∈ C, w.length ≤ 2 * P.p + 3 * (2 * P.r) - 1) → ∃ (χ : Fin n → Fin 3), ∀ (i : Fin m), χ (src i) ≠ χ (dst i)
+ComplexityFMCInclusion.binary_no_color_recovery_edges : ∀ (P : ComplexityFMCInclusion.BinaryParams) {n : ℕ}
+  (edges : List (Fin n × Fin n)) (assign : ComplexityFMCInclusion.TokenAssignment P n edges.length)
+  {C : Set (List BinaryNonfreeFactorization.AB)},
+  C.Finite →
+    BoundedCodeFactors.IsMaximalCode C →
+      ↑(ComplexityFMCInclusion.D_bin P assign.d assign.e (fun (i : Fin edges.length) => edges[i].1)
+              fun (i : Fin edges.length) => edges[i].2) ⊆
+          C →
+        (∀ w ∈ C, w.length ≤ 2 * P.p + 3 * (2 * P.r) - 1) → ∃ (χ : Fin n → Fin 3), ∀ e ∈ edges, χ e.1 ≠ χ e.2
+'ComplexityFMCInclusion.D_bin_isCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.D_bin_max_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.D_bin_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.binary_yes_positive_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.binary_yes_positive_completion_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.PF_deg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.QF_deg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.binary_locking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.binary_no_color_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.binary_no_color_recovery_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+ComplexityFMCInclusion.binaryReduction_correct : ∀ (G : ComplexityFMCInclusion.GraphInst),
+  have D := ComplexityFMCInclusion.binaryReductionDict G;
+  D ≠ [] ∧
+    BinaryNonfreeFactorization.IsCode {w : List BinaryNonfreeFactorization.AB | w ∈ D} ∧
+      1 ≤ ComplexityFMCInclusion.maxLen D ∧
+        2 ^ ComplexityFMCInclusion.maxLen D ≤ D.toFinset.card ^ 15 ∧
+          (G.toSimpleGraph.Colorable 3 ↔
+              ComplexityFMCInclusion.HasFMCCompletionCap (ComplexityFMCInclusion.maxLen D) 2
+                (ComplexityFMCInclusion.binListToFin2Set D)) ∧
+            (G.toSimpleGraph.Colorable 3 ↔
+              ComplexityFMCInclusion.HasPosFMCCompletionCap (ComplexityFMCInclusion.maxLen D) 2
+                (ComplexityFMCInclusion.binListToFin2Set D))
+ComplexityFMCInclusion.theorem_2_binary_samelen_ordinary_np_complete : ComplexityFMCInclusion.NPComplete
+  ComplexityFMCInclusion.BinaryFMCInclusionSameLen
+ComplexityFMCInclusion.theorem_2_binary_samelen_positive_np_complete : ComplexityFMCInclusion.NPComplete
+  ComplexityFMCInclusion.BinaryPosFMCInclusionSameLen
+ComplexityFMCInclusion.theorem_2_binary_cap_ordinary_np_complete : ComplexityFMCInclusion.NPComplete
+  ComplexityFMCInclusion.BinaryFMCInclusionCap
+ComplexityFMCInclusion.theorem_2_binary_cap_positive_np_complete : ComplexityFMCInclusion.NPComplete
+  ComplexityFMCInclusion.BinaryPosFMCInclusionCap
+ComplexityFMCInclusion.theorem_2_binary : ComplexityFMCInclusion.NPComplete
+    ComplexityFMCInclusion.BinaryFMCInclusionSameLen ∧
+  ComplexityFMCInclusion.NPComplete ComplexityFMCInclusion.BinaryPosFMCInclusionSameLen ∧
+    ComplexityFMCInclusion.NPComplete ComplexityFMCInclusion.BinaryFMCInclusionCap ∧
+      ComplexityFMCInclusion.NPComplete ComplexityFMCInclusion.BinaryPosFMCInclusionCap ∧
+        ∀ (G : ComplexityFMCInclusion.GraphInst),
+          have D := ComplexityFMCInclusion.binaryReductionDict G;
+          D ≠ [] ∧
+            BinaryNonfreeFactorization.IsCode {w : List BinaryNonfreeFactorization.AB | w ∈ D} ∧
+              1 ≤ ComplexityFMCInclusion.maxLen D ∧
+                2 ^ ComplexityFMCInclusion.maxLen D ≤ D.toFinset.card ^ 15 ∧
+                  (G.toSimpleGraph.Colorable 3 ↔
+                      ComplexityFMCInclusion.HasFMCCompletionCap (ComplexityFMCInclusion.maxLen D) 2
+                        (ComplexityFMCInclusion.binListToFin2Set D)) ∧
+                    (G.toSimpleGraph.Colorable 3 ↔
+                      ComplexityFMCInclusion.HasPosFMCCompletionCap (ComplexityFMCInclusion.maxLen D) 2
+                        (ComplexityFMCInclusion.binListToFin2Set D))
+'ComplexityFMCInclusion.binaryReduction_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.theorem_2_binary_samelen_ordinary_np_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityFMCInclusion.theorem_2_binary_samelen_positive_np_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityFMCInclusion.theorem_2_binary_cap_ordinary_np_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityFMCInclusion.theorem_2_binary_cap_positive_np_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityFMCInclusion.theorem_2_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ComplexityFMCInclusion.inP_iff_isPolyTimeDecidable : ∀ (L : Set (List Bool)),
+  ComplexityFMCInclusion.InP L ↔ BoundedCodeFactors.IsPolyTimeDecidable L
+@ComplexityFMCInclusion.PolyManyOneReducible.trans : ∀ {L₁ L₂ L₃ : Set (List Bool)},
+  ComplexityFMCInclusion.PolyManyOneReducible L₁ L₂ →
+    ComplexityFMCInclusion.PolyManyOneReducible L₂ L₃ → ComplexityFMCInclusion.PolyManyOneReducible L₁ L₃
+@ComplexityFMCInclusion.inNP_of_polyManyOneReducible : ∀ {L₁ L₂ : Set (List Bool)},
+  ComplexityFMCInclusion.PolyManyOneReducible L₁ L₂ → ComplexityFMCInclusion.InNP L₂ → ComplexityFMCInclusion.InNP L₁
+@ComplexityFMCInclusion.compileFinTM2_simulates : ∀ {V : List Bool → Bool}
+  (M : ComplexityFMCInclusion.PolyTimeTM fun (z : List Bool) => [V z]) (z : List Bool) (T' : ℕ),
+  ComplexityFMCInclusion.compileMacroBound M * Polynomial.eval z.length M.time + 1 ≤ T' →
+    have μ := ComplexityFMCInclusion.compileFinTM2 M;
+    (μ.step^[T'] (μ.init z)).state = μ.haltState ∧
+      (μ.cellOf (μ.step^[T'] (μ.init z)) μ.outIdx 0 = μ.outTrueSym ↔ V z = true)
+ComplexityFMCInclusion.cook_levin_3sat : ∀ (L' : Set (List Bool)),
+  ComplexityFMCInclusion.InNP L' →
+    ComplexityFMCInclusion.PolyManyOneReducible L' ComplexityFMCInclusion.ThreeSATLanguage
+ComplexityFMCInclusion.threeSAT_npHard : ComplexityFMCInclusion.NPHard ComplexityFMCInclusion.ThreeSATLanguage
+ComplexityFMCInclusion.threeSAT_npComplete : ComplexityFMCInclusion.NPComplete ComplexityFMCInclusion.ThreeSATLanguage
+ComplexityFMCInclusion.threeSAT_to_nae3sat : ComplexityFMCInclusion.PolyManyOneReducible
+  ComplexityFMCInclusion.ThreeSATLanguage ComplexityFMCInclusion.NAE3SATLanguage
+ComplexityFMCInclusion.nae3sat_inNP : ComplexityFMCInclusion.InNP ComplexityFMCInclusion.NAE3SATLanguage
+ComplexityFMCInclusion.nae3sat_npHard : ComplexityFMCInclusion.NPHard ComplexityFMCInclusion.NAE3SATLanguage
+ComplexityFMCInclusion.nae3sat_npComplete : ComplexityFMCInclusion.NPComplete ComplexityFMCInclusion.NAE3SATLanguage
+ComplexityFMCInclusion.threeSAT_to_graph3Colorable : ComplexityFMCInclusion.PolyManyOneReducible
+  ComplexityFMCInclusion.ThreeSATLanguage ComplexityFMCInclusion.Graph3ColorableLanguage
+ComplexityFMCInclusion.graph3Colorable_inNP : ComplexityFMCInclusion.InNP ComplexityFMCInclusion.Graph3ColorableLanguage
+ComplexityFMCInclusion.graph3Colorable_npHard : ComplexityFMCInclusion.NPHard
+  ComplexityFMCInclusion.Graph3ColorableLanguage
+ComplexityFMCInclusion.graph3Colorable_npComplete : ComplexityFMCInclusion.NPComplete
+  ComplexityFMCInclusion.Graph3ColorableLanguage
+ComplexityFMCInclusion.duplicate_singleton_not_mem_binaryFMCInclusionSameLen : ComplexityFMCInclusion.encodeBinDict
+      [[BinaryNonfreeFactorization.AB.a], [BinaryNonfreeFactorization.AB.a]] ∉
+    ComplexityFMCInclusion.BinaryFMCInclusionSameLen ∧
+  ComplexityFMCInclusion.encodeBinDict [[BinaryNonfreeFactorization.AB.a], [BinaryNonfreeFactorization.AB.a]] ∉
+    ComplexityFMCInclusion.BinaryPosFMCInclusionSameLen
+'ComplexityFMCInclusion.inP_iff_isPolyTimeDecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.PolyManyOneReducible.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.inNP_of_polyManyOneReducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.compileFinTM2_simulates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.cook_levin_3sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.threeSAT_npHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.threeSAT_npComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.threeSAT_to_nae3sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.nae3sat_inNP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.nae3sat_npHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.nae3sat_npComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.threeSAT_to_graph3Colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.graph3Colorable_inNP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.graph3Colorable_npHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.graph3Colorable_npComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusion.duplicate_singleton_not_mem_binaryFMCInclusionSameLen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ComplexityFMCInclusionPalomar.lemma_1_fiber_marker_unique : ∀ {A : Type u_1} {C : Set (List A)},
+  ComplexityFMCInclusionPalomar.IsCode C →
+    ∀ {u v h : A},
+      h ≠ u →
+        h ≠ v →
+          ∀ {n m : ℕ},
+            1 ≤ n →
+              1 ≤ m →
+                List.replicate n u ∈ C →
+                  List.replicate m v ∈ C →
+                    ∀ {i₁ j₁ i₂ j₂ : ℕ},
+                      List.replicate i₁ u ++ [h] ++ List.replicate j₁ v ∈ C →
+                        List.replicate i₂ u ++ [h] ++ List.replicate j₂ v ∈ C →
+                          i₁ % n = i₂ % n → j₁ % m = j₂ % m → i₁ = i₂ ∧ j₁ = j₂
+@ComplexityFMCInclusionPalomar.lemma_1_fiber_marker_poly : ∀ {A : Type u_1} [Fintype A] [DecidableEq A]
+  {C : Set (List A)},
+  ComplexityFMCInclusionPalomar.IsMaximalCode C →
+    ∀ (hCfin : C.Finite) {P Q : ComplexityFMCInclusionPalomar.WordSeries A}
+      (hfac : ComplexityFMCInclusionPalomar.IsFactorization C P Q) {u v h : A},
+      h ≠ u →
+        h ≠ v →
+          ∀ {n m : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m),
+            List.replicate n u ∈ C →
+              List.replicate m v ∈ C →
+                ∃ (A_poly : Polynomial (Polynomial ℤ)) (B_poly : Polynomial (Polynomial ℤ)),
+                  Polynomial.C (ComplexityFMCInclusionPalomar.wsEvalUnivariate u ⋯) *
+                          ComplexityFMCInclusionPalomar.fiberBivariate
+                            (ComplexityFMCInclusionPalomar.markerFiberSet C hCfin u v h n m hn hm) *
+                        Polynomial.map Polynomial.C (ComplexityFMCInclusionPalomar.wsEvalUnivariate v ⋯) -
+                      Polynomial.C (ComplexityFMCInclusionPalomar.geomPoly n) *
+                        Polynomial.map Polynomial.C (ComplexityFMCInclusionPalomar.geomPoly m) =
+                    Polynomial.C (Polynomial.X ^ n - 1) * A_poly + (Polynomial.X ^ m - 1) * B_poly
+@ComplexityFMCInclusionPalomar.lemma_1_fiber_nomarker_unique : ∀ {A : Type u_1} {C : Set (List A)},
+  ComplexityFMCInclusionPalomar.IsCode C →
+    ∀ {u v : A},
+      u ≠ v →
+        ∀ {n m : ℕ},
+          1 ≤ n →
+            1 ≤ m →
+              List.replicate n u ∈ C →
+                List.replicate m v ∈ C →
+                  ∀ {i₁ j₁ i₂ j₂ : ℕ},
+                    0 < i₁ →
+                      0 < j₁ →
+                        0 < i₂ →
+                          0 < j₂ →
+                            List.replicate i₁ u ++ List.replicate j₁ v ∈ C →
+                              List.replicate i₂ u ++ List.replicate j₂ v ∈ C →
+                                i₁ % n = i₂ % n → j₁ % m = j₂ % m → i₁ = i₂ ∧ j₁ = j₂
+@ComplexityFMCInclusionPalomar.lemma_1_fiber_nomarker_poly : ∀ {A : Type u_1} [Fintype A] [DecidableEq A]
+  {C : Set (List A)},
+  ComplexityFMCInclusionPalomar.IsMaximalCode C →
+    ∀ (hCfin : C.Finite) {P Q : ComplexityFMCInclusionPalomar.WordSeries A}
+      (hfac : ComplexityFMCInclusionPalomar.IsFactorization C P Q) {u v : A},
+      u ≠ v →
+        ∀ {n m : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m),
+          List.replicate n u ∈ C →
+            List.replicate m v ∈ C →
+              ∃ (A_poly : Polynomial (Polynomial ℤ)) (B_poly : Polynomial (Polynomial ℤ)),
+                Polynomial.C (ComplexityFMCInclusionPalomar.wsEvalUnivariate u ⋯) *
+                        ComplexityFMCInclusionPalomar.fiberBivariate
+                          (ComplexityFMCInclusionPalomar.nomarkerFiberSet C hCfin u v n m hn hm) *
+                      Polynomial.map Polynomial.C (ComplexityFMCInclusionPalomar.wsEvalUnivariate v ⋯) -
+                    Polynomial.C (ComplexityFMCInclusionPalomar.geomPoly n) *
+                      Polynomial.map Polynomial.C (ComplexityFMCInclusionPalomar.geomPoly m) =
+                  Polynomial.C (Polynomial.X ^ n - 1) * A_poly + (Polynomial.X ^ m - 1) * B_poly
+@ComplexityFMCInclusionPalomar.pins_orientation : ∀ {A : Type u_1} [Fintype A] [DecidableEq A] {C : Set (List A)},
+  ComplexityFMCInclusionPalomar.IsMaximalCode C →
+    C.Finite →
+      ∀ {P Q : ComplexityFMCInclusionPalomar.WordSeries A} (hfac : ComplexityFMCInclusionPalomar.IsFactorization C P Q)
+        {p q : A},
+        p ≠ q →
+          [p, p] ∈ C →
+            [q, q] ∈ C →
+              [p, q] ∈ C →
+                [p, p, q] ∈ C →
+                  ComplexityFMCInclusionPalomar.wsEvalUnivariate p ⋯ = 1 + Polynomial.X ∧
+                    ComplexityFMCInclusionPalomar.wsEvalUnivariate p ⋯ = 1 ∧
+                      ComplexityFMCInclusionPalomar.wsEvalUnivariate q ⋯ = 1 ∧
+                        ComplexityFMCInclusionPalomar.wsEvalUnivariate q ⋯ = 1 + Polynomial.X
+ComplexityFMCInclusionPalomar.theorem_1_unbounded_ordinary_hard : ComplexityFMCInclusionPalomar.NPHard
+  ComplexityFMCInclusionPalomar.VarAlphaFMCInclusion
+ComplexityFMCInclusionPalomar.theorem_1_unbounded_positive_hard : ComplexityFMCInclusionPalomar.NPHard
+  ComplexityFMCInclusionPalomar.VarAlphaPosFMCInclusion
+ComplexityFMCInclusionPalomar.theorem_1_hardness_with_input_bound : ComplexityFMCInclusionPalomar.NPHard
+    (ComplexityFMCInclusionPalomar.VarAlphaFMCInclusion ∩ ComplexityFMCInclusionPalomar.AdmissibleInput30) ∧
+  ComplexityFMCInclusionPalomar.NPHard
+    (ComplexityFMCInclusionPalomar.VarAlphaPosFMCInclusion ∩ ComplexityFMCInclusionPalomar.AdmissibleInput30)
+ComplexityFMCInclusionPalomar.theorem_1_fixed_cap_ordinary_np_complete : ∀ (L : ℕ),
+  61 ≤ L → ComplexityFMCInclusionPalomar.NPComplete (ComplexityFMCInclusionPalomar.VarAlphaFMCInclusionCap L)
+ComplexityFMCInclusionPalomar.theorem_1_fixed_cap_positive_np_complete : ∀ (L : ℕ),
+  61 ≤ L → ComplexityFMCInclusionPalomar.NPComplete (ComplexityFMCInclusionPalomar.VarAlphaPosFMCInclusionCap L)
+ComplexityFMCInclusionPalomar.theorem_1_unbounded_reduction : ∃ (f : List Bool → List Bool),
+  ComplexityFMCInclusionPalomar.IsPolyTimeFn f ∧
+    (∀ (x : List Bool),
+        (x ∈ ComplexityFMCInclusionPalomar.NAE3SATLanguage ↔ f x ∈ ComplexityFMCInclusionPalomar.VarAlphaFMCInclusion) ∧
+          (x ∈ ComplexityFMCInclusionPalomar.NAE3SATLanguage ↔
+              f x ∈ ComplexityFMCInclusionPalomar.VarAlphaPosFMCInclusion) ∧
+            ∀ (L : ℕ),
+              61 ≤ L →
+                (x ∈ ComplexityFMCInclusionPalomar.NAE3SATLanguage ↔
+                    f x ∈ ComplexityFMCInclusionPalomar.VarAlphaFMCInclusionCap L) ∧
+                  (x ∈ ComplexityFMCInclusionPalomar.NAE3SATLanguage ↔
+                    f x ∈ ComplexityFMCInclusionPalomar.VarAlphaPosFMCInclusionCap L)) ∧
+      ∀ (Φ : ComplexityFMCInclusionPalomar.NAE3SATInst),
+        have A_size := 20 * Φ.numVars + 9 * Φ.clauses.length + 2;
+        ∃ (D_list : List (List ℕ)),
+          f (ComplexityFMCInclusionPalomar.encodeNAE3SAT Φ) =
+              ComplexityFMCInclusionPalomar.encodeVarCodeInst A_size D_list ∧
+            (∀ w ∈ D_list, ∀ a ∈ w, a < A_size) ∧
+              have D := ComplexityFMCInclusionPalomar.natWordListToFinSet A_size D_list;
+              ComplexityFMCInclusionPalomar.IsCode D ∧
+                (∀ w ∈ D, w.length ≤ 30) ∧
+                  (Φ.Satisfiable →
+                      ∃ (C : Finset (List (Fin A_size))) (P : Finset (List (Fin A_size))) (Q :
+                        Finset (List (Fin A_size))),
+                        ComplexityFMCInclusionPalomar.IsMaximalCode ↑C ∧
+                          [] ∈ P ∧
+                            [] ∈ Q ∧
+                              ComplexityFMCInclusionPalomar.wsSub (ComplexityFMCInclusionPalomar.wsChar ↑C)
+                                    ComplexityFMCInclusionPalomar.wsOne =
+                                  ComplexityFMCInclusionPalomar.wsMul
+                                    (ComplexityFMCInclusionPalomar.wsMul (ComplexityFMCInclusionPalomar.wsChar ↑P)
+                                      (ComplexityFMCInclusionPalomar.wsSub
+                                        (ComplexityFMCInclusionPalomar.wsAlpha (Fin A_size))
+                                        ComplexityFMCInclusionPalomar.wsOne))
+                                    (ComplexityFMCInclusionPalomar.wsChar ↑Q) ∧
+                                D ⊆ ↑C ∧
+                                  (∀ w ∈ C, w.length ≤ 61) ∧
+                                    C.card ≤ 20000000 * (Φ.numVars + Φ.clauses.length + 1) ^ 4) ∧
+                    (¬Φ.Satisfiable →
+                      ∀ {A' : Type} [Fintype A'] (ι : Fin A_size → A'),
+                        Function.Injective ι →
+                          ¬∃ (C' : Set (List A')),
+                              C'.Finite ∧ ComplexityFMCInclusionPalomar.IsMaximalCode C' ∧ List.map ι '' D ⊆ C')
+@ComplexityFMCInclusionPalomar.lemma_2_binary_locking : ∀ {P : ComplexityFMCInclusionPalomar.BinaryParams} {n m : ℕ}
+  {assign : ComplexityFMCInclusionPalomar.TokenAssignment P n m} {src dst : Fin m → Fin n}
+  {C : Set (List ComplexityFMCInclusionPalomar.BinLet)},
+  ↑(ComplexityFMCInclusionPalomar.D_bin P assign.d assign.e src dst) ⊆ C →
+    (∀ w ∈ C, w.length ≤ 2 * P.p + 3 * (2 * P.r) - 1) →
+      ∀ {PF QF : ComplexityFMCInclusionPalomar.WordSeries ComplexityFMCInclusionPalomar.BinLet},
+        ComplexityFMCInclusionPalomar.IsFactorization C PF QF →
+          ComplexityFMCInclusionPalomar.wsDeg PF = P.p + 2 * (2 * P.r) - 1 ∧
+            ComplexityFMCInclusionPalomar.wsDeg QF = P.p + 2 * P.r - 1 ∧
+              ∀ (w : List ComplexityFMCInclusionPalomar.BinLet),
+                List.count ComplexityFMCInclusionPalomar.BinLet.b w < P.r →
+                  PF w = ComplexityFMCInclusionPalomar.P0_series P w ∧
+                    QF w = ComplexityFMCInclusionPalomar.Q0_series P w ∧
+                      (w ∈ C ↔ w ∈ ComplexityFMCInclusionPalomar.G_set P)
+ComplexityFMCInclusionPalomar.theorem_2_binary_samelen_ordinary_np_complete : ComplexityFMCInclusionPalomar.NPComplete
+  ComplexityFMCInclusionPalomar.BinaryFMCInclusionSameLen
+ComplexityFMCInclusionPalomar.theorem_2_binary_samelen_positive_np_complete : ComplexityFMCInclusionPalomar.NPComplete
+  ComplexityFMCInclusionPalomar.BinaryPosFMCInclusionSameLen
+ComplexityFMCInclusionPalomar.theorem_2_binary_cap_ordinary_np_complete : ComplexityFMCInclusionPalomar.NPComplete
+  ComplexityFMCInclusionPalomar.BinaryFMCInclusionCap
+ComplexityFMCInclusionPalomar.theorem_2_binary_cap_positive_np_complete : ComplexityFMCInclusionPalomar.NPComplete
+  ComplexityFMCInclusionPalomar.BinaryPosFMCInclusionCap
+ComplexityFMCInclusionPalomar.theorem_2_binary_guards : ComplexityFMCInclusionPalomar.encodeBinDict
+      [[ComplexityFMCInclusionPalomar.BinLet.a], [ComplexityFMCInclusionPalomar.BinLet.a]] ∉
+    ComplexityFMCInclusionPalomar.BinaryFMCInclusionSameLen ∧
+  ComplexityFMCInclusionPalomar.encodeBinDict
+        [[ComplexityFMCInclusionPalomar.BinLet.a], [ComplexityFMCInclusionPalomar.BinLet.a]] ∉
+      ComplexityFMCInclusionPalomar.BinaryPosFMCInclusionSameLen ∧
+    ComplexityFMCInclusionPalomar.encodePair
+          (ComplexityFMCInclusionPalomar.encodeBinDict
+            [[ComplexityFMCInclusionPalomar.BinLet.a], [ComplexityFMCInclusionPalomar.BinLet.a]])
+          (ComplexityFMCInclusionPalomar.natToBits 1) ∉
+        ComplexityFMCInclusionPalomar.BinaryFMCInclusionCap ∧
+      ComplexityFMCInclusionPalomar.encodePair
+          (ComplexityFMCInclusionPalomar.encodeBinDict
+            [[ComplexityFMCInclusionPalomar.BinLet.a], [ComplexityFMCInclusionPalomar.BinLet.a]])
+          (ComplexityFMCInclusionPalomar.natToBits 1) ∉
+        ComplexityFMCInclusionPalomar.BinaryPosFMCInclusionCap
+ComplexityFMCInclusionPalomar.nae3sat_npComplete : ComplexityFMCInclusionPalomar.NPComplete
+  ComplexityFMCInclusionPalomar.NAE3SATLanguage
+ComplexityFMCInclusionPalomar.graph3Colorable_npComplete : ComplexityFMCInclusionPalomar.NPComplete
+  ComplexityFMCInclusionPalomar.Graph3ColorableLanguage
+'ComplexityFMCInclusionPalomar.lemma_1_fiber_marker_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusionPalomar.lemma_1_fiber_marker_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusionPalomar.lemma_1_fiber_nomarker_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusionPalomar.lemma_1_fiber_nomarker_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusionPalomar.pins_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusionPalomar.theorem_1_unbounded_ordinary_hard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityFMCInclusionPalomar.theorem_1_unbounded_positive_hard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityFMCInclusionPalomar.theorem_1_hardness_with_input_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityFMCInclusionPalomar.theorem_1_fixed_cap_ordinary_np_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityFMCInclusionPalomar.theorem_1_fixed_cap_positive_np_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityFMCInclusionPalomar.theorem_1_unbounded_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusionPalomar.lemma_2_binary_locking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusionPalomar.theorem_2_binary_samelen_ordinary_np_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityFMCInclusionPalomar.theorem_2_binary_samelen_positive_np_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityFMCInclusionPalomar.theorem_2_binary_cap_ordinary_np_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityFMCInclusionPalomar.theorem_2_binary_cap_positive_np_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityFMCInclusionPalomar.theorem_2_binary_guards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusionPalomar.nae3sat_npComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityFMCInclusionPalomar.graph3Colorable_npComplete' depends on axioms: [propext, Classical.choice, Quot.sound]

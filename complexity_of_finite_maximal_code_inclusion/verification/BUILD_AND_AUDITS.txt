@@ -1,27 +1,30 @@
-BUILD AND AUDIT INSTRUCTIONS
-Revision r6
+VERIFICATION AND REPRODUCIBILITY
+Revision r7
 
-From the package root, build the PDF with sh build_report.sh.
+From an isolated copy of the package root, run
 
-Install Lean via Elan. The local lean/ directory contains the project
-proofs, toolchain and pinned public dependency manifest. Run the following
-commands from lean/.
+    ./build_report.sh
+
+The report uses pdfTeX with ordinary TeX Live packages and Latin Modern.
+Two clean builds produce byte-identical 14-page PDFs with zero pass-2 warnings.
+
+The standalone Lean 4.37.1 formalization (with pinned Mathlib
+58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) is hosted at:
+https://github.com/egilburg/aimath/tree/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion
+
+From that project directory (on Linux with bubblewrap for Comparator), run:
 
     lake exe cache get
-    LAKE_ARTIFACT_CACHE=false LEAN_NUM_THREADS=3 lake build ComplexityFMCInclusion
+    LAKE_ARTIFACT_CACHE=false lake build Challenge
+    LAKE_ARTIFACT_CACHE=false lake build
     lake env lean -DwarningAsError=true Audit.lean
-    lake env lean -DwarningAsError=true ReviewChecks.lean
+    lake comparator --paranoid
 
-The cache command is optional and retrieves artifacts for the public
-dependencies. Lean sources for all project-specific imports are bundled.
-The statement and axiom checks must succeed and use only propext,
-Classical.choice, and Quot.sound where axioms are needed.
+See verification/DECLARATIONS.txt for the recorded 74-declaration Audit.lean
+output and verification/CLAIM_MAP.txt for correspondence to the report.
 
-Run the exact finite replays from the verification directory.
+Run the independent finite Python replays from verification/:
 
     python3 -I -S -B -W error check_order_thirty.py
     python3 -I -S -B -W error verify_binary_r2_bound.py
     python3 -I -S -B -W error check_local_constant_length.py
-
-The finite replays support the two computational appendices and the binary
-construction. CLAIM_MAP.txt and PROVENANCE.json give the verified scope.

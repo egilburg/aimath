@@ -537,3 +537,22 @@ Comparator kernels (`lake comparator --paranoid`). Eight pages.
 Edition archive: https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r2/groups_of_codes_question_5
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5
 Claim map: https://github.com/egilburg/aimath/blob/095c979def29af7ffeb7a8e9b423596fd80494d9/groups_of_codes_question_5/verification/CLAIM_MAP.md
+
+2026-12-26-r7 — The Complexity of Finite Maximal Code Inclusion
+
+The mathematical text and proofs carry forward from r6. This edition links
+the standalone Lean 4.37.1 project. Its 19 compared statements cover both
+theorems and Lemmas 3 and 4. The audit checks those statements and the 55
+original declarations. All six Comparator kernels accepted the proofs.
+
+With a variable alphabet, ordinary and positive inclusion are NP-hard even
+when each input word has length at most 30. Both are NP-complete at every
+fixed output cap of at least 61. The reduction gives positive completions
+of polynomial size and length at most 61 on satisfiable instances, and
+excludes finite maximal completions over any finite superalphabet otherwise.
+On a binary alphabet, all four logarithmically capped variants are
+NP-complete. The length bound counts distinct input words.
+
+Edition archive: https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r7/complexity_of_finite_maximal_code_inclusion
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion
+Claim map: https://github.com/egilburg/aimath/blob/8db55d0841a4f93c57b8b658ddcb3d102094d588/complexity_of_finite_maximal_code_inclusion/verification/CLAIM_MAP.md

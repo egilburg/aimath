@@ -1,16 +1,23 @@
 CORRECTIONS
-Revision r6
+Revision r7
 
 Report issues at https://github.com/egilburg/aimath/issues
-Include the report version, the affected proof or declaration, and the evidence.
-Confirmed corrections can be identified by a dated later revision.
-Earlier editions remain accessible through edition tags.
+Include the edition, page or theorem, and evidence or a minimal
+example. Confirmed corrections can be identified in a dated
+later edition. Earlier editions are retrievable through their tags.
 
-Revision changes
-Adds a standalone Lean verification of the four numbered results, including Cook–Levin, the encoded source reductions, and the distinct-word binary guards.
+Changes from r6 to r7:
+- Migrated the standalone Lean formalization from Lean 4.33.1 (bundled under
+  lean/) to the shared Lean 4.37.1 module-system / Palomar Comparator format at
+  commit 6d122d27bec9326f39a20dcb7895fa683f6b5f57 (splitting TM2Algorithms.lean
+  into TM2AlgorithmsBase.lean and TM2Algorithms.lean and replacing PolyTime.lean
+  with modularized BoundedCodeFactors/TM2Compiler.lean so every source file is
+  under the 10,000-line cap).
+- Updated the Lean verification paragraph links, canonical disclosure template,
+  and deterministic pdflatex build script. All mathematical statements, proofs,
+  tables, appendices, and bibliography entries are unchanged from r6.
 
-Previous public edition
-https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r4/complexity_of_finite_maximal_code_inclusion
-Revision r4 adds fixed-output-length NP-completeness for variable alphabets.
-Earlier public r2
-https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r2/complexity_of_finite_maximal_code_inclusion
+Previous public editions:
+- r6: https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r6/complexity_of_finite_maximal_code_inclusion
+- r4: https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r4/complexity_of_finite_maximal_code_inclusion
+- r2: https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r2/complexity_of_finite_maximal_code_inclusion
