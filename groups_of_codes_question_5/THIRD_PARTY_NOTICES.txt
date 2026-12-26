@@ -1,0 +1,18 @@
+The report and project-created Lean proof files are licensed under CC BY 4.0
+(see LICENSE.txt).
+
+This project formalizes answers to Questions 5b and 5c posed in Jean Berstel,
+Dominique Perrin, and Christophe Reutenauer, "Codes and Automata" (Cambridge
+University Press, 2010, p. 592; DOI: 10.1017/CBO9781139195768). In particular,
+Section 10, p. 8 (GroupsOfCodesQuestion5/Defs.lean and
+GroupsOfCodesQuestion5/FrobeniusExclusion.lean) verifies the 9-word binary
+maximal bifix code realizing S_3 as a Frobenius group of degree 3 from
+Example 11.6.3 and Remark 11.6.6 of Berstel, Perrin, and Reutenauer (2010).
+The Lean modules encode the mathematical definitions and finite word sets
+directly; no external code, downloaded files, or copies of cited works are
+distributed here. Cited works retain their own rights and terms.
+
+Lean 4 (v4.37.1) and its standard library are installed separately under their
+own licenses. Mathlib and its public dependencies are fetched at the pinned
+revisions in lake-manifest.json. Mathlib is licensed under Apache 2.0. See the
+pinned dependency sources for their licenses and notices.
