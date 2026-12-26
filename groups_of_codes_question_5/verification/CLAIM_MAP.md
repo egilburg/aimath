@@ -9,11 +9,11 @@ Because Section 1 of the compiled PDF is the document status and AI disclosure, 
 | Written claim (rendered PDF sections) | Comparator target (`GroupsOfCodesQuestion5Palomar`) | Source declaration (`GroupsOfCodesQuestion5`) |
 | --- | --- | --- |
 | Section 3 (The sharp local degree bound — action on `Fix(e)`): finiteness of `Q` and `Fix(e)`, faithful permutation action of `H_e` on `Fix(e)`, subgroup `G_e` | `local_group_faithful_action` | `local_group_faithful_action_thm` (`AutomatonBasics.lean`) |
-| Theorem A (5b), Sections 2–4: `|Fix(e)| ≤ max(0, |X| - 1)` when `φ⁻¹(H_e)` is non-cyclic | `theorem_A_local_degree_bound` | `theorem_A_local_degree_bound_thm` (`LocalDegreeBound.lean`) |
+| Theorem A (5b), Sections 2–4: `\|Fix(e)\| ≤ max(0, \|X\| - 1)` when `φ⁻¹(H_e)` is non-cyclic | `theorem_A_local_degree_bound` | `theorem_A_local_degree_bound_thm` (`LocalDegreeBound.lean`) |
 | Theorem A (5b), Section 3: empty-code failure (`0 > -1`) and binary equality for every `n : ℕ` | `theorem_A_empty_code_and_small_sharpness` | `theorem_A_empty_code_and_small_sharpness_thm` (`Sharpness5b.lean`) |
-| Section 5 (Equality for larger codes): explicit `(d + 1)`-word binary non-prefix non-suffix sharpness code `X_d` (`d ≥ 2`) attaining `|Fix(e)| = d` on the flower automaton | `theorem_A_explicit_sharpness_family` | `theorem_A_explicit_sharpness_family_thm` (`Sharpness5b.lean`) |
-| Section 6 (The global group of a prefix code): flower trimness, nonemptiness of `φ(w)`, idempotent relation rank `|Fix(e)|`, existence of minimum-rank idempotent and minimum decoder image, and `G_e ≅ G(X)` | `section_5_flower_decoder_identification` | `section_5_flower_decoder_identification_thm` (`PrefixDecoder.lean`) |
-| Section 7 (Reducing the decoder to cyclic coordinates): Kraft–McMillan inequality `∑ q^{-|x|} ≤ 1` and maximality criterion for equality | `section_6_kraft_mcmillan_maximality` | `section_6_kraft_mcmillan_maximality_thm` (`PrefixDecoder.lean`) |
+| Section 5 (Equality for larger codes): explicit `(d + 1)`-word binary non-prefix non-suffix sharpness code `X_d` (`d ≥ 2`) attaining `\|Fix(e)\| = d` on the flower automaton | `theorem_A_explicit_sharpness_family` | `theorem_A_explicit_sharpness_family_thm` (`Sharpness5b.lean`) |
+| Section 6 (The global group of a prefix code): flower trimness, nonemptiness of `φ(w)`, idempotent relation rank `\|Fix(e)\|`, existence of minimum-rank idempotent and minimum decoder image, and `G_e ≅ G(X)` | `section_5_flower_decoder_identification` | `section_5_flower_decoder_identification_thm` (`PrefixDecoder.lean`) |
+| Section 7 (Reducing the decoder to cyclic coordinates): Kraft–McMillan inequality `∑ q^{-\|x\|} ≤ 1` and maximality criterion for equality | `section_6_kraft_mcmillan_maximality` | `section_6_kraft_mcmillan_maximality_thm` (`PrefixDecoder.lean`) |
 | Theorem B (5c), Sections 6–10: no finite maximal prefix code has a Frobenius global group `G(X)` of degree `d ≥ 4` (decoder or flower), ruling out `D_5` | `theorem_B_no_frobenius_group_ge_four` | `theorem_B_no_frobenius_group_ge_four_thm` (`FrobeniusExclusion.lean`) |
 | Section 10, p. 8 (Sharpness at degree three): explicit 9-word binary maximal bifix code realizing `S_3` as a Frobenius group of degree 3 | `section_9_degree_three_sharpness` | `section_9_degree_three_sharpness_thm` (`FrobeniusExclusion.lean`) |
 
@@ -24,7 +24,7 @@ Because Section 1 of the compiled PDF is the document status and AI disclosure, 
 | Sections 2 & 5: flower automaton of a code is trim and unambiguous for `X*` | `flowerAutomaton_isTrimUnambiguousFor` | `AutomatonBasics.lean` |
 | Section 3: Lyndon–Schützenberger common root and earliest least rotation of `U^∞` (`2L ≤ p < 4L`, no equal adjacent blocks of length `0 < h ≤ L`) | `comm_exists_common_root`, `exists_earliest_least_rotation` | `WordPeriodicity.lean` |
 | Section 4: affine monoid-algebra boundary telescoping `∑_x P_{ix}(W)(1 - [x]) = (1 - [W])[r_i]` (eq. (1)) | `telescoping_boundaries` | `LocalDegreeBound.lean` |
-| Section 5: explicit flower idempotent `e = φ(u^d)` on `X_d` with non-cyclic `φ⁻¹(H_e)` (proved internally via `e ∘ φ(v^d) ∘ e = e`) and `|Fix(e)| = d` | `sharpCode_flower_idempotent_explicit` | `Sharpness5b.lean` |
+| Section 5: explicit flower idempotent `e = φ(u^d)` on `X_d` with non-cyclic `φ⁻¹(H_e)` (proved internally via `e ∘ φ(v^d) ∘ e = e`) and `\|Fix(e)\| = d` | `sharpCode_flower_idempotent_explicit` | `Sharpness5b.lean` |
 | Sections 6–7: permutation-isomorphism across all minimum images and across all minimum-rank idempotents | `isPermIso_minImages`, `isPermIso_minRankIdempotents` | `PrefixDecoder.lean` |
 | Section 7: cyclic order from each letter on the reduced minimal decoder (`k = d`) | `DetAuto.letter_cycle_len_eq_d` | `ReducedDecoder.lean` |
 | Section 8: cycle alignment identity `h_a(L_x) = x` | `DetAuto.MinFrobCtx.cycle_alignment` | `CycleAlignment.lean` |
