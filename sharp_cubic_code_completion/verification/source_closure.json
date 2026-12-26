@@ -15,11 +15,11 @@
   "inputs": [
     {
       "file": "sharp_cubic_code_completion.tex",
-      "sha256": "b22c55aaacb32129ac976a0079300da25aabb888017114b32b9d6a7ec1152c44"
+      "sha256": "b401e8b956c729a35aaa2e6083266edc321b31b60a795e12c9a1f7406e72e576"
     },
     {
       "file": "disclosure.tex",
-      "sha256": "9ba1458ef023b30b0975c98d991cf0a656c8967b1b3afe70e858e539b171f8b0"
+      "sha256": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c"
     },
     {
       "file": "build_report.sh",

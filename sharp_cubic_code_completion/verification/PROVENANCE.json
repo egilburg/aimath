@@ -197,7 +197,7 @@
     ],
     "result": "Two isolated builds produced identical 14-page PDFs with empty Author metadata and no final-pass warnings or overfull boxes. Text and rendering match the initial r5 on every page. The 26 distinct URI destinations include the corrected claim map and project guide.",
     "report_sha256": "5c90133f338d2501a8b659a6ec6d60e30a1a057e206c0196125e8bfdd14b299a",
-    "tex_sha256": "b22c55aaacb32129ac976a0079300da25aabb888017114b32b9d6a7ec1152c44",
+    "tex_sha256": "b401e8b956c729a35aaa2e6083266edc321b31b60a795e12c9a1f7406e72e576",
     "source_closure": "verification/source_closure.json"
   }
 }
