@@ -3,6 +3,7 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
 \usepackage[margin=1in]{geometry}
 \usepackage{xcolor,hyperref}
+\pdftrailerid{}
 \definecolor{linkblue}{HTML}{174273}
 \hypersetup{colorlinks=true,allcolors=linkblue,
   pdftitle={Sharp order bounds and a complexity transition for finite maximal code completion},pdfauthor={}}
@@ -19,13 +20,14 @@
        for finite maximal code completion}
 \author{}
 \date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
-      \small Revision r4 \quad 5 December 2026 \quad \href{https://github.com/egilburg/aimath/tree/sharp_cubic_code_completion-r4/sharp_cubic_code_completion}{Archived edition}}
+      \small Revision r5 \quad 26 December 2026 \quad \href{https://github.com/egilburg/aimath/tree/sharp_cubic_code_completion-r5/sharp_cubic_code_completion}{Archived edition}}
 
 \renewcommand{\familydefault}{\sfdefault}
 \begin{document}
 \maketitle
 
 \newcommand{\ReportLeanVerified}{}
+\def\ReportAIAttribution{GPT 6.2 Astra and Gemini Neon jointly performed the mathematical review of the report.}
 \input{disclosure}
 
 \begin{abstract}
@@ -157,11 +159,29 @@ An additional polynomial bound on run lengths supplies the NP
 certificate.
 
 \paragraph{Lean verification.}
-The standalone supplement verifies the numbered theorems, lemmas,
-and proposition. It checks the polynomial verifier and certificate
-bound for arbitrary explicitly spelled alphabets at cap three, and
-the unique-decipherability and marker promises of the binary reduction.
-See the \href{https://github.com/egilburg/aimath/blob/sharp_cubic_code_completion-r4/sharp_cubic_code_completion/verification/CLAIM_MAP.txt}{claim map} for the declarations and reproduction commands.
+The accompanying
+\href{https://github.com/egilburg/aimath/tree/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion}{standalone Lean 4.37.1 project}
+(with pinned mathlib \texttt{58f6e1ab}) verifies the numbered theorems,
+lemmas, and proposition, including the polynomial verifier and certificate
+bound for arbitrary explicitly spelled alphabets at cap three, the
+unique-decipherability and marker promises of the binary reduction, and
+unconditional \texttt{FinTM2} Cook--Levin NP-completeness of graph
+3-colorability. It exports \(19\) compared statements in namespace
+\texttt{SharpCubicCodeCompletionPalomar} via
+\href{https://github.com/egilburg/aimath/blob/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion/Challenge.lean}{\texttt{Challenge.lean}}
+and
+\href{https://github.com/egilburg/aimath/blob/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion/Solution.lean}{\texttt{Solution.lean}},
+passes
+\href{https://github.com/egilburg/aimath/blob/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion/Audit.lean}{\texttt{Audit.lean}}
+(\(101\) transitive axiom checks covering all \(19\) compared endpoints,
+\(78\) original \texttt{r4} audit declarations, and \(4\) review checks,
+using only standard Lean axioms), and passes sandboxed
+\texttt{lake comparator {-}{-}paranoid} across six independent kernels.
+See the
+\href{https://github.com/egilburg/aimath/blob/f91599c05c9f5866953004e13bb40b0cc7e04310/sharp_cubic_code_completion/verification/CLAIM_MAP.md}{claim map}
+and
+\href{https://github.com/egilburg/aimath/blob/f91599c05c9f5866953004e13bb40b0cc7e04310/sharp_cubic_code_completion/README.md}{project guide}
+for the checked declarations, scope notes, and reproduction commands.
 
 \section{Factorization and interval tilings}\label{sec:prelim}
 

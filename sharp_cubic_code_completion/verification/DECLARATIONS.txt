@@ -1,0 +1,810 @@
+@SharpCubicCodeCompletionPalomar.theorem_1_order_bound : ∀ {A : Type u_1} [Fintype A] [inst : DecidableEq A] (a : A)
+  {X : Set (List A)},
+  X.Finite →
+    SharpCubicCodeCompletionPalomar.HasCapCompletion a 3 X →
+      ∃ n,
+        1 ≤ n ∧
+          n ≤ 2 * SharpCubicCodeCompletionPalomar.heightBound a X ∧
+            SharpCubicCodeCompletionPalomar.HasCapCompletionOrder a 3 n X
+'SharpCubicCodeCompletionPalomar.theorem_1_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpCubicCodeCompletionPalomar.theorem_1_order_bound_cap2 : ∀ {A : Type u_1} [Fintype A] [inst : DecidableEq A]
+  (a : A) {X : Set (List A)},
+  X.Finite →
+    SharpCubicCodeCompletionPalomar.HasCapCompletion a 2 X →
+      ∃ n,
+        1 ≤ n ∧
+          n ≤ 2 * SharpCubicCodeCompletionPalomar.heightBound a X ∧
+            SharpCubicCodeCompletionPalomar.HasCapCompletionOrder a 2 n X
+'SharpCubicCodeCompletionPalomar.theorem_1_order_bound_cap2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletionPalomar.theorem_1_sharp_cap2_multiword : ∀ (H : ℕ),
+  1 ≤ H →
+    have X :=
+      {List.replicate H SharpCubicCodeCompletionPalomar.BinLet.a ++
+          [SharpCubicCodeCompletionPalomar.BinLet.b, SharpCubicCodeCompletionPalomar.BinLet.b],
+        [SharpCubicCodeCompletionPalomar.BinLet.b, SharpCubicCodeCompletionPalomar.BinLet.b] ++
+          List.replicate (H - 1) SharpCubicCodeCompletionPalomar.BinLet.a};
+    SharpCubicCodeCompletionPalomar.HasCapCompletionOrder SharpCubicCodeCompletionPalomar.BinLet.a 2 (2 * H) X ∧
+      (2 ≤ H →
+        ∀ n < 2 * H,
+          ¬SharpCubicCodeCompletionPalomar.HasCapCompletionOrder SharpCubicCodeCompletionPalomar.BinLet.a 2 n X)
+'SharpCubicCodeCompletionPalomar.theorem_1_sharp_cap2_multiword' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SharpCubicCodeCompletionPalomar.theorem_1_decidable_reconstruct : ∀ (A_size : ℕ) (hA : 1 ≤ A_size),
+  ∃ solver,
+    ∀ (D : List (List (Fin A_size))),
+      ((solver D).isSome = true ↔ SharpCubicCodeCompletionPalomar.HasCapCompletion ⟨0, hA⟩ 3 {w | w ∈ D}) ∧
+        ∀ (C : List (List (Fin A_size))),
+          solver D = some C →
+            C.Nodup ∧
+              SharpCubicCodeCompletionPalomar.IsMaximalCode {w | w ∈ C} ∧
+                (∀ w ∈ D, w ∈ C) ∧ ∀ w ∈ C, SharpCubicCodeCompletionPalomar.nonACount ⟨0, hA⟩ w ≤ 3
+'SharpCubicCodeCompletionPalomar.theorem_1_decidable_reconstruct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SharpCubicCodeCompletionPalomar.theorem_2_singleton_classification : ∀ {A : Type u_1} [Fintype A]
+  [inst : DecidableEq A] (a : A) {w : List A},
+  w ≠ [] →
+    SharpCubicCodeCompletionPalomar.nonACount a w ≤ 3 →
+      (¬SharpCubicCodeCompletionPalomar.HasCapCompletion a 3 {w} ↔
+          SharpCubicCodeCompletionPalomar.SymmetricObstruction a w) ∧
+        (SharpCubicCodeCompletionPalomar.SymmetricObstruction a w →
+            SharpCubicCodeCompletionPalomar.HasCapCompletion a 4 {w}) ∧
+          (SharpCubicCodeCompletionPalomar.isExceptionalSingleton a w = none →
+              ∃ n,
+                1 ≤ n ∧
+                  n ≤ SharpCubicCodeCompletionPalomar.heightBound a {w} + 1 ∧
+                    SharpCubicCodeCompletionPalomar.HasCapCompletionOrder a 3 n {w}) ∧
+            (∀ (i j : ℕ),
+                i ≠ j →
+                  SharpCubicCodeCompletionPalomar.isExceptionalSingleton a w = some (i, j) →
+                    (∃ n, 1 ≤ n ∧ n ≤ 2 * max i j ∧ SharpCubicCodeCompletionPalomar.HasCapCompletionOrder a 3 n {w}) ∧
+                      ∀ (n : ℕ), SharpCubicCodeCompletionPalomar.HasCapCompletionOrder a 3 n {w} → i + j + 1 ≤ n) ∧
+              ∀ (β δ : A),
+                β ≠ a →
+                  δ ≠ a →
+                    ∀ (H : ℕ),
+                      1 ≤ H →
+                        have u :=
+                          List.replicate H a ++ [β] ++ List.replicate (H - 1) a ++ [δ] ++ List.replicate H a ++ [β] ++
+                            List.replicate (H - 1) a;
+                        SharpCubicCodeCompletionPalomar.HasCapCompletionOrder a 3 (2 * H) {u} ∧
+                          ∀ n < 2 * H, ¬SharpCubicCodeCompletionPalomar.HasCapCompletionOrder a 3 n {u}
+'SharpCubicCodeCompletionPalomar.theorem_2_singleton_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SharpCubicCodeCompletionPalomar.theorem_2_sharp_at_height_one : SharpCubicCodeCompletionPalomar.HasCapCompletionOrder
+    SharpCubicCodeCompletionPalomar.BinLet.a 3 2
+    {[SharpCubicCodeCompletionPalomar.BinLet.a, SharpCubicCodeCompletionPalomar.BinLet.b,
+        SharpCubicCodeCompletionPalomar.BinLet.b, SharpCubicCodeCompletionPalomar.BinLet.a,
+        SharpCubicCodeCompletionPalomar.BinLet.b]} ∧
+  ∀ n < 2,
+    ¬SharpCubicCodeCompletionPalomar.HasCapCompletionOrder SharpCubicCodeCompletionPalomar.BinLet.a 3 n
+        {[SharpCubicCodeCompletionPalomar.BinLet.a, SharpCubicCodeCompletionPalomar.BinLet.b,
+            SharpCubicCodeCompletionPalomar.BinLet.b, SharpCubicCodeCompletionPalomar.BinLet.a,
+            SharpCubicCodeCompletionPalomar.BinLet.b]}
+'SharpCubicCodeCompletionPalomar.theorem_2_sharp_at_height_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SharpCubicCodeCompletionPalomar.theorem_3_cap2_inP : SharpCubicCodeCompletionPalomar.InP
+    (SharpCubicCodeCompletionPalomar.paperCapLanguage 2) ∧
+  SharpCubicCodeCompletionPalomar.InP (SharpCubicCodeCompletionPalomar.totalCapLanguage 2)
+'SharpCubicCodeCompletionPalomar.theorem_3_cap2_inP' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletionPalomar.theorem_3_cap2_reconstruct_polyTime : ∃ recon,
+  SharpCubicCodeCompletionPalomar.IsPolyTimeFn recon ∧
+    ∀ (A_size : ℕ),
+      1 ≤ A_size →
+        ∀ (D : List (List ℕ)),
+          (∀ w ∈ D, ∀ c ∈ w, c < A_size) →
+            have x := SharpCubicCodeCompletionPalomar.encodeVarCodeInst A_size D;
+            (x ∈ SharpCubicCodeCompletionPalomar.paperCapLanguage 2 ↔
+                SharpCubicCodeCompletionPalomar.pairFst (recon x) = [true]) ∧
+              (x ∈ SharpCubicCodeCompletionPalomar.paperCapLanguage 2 →
+                ∃ C,
+                  SharpCubicCodeCompletionPalomar.pairSnd (recon x) =
+                      SharpCubicCodeCompletionPalomar.encodeVarCodeInst A_size C ∧
+                    {w | List.map Fin.val w ∈ C}.Finite ∧
+                      SharpCubicCodeCompletionPalomar.IsMaximalCode {w | List.map Fin.val w ∈ C} ∧
+                        (∀ w ∈ D, w ∈ C) ∧
+                          (∀ w ∈ C, ∀ c ∈ w, c < A_size) ∧
+                            (∀ w ∈ C, SharpCubicCodeCompletionPalomar.nonACount 0 w ≤ 2) ∧
+                              ∃ n,
+                                1 ≤ n ∧
+                                  n ≤ 2 * SharpCubicCodeCompletionPalomar.finHeightBound 0 D ∧ List.replicate n 0 ∈ C)
+'SharpCubicCodeCompletionPalomar.theorem_3_cap2_reconstruct_polyTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SharpCubicCodeCompletionPalomar.theorem_3_varAlphaCap3_npComplete : SharpCubicCodeCompletionPalomar.NPComplete
+    (SharpCubicCodeCompletionPalomar.paperCapLanguage 3) ∧
+  SharpCubicCodeCompletionPalomar.NPComplete (SharpCubicCodeCompletionPalomar.totalCapLanguage 3)
+'SharpCubicCodeCompletionPalomar.theorem_3_varAlphaCap3_npComplete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SharpCubicCodeCompletionPalomar.theorem_3_cap3_certificate_bound : ∀ {A_size : ℕ} (hA : 1 ≤ A_size) (R : ℕ)
+  (S : Finset (List (Fin A_size))),
+  (∀ w ∈ S,
+      SharpCubicCodeCompletionPalomar.nonACount ⟨0, hA⟩ w ≤ 3 ∧ SharpCubicCodeCompletionPalomar.maxARun ⟨0, hA⟩ w ≤ R) →
+    S.card ≤ ∑ j ∈ Finset.range 4, (A_size - 1) ^ j * (R + 1) ^ (j + 1)
+'SharpCubicCodeCompletionPalomar.theorem_3_cap3_certificate_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SharpCubicCodeCompletionPalomar.lemma_4_balanced_positivity_and_orientation : ∀ {A : Type u_1} [inst : Fintype A]
+  [inst_1 : DecidableEq A] (a : A) {C : Set (List A)},
+  SharpCubicCodeCompletionPalomar.IsMaximalCode C →
+    C.Finite →
+      (∀ w ∈ C, SharpCubicCodeCompletionPalomar.nonACount a w ≤ 3) →
+        Nonempty (SharpCubicCodeCompletionPalomar.CubicFactorizationData A a C)
+'SharpCubicCodeCompletionPalomar.lemma_4_balanced_positivity_and_orientation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SharpCubicCodeCompletionPalomar.lemma_5_unary_row_criterion : ∀ (spec : SharpCubicCodeCompletionPalomar.UnaryRowSpec),
+  1 ≤ spec.order →
+    SharpCubicCodeCompletionPalomar.IsIntervalFact spec.order spec.P₀.toFinset spec.Q₀.toFinset →
+      ((∃ Y P₁,
+          Y.Nodup ∧
+            P₁.Nodup ∧
+              SharpCubicCodeCompletionPalomar.IsUnaryRowSolution spec Y.toFinset P₁.toFinset ∧
+                ∀ y ∈ Y,
+                  y ≤
+                    max (List.foldl max 0 spec.forcedY)
+                      ((if spec.forcedK.isEmpty = true then 0 else List.foldl max 0 spec.forcedK + 1) + spec.order)) ↔
+        ∃ Y P₁, SharpCubicCodeCompletionPalomar.IsUnaryRowSolution spec Y P₁)
+'SharpCubicCodeCompletionPalomar.lemma_5_unary_row_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpCubicCodeCompletionPalomar.lemma_6_balanced_chart_sound : ∀ {A : Type u_1} [inst : Fintype A]
+  [inst_1 : DecidableEq A] {a : A} (bc : SharpCubicCodeCompletionPalomar.BalancedChartData A a),
+  have C := {w | SharpCubicCodeCompletionPalomar.bcMemWord bc w};
+  C.Finite ∧
+    SharpCubicCodeCompletionPalomar.IsMaximalCode C ∧
+      (∀ w ∈ C, SharpCubicCodeCompletionPalomar.nonACount a w ≤ 3) ∧
+        List.replicate bc.order a ∈ C ∧ ∃ cf, cf.order = bc.order ∧ cf.P₀ = bc.P₀ ∧ cf.Q₀ = bc.Q₀
+'SharpCubicCodeCompletionPalomar.lemma_6_balanced_chart_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SharpCubicCodeCompletionPalomar.lemma_6_balanced_chart_complete : ∀ {A : Type u_1} [inst : Fintype A]
+  [inst_1 : DecidableEq A] {a : A} {C : Set (List A)}
+  (cf : SharpCubicCodeCompletionPalomar.CubicFactorizationData A a C),
+  SharpCubicCodeCompletionPalomar.nonADeg a (SharpCubicCodeCompletionPalomar.wsChar ↑cf.P) ≤ 1 →
+    SharpCubicCodeCompletionPalomar.nonADeg a (SharpCubicCodeCompletionPalomar.wsChar ↑cf.Q) ≤ 1 →
+      (∃ bc,
+          bc.order = cf.order ∧
+            bc.P₀ = cf.P₀ ∧ bc.Q₀ = cf.Q₀ ∧ ∀ (w : List A), w ∈ C ↔ SharpCubicCodeCompletionPalomar.bcMemWord bc w) ∨
+        ∃ bc,
+          bc.order = cf.order ∧
+            bc.P₀ = cf.Q₀ ∧
+              bc.Q₀ = cf.P₀ ∧ ∀ (w : List A), w ∈ List.reverse '' C ↔ SharpCubicCodeCompletionPalomar.bcMemWord bc w
+'SharpCubicCodeCompletionPalomar.lemma_6_balanced_chart_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SharpCubicCodeCompletionPalomar.lemma_6_worked_chart_example : SharpCubicCodeCompletionPalomar.HasCapCompletionOrder
+    SharpCubicCodeCompletionPalomar.BinLet.a 3 3 SharpCubicCodeCompletionPalomar.workedChartSet ∧
+  (∀ n ≤ 2,
+      ¬SharpCubicCodeCompletionPalomar.HasCapCompletionOrder SharpCubicCodeCompletionPalomar.BinLet.a 3 n
+          SharpCubicCodeCompletionPalomar.workedChartSet) ∧
+    ¬SharpCubicCodeCompletionPalomar.HasCapCompletion SharpCubicCodeCompletionPalomar.BinLet.a 2
+          SharpCubicCodeCompletionPalomar.workedChartSet ∧
+      ∀ {C : Set (List SharpCubicCodeCompletionPalomar.BinLet)}
+        (cf :
+          SharpCubicCodeCompletionPalomar.CubicFactorizationData SharpCubicCodeCompletionPalomar.BinLet
+            SharpCubicCodeCompletionPalomar.BinLet.a C),
+        SharpCubicCodeCompletionPalomar.workedChartSet ⊆ C →
+          SharpCubicCodeCompletionPalomar.nonADeg SharpCubicCodeCompletionPalomar.BinLet.a
+                (SharpCubicCodeCompletionPalomar.wsChar ↑cf.P) =
+              1 ∧
+            SharpCubicCodeCompletionPalomar.nonADeg SharpCubicCodeCompletionPalomar.BinLet.a
+                (SharpCubicCodeCompletionPalomar.wsChar ↑cf.Q) =
+              1
+'SharpCubicCodeCompletionPalomar.lemma_6_worked_chart_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SharpCubicCodeCompletionPalomar.proposition_7_runs_cutoff : ∀ {A : Type u_1} [Fintype A] [inst : DecidableEq A] (a : A)
+  {X : Set (List A)},
+  X.Finite →
+    ∀ {n : ℕ},
+      SharpCubicCodeCompletionPalomar.HasCapCompletionOrder a 3 n X →
+        ∃ C,
+          SharpCubicCodeCompletionPalomar.IsMaximalCode ↑C ∧
+            (∀ w ∈ X, w ∈ C) ∧
+              (∀ w ∈ C, SharpCubicCodeCompletionPalomar.nonACount a w ≤ 3) ∧
+                List.replicate n a ∈ C ∧
+                  (∀ w ∈ C,
+                      SharpCubicCodeCompletionPalomar.maxARun a w ≤
+                        2 * SharpCubicCodeCompletionPalomar.heightBound a X + 2 * n ^ 2 + 8 * n + 1) ∧
+                    ∀ w ∈ C,
+                      w.length ≤ 4 * (2 * SharpCubicCodeCompletionPalomar.heightBound a X + 2 * n ^ 2 + 8 * n + 1) + 3
+'SharpCubicCodeCompletionPalomar.proposition_7_runs_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletionPalomar.theorem_8_binary_cap3_npComplete : SharpCubicCodeCompletionPalomar.NPComplete
+  SharpCubicCodeCompletionPalomar.BinaryCap3Language
+'SharpCubicCodeCompletionPalomar.theorem_8_binary_cap3_npComplete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SharpCubicCodeCompletionPalomar.theorem_8_binary_cap3_ud_markers23_npComplete : SharpCubicCodeCompletionPalomar.NPComplete
+    SharpCubicCodeCompletionPalomar.BinaryCap3UDMarkers23Language ∧
+  ∃ f,
+    SharpCubicCodeCompletionPalomar.IsPolyTimeFn f ∧
+      (∀ (x : List Bool),
+          x ∈ SharpCubicCodeCompletionPalomar.Graph3ColorableLanguage ↔
+            f x ∈ SharpCubicCodeCompletionPalomar.BinaryCap3UDMarkers23Language) ∧
+        ∀ (x : List Bool),
+          ∃ D,
+            f x = SharpCubicCodeCompletionPalomar.encodeBinDict D ∧
+              SharpCubicCodeCompletionPalomar.IsCode {w | w ∈ D} ∧
+                ∀ w ∈ D,
+                  SharpCubicCodeCompletionPalomar.nonACount SharpCubicCodeCompletionPalomar.BinLet.a w = 2 ∨
+                    SharpCubicCodeCompletionPalomar.nonACount SharpCubicCodeCompletionPalomar.BinLet.a w = 3
+'SharpCubicCodeCompletionPalomar.theorem_8_binary_cap3_ud_markers23_npComplete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SharpCubicCodeCompletionPalomar.graph3Colorable_npComplete : SharpCubicCodeCompletionPalomar.NPComplete
+  SharpCubicCodeCompletionPalomar.Graph3ColorableLanguage
+'SharpCubicCodeCompletionPalomar.graph3Colorable_npComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletion.char_completion_of_factorization.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (a : A)
+  (k n : ℕ) (X : Set (List A)) (P Q : Finset (List A)) (hP0 : [] ∈ P) (hQ0 : [] ∈ Q)
+  (h01 :
+    ∀ (w : List A),
+      (1 +
+                ReutenauerFactorization.FPS.char ↑P * (ReutenauerFactorization.FPS.alpha A - 1) *
+                  ReutenauerFactorization.FPS.char ↑Q).coeff
+            w =
+          0 ∨
+        (1 +
+                ReutenauerFactorization.FPS.char ↑P * (ReutenauerFactorization.FPS.alpha A - 1) *
+                  ReutenauerFactorization.FPS.char ↑Q).coeff
+            w =
+          1)
+  (hX :
+    ∀ w ∈ X,
+      (1 +
+              ReutenauerFactorization.FPS.char ↑P * (ReutenauerFactorization.FPS.alpha A - 1) *
+                ReutenauerFactorization.FPS.char ↑Q).coeff
+          w =
+        1)
+  (hcap :
+    ∀ (w : List A),
+      (1 +
+                ReutenauerFactorization.FPS.char ↑P * (ReutenauerFactorization.FPS.alpha A - 1) *
+                  ReutenauerFactorization.FPS.char ↑Q).coeff
+            w =
+          1 →
+        SharpCubicCodeCompletion.nonACount a w ≤ k)
+  (hn :
+    (1 +
+            ReutenauerFactorization.FPS.char ↑P * (ReutenauerFactorization.FPS.alpha A - 1) *
+              ReutenauerFactorization.FPS.char ↑Q).coeff
+        (List.replicate n a) =
+      1) :
+  SharpCubicCodeCompletion.HasCapCompletionOrder a k n X
+SharpCubicCodeCompletion.isMaximalCode_reverse_general.{u_1} {A : Type u_1} {C : Set (List A)} :
+  BoundedCodeFactors.IsMaximalCode (List.reverse '' C) ↔ BoundedCodeFactors.IsMaximalCode C
+SharpCubicCodeCompletion.subsingleton_alpha_cap_iff.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] [Subsingleton A]
+  (a : A) (k : ℕ) (X : Set (List A)) :
+  SharpCubicCodeCompletion.HasCapCompletion a k X ↔ X = ∅ ∨ ∃ n ≥ 1, X = {List.replicate n a}
+SharpCubicCodeCompletion.verifyCapWitness_sound (A_size : ℕ) (a : Fin A_size) (k n : ℕ)
+  (X P Q : List (List (Fin A_size))) (hver : SharpCubicCodeCompletion.verifyCapWitness A_size a k n X P Q = true) :
+  SharpCubicCodeCompletion.HasCapCompletionOrder a k n {w | w ∈ X}
+SharpCubicCodeCompletion.verifyCapWitnessAB_sound (a₀ : BinaryNonfreeFactorization.AB) (k n : ℕ)
+  (X P Q : List (List BinaryNonfreeFactorization.AB))
+  (hver : SharpCubicCodeCompletion.verifyCapWitnessAB a₀ k n X P Q = true) :
+  SharpCubicCodeCompletion.HasCapCompletionOrder a₀ k n {w | w ∈ X}
+'SharpCubicCodeCompletion.char_completion_of_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.isMaximalCode_reverse_general' depends on axioms: [propext, Quot.sound]
+'SharpCubicCodeCompletion.subsingleton_alpha_cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.verifyCapWitness_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.verifyCapWitnessAB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletion.isIntervalFact_iff_mixedRadix (n : ℕ) (hn : 1 ≤ n) (I J : Finset ℕ) :
+  SharpCubicCodeCompletion.IsIntervalFact n I J ↔ ∃ chain, SharpCubicCodeCompletion.evalMixedRadix chain = (n, I, J)
+SharpCubicCodeCompletion.mem_allIntervalFacts_iff {n : ℕ} (hn : 1 ≤ n) (I J : Finset ℕ) :
+  (I, J) ∈ SharpCubicCodeCompletion.allIntervalFacts n ↔ SharpCubicCodeCompletion.IsIntervalFact n I J
+SharpCubicCodeCompletion.allIntervalFacts_length_le (n : ℕ) :
+  (SharpCubicCodeCompletion.allIntervalFacts n).length ≤ n ^ 3
+SharpCubicCodeCompletion.liftedComplement_iff_rowPoly {n : ℕ} (hn : 1 ≤ n) {P₀ Q₀ Y : Finset ℕ}
+  (hPQ : SharpCubicCodeCompletion.IsIntervalFact n P₀ Q₀) :
+  SharpCubicCodeCompletion.IsLiftedComplement n P₀ Y ↔
+    ∃ P₁,
+      (1 + (∑ k ∈ P₁, Polynomial.X ^ k) * (Polynomial.X - 1)) * ∑ q ∈ Q₀, Polynomial.X ^ q = ∑ y ∈ Y, Polynomial.X ^ y
+SharpCubicCodeCompletion.liftedComplement_mod_of_block {n r : ℕ} (hn : 1 ≤ n) (hr : 2 ≤ r) (hdvd : r ∣ n)
+  {P₀' Q₀' : Finset ℕ} (hPQ' : SharpCubicCodeCompletion.IsIntervalFact (n / r) P₀' Q₀') {Y : Finset ℕ}
+  (hY :
+    SharpCubicCodeCompletion.IsLiftedComplement n (Finset.image (fun p => p.1 + r * p.2) (Finset.range r ×ˢ P₀')) Y) :
+  ∃ s₀ < r, ∀ y ∈ Y, y % r = s₀
+SharpCubicCodeCompletion.extendComplement_sound {n : ℕ} (hn : 1 ≤ n) {P₀ Q₀ Y₀ Y : List ℕ} {shiftM : ℕ}
+  (hPQ : SharpCubicCodeCompletion.IsIntervalFact n P₀.toFinset Q₀.toFinset)
+  (hres : SharpCubicCodeCompletion.extendComplement n P₀ Q₀ Y₀ shiftM = some Y) :
+  Y.Nodup ∧
+    SharpCubicCodeCompletion.IsLiftedComplement n P₀.toFinset Y.toFinset ∧
+      (∀ y₀ ∈ Y₀, y₀ ∈ Y) ∧
+        (∀ y ∈ Y, y ∉ Y₀ → shiftM ≤ y ∧ y < shiftM + n) ∧ ∀ y ∈ Y, y ≤ max (List.foldl max 0 Y₀) (shiftM + n)
+SharpCubicCodeCompletion.extendComplement_iff {n : ℕ} (hn : 1 ≤ n) {P₀ Q₀ Y₀ : List ℕ} {shiftM : ℕ}
+  (hPQ : SharpCubicCodeCompletion.IsIntervalFact n P₀.toFinset Q₀.toFinset) :
+  (∃ Y, SharpCubicCodeCompletion.extendComplement n P₀ Q₀ Y₀ shiftM = some Y) ↔
+    ∃ Y_wit, SharpCubicCodeCompletion.IsLiftedComplement n P₀.toFinset Y_wit ∧ ∀ y₀ ∈ Y₀, y₀ ∈ Y_wit
+SharpCubicCodeCompletion.intervalFact_dyadic_Q0 {n L : ℕ} (hn : 1 ≤ n) (hL : 1 ≤ L) {P₀ Q₀ : Finset ℕ}
+  (hPQ : SharpCubicCodeCompletion.IsIntervalFact n P₀ Q₀) (hns : n ≤ 2 * (2 ^ L + 1)) (h1 : 1 ∉ P₀)
+  (hpow : ∀ k ≤ L, 2 ^ k ∈ Q₀) :
+  P₀ = {0} ∧ Q₀ = Finset.range n ∧ 2 ^ L + 1 ≤ n ∨
+    P₀ = {0, 2 ^ L + 1} ∧ Q₀ = Finset.range (2 ^ L + 1) ∧ n = 2 * (2 ^ L + 1)
+'SharpCubicCodeCompletion.isIntervalFact_iff_mixedRadix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.mem_allIntervalFacts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.allIntervalFacts_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.liftedComplement_iff_rowPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.liftedComplement_mod_of_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.extendComplement_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.extendComplement_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.intervalFact_dyadic_Q0' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletion.binary_cap3_balanced_nonneg {C : Set (List BinaryNonfreeFactorization.AB)}
+  (hC : BoundedCodeFactors.IsMaximalCode C) (hCfin : C.Finite) (_hcap : ∀ w ∈ C, ShorAndStrongTriangle.bCount w ≤ 3)
+  {P Q : ReutenauerFactorization.FPS BinaryNonfreeFactorization.AB ℤ} (hPp : P.IsPoly) (hQp : Q.IsPoly)
+  (hP0 : P.coeff [] = 1) (hQ0 : Q.coeff [] = 1)
+  (heq :
+    ReutenauerFactorization.FPS.char C - 1 =
+      P * (ReutenauerFactorization.FPS.alpha BinaryNonfreeFactorization.AB - 1) * Q)
+  (hd : ShorAndStrongTriangle.bDeg P = 1) (he : ShorAndStrongTriangle.bDeg Q = 1) :
+  (∀ (u : List BinaryNonfreeFactorization.AB), 0 ≤ P.coeff u) ∧
+    ∀ (v : List BinaryNonfreeFactorization.AB), 0 ≤ Q.coeff v
+SharpCubicCodeCompletion.binary_cap3_nonneg {C : Set (List BinaryNonfreeFactorization.AB)}
+  (hC : BoundedCodeFactors.IsMaximalCode C) (hCfin : C.Finite) (hcap : ∀ w ∈ C, ShorAndStrongTriangle.bCount w ≤ 3)
+  {P Q : ReutenauerFactorization.FPS BinaryNonfreeFactorization.AB ℤ} (hPp : P.IsPoly) (hQp : Q.IsPoly)
+  (hP0 : P.coeff [] = 1) (hQ0 : Q.coeff [] = 1)
+  (heq :
+    ReutenauerFactorization.FPS.char C - 1 =
+      P * (ReutenauerFactorization.FPS.alpha BinaryNonfreeFactorization.AB - 1) * Q) :
+  (∀ (u : List BinaryNonfreeFactorization.AB), 0 ≤ P.coeff u) ∧
+    ∀ (v : List BinaryNonfreeFactorization.AB), 0 ≤ Q.coeff v
+SharpCubicCodeCompletion.coeff_in_zero_one_of_nonneg.{u_1} {A : Type u_1} [Fintype A] {C : Set (List A)}
+  (hC : BoundedCodeFactors.IsMaximalCode C) (_hCfin : C.Finite) {P Q : ReutenauerFactorization.FPS A ℤ}
+  (_hPp : P.IsPoly) (_hQp : Q.IsPoly) (hP0 : P.coeff [] = 1) (hQ0 : Q.coeff [] = 1)
+  (heq : ReutenauerFactorization.FPS.char C - 1 = P * (ReutenauerFactorization.FPS.alpha A - 1) * Q)
+  (hPnn : ∀ (u : List A), 0 ≤ P.coeff u) (hQnn : ∀ (v : List A), 0 ≤ Q.coeff v) :
+  (∀ (u : List A), P.coeff u = 0 ∨ P.coeff u = 1) ∧ ∀ (v : List A), Q.coeff v = 0 ∨ Q.coeff v = 1
+SharpCubicCodeCompletion.lem_structure.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (a : A) {C : Set (List A)}
+  (hC : BoundedCodeFactors.IsMaximalCode C) (hCfin : C.Finite)
+  (hcap : ∀ w ∈ C, SharpCubicCodeCompletion.nonACount a w ≤ 3) :
+  Nonempty (SharpCubicCodeCompletion.CubicFactorization A a C)
+SharpCubicCodeCompletion.eq_gap_layers.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {a : A} {C : Set (List A)}
+  (cf : SharpCubicCodeCompletion.CubicFactorization A a C) :
+  SharpCubicCodeCompletion.nonALayer a (ReutenauerFactorization.FPS.char C) 0 =
+      ReutenauerFactorization.FPS.single (List.replicate cf.order a) 1 ∧
+    (∀ (r : ℕ), 3 < r → SharpCubicCodeCompletion.nonALayer a (ReutenauerFactorization.FPS.char C) r = 0) ∧
+      (SharpCubicCodeCompletion.nonADeg a (ReutenauerFactorization.FPS.char ↑cf.P) ≤ 1 →
+        SharpCubicCodeCompletion.nonADeg a (ReutenauerFactorization.FPS.char ↑cf.Q) ≤ 1 →
+          ∀ {β γ : A},
+            β ≠ a →
+              γ ≠ a →
+                ∀ (i j : ℕ),
+                  cf.gapRowPoly β γ i j =
+                    ((if i ∈ cf.P₀ then cf.rightColPoly γ j else 0) + if j ∈ cf.Q₀ then cf.leftRowPoly β i else 0) +
+                      (Polynomial.X - 1) * cf.leftRowPoly β i * cf.rightColPoly γ j)
+'SharpCubicCodeCompletion.binary_cap3_balanced_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.binary_cap3_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.coeff_in_zero_one_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.lem_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.eq_gap_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletion.solveUnaryRow_sound (spec : SharpCubicCodeCompletion.UnaryRowSpec) (hn : 1 ≤ spec.order)
+  (hPQ : SharpCubicCodeCompletion.IsIntervalFact spec.order spec.P₀.toFinset spec.Q₀.toFinset) {Y P₁ : List ℕ}
+  (hres : SharpCubicCodeCompletion.solveUnaryRow spec = some (Y, P₁)) :
+  Y.Nodup ∧
+    P₁.Nodup ∧
+      SharpCubicCodeCompletion.IsUnaryRowSolution spec Y.toFinset P₁.toFinset ∧
+        ∀ y ∈ Y,
+          y ≤
+            max (List.foldl max 0 spec.forcedY)
+              ((if spec.forcedK.isEmpty = true then 0 else List.foldl max 0 spec.forcedK + 1) + spec.order)
+SharpCubicCodeCompletion.lem_unary_row (spec : SharpCubicCodeCompletion.UnaryRowSpec) (hn : 1 ≤ spec.order)
+  (hPQ : SharpCubicCodeCompletion.IsIntervalFact spec.order spec.P₀.toFinset spec.Q₀.toFinset) :
+  (SharpCubicCodeCompletion.solveUnaryRow spec).isSome = true ↔
+    ∃ Y P₁, SharpCubicCodeCompletion.IsUnaryRowSolution spec Y P₁
+SharpCubicCodeCompletion.solveCap2_sound (A_size : ℕ) (hA : 1 ≤ A_size) (D C : List (List ℕ))
+  (hD : ∀ w ∈ D, ∀ c ∈ w, c < A_size) (hres : SharpCubicCodeCompletion.natSolveCap2 A_size D = some C) :
+  {w | List.map Fin.val w ∈ C}.Finite ∧
+    BoundedCodeFactors.IsMaximalCode {w | List.map Fin.val w ∈ C} ∧
+      (∀ w ∈ D, w ∈ C) ∧
+        (∀ w ∈ C, ∀ c ∈ w, c < A_size) ∧
+          (∀ w ∈ C, SharpCubicCodeCompletion.nonACount 0 w ≤ 2) ∧
+            ∃ n, 1 ≤ n ∧ n ≤ 2 * SharpCubicCodeCompletion.finHeightBound 0 D ∧ List.replicate n 0 ∈ C
+SharpCubicCodeCompletion.solveCap2_complete_of_order_le (A_size : ℕ) (hA : 1 ≤ A_size) (D : List (List ℕ))
+  (hD : ∀ w ∈ D, ∀ c ∈ w, c < A_size) {C : Set (List (Fin A_size))} {P Q : Finset (List (Fin A_size))} {n : ℕ}
+  {P₀ Q₀ : Finset ℕ} (hn1 : 1 ≤ n) (hnH : n ≤ 2 * SharpCubicCodeCompletion.finHeightBound 0 D) (hP0 : [] ∈ P)
+  (hQ0 : [] ∈ Q)
+  (heq :
+    ReutenauerFactorization.FPS.char C - 1 =
+      ReutenauerFactorization.FPS.char ↑P * (ReutenauerFactorization.FPS.alpha (Fin A_size) - 1) *
+        ReutenauerFactorization.FPS.char ↑Q)
+  (hdeg :
+    ((∀ u ∈ P, SharpCubicCodeCompletion.nonACount ⟨0, hA⟩ u ≤ 1) ∧
+        ∀ v ∈ Q, SharpCubicCodeCompletion.nonACount ⟨0, hA⟩ v = 0) ∨
+      (∀ u ∈ P, SharpCubicCodeCompletion.nonACount ⟨0, hA⟩ u = 0) ∧
+        ∀ v ∈ Q, SharpCubicCodeCompletion.nonACount ⟨0, hA⟩ v ≤ 1)
+  (hPQ_fact : SharpCubicCodeCompletion.IsIntervalFact n P₀ Q₀)
+  (hP₀_iff : ∀ (i : ℕ), i ∈ P₀ ↔ List.replicate i ⟨0, hA⟩ ∈ P)
+  (hQ₀_iff : ∀ (j : ℕ), j ∈ Q₀ ↔ List.replicate j ⟨0, hA⟩ ∈ Q)
+  (hDC : ∀ (w : List (Fin A_size)), List.map Fin.val w ∈ D → w ∈ C) :
+  (SharpCubicCodeCompletion.natSolveCap2 A_size D).isSome = true
+'SharpCubicCodeCompletion.solveUnaryRow_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.lem_unary_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.solveCap2_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.solveCap2_complete_of_order_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletion.BalancedChart.toCubicCompletion.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {a : A}
+  (bc : SharpCubicCodeCompletion.BalancedChart A a) :
+  have C := {w | bc.memWord w};
+  C.Finite ∧
+    BoundedCodeFactors.IsMaximalCode C ∧
+      (∀ w ∈ C, SharpCubicCodeCompletion.nonACount a w ≤ 3) ∧
+        List.replicate bc.order a ∈ C ∧
+          ∃ cf, cf.order = bc.order ∧ cf.P₀ = bc.P₀ ∧ cf.Q₀ = bc.Q₀ ∧ cf.P = bc.toPFinset ∧ cf.Q = bc.toQFinset
+SharpCubicCodeCompletion.lem_chart.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {a : A} {C : Set (List A)}
+  (cf : SharpCubicCodeCompletion.CubicFactorization A a C)
+  (hd : SharpCubicCodeCompletion.nonADeg a (ReutenauerFactorization.FPS.char ↑cf.P) ≤ 1)
+  (he : SharpCubicCodeCompletion.nonADeg a (ReutenauerFactorization.FPS.char ↑cf.Q) ≤ 1) :
+  (∃ bc, bc.order = cf.order ∧ bc.P₀ = cf.P₀ ∧ bc.Q₀ = cf.Q₀ ∧ ∀ (w : List A), w ∈ C ↔ bc.memWord w) ∨
+    ∃ bc, bc.order = cf.order ∧ bc.P₀ = cf.Q₀ ∧ bc.Q₀ = cf.P₀ ∧ ∀ (w : List A), w ∈ List.reverse '' C ↔ bc.memWord w
+SharpCubicCodeCompletion.worked_chart_aabb_aabbb_bb :
+  SharpCubicCodeCompletion.HasCapCompletionOrder BinaryNonfreeFactorization.AB.a 3 3
+      SharpCubicCodeCompletion.workedChartSet ∧
+    (∀ n ≤ 2,
+        ¬SharpCubicCodeCompletion.HasCapCompletionOrder BinaryNonfreeFactorization.AB.a 3 n
+            SharpCubicCodeCompletion.workedChartSet) ∧
+      ¬SharpCubicCodeCompletion.HasCapCompletion BinaryNonfreeFactorization.AB.a 2
+          SharpCubicCodeCompletion.workedChartSet
+SharpCubicCodeCompletion.worked_chart_no_unary_cap3 {C : Set (List BinaryNonfreeFactorization.AB)}
+  (cf : SharpCubicCodeCompletion.CubicFactorization BinaryNonfreeFactorization.AB BinaryNonfreeFactorization.AB.a C)
+  (hsub : SharpCubicCodeCompletion.workedChartSet ⊆ C) :
+  SharpCubicCodeCompletion.nonADeg BinaryNonfreeFactorization.AB.a (ReutenauerFactorization.FPS.char ↑cf.P) = 1 ∧
+    SharpCubicCodeCompletion.nonADeg BinaryNonfreeFactorization.AB.a (ReutenauerFactorization.FPS.char ↑cf.Q) = 1
+'SharpCubicCodeCompletion.BalancedChart.toCubicCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.lem_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.worked_chart_aabb_aabbb_bb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.worked_chart_no_unary_cap3' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletion.prop_runs_unary.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (a : A) {X : Set (List A)}
+  (hXfin : X.Finite) {n : ℕ} (hex : SharpCubicCodeCompletion.HasCapCompletionOrder a 2 n X) :
+  ∃ C,
+    C.Finite ∧
+      BoundedCodeFactors.IsMaximalCode C ∧
+        X ⊆ C ∧
+          (∀ w ∈ C, SharpCubicCodeCompletion.nonACount a w ≤ 2) ∧
+            List.replicate n a ∈ C ∧
+              ∀ w ∈ C, SharpCubicCodeCompletion.maxARun a w ≤ SharpCubicCodeCompletion.heightBound a X + n
+SharpCubicCodeCompletion.prop_runs.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (a : A) {X : Set (List A)}
+  (hXfin : X.Finite) {n : ℕ} (hex : SharpCubicCodeCompletion.HasCapCompletionOrder a 3 n X) :
+  ∃ C,
+    C.Finite ∧
+      BoundedCodeFactors.IsMaximalCode C ∧
+        X ⊆ C ∧
+          (∀ w ∈ C, SharpCubicCodeCompletion.nonACount a w ≤ 3) ∧
+            List.replicate n a ∈ C ∧
+              ∀ w ∈ C,
+                SharpCubicCodeCompletion.maxARun a w ≤
+                  2 * SharpCubicCodeCompletion.heightBound a X + 2 * n ^ 2 + 8 * n + 1
+SharpCubicCodeCompletion.prop_runs_card_bound.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (a : A)
+  {X : Set (List A)} (hXfin : X.Finite) {n : ℕ} (hex : SharpCubicCodeCompletion.HasCapCompletionOrder a 3 n X) :
+  ∃ C,
+    BoundedCodeFactors.IsMaximalCode ↑C ∧
+      (∀ w ∈ X, w ∈ C) ∧
+        (∀ w ∈ C, SharpCubicCodeCompletion.nonACount a w ≤ 3) ∧
+          List.replicate n a ∈ C ∧
+            (∀ w ∈ C,
+                SharpCubicCodeCompletion.maxARun a w ≤
+                  2 * SharpCubicCodeCompletion.heightBound a X + 2 * n ^ 2 + 8 * n + 1) ∧
+              ∀ w ∈ C, w.length ≤ 4 * (2 * SharpCubicCodeCompletion.heightBound a X + 2 * n ^ 2 + 8 * n + 1) + 3
+'SharpCubicCodeCompletion.prop_runs_unary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.prop_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.prop_runs_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletion.thm_order.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (a : A) {X : Set (List A)}
+  (hXfin : X.Finite) (hex : SharpCubicCodeCompletion.HasCapCompletion a 3 X) :
+  ∃ n, 1 ≤ n ∧ n ≤ 2 * SharpCubicCodeCompletion.heightBound a X ∧ SharpCubicCodeCompletion.HasCapCompletionOrder a 3 n X
+SharpCubicCodeCompletion.thm_order_cap2.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (a : A) {X : Set (List A)}
+  (hXfin : X.Finite) (hex : SharpCubicCodeCompletion.HasCapCompletion a 2 X) :
+  ∃ n, 1 ≤ n ∧ n ≤ 2 * SharpCubicCodeCompletion.heightBound a X ∧ SharpCubicCodeCompletion.HasCapCompletionOrder a 2 n X
+SharpCubicCodeCompletion.solveCap2_iff_hasCapCompletion (A_size : ℕ) (hA : 1 ≤ A_size) (D : List (List ℕ))
+  (hD : ∀ w ∈ D, ∀ c ∈ w, c < A_size) :
+  (SharpCubicCodeCompletion.natSolveCap2 A_size D).isSome = true ↔
+    SharpCubicCodeCompletion.HasCapCompletion ⟨0, hA⟩ 2 {w | List.map Fin.val w ∈ D}
+SharpCubicCodeCompletion.sharp_cap2_multiword_order_2H (H : ℕ) (hH : 1 ≤ H) :
+  have X :=
+    {List.replicate H BinaryNonfreeFactorization.AB.a ++
+        [BinaryNonfreeFactorization.AB.b, BinaryNonfreeFactorization.AB.b],
+      [BinaryNonfreeFactorization.AB.b, BinaryNonfreeFactorization.AB.b] ++
+        List.replicate (H - 1) BinaryNonfreeFactorization.AB.a};
+  SharpCubicCodeCompletion.HasCapCompletionOrder BinaryNonfreeFactorization.AB.a 2 (2 * H) X ∧
+    (2 ≤ H → ∀ n < 2 * H, ¬SharpCubicCodeCompletion.HasCapCompletionOrder BinaryNonfreeFactorization.AB.a 2 n X)
+'SharpCubicCodeCompletion.thm_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.thm_order_cap2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.solveCap2_iff_hasCapCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.sharp_cap2_multiword_order_2H' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletion.isCodeBool_iff.{u_1} {A : Type u_1} [DecidableEq A] (L : List (List A)) :
+  SharpCubicCodeCompletion.isCodeBool L = true ↔ BinaryNonfreeFactorization.IsCode {w | w ∈ L}
+SharpCubicCodeCompletion.solveCap3Alpha_sound.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (alpha : List A)
+  (hmem : ∀ (c : A), c ∈ alpha) (hnd : alpha.Nodup) (a : A) (D C : List (List A))
+  (hres : SharpCubicCodeCompletion.solveCap3Alpha alpha a D = some C) :
+  C.Nodup ∧
+    BoundedCodeFactors.IsMaximalCode {w | w ∈ C} ∧
+      (∀ w ∈ D, w ∈ C) ∧ ∀ w ∈ C, SharpCubicCodeCompletion.nonACount a w ≤ 3
+SharpCubicCodeCompletion.solveCap3Alpha_isSome_iff.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (alpha : List A)
+  (hmem : ∀ (c : A), c ∈ alpha) (hnd : alpha.Nodup) (a : A) (D : List (List A)) :
+  (SharpCubicCodeCompletion.solveCap3Alpha alpha a D).isSome = true ↔
+    SharpCubicCodeCompletion.HasCapCompletion a 3 {w | w ∈ D}
+SharpCubicCodeCompletion.thm_order_decidable_reconstruct_alpha.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (alpha : List A) (hmem : ∀ (c : A), c ∈ alpha) (hnd : alpha.Nodup) (a : A) (D : List (List A)) :
+  ((SharpCubicCodeCompletion.solveCap3Alpha alpha a D).isSome = true ↔
+      SharpCubicCodeCompletion.HasCapCompletion a 3 {w | w ∈ D}) ∧
+    ∀ (C : List (List A)),
+      SharpCubicCodeCompletion.solveCap3Alpha alpha a D = some C →
+        C.Nodup ∧
+          BoundedCodeFactors.IsMaximalCode {w | w ∈ C} ∧
+            (∀ w ∈ D, w ∈ C) ∧ ∀ w ∈ C, SharpCubicCodeCompletion.nonACount a w ≤ 3
+SharpCubicCodeCompletion.solveCap3_sound (A_size : ℕ) (hA : 1 ≤ A_size) (D C : List (List (Fin A_size)))
+  (hres : SharpCubicCodeCompletion.solveCap3 A_size hA D = some C) :
+  C.Nodup ∧
+    BoundedCodeFactors.IsMaximalCode {w | w ∈ C} ∧
+      (∀ w ∈ D, w ∈ C) ∧ ∀ w ∈ C, SharpCubicCodeCompletion.nonACount ⟨0, hA⟩ w ≤ 3
+SharpCubicCodeCompletion.solveCap3_isSome_iff (A_size : ℕ) (hA : 1 ≤ A_size) (D : List (List (Fin A_size))) :
+  (SharpCubicCodeCompletion.solveCap3 A_size hA D).isSome = true ↔
+    SharpCubicCodeCompletion.HasCapCompletion ⟨0, hA⟩ 3 {w | w ∈ D}
+SharpCubicCodeCompletion.decidable_hasCapCompletion3 (A_size : ℕ) (hA : 1 ≤ A_size) (D : List (List (Fin A_size))) :
+  Decidable (SharpCubicCodeCompletion.HasCapCompletion ⟨0, hA⟩ 3 {w | w ∈ D})
+SharpCubicCodeCompletion.thm_order_decidable_reconstruct (A_size : ℕ) (hA : 1 ≤ A_size) (D : List (List (Fin A_size))) :
+  ((SharpCubicCodeCompletion.solveCap3 A_size hA D).isSome = true ↔
+      SharpCubicCodeCompletion.HasCapCompletion ⟨0, hA⟩ 3 {w | w ∈ D}) ∧
+    ∀ (C : List (List (Fin A_size))),
+      SharpCubicCodeCompletion.solveCap3 A_size hA D = some C →
+        C.Nodup ∧
+          BoundedCodeFactors.IsMaximalCode {w | w ∈ C} ∧
+            (∀ w ∈ D, w ∈ C) ∧ ∀ w ∈ C, SharpCubicCodeCompletion.nonACount ⟨0, hA⟩ w ≤ 3
+'SharpCubicCodeCompletion.isCodeBool_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.solveCap3Alpha_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.solveCap3Alpha_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.thm_order_decidable_reconstruct_alpha' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpCubicCodeCompletion.solveCap3_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.solveCap3_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.decidable_hasCapCompletion3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.thm_order_decidable_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletion.thm_single_nonexceptional.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (a : A) {w : List A}
+  (hne : w ≠ []) (hcap : SharpCubicCodeCompletion.nonACount a w ≤ 3)
+  (hnon : SharpCubicCodeCompletion.isExceptionalSingleton a w = none) :
+  ∃ n,
+    1 ≤ n ∧
+      n ≤ SharpCubicCodeCompletion.heightBound a {w} + 1 ∧ SharpCubicCodeCompletion.HasCapCompletionOrder a 3 n {w}
+SharpCubicCodeCompletion.thm_single_exceptional_eq_impossible.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (a : A)
+  {w : List A} {i : ℕ} (hi : 1 ≤ i) (hex : SharpCubicCodeCompletion.isExceptionalSingleton a w = some (i, i)) :
+  ¬SharpCubicCodeCompletion.HasCapCompletion a 3 {w}
+SharpCubicCodeCompletion.thm_single_exceptional_eq_cap4.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (a : A)
+  {w : List A} {i : ℕ} (hi : 1 ≤ i) (hex : SharpCubicCodeCompletion.isExceptionalSingleton a w = some (i, i)) :
+  SharpCubicCodeCompletion.HasCapCompletion a 4 {w}
+SharpCubicCodeCompletion.thm_single_exceptional_ne_bounds.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (a : A)
+  {w : List A} {i j : ℕ} (hne : i ≠ j) (hex : SharpCubicCodeCompletion.isExceptionalSingleton a w = some (i, j)) :
+  (∃ n, 1 ≤ n ∧ n ≤ 2 * max i j ∧ SharpCubicCodeCompletion.HasCapCompletionOrder a 3 n {w}) ∧
+    ∀ (n : ℕ), SharpCubicCodeCompletion.HasCapCompletionOrder a 3 n {w} → i + j + 1 ≤ n
+SharpCubicCodeCompletion.thm_single_sharp_2H.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (a β δ : A) (hβ : β ≠ a)
+  (hδ : δ ≠ a) (H : ℕ) (hH : 1 ≤ H) :
+  have w :=
+    List.replicate H a ++ [β] ++ List.replicate (H - 1) a ++ [δ] ++ List.replicate H a ++ [β] ++
+      List.replicate (H - 1) a;
+  SharpCubicCodeCompletion.HasCapCompletionOrder a 3 (2 * H) {w} ∧
+    ∀ n < 2 * H, ¬SharpCubicCodeCompletion.HasCapCompletionOrder a 3 n {w}
+SharpCubicCodeCompletion.replay_singleton_controls :
+  SharpCubicCodeCompletion.HasCapCompletionOrder 0 3 3 {[0, 1, 0, 2, 0, 0, 1, 0, 0]} ∧
+    (SharpCubicCodeCompletion.HasCapCompletionOrder BinaryNonfreeFactorization.AB.a 3 4
+          {[BinaryNonfreeFactorization.AB.a, BinaryNonfreeFactorization.AB.a, BinaryNonfreeFactorization.AB.b,
+              BinaryNonfreeFactorization.AB.a, BinaryNonfreeFactorization.AB.b, BinaryNonfreeFactorization.AB.a,
+              BinaryNonfreeFactorization.AB.a, BinaryNonfreeFactorization.AB.b, BinaryNonfreeFactorization.AB.a]} ∧
+        ∀ n < 4,
+          ¬SharpCubicCodeCompletion.HasCapCompletionOrder BinaryNonfreeFactorization.AB.a 3 n
+              {[BinaryNonfreeFactorization.AB.a, BinaryNonfreeFactorization.AB.a, BinaryNonfreeFactorization.AB.b,
+                  BinaryNonfreeFactorization.AB.a, BinaryNonfreeFactorization.AB.b, BinaryNonfreeFactorization.AB.a,
+                  BinaryNonfreeFactorization.AB.a, BinaryNonfreeFactorization.AB.b, BinaryNonfreeFactorization.AB.a]}) ∧
+      (¬SharpCubicCodeCompletion.HasCapCompletion BinaryNonfreeFactorization.AB.a 3
+              {[BinaryNonfreeFactorization.AB.a, BinaryNonfreeFactorization.AB.b, BinaryNonfreeFactorization.AB.a,
+                  BinaryNonfreeFactorization.AB.b, BinaryNonfreeFactorization.AB.a, BinaryNonfreeFactorization.AB.b,
+                  BinaryNonfreeFactorization.AB.a]} ∧
+          SharpCubicCodeCompletion.HasCapCompletionOrder BinaryNonfreeFactorization.AB.a 4 2
+            {[BinaryNonfreeFactorization.AB.a, BinaryNonfreeFactorization.AB.b, BinaryNonfreeFactorization.AB.a,
+                BinaryNonfreeFactorization.AB.b, BinaryNonfreeFactorization.AB.a, BinaryNonfreeFactorization.AB.b,
+                BinaryNonfreeFactorization.AB.a]}) ∧
+        SharpCubicCodeCompletion.HasCapCompletionOrder 0 3 2 {[0, 1, 0, 2, 0, 3, 0]} ∧
+          SharpCubicCodeCompletion.HasCapCompletionOrder 0 3 4 {[0, 0, 1, 0, 2, 0, 0, 1, 0]} ∧
+            SharpCubicCodeCompletion.HasCapCompletionOrder 0 3 4 {[0, 1, 0, 0, 2, 0, 1, 0, 0]}
+SharpCubicCodeCompletion.thm_single.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (a : A) {w : List A} (hne : w ≠ [])
+  (hcap : SharpCubicCodeCompletion.nonACount a w ≤ 3) :
+  (SharpCubicCodeCompletion.isExceptionalSingleton a w = none →
+      ∃ n,
+        1 ≤ n ∧
+          n ≤ SharpCubicCodeCompletion.heightBound a {w} + 1 ∧
+            SharpCubicCodeCompletion.HasCapCompletionOrder a 3 n {w}) ∧
+    (∀ (i : ℕ),
+        1 ≤ i →
+          SharpCubicCodeCompletion.isExceptionalSingleton a w = some (i, i) →
+            ¬SharpCubicCodeCompletion.HasCapCompletion a 3 {w} ∧ SharpCubicCodeCompletion.HasCapCompletion a 4 {w}) ∧
+      (∀ (i j : ℕ),
+          i ≠ j →
+            SharpCubicCodeCompletion.isExceptionalSingleton a w = some (i, j) →
+              (∃ n, 1 ≤ n ∧ n ≤ 2 * max i j ∧ SharpCubicCodeCompletion.HasCapCompletionOrder a 3 n {w}) ∧
+                ∀ (n : ℕ), SharpCubicCodeCompletion.HasCapCompletionOrder a 3 n {w} → i + j + 1 ≤ n) ∧
+        ∀ (β δ : A),
+          β ≠ a →
+            δ ≠ a →
+              ∀ (H : ℕ),
+                1 ≤ H →
+                  have u :=
+                    List.replicate H a ++ [β] ++ List.replicate (H - 1) a ++ [δ] ++ List.replicate H a ++ [β] ++
+                      List.replicate (H - 1) a;
+                  SharpCubicCodeCompletion.HasCapCompletionOrder a 3 (2 * H) {u} ∧
+                    ∀ n < 2 * H, ¬SharpCubicCodeCompletion.HasCapCompletionOrder a 3 n {u}
+'SharpCubicCodeCompletion.thm_single_nonexceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.thm_single_exceptional_eq_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpCubicCodeCompletion.thm_single_exceptional_eq_cap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.thm_single_exceptional_ne_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.thm_single_sharp_2H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.replay_singleton_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.thm_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletion.cap2_reconstruct_polyTime :
+  ComplexityFMCInclusion.IsPolyTimeFn SharpCubicCodeCompletion.tm2Cap2Reconstruct
+SharpCubicCodeCompletion.cap2_decide_polyTime :
+  ComplexityFMCInclusion.IsPolyTimeFn fun x => [SharpCubicCodeCompletion.tm2Cap2Decide x]
+SharpCubicCodeCompletion.cap2_inP : ComplexityFMCInclusion.InP SharpCubicCodeCompletion.VarAlphaCap2FMCInclusion
+SharpCubicCodeCompletion.cap2_reconstruct_sound (A_size : ℕ) (hA : 1 ≤ A_size) (D : List (List ℕ))
+  (hD : ∀ w ∈ D, ∀ c ∈ w, c < A_size) :
+  have x := ComplexityFMCInclusion.encodeVarCodeInst A_size D;
+  (x ∈ SharpCubicCodeCompletion.VarAlphaCap2FMCInclusion ↔
+      ComplexityFMCInclusion.pairFst (SharpCubicCodeCompletion.tm2Cap2Reconstruct x) = [true]) ∧
+    (x ∈ SharpCubicCodeCompletion.VarAlphaCap2FMCInclusion →
+      ∃ C,
+        ComplexityFMCInclusion.pairSnd (SharpCubicCodeCompletion.tm2Cap2Reconstruct x) =
+            ComplexityFMCInclusion.encodeVarCodeInst A_size C ∧
+          {w | List.map Fin.val w ∈ C}.Finite ∧
+            BoundedCodeFactors.IsMaximalCode {w | List.map Fin.val w ∈ C} ∧
+              (∀ w ∈ D, w ∈ C) ∧
+                (∀ w ∈ C, ∀ c ∈ w, c < A_size) ∧
+                  (∀ w ∈ C, SharpCubicCodeCompletion.nonACount 0 w ≤ 2) ∧
+                    ∃ n, 1 ≤ n ∧ n ≤ 2 * SharpCubicCodeCompletion.finHeightBound 0 D ∧ List.replicate n 0 ∈ C)
+'SharpCubicCodeCompletion.cap2_reconstruct_polyTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.cap2_decide_polyTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.cap2_inP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.cap2_reconstruct_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletion.binaryCap3_inNP : ComplexityFMCInclusion.InNP SharpCubicCodeCompletion.BinaryCap3FMCInclusion
+SharpCubicCodeCompletion.binaryCap3UDMarkers23_inNP :
+  ComplexityFMCInclusion.InNP SharpCubicCodeCompletion.BinaryCap3UDMarkers23FMCInclusion
+SharpCubicCodeCompletion.graphToCap3Dict_markers (G : ComplexityFMCInclusion.GraphInst)
+  (w : List BinaryNonfreeFactorization.AB) :
+  w ∈ SharpCubicCodeCompletion.graphToCap3Dict G →
+    SharpCubicCodeCompletion.nonACount BinaryNonfreeFactorization.AB.a w = 2 ∨
+      SharpCubicCodeCompletion.nonACount BinaryNonfreeFactorization.AB.a w = 3
+SharpCubicCodeCompletion.graphToCap3Dict_isCode (G : ComplexityFMCInclusion.GraphInst) :
+  BinaryNonfreeFactorization.IsCode {w | w ∈ SharpCubicCodeCompletion.graphToCap3Dict G}
+SharpCubicCodeCompletion.graphToCap3_correct (G : ComplexityFMCInclusion.GraphInst) :
+  G.toSimpleGraph.Colorable 3 ↔
+    SharpCubicCodeCompletion.HasCapCompletion BinaryNonfreeFactorization.AB.a 3
+      {w | w ∈ SharpCubicCodeCompletion.graphToCap3Dict G}
+SharpCubicCodeCompletion.isPolyTimeFn_graphToCap3Map :
+  ComplexityFMCInclusion.IsPolyTimeFn SharpCubicCodeCompletion.graphToCap3Map
+SharpCubicCodeCompletion.graphToCap3Map_promises (x : List Bool) :
+  ∃ D,
+    SharpCubicCodeCompletion.graphToCap3Map x = ComplexityFMCInclusion.encodeBinDict D ∧
+      BinaryNonfreeFactorization.IsCode {w | w ∈ D} ∧
+        ∀ w ∈ D,
+          SharpCubicCodeCompletion.nonACount BinaryNonfreeFactorization.AB.a w = 2 ∨
+            SharpCubicCodeCompletion.nonACount BinaryNonfreeFactorization.AB.a w = 3
+SharpCubicCodeCompletion.graph3Colorable_to_binaryCap3 :
+  ComplexityFMCInclusion.PolyManyOneReducible ComplexityFMCInclusion.Graph3ColorableLanguage
+    SharpCubicCodeCompletion.BinaryCap3FMCInclusion
+SharpCubicCodeCompletion.graph3Colorable_to_binaryCap3UDMarkers23 :
+  ComplexityFMCInclusion.PolyManyOneReducible ComplexityFMCInclusion.Graph3ColorableLanguage
+    SharpCubicCodeCompletion.BinaryCap3UDMarkers23FMCInclusion
+SharpCubicCodeCompletion.binaryCap3_npHard :
+  ComplexityFMCInclusion.NPHard SharpCubicCodeCompletion.BinaryCap3FMCInclusion
+SharpCubicCodeCompletion.binaryCap3_npComplete :
+  ComplexityFMCInclusion.NPComplete SharpCubicCodeCompletion.BinaryCap3FMCInclusion
+SharpCubicCodeCompletion.binaryCap3UDMarkers23_npHard :
+  ComplexityFMCInclusion.NPHard SharpCubicCodeCompletion.BinaryCap3UDMarkers23FMCInclusion
+SharpCubicCodeCompletion.binaryCap3UDMarkers23_npComplete :
+  ComplexityFMCInclusion.NPComplete SharpCubicCodeCompletion.BinaryCap3UDMarkers23FMCInclusion
+SharpCubicCodeCompletion.replay_graph_controls :
+  SharpCubicCodeCompletion.HasCapCompletion BinaryNonfreeFactorization.AB.a 3
+      {w | w ∈ SharpCubicCodeCompletion.graphToCap3Dict SharpCubicCodeCompletion.graphEmpty} ∧
+    SharpCubicCodeCompletion.HasCapCompletion BinaryNonfreeFactorization.AB.a 3
+        {w | w ∈ SharpCubicCodeCompletion.graphToCap3Dict SharpCubicCodeCompletion.graphK3} ∧
+      ¬SharpCubicCodeCompletion.HasCapCompletion BinaryNonfreeFactorization.AB.a 3
+            {w | w ∈ SharpCubicCodeCompletion.graphToCap3Dict SharpCubicCodeCompletion.graphK4} ∧
+        SharpCubicCodeCompletion.graphToCap3Map
+              (ComplexityFMCInclusion.encodeGraph SharpCubicCodeCompletion.graphEmpty) ∈
+            SharpCubicCodeCompletion.BinaryCap3FMCInclusion ∧
+          SharpCubicCodeCompletion.graphToCap3Map
+                (ComplexityFMCInclusion.encodeGraph SharpCubicCodeCompletion.graphK3) ∈
+              SharpCubicCodeCompletion.BinaryCap3FMCInclusion ∧
+            SharpCubicCodeCompletion.graphToCap3Map
+                (ComplexityFMCInclusion.encodeGraph SharpCubicCodeCompletion.graphK4) ∉
+              SharpCubicCodeCompletion.BinaryCap3FMCInclusion
+'SharpCubicCodeCompletion.binaryCap3_inNP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.binaryCap3UDMarkers23_inNP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.graphToCap3Dict_markers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.graphToCap3Dict_isCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.graphToCap3_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.isPolyTimeFn_graphToCap3Map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.graphToCap3Map_promises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.graph3Colorable_to_binaryCap3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.graph3Colorable_to_binaryCap3UDMarkers23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpCubicCodeCompletion.binaryCap3_npHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.binaryCap3_npComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.binaryCap3UDMarkers23_npHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.binaryCap3UDMarkers23_npComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.replay_graph_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletion.card_cap3_words_le_fin {A_size : ℕ} (hA : 1 ≤ A_size) (R : ℕ) (S : Finset (List (Fin A_size)))
+  (hS : ∀ w ∈ S, SharpCubicCodeCompletion.nonACount ⟨0, hA⟩ w ≤ 3 ∧ SharpCubicCodeCompletion.maxARun ⟨0, hA⟩ w ≤ R) :
+  S.card ≤ ∑ j ∈ Finset.range 4, (A_size - 1) ^ j * (R + 1) ^ (j + 1)
+SharpCubicCodeCompletion.isPolyTimeFn_natPowUnary :
+  ComplexityFMCInclusion.IsPolyTimeFn SharpCubicCodeCompletion.natPowUnary
+SharpCubicCodeCompletion.isPolyTimeFn_varAlphaCap3Verify :
+  ComplexityFMCInclusion.IsPolyTimeFn fun z => [SharpCubicCodeCompletion.varAlphaCap3Verify z]
+SharpCubicCodeCompletion.varAlphaCap3_inNP :
+  ComplexityFMCInclusion.InNP SharpCubicCodeCompletion.VarAlphaCap3FMCInclusion
+SharpCubicCodeCompletion.isPolyTimeFn_binDictToVarAlpha :
+  ComplexityFMCInclusion.IsPolyTimeFn SharpCubicCodeCompletion.binDictToVarAlpha
+SharpCubicCodeCompletion.binaryCap3_to_varAlphaCap3 :
+  ComplexityFMCInclusion.PolyManyOneReducible SharpCubicCodeCompletion.BinaryCap3FMCInclusion
+    SharpCubicCodeCompletion.VarAlphaCap3FMCInclusion
+SharpCubicCodeCompletion.binaryCap3UDMarkers23_to_varAlphaCap3 :
+  ComplexityFMCInclusion.PolyManyOneReducible SharpCubicCodeCompletion.BinaryCap3UDMarkers23FMCInclusion
+    SharpCubicCodeCompletion.VarAlphaCap3FMCInclusion
+SharpCubicCodeCompletion.graph3Colorable_to_varAlphaCap3 :
+  ComplexityFMCInclusion.PolyManyOneReducible ComplexityFMCInclusion.Graph3ColorableLanguage
+    SharpCubicCodeCompletion.VarAlphaCap3FMCInclusion
+SharpCubicCodeCompletion.varAlphaCap3_npHard :
+  ComplexityFMCInclusion.NPHard SharpCubicCodeCompletion.VarAlphaCap3FMCInclusion
+SharpCubicCodeCompletion.varAlphaCap3_npComplete :
+  ComplexityFMCInclusion.NPComplete SharpCubicCodeCompletion.VarAlphaCap3FMCInclusion
+'SharpCubicCodeCompletion.card_cap3_words_le_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.isPolyTimeFn_natPowUnary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.isPolyTimeFn_varAlphaCap3Verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.varAlphaCap3_inNP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.isPolyTimeFn_binDictToVarAlpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.binaryCap3_to_varAlphaCap3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.binaryCap3UDMarkers23_to_varAlphaCap3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpCubicCodeCompletion.graph3Colorable_to_varAlphaCap3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.varAlphaCap3_npHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.varAlphaCap3_npComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletion.thm_complexity :
+  ComplexityFMCInclusion.InP SharpCubicCodeCompletion.VarAlphaCap2FMCInclusion ∧
+    ComplexityFMCInclusion.IsPolyTimeFn SharpCubicCodeCompletion.tm2Cap2Reconstruct ∧
+      ComplexityFMCInclusion.NPComplete SharpCubicCodeCompletion.VarAlphaCap3FMCInclusion ∧
+        ComplexityFMCInclusion.NPComplete SharpCubicCodeCompletion.BinaryCap3FMCInclusion ∧
+          ComplexityFMCInclusion.NPComplete SharpCubicCodeCompletion.BinaryCap3UDMarkers23FMCInclusion
+SharpCubicCodeCompletion.thm_cubic_hardness :
+  ComplexityFMCInclusion.InNP SharpCubicCodeCompletion.BinaryCap3FMCInclusion ∧
+    ComplexityFMCInclusion.InNP SharpCubicCodeCompletion.BinaryCap3UDMarkers23FMCInclusion ∧
+      ComplexityFMCInclusion.PolyManyOneReducible ComplexityFMCInclusion.Graph3ColorableLanguage
+          SharpCubicCodeCompletion.BinaryCap3FMCInclusion ∧
+        ComplexityFMCInclusion.PolyManyOneReducible ComplexityFMCInclusion.Graph3ColorableLanguage
+            SharpCubicCodeCompletion.BinaryCap3UDMarkers23FMCInclusion ∧
+          ComplexityFMCInclusion.NPHard SharpCubicCodeCompletion.BinaryCap3UDMarkers23FMCInclusion ∧
+            ComplexityFMCInclusion.NPComplete SharpCubicCodeCompletion.BinaryCap3UDMarkers23FMCInclusion
+'SharpCubicCodeCompletion.thm_complexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpCubicCodeCompletion.thm_cubic_hardness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpCubicCodeCompletion.Review.paper_singleton_classification : ∀ {A : Type u_1} [Fintype A] [inst : DecidableEq A]
+  (a : A) (w : List A),
+  w ≠ [] →
+    SharpCubicCodeCompletion.nonACount a w ≤ 3 →
+      (¬SharpCubicCodeCompletion.HasCapCompletion a 3 {w} ↔ SharpCubicCodeCompletion.Review.SymmetricObstruction a w) ∧
+        (SharpCubicCodeCompletion.Review.SymmetricObstruction a w → SharpCubicCodeCompletion.HasCapCompletion a 4 {w})
+'SharpCubicCodeCompletion.Review.paper_singleton_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SharpCubicCodeCompletion.Review.sharp_at_height_one : SharpCubicCodeCompletion.HasCapCompletionOrder
+    BinaryNonfreeFactorization.AB.a 3 2
+    {[BinaryNonfreeFactorization.AB.a, BinaryNonfreeFactorization.AB.b, BinaryNonfreeFactorization.AB.b,
+        BinaryNonfreeFactorization.AB.a, BinaryNonfreeFactorization.AB.b]} ∧
+  ∀ n < 2,
+    ¬SharpCubicCodeCompletion.HasCapCompletionOrder BinaryNonfreeFactorization.AB.a 3 n
+        {[BinaryNonfreeFactorization.AB.a, BinaryNonfreeFactorization.AB.b, BinaryNonfreeFactorization.AB.b,
+            BinaryNonfreeFactorization.AB.a, BinaryNonfreeFactorization.AB.b]}
+'SharpCubicCodeCompletion.Review.sharp_at_height_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletion.Review.paper_cap2_inP : ComplexityFMCInclusion.InP
+  (SharpCubicCodeCompletion.Review.paperCapLanguage 2)
+'SharpCubicCodeCompletion.Review.paper_cap2_inP' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpCubicCodeCompletion.Review.paper_cap3_npComplete : ComplexityFMCInclusion.NPComplete
+  (SharpCubicCodeCompletion.Review.paperCapLanguage 3)
+'SharpCubicCodeCompletion.Review.paper_cap3_npComplete' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,90 +1,76 @@
 Sharp order bounds and a complexity transition for finite maximal code completion
-Revision r4
+Revision r5
 
-Build the standalone Lean supplement and run the two audits using
-BUILD_AND_AUDITS.txt in this directory. All Lean paths below are relative
-to lean/. SharpCubicCodeCompletion.lean is the entry point.
+The standalone Lean 4.37.1 proof project is hosted at:
+https://github.com/egilburg/aimath/tree/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion
+
+Build and audit instructions are in BUILD_AND_AUDITS.txt. The full markdown
+claim map and port notes are in the Lean project:
+https://github.com/egilburg/aimath/blob/f91599c05c9f5866953004e13bb40b0cc7e04310/sharp_cubic_code_completion/verification/CLAIM_MAP.md
+https://github.com/egilburg/aimath/blob/f91599c05c9f5866953004e13bb40b0cc7e04310/sharp_cubic_code_completion/verification/PORT.md
+
+All 19 Comparator endpoints live in namespace SharpCubicCodeCompletionPalomar
+(Challenge.lean / Solution.lean) and are listed in comparator.json. Audit.lean
+checks all 101 declarations (19 Comparator endpoints + 78 original r4
+Audit.lean declarations + 4 ReviewChecks.lean declarations) using only axioms from
+{propext, Classical.choice, Quot.sound}.
 
 Theorem 1. Order selection
-SharpCubicCodeCompletion/TransportOrder.lean, thm_order, supplies a
-positive pure order n <= 2H and preserves the finite input over the
-same alphabet and at the same output marker cap. CoreDefs.lean defines
-H as the maximum of one and the longest input a-run. In
-Cap3Decidability.lean, thm_order_decidable_reconstruct_alpha gives a
-computable decision procedure with a finite maximal code as its
-successful output. It works with any explicit finite alphabet
-enumeration and designated pure letter.
+- SharpCubicCodeCompletionPalomar.theorem_1_order_bound (cap 3)
+- SharpCubicCodeCompletionPalomar.theorem_1_order_bound_cap2 (cap 2)
+- SharpCubicCodeCompletionPalomar.theorem_1_sharp_cap2_multiword
+  ({a^H bb, bb a^{H-1}}, with 2 <= H guarding minimality, matching
+  SharpCubicCodeCompletion.sharp_cap2_multiword_order_2H)
+- SharpCubicCodeCompletionPalomar.theorem_1_decidable_reconstruct
+  (Prop-level finite witness existence in Challenge.lean. The proof uses solveCap3.
+  Part B checks the soundness and success criteria of solveCap3 and
+  solveCap3Alpha, plus decidable_hasCapCompletion3.)
 
 Theorem 2. Singleton classification
-SharpCubicCodeCompletion/Singletons.lean proves the exceptional
-symmetric profile and the exact minimum cap four. The declaration
-thm_single_sharp_2H proves the matching pure order for every H >= 1.
-The root declaration thm_single bundles the classification. The
-auxiliary review audit gives the exact obstruction biconditional and
-checks the sharpness case H = 1.
+- SharpCubicCodeCompletionPalomar.theorem_2_singleton_classification
+- SharpCubicCodeCompletionPalomar.theorem_2_sharp_at_height_one
+(Backed by SharpCubicCodeCompletion.thm_single, thm_single_sharp_2H, and
+SharpCubicCodeCompletion.Review.{paper_singleton_classification,sharp_at_height_one}.)
 
 Theorem 3. Complexity transition
-SharpCubicCodeCompletion/Cap2PolyTime.lean, cap2_inP,
-cap2_reconstruct_polyTime, and cap2_reconstruct_sound, proves
-deterministic polynomial-time cap-two decision and reconstruction over
-an explicitly supplied alphabet. The reconstructor returns an actual
-finite maximal completion containing the input.
-
-SharpCubicCodeCompletion/VarAlphaCap3NP.lean proves NP-completeness of
-cap three with the alphabet part of the input. card_cap3_words_le_fin
-gives the sum from Section 7. isPolyTimeFn_varAlphaCap3Verify checks the
-uniform verifier with binary integer arithmetic for Kraft equality.
-varAlphaCap3_inNP bounds the complete encoded witness polynomially in
-the input size and proves verifier soundness and completeness.
-binaryCap3_to_varAlphaCap3 transports the binary reduction to the
-general encoding. The reductions use the finite-alphabet Turing
-machine model. The root declaration thm_complexity collects these
-results and the binary classifications.
-
-The source encodings include a trivial empty-alphabet case. The paper
-assumes a distinguished letter, so ReviewChecks.lean gives the
-corresponding P and NP-completeness theorems on the positive alphabet
-sizes via paper_cap2_inP and paper_cap3_npComplete.
+- SharpCubicCodeCompletionPalomar.theorem_3_cap2_inP
+- SharpCubicCodeCompletionPalomar.theorem_3_cap2_reconstruct_polyTime
+- SharpCubicCodeCompletionPalomar.theorem_3_varAlphaCap3_npComplete
+- SharpCubicCodeCompletionPalomar.theorem_3_cap3_certificate_bound
+(Backed by Cap2PolyTime.lean, VarAlphaCap3NP.lean, and ReviewChecks.lean.)
 
 Lemma 4. Balanced positivity and orientation
-SharpCubicCodeCompletion/CubicStructure.lean verifies binary cap-three
-positivity of normalized signed factors, the coefficient restriction
-to {0,1}, and the extension by two-letter restrictions used in
-lem_structure. In BalancedCharts.lean,
-CubicFactorization.exists_rightAnchored gives the orientation after
-reversing words and swapping factors if needed.
+- SharpCubicCodeCompletionPalomar.lemma_4_balanced_positivity_and_orientation
+(Matches lem_structure; eq_gap_layers is audited in Audit.lean Part B, and
+reversal/swap orientation for balanced factorizations appears in
+lemma_6_balanced_chart_complete.)
 
 Lemma 5. Unary row criterion
-SharpCubicCodeCompletion/UnarySolver.lean verifies the unary polynomial
-row equation, the existence criterion lem_unary_row, and certified row
-reconstruction via solveUnaryRow_sound.
+- SharpCubicCodeCompletionPalomar.lemma_5_unary_row_criterion
+(Finite-set vs. bounded nodup-list solution existence in Challenge.lean;
+Part B checks lem_unary_row and solveUnaryRow_sound for solveUnaryRow.)
 
 Lemma 6. Balanced row criterion
-SharpCubicCodeCompletion/BalancedCharts.lean, lem_chart and
-BalancedChart.toCubicCompletion, verifies both directions. The
-declarations eq_chart_left, eq_chart_right, eq_oneout, and eq_gap_poly
-give the displayed row identities. The worked chart with
-{aabb, aabbb, bb} is also verified.
+- SharpCubicCodeCompletionPalomar.lemma_6_balanced_chart_sound
+  (Factor-set equalities cf.P = bc.toPFinset and cf.Q = bc.toQFinset are
+  proved in BalancedChart.toCubicCompletion and audited in Audit.lean Part B.)
+- SharpCubicCodeCompletionPalomar.lemma_6_balanced_chart_complete
+- SharpCubicCodeCompletionPalomar.lemma_6_worked_chart_example
 
 Proposition 7. Selected witness length
-SharpCubicCodeCompletion/RunsCutoff.lean, prop_runs and
-prop_runs_card_bound, gives the same-order run bound
-R = 2H + 2n^2 + 8n + 1 and word-length bound 4R + 3.
-The compression keeps the literal supplied words.
+- SharpCubicCodeCompletionPalomar.proposition_7_runs_cutoff
+(Backed by prop_runs and prop_runs_card_bound in RunsCutoff.lean.)
 
 Theorem 8. Binary hardness without a supplied pure word
-SharpCubicCodeCompletion/Cap3Hardness.lean proves a polynomial-time
-many-one reduction from graph 3-colorability.
-graphToCap3Map_promises proves unique decipherability and that every
-supplied word has two or three markers. The root declaration
-thm_cubic_hardness records the hardness and the binary NP bounds.
-The supplement includes the NP-hardness proof for the exact encoded
-source language.
+- SharpCubicCodeCompletionPalomar.theorem_8_binary_cap3_npComplete
+- SharpCubicCodeCompletionPalomar.theorem_8_binary_cap3_ud_markers23_npComplete
+- SharpCubicCodeCompletionPalomar.graph3Colorable_npComplete
+(Backed by Cap3Hardness.lean and ComplexityFMCInclusion/SourceHardness.lean,
+CookLevinCNF.lean under Mathlib's Turing.FinTM2 verifier model.)
 
 Review and reproducibility
-The report includes its written arguments. Lean checks every numbered
-result and selected worked examples. The accompanying Python replay
-runs the finite control suites. Capped and unrestricted completion are
-separate questions, and the complexity bounds measure explicitly
-spelled inputs. See PROVENANCE.json for the proof review, checks and
-dates. No human expert review is recorded.
+The written proofs carry over from public r4. The accompanying Python script
+verification/cubic_replay.py reproduces the finite control suites. Capped and
+unrestricted completion are separate questions, and the complexity bounds
+measure explicitly spelled alphabets and words. No human expert review is
+recorded. See PROVENANCE.json for dates, hashes, and verification scope.
