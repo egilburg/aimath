@@ -1,0 +1,277 @@
+version: "v0.4"
+
+project:
+  name: The Complexity of Finite Maximal Code Inclusion
+  description: >-
+    A finite code over a finite alphabet has a finite maximal completion if it
+    is contained in a finite maximal code over that alphabet. This formalization
+    proves unconditionally under Mathlib's finite-alphabet Turing.FinTM2
+    polynomial-time complexity model that ordinary and positive finite maximal
+    code inclusion are NP-hard when the alphabet is part of the input, even on
+    valid codes whose words have length at most 30, and NP-complete for every
+    fixed output-length cap L ≥ 61 (Theorem 1). On satisfiable NAE-3SAT
+    instances the reduction yields a polynomial-size positive completion of word
+    length at most 61 and cardinality at most 20,000,000 (N + M + 1)^4,
+    certified in-kernel across all 1,571 local equality profiles; on
+    unsatisfiable instances it excludes all finite maximal completions over
+    every finite superalphabet via residue-class factorization (Lemma 3) and an
+    order-30 clause core. Over the binary alphabet, ordinary and positive finite
+    maximal code inclusion are NP-complete both at maximum output length
+    max_{w ∈ D} |w| under 2^(maxLen D) ≤ |D|^15 and with a supplied positive
+    integer cap L satisfying 2^L ≤ |D|^15 (Theorem 2), proved via exact factor
+    degree forcing and low-slice locking below the r-th b-slice (Lemma 4). Both
+    encoded source problems (NAE-3SAT and Graph 3-Colorability) are proved
+    NP-complete from scratch via Cook–Levin for the FinTM2 verifier model.
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [cs.CC, cs.FL, math.CO]
+  msc2020: ["68Q17", "68Q15", "68R15", "94A45"]
+
+sources:
+  - title: The Complexity of Finite Maximal Code Inclusion, public r6
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/dfd0fc2c14b516bda4af0dd3118ad709baee81ad/complexity_of_finite_maximal_code_inclusion/complexity_of_finite_maximal_code_inclusion.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: Noncommutative factorization of variable-length codes
+    type: paper
+    authors: [Christophe Reutenauer]
+    location: https://doi.org/10.1016/0022-4049(85)90069-6
+    relationship: formalizes
+    note: >-
+      Journal of Pure and Applied Algebra 36 (1985), 167–186. Proves that every
+      finite maximal code C admits an integer polynomial factorization
+      C - 1 = P (A - 1) Q. Bundled and proved from scratch in
+      ReutenauerFactorization/MainTheorem.lean, supplying the signed
+      factorization used in both NO-direction proofs.
+  - title: Codes and Automata
+    type: book
+    authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
+    location: https://doi.org/10.1017/CBO9781139195768.017
+    relationship: background
+    note: >-
+      Cambridge University Press, 2010 (Research problems appendix). Formulates
+      the finite maximal code inclusion problem and documents the Kraft-equality
+      characterization of finite maximal codes.
+  - title: On codes having no finite completions
+    type: paper
+    authors: [Antonio Restivo]
+    location: https://doi.org/10.1016/0012-365X(77)90164-9
+    relationship: background
+    note: >-
+      Discrete Mathematics 17 (1977), 309–316. Context citation exhibiting
+      finite codes with no finite maximal completion.
+  - title: "On factorizing codes: Structural properties and related decision problems"
+    type: paper
+    authors: [Clelia De Felice]
+    location: https://doi.org/10.1016/j.aam.2005.12.002
+    relationship: background
+    note: >-
+      Advances in Applied Mathematics 39 (2007), 173–196. Context citation on
+      decision problems and constructions for factorizing codes.
+  - title: Finite completions via factorizing codes
+    type: paper
+    authors: [Clelia De Felice]
+    location: https://doi.org/10.1142/S0218196707003871
+    relationship: background
+    note: >-
+      International Journal of Algebra and Computation 17 (2007), 715–760.
+      Context citation on finite completions for restricted code families.
+  - title: Finite maximal codes and factorizations of cyclic groups
+    type: paper
+    authors: [Clelia De Felice]
+    location: https://doi.org/10.25596/jalc-2023-287
+    relationship: background
+    note: >-
+      Journal of Automata, Languages and Combinatorics 28 (2023), 287–338.
+      Context citation on finite maximal codes via cyclic-group factorizations.
+  - title: A necessary and sufficient condition for the unique decomposition of coded messages
+    type: paper
+    authors: [August Albert Sardinas, George W. Patterson]
+    relationship: adapts
+    note: >-
+      IRE International Convention Record 8 (1953), 104–108. The polynomial-time
+      NP verifiers in ComplexityFMCInclusion/TM2AlgorithmsBase.lean and
+      TM2Algorithms.lean implement and verify the Sardinas–Patterson algorithm
+      for deciding whether a finite dictionary is a code.
+  - title: The complexity of satisfiability problems
+    type: paper
+    authors: [Thomas J. Schaefer]
+    location: https://doi.org/10.1145/800133.804350
+    relationship: background
+    note: >-
+      Proceedings of the Tenth Annual ACM Symposium on Theory of Computing
+      (1978), 216–226. Context citation for NAE-3SAT; unconditional
+      NP-completeness of the exact encoded NAE3SATLanguage is proved from
+      scratch in CookLevinCNF.lean and SourceHardness.lean.
+  - title: "Computers and Intractability: A Guide to the Theory of NP-Completeness"
+    type: book
+    authors: [Michael R. Garey, David S. Johnson]
+    relationship: background
+    note: >-
+      W. H. Freeman, 1979 (Problem GT4). Context citation for Graph
+      3-Colorability; unconditional NP-completeness of the exact encoded
+      Graph3ColorableLanguage is proved from scratch in CookLevinCNF.lean and
+      SourceHardness.lean.
+
+related_formalizations:
+  - id: https://github.com/egilburg/aimath/tree/dfd0fc2c14b516bda4af0dd3118ad709baee81ad/complexity_of_finite_maximal_code_inclusion/lean
+    relationship: adapts
+    note: >-
+      The standalone r6 Lean 4.33.1 supplement supplied the mathematical
+      formalization across ComplexityFMCInclusion, ReutenauerFactorization,
+      BoundedCodeFactors, and BinaryNonfreeFactorization for this v4.37.1 port.
+  - id: https://github.com/egilburg/aimath/tree/4d4161c53b552df428679f9e9607c2264335b52b/bounded_rational_code_factors/lean
+    relationship: adapts
+    note: >-
+      Supplies the modularized BoundedCodeFactors/TM2Compiler.lean structured
+      multi-stack TM2 compiler used in place of the monolithic r6 PolyTime.lean.
+
+status:
+  scope: >-
+    Complete mathematical scope of the r6 report's formal claims: Lemma 3
+    (marker and marker-free residue-class uniqueness and bivariate congruences
+    plus pins orientation), Theorem 1 (unconditional NP-hardness of ordinary
+    and positive variable-alphabet inclusion including the length-30 input
+    restriction, unconditional NP-completeness for every fixed output cap
+    L ≥ 61, polynomial-size positive completions of word length ≤ 61 and
+    cardinality ≤ 20,000,000 (N + M + 1)^4 on satisfiable instances via
+    in-kernel verification of all 1,571 local equality profiles, and exclusion
+    over every finite superalphabet on unsatisfiable instances via the order-30
+    clause core), Lemma 4 (forced factor degrees deg P = p + 2k - 1,
+    deg Q = p + k - 1 and coefficient/code locking to (P°, Q°, G) below the
+    r-th b-slice), Theorem 2 (unconditional NP-completeness of all four
+    logarithmically capped binary inclusion variants with distinct-codeword
+    cardinality guards), and unconditional Cook–Levin NP-completeness of
+    NAE3SATLanguage and Graph3ColorableLanguage under Mathlib's finite-alphabet
+    Turing.FinTM2 verifier model. The attainment examples (attaining length 61
+    and quartic exponent 4) and the separate binary block-encoding YES
+    observation in Section 6 remain in the written proof; the least hard fixed
+    cap, unrestricted NP membership, unrestricted binary hardness, and general
+    decidability remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: Lean module-system port, file splitting under the 10,000-line cap, exact statement comparison, and build and axiom checks.
+  notes: >-
+    The source report credits AI for the original mathematics and GPT 6.2 Astra
+    and Gemini Neon for joint mathematical review of the report. This Lean port
+    reuses the mathematical development from the r6 supplement (splitting
+    TM2Algorithms.lean into TM2AlgorithmsBase.lean and TM2Algorithms.lean and
+    using the modularized BoundedCodeFactors/TM2Compiler.lean) and ports it to
+    Lean v4.37.1 with module headers and Palomar Comparator entrypoints. The
+    source report contains its full AI disclosure. The public formalization is
+    maintained in https://github.com/egilburg/aimath.
+
+fidelity:
+  divergences: >-
+    Challenge.lean defines noncommutative formal power series directly as
+    WordSeries A := List A → ℤ. Solution.lean wraps this function in the
+    library's single-field structure FPS A ℤ. Challenge.lean also defines
+    a standalone binary alphabet BinLet
+    bridged via equivalence to BinaryNonfreeFactorization.AB in Solution.lean so
+    Challenge.lean depends only on Mathlib. To satisfy the 10,000-line per-file
+    source cap, r6's ComplexityFMCInclusion/TM2Algorithms.lean (11,436 lines) is
+    split into TM2AlgorithmsBase.lean and TM2Algorithms.lean along its section
+    boundary, and BoundedCodeFactors/TM2Compiler.lean replaces the monolithic
+    r6 PolyTime.lean (11,248 lines). All 55 original r6 Audit.lean declarations
+    remain audited in Audit.lean alongside all 19 Palomar Comparator endpoints.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The r6 provenance and claim map record review of the written arguments and
+    the earlier Lean 4.33.1 verification. Machine-checked in Lean v4.37.1 with
+    Audit.lean (-DwarningAsError=true) and sandboxed lake comparator --paranoid
+    across all 6 independent kernels (reproducible in Linux with bubblewrap),
+    plus independent read-back review of all 19 Challenge/Solution statements
+    against the r6 report. Details are recorded in verification/PORT.md.
+    Independent human expert review is unrecorded.
+
+alignment:
+  namespace: ComplexityFMCInclusionPalomar
+  statements:
+    - source: Lemma 3 (marker residue-pair uniqueness)
+      lean: ComplexityFMCInclusionPalomar.lemma_1_fiber_marker_unique
+      module: Solution
+      status: proved
+    - source: Lemma 3 (marker bivariate polynomial congruence)
+      lean: ComplexityFMCInclusionPalomar.lemma_1_fiber_marker_poly
+      module: Solution
+      status: proved
+    - source: Lemma 3 (marker-free residue-pair uniqueness)
+      lean: ComplexityFMCInclusionPalomar.lemma_1_fiber_nomarker_unique
+      module: Solution
+      status: proved
+    - source: Lemma 3 (marker-free bivariate polynomial congruence)
+      lean: ComplexityFMCInclusionPalomar.lemma_1_fiber_nomarker_poly
+      module: Solution
+      status: proved
+    - source: Section 3 / Eq. (3) (pins orientation)
+      lean: ComplexityFMCInclusionPalomar.pins_orientation
+      module: Solution
+      status: proved
+    - source: Theorem 1 (variable-alphabet ordinary inclusion NP-hardness)
+      lean: ComplexityFMCInclusionPalomar.theorem_1_unbounded_ordinary_hard
+      module: Solution
+      status: proved
+    - source: Theorem 1 (variable-alphabet positive inclusion NP-hardness)
+      lean: ComplexityFMCInclusionPalomar.theorem_1_unbounded_positive_hard
+      module: Solution
+      status: proved
+    - source: Theorem 1 (NP-hardness restricted to length-30 input codes)
+      lean: ComplexityFMCInclusionPalomar.theorem_1_hardness_with_input_bound
+      module: Solution
+      status: proved
+    - source: Theorem 1 (fixed output cap L ≥ 61 ordinary NP-completeness)
+      lean: ComplexityFMCInclusionPalomar.theorem_1_fixed_cap_ordinary_np_complete
+      module: Solution
+      status: proved
+    - source: Theorem 1 (fixed output cap L ≥ 61 positive NP-completeness)
+      lean: ComplexityFMCInclusionPalomar.theorem_1_fixed_cap_positive_np_complete
+      module: Solution
+      status: proved
+    - source: Theorem 1 (simultaneous polynomial-time reduction, quartic length-61 positive witness, and superalphabet exclusion)
+      lean: ComplexityFMCInclusionPalomar.theorem_1_unbounded_reduction
+      module: Solution
+      status: proved
+    - source: Lemma 4 & Eq. (11) (forced factor degrees and low-slice locking below r-th b-slice)
+      lean: ComplexityFMCInclusionPalomar.lemma_2_binary_locking
+      module: Solution
+      status: proved
+    - source: Theorem 2 (binary same-length ordinary NP-completeness)
+      lean: ComplexityFMCInclusionPalomar.theorem_2_binary_samelen_ordinary_np_complete
+      module: Solution
+      status: proved
+    - source: Theorem 2 (binary same-length positive NP-completeness)
+      lean: ComplexityFMCInclusionPalomar.theorem_2_binary_samelen_positive_np_complete
+      module: Solution
+      status: proved
+    - source: Theorem 2 (binary explicit-cap ordinary NP-completeness)
+      lean: ComplexityFMCInclusionPalomar.theorem_2_binary_cap_ordinary_np_complete
+      module: Solution
+      status: proved
+    - source: Theorem 2 (binary explicit-cap positive NP-completeness)
+      lean: ComplexityFMCInclusionPalomar.theorem_2_binary_cap_positive_np_complete
+      module: Solution
+      status: proved
+    - source: Theorem 2 (distinct-codeword logarithmic guard duplicate-singleton regressions)
+      lean: ComplexityFMCInclusionPalomar.theorem_2_binary_guards
+      module: Solution
+      status: proved
+    - source: Complexity foundations (unconditional Cook–Levin NP-completeness of encoded NAE-3SAT)
+      lean: ComplexityFMCInclusionPalomar.nae3sat_npComplete
+      module: Solution
+      status: proved
+    - source: Complexity foundations (unconditional Cook–Levin NP-completeness of encoded Graph 3-Colorability)
+      lean: ComplexityFMCInclusionPalomar.graph3Colorable_npComplete
+      module: Solution
+      status: proved

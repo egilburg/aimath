@@ -86,3 +86,9 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](groups_of_codes_question_5/) ·
 [Claim map](groups_of_codes_question_5/verification/CLAIM_MAP.md) ·
 [Report edition r2](https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r2/groups_of_codes_question_5)
+
+## The Complexity of Finite Maximal Code Inclusion
+
+[Lean project and build instructions](complexity_of_finite_maximal_code_inclusion/) ·
+[Claim map](complexity_of_finite_maximal_code_inclusion/verification/CLAIM_MAP.md) ·
+[Report edition r7](https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r7/complexity_of_finite_maximal_code_inclusion)
