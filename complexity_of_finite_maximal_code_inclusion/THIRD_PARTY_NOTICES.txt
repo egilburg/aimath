@@ -1,7 +1,8 @@
 CC BY 4.0 covers the report and included project-created material.
 The works cited in the report retain their own rights. The TeX Live
 dependencies are fetched or installed separately under their own licenses.
-The Lean toolchain and the public libraries declared in
-lean/lake-manifest.json are installed separately. Lean 4 and Mathlib
-use the Apache License 2.0. The other pinned dependencies carry their
-licenses and notices in their own repositories.
+The standalone Lean 4.37.1 proof project at commit
+6d122d27bec9326f39a20dcb7895fa683f6b5f57 declares its Lean toolchain and
+public library dependencies (Lean 4 and Mathlib under the Apache License 2.0
+and their transitive dependencies under their own repository licenses) in
+complexity_of_finite_maximal_code_inclusion/lake-manifest.json.

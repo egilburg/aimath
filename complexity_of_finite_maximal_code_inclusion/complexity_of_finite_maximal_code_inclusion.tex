@@ -5,6 +5,7 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
 \usepackage[margin=1in]{geometry}
 \usepackage{needspace,xcolor,hyperref}
+\pdftrailerid{}
 \definecolor{linkblue}{HTML}{174273}
 \hypersetup{colorlinks=true,allcolors=linkblue,
   pdftitle={The Complexity of Finite Maximal Code Inclusion},pdfauthor={}}
@@ -21,7 +22,7 @@
 \title{The Complexity of Finite Maximal Code Inclusion}
 \author{}
 \date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
-      \small Revision r6 \quad 4 December 2026 \quad \href{https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r6/complexity_of_finite_maximal_code_inclusion}{Archived edition}}
+      \small Revision r7 \quad 26 December 2026 \quad \href{https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r7/complexity_of_finite_maximal_code_inclusion}{Archived edition}}
 
 \begin{document}
 \maketitle
@@ -98,11 +99,25 @@ words force the degrees of the two factors. The resulting coefficient
 identities extract a proper coloring.
 
 \paragraph{Lean verification.}
-The standalone Lean supplement verifies both theorems and both lemmas.
-The complexity proofs include Cook--Levin for the verifier model,
-polynomial-time reductions to the two encoded source problems, and
-verifiers that count distinct codewords for the binary length restriction.
-See \href{https://github.com/egilburg/aimath/blob/complexity_of_finite_maximal_code_inclusion-r6/complexity_of_finite_maximal_code_inclusion/verification/CLAIM_MAP.txt}{Claim map} for the declarations and build instructions.
+The accompanying
+\href{https://github.com/egilburg/aimath/tree/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion}{standalone Lean 4.37.1 project}
+(with pinned mathlib \texttt{58f6e1ab}) verifies both theorems and both lemmas,
+including Cook--Levin for the verifier model, polynomial-time reductions to the
+two encoded source problems, and verifiers that count distinct codewords for the
+binary length restriction. It exports \(19\) compared statements in namespace
+\texttt{ComplexityFMCInclusionPalomar} via
+\href{https://github.com/egilburg/aimath/blob/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion/Challenge.lean}{\texttt{Challenge.lean}}
+and
+\href{https://github.com/egilburg/aimath/blob/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion/Solution.lean}{\texttt{Solution.lean}},
+passes
+\href{https://github.com/egilburg/aimath/blob/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion/Audit.lean}{\texttt{Audit.lean}}
+(\(74\) transitive axiom checks using only standard Lean axioms), and passes
+sandboxed \texttt{lake comparator {-}{-}paranoid} across six independent kernels.
+See the
+\href{https://github.com/egilburg/aimath/blob/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion/verification/CLAIM_MAP.md}{claim map}
+and
+\href{https://github.com/egilburg/aimath/blob/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion/README.md}{project guide}
+for the checked declarations and reproduction commands.
 
 \section{Integer factorizations and residue classes}
 

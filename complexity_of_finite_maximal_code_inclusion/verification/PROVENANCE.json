@@ -1,8 +1,11 @@
 {
-  "edition": "r6",
-  "revision": "r6",
-  "edition_date": "2026-12-04",
-  "comparison_public_edition": "https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r4/complexity_of_finite_maximal_code_inclusion",
+  "edition": "public",
+  "revision": "r7",
+  "edition_date": "2026-12-26",
+  "edition_url": "https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r7/complexity_of_finite_maximal_code_inclusion",
+  "human_expert_review": {
+    "status": "not_recorded_for_this_edition"
+  },
   "proof_review": [
     {
       "model": "OpenAI Codex, GPT-6 family",
@@ -13,14 +16,21 @@
       "method": "Checked the signed NO direction, additive YES proof, localization and exact Appendix B calculation, and verified the binary graph proof against the reviewed prior edition.",
       "scope": "Theorem 1 including fixed-length NP-completeness, Appendix B and the binary YES implication. The binary graph proof is carried forward exactly from the reviewed earlier version.",
       "outcome": "Passed after quantifier, citation and binary length wording corrections. The exact coefficient test and inherited six binary suites passed.",
-      "limits": "The constant 61 is attained by this construction. The least hard fixed cap, unrestricted NP membership, unrestricted binary hardness and general decidability remain open. The block encoding of the new witness gives a binary YES implication. The logarithmically capped binary classification has its own graph reduction."
+      "limits": "The constant 61 is attained by this construction. The least hard fixed cap, unrestricted NP membership, unrestricted binary hardness and general decidability remain open. The block encoding of the new witness gives a binary YES implication. The logarithmically capped binary classification has its own graph reduction.",
+      "target": {
+        "file": "complexity_of_finite_maximal_code_inclusion.tex",
+        "sha256": "47d4f86494732869f622421d9a45f18867d0c9b844ce1f9685e650555806d01a",
+        "correspondence": "Mathematical text, proofs, tables, appendices, and bibliography are unchanged from public r6; r7 updates only the title block, canonical disclosure template, deterministic build script, and standalone Lean 4.37.1 verification links.",
+        "edition": "r6",
+        "url": "https://github.com/egilburg/aimath/blob/dfd0fc2c14b516bda4af0dd3118ad709baee81ad/complexity_of_finite_maximal_code_inclusion/complexity_of_finite_maximal_code_inclusion.tex"
+      }
     },
     {
       "model": "OpenAI Codex LLM",
       "role": "Independent adversarial reviewer of the complete written proof",
       "completed_on": "2026-11-29",
       "scope": "Ordinary and positive finite maximal inclusion are NP-hard over growing alphabets with unrestricted output, even with input-word length at most 30. Binary ordinary and positive inclusion are NP-complete with the stated logarithmic maximum output-length bound.",
-      "outcome": "Complete proof and advertised scope passed. See the claim map and earlier review dispositions."
+      "outcome": "Complete proof and advertised scope passed. Written arguments carry forward unchanged from public r6 to r7."
     },
     {
       "model": null,
@@ -30,113 +40,73 @@
       "outcome": "Resolved the signed padding proof, freshness, last-z case and promised logarithmic input language."
     }
   ],
-  "human_expert_review": {
-    "status": "not_recorded_for_this_edition"
+  "proof_review_reuse": {
+    "edition": "r6 public",
+    "sha256": "47d4f86494732869f622421d9a45f18867d0c9b844ce1f9685e650555806d01a",
+    "url": "https://github.com/egilburg/aimath/blob/dfd0fc2c14b516bda4af0dd3118ad709baee81ad/complexity_of_finite_maximal_code_inclusion/complexity_of_finite_maximal_code_inclusion.tex",
+    "written_proofs": "The reviewed arguments, constructions, appendices, and bibliography are unchanged from r6 to r7. The revised text updates only the title block, canonical disclosure template, and standalone Lean 4.37.1 verification references."
   },
   "lean": {
-    "status": "verified",
-    "checked_on": "2026-12-04",
-    "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
-    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "method": "Built from an empty project output directory with the project artifact cache disabled. Only the declared public dependencies and their compiled artifacts were reused. All 50 bundled project modules compiled. Shared foundation modules emit lint warnings.",
-    "scope": "Theorem 1, Theorem 2, and both numbered lemmas. This includes the length-30 input restriction, all fixed output caps at least 61, and the two binary formulations for ordinary and positive completion.",
-    "limits": "The attainment examples and the separate binary block-encoding observation remain in the written proof. The least hard fixed cap, unrestricted NP membership, unrestricted binary hardness, and general decidability are open.",
-    "statement_correspondence": "Compared all numbered results and their definitions with the Lean declarations, including both cap guards, the unconditional source complexity classes, and the no-completion assertion over finite superalphabets.",
-    "checks": [
-      "lean/Audit.lean",
-      "lean/ReviewChecks.lean"
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "repository": "egilburg/aimath",
+    "revision": "6d122d27bec9326f39a20dcb7895fa683f6b5f57",
+    "project_path": "complexity_of_finite_maximal_code_inclusion",
+    "dependency": {
+      "repository": "https://github.com/leanprover-community/mathlib4.git",
+      "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+    },
+    "commands": [
+      "LAKE_ARTIFACT_CACHE=false lake build Challenge",
+      "LAKE_ARTIFACT_CACHE=false lake build",
+      "lake env lean -DwarningAsError=true Audit.lean",
+      "lake comparator --paranoid"
     ],
-    "declaration_audit_count": 58,
-    "audited_declarations": [
-      "ComplexityFMCInclusion.univariate_cyclotomic_split",
-      "ComplexityFMCInclusion.square_code_split",
-      "ComplexityFMCInclusion.lemma_1_fiber_marker_unique",
-      "ComplexityFMCInclusion.lemma_1_fiber_marker_conv",
-      "ComplexityFMCInclusion.lemma_1_fiber_marker_poly",
-      "ComplexityFMCInclusion.lemma_1_fiber_nomarker_unique",
-      "ComplexityFMCInclusion.lemma_1_fiber_nomarker_conv",
-      "ComplexityFMCInclusion.lemma_1_fiber_nomarker_poly",
-      "ComplexityFMCInclusion.pins_orientation",
-      "ComplexityFMCInclusion.order30_clause_nae",
-      "ComplexityFMCInclusion.localTemplate_char",
-      "ComplexityFMCInclusion.all_local_profiles_verified",
-      "ComplexityFMCInclusion.Unbounded.unboundedDict_isCode",
-      "ComplexityFMCInclusion.Unbounded.unboundedDict_length_le_30",
-      "ComplexityFMCInclusion.Unbounded.unbounded_no_superalphabet",
-      "ComplexityFMCInclusion.Unbounded.unbounded_yes_positive_completion",
-      "ComplexityFMCInclusion.Unbounded.unbounded_yes_superalphabet",
-      "ComplexityFMCInclusion.unboundedReduction_correct",
-      "ComplexityFMCInclusion.theorem_1_unbounded_ordinary_hard",
-      "ComplexityFMCInclusion.theorem_1_unbounded_positive_hard",
-      "ComplexityFMCInclusion.theorem_1_fixed_cap_ordinary_np_complete",
-      "ComplexityFMCInclusion.theorem_1_fixed_cap_positive_np_complete",
-      "ComplexityFMCInclusion.theorem_1_unbounded",
-      "ComplexityFMCInclusion.D_bin_isCode",
-      "ComplexityFMCInclusion.D_bin_max_length",
-      "ComplexityFMCInclusion.D_bin_log_bound",
-      "ComplexityFMCInclusion.binary_yes_positive_completion",
-      "ComplexityFMCInclusion.binary_yes_positive_completion_edges",
-      "ComplexityFMCInclusion.PF_deg_eq",
-      "ComplexityFMCInclusion.QF_deg_eq",
-      "ComplexityFMCInclusion.binary_locking",
-      "ComplexityFMCInclusion.binary_no_color_recovery",
-      "ComplexityFMCInclusion.binary_no_color_recovery_edges",
-      "ComplexityFMCInclusion.binaryReduction_correct",
-      "ComplexityFMCInclusion.theorem_2_binary_samelen_ordinary_np_complete",
-      "ComplexityFMCInclusion.theorem_2_binary_samelen_positive_np_complete",
-      "ComplexityFMCInclusion.theorem_2_binary_cap_ordinary_np_complete",
-      "ComplexityFMCInclusion.theorem_2_binary_cap_positive_np_complete",
-      "ComplexityFMCInclusion.theorem_2_binary",
-      "ComplexityFMCInclusion.inP_iff_isPolyTimeDecidable",
-      "ComplexityFMCInclusion.PolyManyOneReducible.trans",
-      "ComplexityFMCInclusion.inNP_of_polyManyOneReducible",
-      "ComplexityFMCInclusion.compileFinTM2_simulates",
-      "ComplexityFMCInclusion.cook_levin_3sat",
-      "ComplexityFMCInclusion.threeSAT_npHard",
-      "ComplexityFMCInclusion.threeSAT_npComplete",
-      "ComplexityFMCInclusion.threeSAT_to_nae3sat",
-      "ComplexityFMCInclusion.nae3sat_inNP",
-      "ComplexityFMCInclusion.nae3sat_npHard",
-      "ComplexityFMCInclusion.nae3sat_npComplete",
-      "ComplexityFMCInclusion.threeSAT_to_graph3Colorable",
-      "ComplexityFMCInclusion.graph3Colorable_inNP",
-      "ComplexityFMCInclusion.graph3Colorable_npHard",
-      "ComplexityFMCInclusion.graph3Colorable_npComplete",
-      "ComplexityFMCInclusion.duplicate_singleton_not_mem_binaryFMCInclusionSameLen",
-      "ComplexityFMCInclusion.Review.theorem_1_hardness_with_input_bound",
-      "ComplexityFMCInclusion.Review.duplicate_singleton_rejected_at_cap_one",
-      "ComplexityFMCInclusion.duplicate_singleton_not_mem_binaryFMCInclusionSameLen"
-    ],
-    "allowed_and_observed_axioms": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "instructions": "verification/BUILD_AND_AUDITS.txt",
-    "claim_map": "verification/CLAIM_MAP.txt"
-  },
-  "computational_checks": {
-    "checked_on": "2026-11-29",
-    "scope": "The new exact coefficient check covers 1,571 profiles and 216,758 coefficient tests. The order-30 control and six binary graph suites pass.",
-    "status": "passed",
-    "environment": "Python 3.12.14",
-    "instructions": "verification/BUILD_AND_AUDITS.txt"
+    "checked_on": "2026-12-26",
+    "environment": "Linux x86_64 with bubblewrap sandbox. Clean rebuild from an empty .lake/build directory using pinned Mathlib artifacts.",
+    "outcome": "Clean build succeeded (6,902 jobs, 0 warnings outside Challenge.lean). Audit.lean passed with -DwarningAsError=true (74 transitive axiom checks). Sandboxed lake comparator --paranoid accepted all 19 endpoints across all 6 independent kernels (Lean paranoid, lean4lean 50,783 decls, nanoda, con-leche 50,786 decls / 601.1s / 5.43 GiB peak RSS, con-ron 50,786 decls, Lean default; total 7,255s).",
+    "axiom_audit": {
+      "count": 74,
+      "allowed_foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "receipt": "verification/DECLARATIONS.txt"
+    },
+    "scope": "Theorem 1, Theorem 2, and both numbered lemmas (Lemma 3 / lem:fiber + pins orientation and Lemma 4 / lem:lock + Eq. (11) degrees), including the length-30 input restriction, all fixed output caps L >= 61, quartic length-61 positive witness, superalphabet exclusion, both binary logarithmic formulations with distinct-word guards, and unconditional FinTM2 Cook-Levin NP-completeness of NAE3SATLanguage and Graph3ColorableLanguage.",
+    "limits": "The attainment examples and the separate binary block-encoding observation in Section 6 remain in the written proof. The least hard fixed cap, unrestricted NP membership, unrestricted binary hardness, and general decidability are open.",
+    "source_closure": "verification/source_closure.json"
   },
   "computational_recheck": {
-    "checked_on": "2026-12-04",
-    "method": "Ran the three unchanged bundled Python replays with python3 -I -S -B -W error.",
-    "result": "All 128 order-30 splits and six binary verification suites checked. The local computation covered 1,571 equality profiles and 216,758 coefficient tests.",
+    "checked_on": "2026-12-26",
+    "method": "Ran the three unchanged bundled Python replays (check_order_thirty.py, check_local_constant_length.py, verify_binary_r2_bound.py).",
+    "result": "All 128 order-30 splits (6 local positive templates), 1,571 local equality profiles (216,758 exact coefficient checks), and all 6 binary verification suites passed cleanly in 26.28s.",
     "status": "passed"
   },
   "artifact_validation": {
-    "checked_on": "2026-12-04",
-    "tools": [
-      "Latexmk",
-      "pdfTeX",
-      "Poppler"
+    "checked_on": "2026-12-26",
+    "command": "./build_report.sh",
+    "engine": "pdfTeX-1.40.25",
+    "outcome": "Two clean builds in the same environment gave identical 14-page PDF bytes with empty Author metadata and zero pass-2 warnings or overfull boxes. Pages 4-14 are pixel-identical to r6; pages 1-3 were visually inspected. Checked all 15 distinct embedded URIs against staged targets with the updated proof commit (0 stale or private URIs).",
+    "pdf_sha256": "908b0b6a70c39ba1ebac64cd70c7796614aaea2feac0fca60f5bffb40b60041f",
+    "source_sha256": {
+      "complexity_of_finite_maximal_code_inclusion.tex": "550a534e5ec781b6bded447097fbecc5cfcb3f750aed725af06ed572cdeda1d3",
+      "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+      "build_report.sh": "720ca766912102add9aa0d8519ded387bd47f87f7522b9a6aea229ef180aaf13"
+    }
+  },
+  "model_credit": {
+    "source": "submitter_reported",
+    "models": [
+      "Astra",
+      "Gemini Neon"
     ],
-    "result": "Two clean builds produced byte-identical 14-page PDFs for this edition. The written proof matches public r4, apart from the added verification paragraph and edition and disclosure updates.",
-    "report_sha256": "2c5b3fa5bdc175897897c5c7319f69c6e05f0f4f76db22b1d587c56affa122fe",
-    "source_closure": "verification/source_closure.json"
-  }
+    "scope": "Mathematical development and cross-checking."
+  },
+  "immediate_predecessor": {
+    "edition": "r6 public",
+    "sha256": "47d4f86494732869f622421d9a45f18867d0c9b844ce1f9685e650555806d01a",
+    "url": "https://github.com/egilburg/aimath/blob/dfd0fc2c14b516bda4af0dd3118ad709baee81ad/complexity_of_finite_maximal_code_inclusion/complexity_of_finite_maximal_code_inclusion.tex"
+  },
+  "historical_credit": "The r6 report credits GPT 6.2 Astra and Gemini Neon for joint mathematical review of the report."
 }
