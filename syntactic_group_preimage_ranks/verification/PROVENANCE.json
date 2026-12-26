@@ -9,14 +9,14 @@
     "checked_on": "2026-12-26",
     "method": "Astra and Gemini Neon assisted with mathematical development and cross-checking. An independent read-back review verified all 8 Lean Comparator statements and documentation against the report text with zero blockers.",
     "result": "passed",
-    "scope": "Sections 2-5 (faithful local action, 5-word counterexample, sharp prefix-code upper bound and minimality corollary, simultaneous sharpness family X_m, X_4 instance, and boundary cases)."
+    "scope": "Sections 2-5 (faithful local action, 5-word counterexample, sharp prefix-code upper bound and minimality for noncyclic G = H, simultaneous sharpness family X_m, X_4 instance, and boundary cases)."
   },
   "formal_verification": {
     "checked_on": "2026-12-26",
     "project_url": "https://github.com/egilburg/aimath/tree/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks",
     "revision": "401fd10466ba94045a21e1b87850ec7182e8fa2d",
-    "claim_map_url": "https://github.com/egilburg/aimath/blob/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks/verification/CLAIM_MAP.md",
-    "port_url": "https://github.com/egilburg/aimath/blob/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks/verification/PORT.md",
+    "claim_map_url": "https://github.com/egilburg/aimath/blob/76b5acd213c81fdbe35384dd6541846d6ab2e5c2/syntactic_group_preimage_ranks/verification/CLAIM_MAP.md",
+    "port_url": "https://github.com/egilburg/aimath/blob/76b5acd213c81fdbe35384dd6541846d6ab2e5c2/syntactic_group_preimage_ranks/verification/PORT.md",
     "proof_hashes_url": "https://github.com/egilburg/aimath/blob/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks/verification/PROOF_SHA256SUMS",
     "comparator_path": "syntactic_group_preimage_ranks/comparator.json",
     "lean": "leanprover/lean4:v4.37.1",
@@ -38,7 +38,9 @@
       "Lean default (accepted)"
     ],
     "result": "passed",
-    "scope": "All 8 Comparator targets in Challenge.lean / Solution.lean (Sections 2-5: syntactic monoid and faithful local action, 5-word binary bifix counterexample with r_H = 3 and 4 < 6, graph rank and Schreier's formula, sharp prefix-code upper bound, minimality corollary, simultaneous sharpness family X_m for m >= 2, X_4 instance with r_H = 5, and boundary sharpness cases m = d = 1 and d > m >= 0) plus 25 supporting internal lemmas in Audit.lean."
+    "scope": "All 8 Comparator targets in Challenge.lean / Solution.lean (Sections 2-5: syntactic monoid and faithful local action, 5-word binary bifix counterexample with r_H = 3 and 4 < 6, graph rank and Schreier's formula, sharp prefix-code upper bound, minimality for noncyclic G = H, simultaneous sharpness family X_m for m >= 2, X_4 instance with r_H = 5, and boundary sharpness cases m = d = 1 and d > m >= 0) plus 25 supporting internal lemmas in Audit.lean.",
+    "documentation_revision": "76b5acd213c81fdbe35384dd6541846d6ab2e5c2",
+    "method": "Lean 4.37.1. Matched unchanged sources and build configuration to the full build, 33 transitive axiom checks and six-kernel Comparator results for the eight targets. Independently rebuilt Challenge and checked the statements against the report."
   },
   "limits": "Lean verification establishes only the encoded propositions from their encoded assumptions in the recorded environment; it does not by itself verify the prose, interpretation, literature coverage, novelty, or significance. No independent professional human peer review is claimed.",
   "inputs": [
@@ -50,28 +52,28 @@
     },
     {
       "path": "syntactic_group_preimage_ranks.tex",
-      "bytes": 19500,
-      "sha256": "32dd91d10a700427357c6e97e4490a51430802fabce45cb6d5edd384d846c218",
+      "bytes": 19635,
+      "sha256": "3e094fd5de4c7e790837e2924aaafab1521b64fcc6435935a890a5cfc02e8737",
       "mode": "100644"
     }
   ],
   "output": {
     "path": "syntactic_group_preimage_ranks.pdf",
-    "bytes": 230021,
-    "sha256": "a22cc01451083978e5ccbf1328997aeb66da4884c0a4cef8e8fc79f768674891",
+    "bytes": 230118,
+    "sha256": "0755c83f5a371a1ecc7008d4989c9f40a5330f62d4b6fe1da5065ae3c0017822",
     "mode": "100644"
   },
   "build": {
     "toolchain": [
-      "pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian)"
+      "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)"
     ],
     "commands": [
       "mkdir -p build",
       "TZ=UTC SOURCE_DATE_EPOCH=1798243200 FORCE_SOURCE_DATE=1 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build syntactic_group_preimage_ranks.tex",
       "TZ=UTC SOURCE_DATE_EPOCH=1798243200 FORCE_SOURCE_DATE=1 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build syntactic_group_preimage_ranks.tex"
     ],
-    "result": "Two clean builds in separate directories produced byte-identical four-page A4 PDFs (a22cc01451083978e5ccbf1328997aeb66da4884c0a4cef8e8fc79f768674891, 230021 bytes) with empty Author metadata and zero pass-2 warnings or overfull boxes. All 4 rendered pages were visually inspected and all 11 distinct embedded PDF URIs were verified (0 stale Draft 1 or private references).",
+    "result": "Two clean builds in separate directories produced identical four-page A4 PDFs (0755c83f5a371a1ecc7008d4989c9f40a5330f62d4b6fe1da5065ae3c0017822, 230118 bytes). Empty Author field. No second-pass warnings or overfull boxes. Inspected all four pages and checked the 11 distinct embedded links.",
     "environment": "UTC, fixed source date for pdfTeX, standard TeX Live installation. No modified TeX packages."
   },
-  "additional_checks": "Independent Python checks of the 5-word counterexample and sharpness family were performed during mathematical development, alongside the complete unconditional Lean 4.37.1 formalization."
+  "additional_checks": "Replayed the finite checks for the counterexample and sharpness family. In X_3, the preimage ranks for S_3 and A_3 are respectively 2 and 3. This specialization illustrates the qualification G = H in the minimality claim."
 }

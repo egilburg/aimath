@@ -56,7 +56,7 @@
 {\fontsize{26}{30}\selectfont\bfseries\color{ink}Preimage ranks of syntactic groups\par}
 {\fontsize{14}{18}\selectfont\color{teal}A counterexample and a sharp bound for finite prefix codes\par}
 Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\par
-{\small\color{muted}Revision r1\enspace\textperiodcentered\enspace 26 December 2026\enspace\textperiodcentered\enspace\href{https://github.com/egilburg/aimath/tree/syntactic_group_preimage_ranks-r1/syntactic_group_preimage_ranks}{Archived edition}\enspace\textperiodcentered\enspace\href{https://github.com/egilburg/aimath/tree/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks}{Lean proof}\enspace\textperiodcentered\enspace\href{https://github.com/egilburg/aimath/blob/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks/verification/CLAIM_MAP.md}{Claim map}\par}
+{\small\color{muted}Revision r1\enspace\textperiodcentered\enspace 26 December 2026\enspace\textperiodcentered\enspace\href{https://github.com/egilburg/aimath/tree/syntactic_group_preimage_ranks-r1/syntactic_group_preimage_ranks}{Archived edition}\enspace\textperiodcentered\enspace\href{https://github.com/egilburg/aimath/tree/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks}{Lean proof}\enspace\textperiodcentered\enspace\href{https://github.com/egilburg/aimath/blob/76b5acd213c81fdbe35384dd6541846d6ab2e5c2/syntactic_group_preimage_ranks/verification/CLAIM_MAP.md}{Claim map}\par}
 \vspace{-4pt}\textcolor{teal}{\rule{\linewidth}{1.1pt}}\par
 \newcommand{\ReportAIAttribution}{Astra, Gemini Neon, and Antigravity assisted with proofs, cross-checking, and Lean~4.37.1 formalization.}
 \newcommand{\ReportLeanVerified}{1}
@@ -270,12 +270,10 @@ For nonnegative integers the minimum is at most the product.
 The last sum counts selections of \(d\) objects from distinct boxes
 when box \(q\) contains \(c_q\) objects.
 
-\lead{Minimality.}
-A noncyclic \(H\) needs \(d\ge3\). For \(d=n-1\) the bound gives
+\lead{Minimality.} Take \(G=H\) with \(H\) noncyclic, so \(d\ge3\). For \(d=n-1\) the bound gives
 \(r_H\le2\), and for \(d>n-1\) it gives \(r_H\le1\). In both cases the
 conjectured inequality holds.
-Thus the five-word example is smallest among prefix counterexamples
-with a noncyclic maximal subgroup.
+Thus five words are minimal when the tested group is itself a noncyclic maximal subgroup.
 
 
 \pagepart{Equality in every degree}
@@ -336,6 +334,8 @@ permutations of the complement, \(|B|=|G|(m-d)!\). Thus
  r_G-1=[F(a,b):K_G]=[S_D:B]=\binom{m}{d}[S_I:G].
 \]
 
+For \(X_3\) and \(G=A_3<S_3\) we get \(r_G=3\), so \(3<6\).
+Thus the five-word minimum need not hold for proper subgroups.
 At \(m=4\), \(X_4=\{bbbb,abb,babbb,bbab,bbba\}\) gives \(r_H=5\)
 for \(d=3\). For \(m=d=1\) take \(\{a,b\}\). For \(d>m\ge0\),
 \(\{a^d,b_1,\ldots,b_m\}\) with distinct new letters has rank one at
@@ -349,13 +349,13 @@ same examples. Our upper bound uses the prefix tree.
 
 \enlargethispage{12pt}
 {\footnotesize\lead{Lean verification.} The \href{https://github.com/egilburg/aimath/tree/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks}{standalone Lean~4.37.1 proof}
-(\texttt{SyntacticGroupPreimageRanksPalomar}) unconditionally checks Sections~2--5 (the 5-word counterexample, graph rank and Schreier formula, sharp prefix-code bound, minimality of \(n=5\), simultaneous sharpness family \(X_m\), \(X_4\) instance, and boundary cases) via
+(\texttt{SyntacticGroupPreimageRanksPalomar}) unconditionally checks Sections~2--5 (the 5-word counterexample, graph rank and Schreier formula, sharp prefix-code bound, minimality for noncyclic \(G=H\), simultaneous sharpness family \(X_m\), \(X_4\) instance, and boundary cases) via
 \href{https://github.com/egilburg/aimath/blob/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks/Challenge.lean}{\texttt{Challenge.lean}},
 \href{https://github.com/egilburg/aimath/blob/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks/Solution.lean}{\texttt{Solution.lean}} (\(8\) targets),
 \href{https://github.com/egilburg/aimath/blob/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks/Audit.lean}{\texttt{Audit.lean}} (\(33\) standard-axiom checks),
 and sandboxed \texttt{lake comparator {-}{-}paranoid} across six kernels; see the
-\href{https://github.com/egilburg/aimath/blob/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks/verification/CLAIM_MAP.md}{claim map}
-and \href{https://github.com/egilburg/aimath/blob/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks/README.md}{project guide}.\par}
+\href{https://github.com/egilburg/aimath/blob/76b5acd213c81fdbe35384dd6541846d6ab2e5c2/syntactic_group_preimage_ranks/verification/CLAIM_MAP.md}{claim map}
+and \href{https://github.com/egilburg/aimath/blob/76b5acd213c81fdbe35384dd6541846d6ab2e5c2/syntactic_group_preimage_ranks/README.md}{project guide}.\par}
 
 \vspace{-4pt}
 \renewcommand{\refname}{References}
