@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ComplexityFMCInclusionPalomar.lemma_1_fiber_marker_unique",
+    "ComplexityFMCInclusionPalomar.lemma_1_fiber_marker_poly",
+    "ComplexityFMCInclusionPalomar.lemma_1_fiber_nomarker_unique",
+    "ComplexityFMCInclusionPalomar.lemma_1_fiber_nomarker_poly",
+    "ComplexityFMCInclusionPalomar.pins_orientation",
+    "ComplexityFMCInclusionPalomar.theorem_1_unbounded_ordinary_hard",
+    "ComplexityFMCInclusionPalomar.theorem_1_unbounded_positive_hard",
+    "ComplexityFMCInclusionPalomar.theorem_1_hardness_with_input_bound",
+    "ComplexityFMCInclusionPalomar.theorem_1_fixed_cap_ordinary_np_complete",
+    "ComplexityFMCInclusionPalomar.theorem_1_fixed_cap_positive_np_complete",
+    "ComplexityFMCInclusionPalomar.theorem_1_unbounded_reduction",
+    "ComplexityFMCInclusionPalomar.lemma_2_binary_locking",
+    "ComplexityFMCInclusionPalomar.theorem_2_binary_samelen_ordinary_np_complete",
+    "ComplexityFMCInclusionPalomar.theorem_2_binary_samelen_positive_np_complete",
+    "ComplexityFMCInclusionPalomar.theorem_2_binary_cap_ordinary_np_complete",
+    "ComplexityFMCInclusionPalomar.theorem_2_binary_cap_positive_np_complete",
+    "ComplexityFMCInclusionPalomar.theorem_2_binary_guards",
+    "ComplexityFMCInclusionPalomar.nae3sat_npComplete",
+    "ComplexityFMCInclusionPalomar.graph3Colorable_npComplete"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

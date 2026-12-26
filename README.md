@@ -80,3 +80,9 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](undecidability_of_abstract_freeness_on_two_letters/) ·
 [Claim map](undecidability_of_abstract_freeness_on_two_letters/verification/CLAIM_MAP.md) ·
 [Report edition r5](https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r5/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters)
+
+## The Complexity of Finite Maximal Code Inclusion
+
+[Lean project and build instructions](complexity_of_finite_maximal_code_inclusion/) ·
+[Claim map](complexity_of_finite_maximal_code_inclusion/verification/CLAIM_MAP.md) ·
+[Report edition r7](https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r7/complexity_of_finite_maximal_code_inclusion)
