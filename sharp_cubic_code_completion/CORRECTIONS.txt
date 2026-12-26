@@ -1,5 +1,5 @@
 CORRECTIONS
-Current manuscript/package version: r4
+Current manuscript/package version: r5
 
 Report mathematical, formalization, attribution or exposition issues at
 https://github.com/egilburg/aimath/issues
@@ -8,7 +8,13 @@ Include the report and its version, theorem, page or declaration, and supporting
 evidence. Confirmed corrections can be identified by a dated later revision.
 Earlier editions remain accessible through edition tags.
 
-Adds machine verification of all numbered results, including uniform NP-completeness at cap three with the alphabet part of the input. The written arguments carry over from public r2.
+Revision r5 moves the bundled Lean 4.33.1 supplement to a standalone
+Palomar-compliant Lean 4.37.1 project pinned at commit
+6618fcad867854266aa48a7623b17df68ffc05c0 (19 Comparator endpoints, 101 audited
+declarations, six independent Comparator kernels) and updates the verification
+links and build script. The written arguments carry over from public r4 (and
+r2).
 
-Previous public edition
+Previous public editions
+https://github.com/egilburg/aimath/tree/sharp_cubic_code_completion-r4/sharp_cubic_code_completion
 https://github.com/egilburg/aimath/tree/sharp_cubic_code_completion-r2/sharp_cubic_code_completion

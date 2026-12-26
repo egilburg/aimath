@@ -578,6 +578,22 @@ Edition archive: https://github.com/egilburg/aimath/tree/analytic_prefix_frequen
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/3e7de5d662e2ef51fc741d9270158c1cb11fc71d/analytic_prefix_frequency_laws
 Claim map: https://github.com/egilburg/aimath/blob/6f2d5a5dbb1ce07451122ea09a2795fa7ba5f77a/analytic_prefix_frequency_laws/verification/CLAIM_MAP.md
 
+2026-12-26-r5 — Sharp order bounds and a complexity transition for finite maximal code completion
+
+The mathematical text and proofs carry forward from r4. This edition removes
+the legacy bundled Lean 4.33.1 directory and links the standalone
+Palomar-compliant Lean 4.37.1 project. Its 19 compared statements cover
+Theorems 1–3 and 8, Lemmas 4–6, Proposition 7, the Section 7 certificate bound,
+cap-2 multiword sharpness, worked chart example, and unconditional FinTM2
+Cook–Levin NP-completeness of Graph3ColorableLanguage. Audit.lean checks all
+101 declarations (19 compared + 78 original r4 audit + 4 review checks)
+using only standard axioms, and all six Comparator kernels accepted the
+proofs. Fourteen pages.
+
+Edition archive: https://github.com/egilburg/aimath/tree/sharp_cubic_code_completion-r5/sharp_cubic_code_completion
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion
+Claim map: https://github.com/egilburg/aimath/blob/f91599c05c9f5866953004e13bb40b0cc7e04310/sharp_cubic_code_completion/verification/CLAIM_MAP.md
+
 2026-12-26-r1 — Preimage ranks of syntactic groups: A counterexample and a sharp bound for finite prefix codes
 
 Initial public edition. Disproves the rank conjecture in Perrin and Rindone,
