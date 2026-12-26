@@ -1,0 +1,38 @@
+name = "SharpCubicCodeCompletionPalomar"
+version = "1.0.0"
+defaultTargets = ["SharpCubicCodeCompletion", "ReviewChecks", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+[[lean_lib]]
+name = "BinaryNonfreeFactorization"
+
+[[lean_lib]]
+name = "BoundedCodeFactors"
+
+[[lean_lib]]
+name = "ReutenauerFactorization"
+
+[[lean_lib]]
+name = "ComplexityFMCInclusion"
+
+[[lean_lib]]
+name = "ShorAndStrongTriangle"
+
+[[lean_lib]]
+name = "SharpCubicCodeCompletion"
+
+[[lean_lib]]
+name = "ReviewChecks"
+roots = ["ReviewChecks"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

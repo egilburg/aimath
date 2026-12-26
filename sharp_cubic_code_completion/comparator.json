@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SharpCubicCodeCompletionPalomar.theorem_1_order_bound",
+    "SharpCubicCodeCompletionPalomar.theorem_1_order_bound_cap2",
+    "SharpCubicCodeCompletionPalomar.theorem_1_sharp_cap2_multiword",
+    "SharpCubicCodeCompletionPalomar.theorem_1_decidable_reconstruct",
+    "SharpCubicCodeCompletionPalomar.theorem_2_singleton_classification",
+    "SharpCubicCodeCompletionPalomar.theorem_2_sharp_at_height_one",
+    "SharpCubicCodeCompletionPalomar.theorem_3_cap2_inP",
+    "SharpCubicCodeCompletionPalomar.theorem_3_cap2_reconstruct_polyTime",
+    "SharpCubicCodeCompletionPalomar.theorem_3_varAlphaCap3_npComplete",
+    "SharpCubicCodeCompletionPalomar.theorem_3_cap3_certificate_bound",
+    "SharpCubicCodeCompletionPalomar.lemma_4_balanced_positivity_and_orientation",
+    "SharpCubicCodeCompletionPalomar.lemma_5_unary_row_criterion",
+    "SharpCubicCodeCompletionPalomar.lemma_6_balanced_chart_sound",
+    "SharpCubicCodeCompletionPalomar.lemma_6_balanced_chart_complete",
+    "SharpCubicCodeCompletionPalomar.lemma_6_worked_chart_example",
+    "SharpCubicCodeCompletionPalomar.proposition_7_runs_cutoff",
+    "SharpCubicCodeCompletionPalomar.theorem_8_binary_cap3_npComplete",
+    "SharpCubicCodeCompletionPalomar.theorem_8_binary_cap3_ud_markers23_npComplete",
+    "SharpCubicCodeCompletionPalomar.graph3Colorable_npComplete"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

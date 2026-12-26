@@ -92,3 +92,9 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](complexity_of_finite_maximal_code_inclusion/) ·
 [Claim map](complexity_of_finite_maximal_code_inclusion/verification/CLAIM_MAP.md) ·
 [Report edition r7](https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r7/complexity_of_finite_maximal_code_inclusion)
+
+## Sharp order bounds and a complexity transition for finite maximal code completion
+
+[Lean project and build instructions](sharp_cubic_code_completion/) ·
+[Claim map](sharp_cubic_code_completion/verification/CLAIM_MAP.md) ·
+[Report edition r5](https://github.com/egilburg/aimath/tree/sharp_cubic_code_completion-r5/sharp_cubic_code_completion)

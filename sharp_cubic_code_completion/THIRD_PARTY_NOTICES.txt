@@ -1,0 +1,41 @@
+Third-party notices
+
+The project-controlled Lean source files, metadata, and verification notes in
+this directory are distributed under CC BY 4.0. LICENSE.txt contains the full
+legal code. It does not relicense external dependencies or assert ownership of
+prior mathematics.
+
+No compiler binary, Mathlib checkout, dependency cache, or third-party research
+PDF is bundled in this directory.
+
+Upstream dependencies (separately fetched at the pins declared in
+lean-toolchain and lake-manifest.json):
+- Lean 4 (v4.37.1): Apache-2.0 with bundled-component notices
+  (https://github.com/leanprover/lean4)
+- mathlib4 (58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) and its pinned
+  transitive Lake dependencies (batteries, aesop, Qq, proofwidgets,
+  importGraph, plausible, LeanSearchClient, Cli): retain their respective
+  upstream licenses in their upstream distributions.
+
+Included local prerequisite libraries (ported from the standalone r4 supplement
+and the modularized TM2Compiler library under CC BY 4.0):
+- BinaryNonfreeFactorization, BoundedCodeFactors, ReutenauerFactorization,
+  ComplexityFMCInclusion, ShorAndStrongTriangle: provide noncommutative formal
+  power series, code definitions, thin-language and Kraft-mass machinery,
+  Reutenauer's factorization theorem, the structured multi-stack TM2 compiler,
+  unconditional FinTM2 Cook–Levin Graph 3-Colorability hardness, and cap-4
+  bayonet/tiling foundations.
+
+Mathematical attribution:
+- Reutenauer's noncommutative factorization theorem for finite maximal codes is
+  from C. Reutenauer, "Noncommutative factorization of variable-length codes",
+  Journal of Pure and Applied Algebra 36 (1985), 167–186.
+- Background on finite maximal code completion cites J. Berstel, D. Perrin,
+  and C. Reutenauer, "Codes and Automata" (Cambridge University Press, 2009),
+  A. Restivo, S. Salemi, and T. Sportelli (1989), C. De Felice (1989, 1993,
+  2006, 2007, 2013, 2016, 2023), N. H. Lam (1997), and C. Cordero (2023).
+- Sardinas–Patterson unique decipherability is from A. A. Sardinas and
+  G. W. Patterson (1953); McMillan's inequality is from B. McMillan (1956);
+  Graph 3-Colorability NP-completeness cites M. R. Garey, D. S. Johnson, and
+  L. Stockmeyer (1976), and is proved unconditionally from scratch inside this
+  formalization via Cook–Levin for Mathlib's `Turing.FinTM2` verifier model.
