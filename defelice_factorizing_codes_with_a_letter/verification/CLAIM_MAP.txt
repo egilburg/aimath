@@ -2,9 +2,9 @@ CLAIM COVERAGE
 Revision r6
 
 Standalone Lean 4.37.1 project:
-https://github.com/egilburg/aimath/tree/2fab797ab893d70eb2aca65cee3055b1ad269830/defelice_factorizing_codes_with_a_letter
+https://github.com/egilburg/aimath/tree/1133851c562ff6070281f6c98276e3193ad1feee/defelice_factorizing_codes_with_a_letter
 Detailed map:
-https://github.com/egilburg/aimath/blob/2fab797ab893d70eb2aca65cee3055b1ad269830/defelice_factorizing_codes_with_a_letter/verification/CLAIM_MAP.md
+https://github.com/egilburg/aimath/blob/1133851c562ff6070281f6c98276e3193ad1feee/defelice_factorizing_codes_with_a_letter/verification/CLAIM_MAP.md
 
 The 9 Comparator endpoints in namespace DeFeliceLetterCodePalomar
 (Challenge.lean / Solution.lean) are backed by the 18 library modules across

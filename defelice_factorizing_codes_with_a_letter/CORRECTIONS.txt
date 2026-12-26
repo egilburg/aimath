@@ -9,7 +9,7 @@ later edition. Earlier editions are retrievable through their tags.
 Changes from r5 to r6:
 - Migrated the standalone Lean formalization from Lean 4.33.1 (bundled under
   lean/) to the shared Lean 4.37.1 module-system / Palomar Comparator format at
-  commit 2fab797ab893d70eb2aca65cee3055b1ad269830.
+  commit 1133851c562ff6070281f6c98276e3193ad1feee.
 - Updated the Lean verification section links, disclosure template, and
   deterministic pdflatex build script. All mathematical statements, proofs,
   tables, and bibliography entries are unchanged from r5.

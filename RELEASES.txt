@@ -472,7 +472,7 @@ q = 1), the displayed 13-word binary witness, Lemma 2 (normalized integral
 factor uniqueness), De Felice's two-term-factor theorem, and the 3 x 3 factor
 reduction, exposing nine statements through Comparator.
 Edition archive: https://github.com/egilburg/aimath/tree/defelice_factorizing_codes_with_a_letter-r6/defelice_factorizing_codes_with_a_letter
-Standalone Lean proof: https://github.com/egilburg/aimath/tree/2fab797ab893d70eb2aca65cee3055b1ad269830/defelice_factorizing_codes_with_a_letter
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/1133851c562ff6070281f6c98276e3193ad1feee/defelice_factorizing_codes_with_a_letter
 
 2026-12-25-r5 — Recognizing abstractly free subalgebras
 
@@ -490,7 +490,7 @@ appendix transition rows, the homogeneous degree-k/2k binary encoding and
 |A| >= 2 embedding, and the unary decision procedure, exposing ten statements
 through Comparator (with 50 audited declarations in Audit.lean).
 Edition archive: https://github.com/egilburg/aimath/tree/deciding_abstract_freeness-r5/abstract_freeness/deciding_abstract_freeness
-Standalone Lean proof: https://github.com/egilburg/aimath/tree/27b8ca66409f3594095fb91db69469d00b84e16e/deciding_abstract_freeness
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/1133851c562ff6070281f6c98276e3193ad1feee/deciding_abstract_freeness
 
 2026-12-25-r5 — Abstract freeness, finite presentability, and growth in free associative algebras
 
@@ -507,11 +507,11 @@ degree over Q, and fixed degree over varying extensions of F_2), binary
 quadratic FP decision and rationality over F_2, binary quadratic free-basis
 classification over Q, Proposition 3 (rank-2 weighted one-marker cycles),
 Proposition 5 (canonical core relations, FP equivalence, reciprocal Hilbert
-series, and minimal four-rule example), Proposition 6 (one-marker
+series, and one-relation presentation of the four-rule example), Proposition 6 (one-marker
 presentations and binary cubic specialization), Corollary 4 (no computable
 relation-degree bound for the exact 12-marker PCP outputs), and the exact
-12-marker PCP reductions, exposing sixteen statements through Comparator (with
-193 audited declarations in Audit.lean).
+12-marker PCP reductions, exposing sixteen statements through Comparator. The 193 checks in Audit.lean
+include the general field, rank and alphabet versions. The claim map identifies
+the specializations used by Comparator.
 Edition archive: https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r5/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters
-Standalone Lean proof: https://github.com/egilburg/aimath/tree/ae9b9c9b87d56c590ca2a128d27a2bbeeb8d18d6/undecidability_of_abstract_freeness_on_two_letters
-
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/1133851c562ff6070281f6c98276e3193ad1feee/undecidability_of_abstract_freeness_on_two_letters

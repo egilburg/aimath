@@ -40,7 +40,7 @@
   "lean": {
     "toolchain": "leanprover/lean4:v4.37.1",
     "repository": "egilburg/aimath",
-    "revision": "27b8ca66409f3594095fb91db69469d00b84e16e",
+    "revision": "1133851c562ff6070281f6c98276e3193ad1feee",
     "project_path": "deciding_abstract_freeness",
     "dependency": {
       "repository": "https://github.com/leanprover-community/mathlib4.git",
@@ -68,13 +68,13 @@
     "source_closure": "verification/source_closure.json"
   },
   "artifact_validation": {
-    "checked_on": "2026-12-25",
+    "checked_on": "2026-12-26",
     "command": "./build_report.sh",
-    "engine": "pdfTeX-1.40.25",
-    "outcome": "Two clean builds produced byte-identical PDFs in the same environment. Checked all 4 rendered pages against r4, the disclosure, all 18 embedded link targets, empty Author metadata, and internal references. The final pass had no warnings or overfull boxes.",
-    "pdf_sha256": "17d64b2083a518f4fd9194edc7028940de6a72a916d1b50307ae4edbe7fb05db",
+    "engine": "pdfTeX-1.40.26",
+    "outcome": "Two clean builds in the same environment gave identical PDF bytes. All 4 pages matched the staged edition in text and rendering. Checked 14 distinct external links against the staged targets with the updated proof commit. The final pass had no warnings or overfull boxes.",
+    "pdf_sha256": "59eed34051e83511d50514dd7a0ccf3c81881202e9b7f8f573905f95694cd1d1",
     "source_sha256": {
-      "deciding_abstract_freeness_in_free_associative_algebras.tex": "e32b4a8586fd9a31c43003354b55b15aba3edc5a0a9c139a13152628e36e5545",
+      "deciding_abstract_freeness_in_free_associative_algebras.tex": "99ae4a3b2180c0ec314a163ccd9d5e0a38270a942534e03019c9fc7555a34465",
       "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
       "build_report.sh": "741010abd6cfdfaa6ec9332e5e3065bfc77f6a0379edd7f7489a01c17357f199"
     }

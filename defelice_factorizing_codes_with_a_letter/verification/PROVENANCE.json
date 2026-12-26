@@ -32,7 +32,7 @@
   "lean": {
     "toolchain": "leanprover/lean4:v4.37.1",
     "repository": "egilburg/aimath",
-    "revision": "2fab797ab893d70eb2aca65cee3055b1ad269830",
+    "revision": "1133851c562ff6070281f6c98276e3193ad1feee",
     "project_path": "defelice_factorizing_codes_with_a_letter",
     "dependency": {
       "repository": "https://github.com/leanprover-community/mathlib4.git",
@@ -60,13 +60,13 @@
     "source_closure": "verification/source_closure.json"
   },
   "artifact_validation": {
-    "checked_on": "2026-12-25",
+    "checked_on": "2026-12-26",
     "command": "./build_report.sh",
-    "engine": "pdfTeX-1.40.25",
-    "outcome": "Two clean builds produced byte-identical PDFs in the same environment. Checked all 6 rendered pages, the disclosure, 11 distinct external link targets, and internal references. The final pass had no warnings or overfull boxes.",
-    "pdf_sha256": "6c4879e28ca5e12775d70b0943299dc1c89fd133f5a685ce0487381232969b60",
+    "engine": "pdfTeX-1.40.26",
+    "outcome": "Two clean builds in the same environment gave identical PDF bytes. All 6 pages matched the staged edition in text and rendering. Checked 11 distinct external links against the staged targets with the updated proof commit. The final pass had no warnings or overfull boxes.",
+    "pdf_sha256": "5bf8c2a189c44ead769be538b714a496ee9e66936fdf586423872a775bb2ba2a",
     "source_sha256": {
-      "defelice_factorizing_codes_with_a_letter.tex": "4514b61a55d7ceffdc48e28c9642609930a58b4125039f187cd33c70b2ce7ea8",
+      "defelice_factorizing_codes_with_a_letter.tex": "675c748ef81d9fc2e2d0a7c6b3eea44a5d04dbe699d121b9f3848bb6ca188244",
       "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
       "build_report.sh": "1a92fbb51f8a6bc5698c95c1f84d9480f8fda70df4883bbefb18a8293ef97cb6"
     }

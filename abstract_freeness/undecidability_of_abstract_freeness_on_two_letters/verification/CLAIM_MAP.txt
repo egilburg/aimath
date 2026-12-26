@@ -2,20 +2,22 @@ CLAIM MAP
 Revision r5 · 2026-12-25
 
 Standalone Lean 4.37.1 proof project:
-https://github.com/egilburg/aimath/tree/ae9b9c9b87d56c590ca2a128d27a2bbeeb8d18d6/undecidability_of_abstract_freeness_on_two_letters
+https://github.com/egilburg/aimath/tree/1133851c562ff6070281f6c98276e3193ad1feee/undecidability_of_abstract_freeness_on_two_letters
 
 Detailed Markdown claim map:
-https://github.com/egilburg/aimath/blob/ae9b9c9b87d56c590ca2a128d27a2bbeeb8d18d6/undecidability_of_abstract_freeness_on_two_letters/verification/CLAIM_MAP.md
+https://github.com/egilburg/aimath/blob/1133851c562ff6070281f6c98276e3193ad1feee/undecidability_of_abstract_freeness_on_two_letters/verification/CLAIM_MAP.md
 
-Note on section numbering: in the rendered PDF, Section 1 is Document status
-and AI disclosure, so manuscript §§1-7 appear as Sections 2-8 (Appendices A-C
-unchanged).
+Reading the proof. The 16 statements below are the ones independently
+compared. Some specialize the field, rank or tape alphabet. The general
+theorems are proved in DecidingAbstractFreenessFull and checked in Audit.lean.
+See DECLARATIONS.txt for the types and axioms and the detailed map for the
+full list of names. Section numbers refer to the printed PDF.
 
 All 16 Comparator endpoints (AbstractFreenessFullPalomar in Challenge.lean and
 Solution.lean):
   1. Theorem 1 (PDF §2, freeness cutoffs) — freeness_endpoint
-  2. Theorem 1 (PDF §2 & §6, fixed F_2 vs varying extensions) — fixed_and_varying_fields
-  3. Theorem 1 / PDF §6 (Pi^0_1-completeness on homogeneous inputs) — pi01_completeness_endpoint
+  2. Theorem 1 (PDF §2 & §6, fixed F_2 vs varying extensions of F_2) — fixed_and_varying_fields
+  3. Theorem 1 / PDF §6 (Pi^0_1-completeness, p = 2 in the extension case) — pi01_completeness_endpoint
   4. Theorem 2 (PDF §2 & §8, variable degree-2 alphabets) — quadratic_growth_endpoint
   5. Theorem 2 (PDF §8, two letters over F_2) — binary_growth_f2
   6. Theorem 2 (PDF §8, fixed degree over Q) — bounded_growth_rat
@@ -24,14 +26,43 @@ Solution.lean):
   9. PDF §5 (free binary quadratic ambient-filtered free basis over Q) — binary_quadratic_free_basis_rat
  10. Proposition 3 (PDF §3, rank-2 weighted one-marker cycles over Q) — weighted_cycle_endpoint
  11. Proposition 5 (PDF §7, canonical core relations & reciprocal Hilbert series over Q) — weighted_presentation_endpoint
- 12. Proposition 5 (PDF §7, minimal four-rule example over F_2) — four_rule_presentation_f2
- 13. Proposition 6 (PDF §7, one-marker presentations & filtered growth over Q) — one_marker_endpoint
+ 12. Proposition 5 (PDF §7, one defining relation for the four-rule example over F_2) — four_rule_presentation_f2
+ 13. Proposition 6 (PDF §7, one tape letter, presentations & filtered growth over Q) — one_marker_endpoint
  14. Proposition 6 (PDF §7, binary cubic specialization over F_2) — binary_cubic_endpoint
- 15. Corollary 4 (PDF §4 & App. A, no computable relation-degree bound) — relation_degree_endpoint
- 16. PDF §4 & §7 (exact 12-marker PCP reductions for freeness and FP) — pcp12_presentation_endpoint
+ 15. Corollary 4 (PDF §4 & App. A, reduction with no computable relation-degree bound over F_2) — relation_degree_endpoint
+ 16. PDF §4 & §7 (existence of linked PCP reductions for freeness and FP) — pcp12_presentation_endpoint
 
 Audit.lean checks all 193 declarations: all 174 original r4 audit checks
 (including ring-isomorphism equivalences/theorems and
 oneMarker_minimal_presentation), the 3 concrete fixture endpoints from r4's
 StatementCheck.lean (core_path_coordinate_check, affine_closing_slot_check,
 affine_coefficient_bit_length_check), and all 16 Comparator endpoints.
+
+General statements in the library
+
+Theorem 1. See pi01_complete_free_two_letter_homog for homogeneous inputs,
+decidable_bounded_deg_of_fintype for fixed finite fields and each degree bound,
+and undecidable_uniform_finExt_bounded_deg and pi01_complete_free_uniform_finExt
+for each prime p.
+
+Theorem 2. Over every effective field the three sigma02_complete results
+ending in _two_letter_homog and sigma02_sep_two_letter_homog_nonfree_promised
+give the binary case without a degree bound. For fixed degree bounds,
+full_theorem_two_bounded_deg_infinite and full_theorem_two_uniform_finExt
+cover every infinite effective field and every prime p, respectively.
+The degree bound is common to all three properties in each result.
+For degree at most two see computable_decider_fp_deg_two_two_letter,
+binary_quad_classification_with_free_basis and
+rational_filteredHilbert_deg_two_two_letter.
+
+Propositions 3 and 5. See weighted_rewrite_displayed_freeBasis,
+weighted_cycle_canonical_relations, weighted_cycle_relation_lower_bound,
+weighted_cycle_minimal_relations_realization, weighted_fp_iff_finite_nonzero_cycles
+and weighted_reciprocal_hilbertSeries for arbitrary positive rank over a field.
+The one-cell acyclicity assumption belongs to Proposition 3.
+
+Corollary 4. The actual 12-marker lists are treated over every effective
+field by no_computable_relation_degree_bound_pcp12 and its _binary version.
+
+Proposition 6. See prop6_oneMarker_presentations for arbitrary finite tape
+alphabets over a field and prop6_binaryCubic_specialization for the encoding.

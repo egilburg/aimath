@@ -1,13 +1,13 @@
 {
   "id": "undecidability_of_abstract_freeness_on_two_letters",
   "edition": "r5",
-  "released_on": "2026-12-25",
-  "manuscript_sha256": "656602bf059df0efb6c5bfdd511ef34edfbfc562dfe0c71c49552ef54ba4c188",
+  "released_on": "2026-12-26",
+  "manuscript_sha256": "cb9220bf15df56860c3b0a2a1e1355071efb1ccb24eee329512906d400a30b02",
   "manuscript_pages": 18,
   "standalone_lean": {
     "repository": "egilburg/aimath",
     "branch": "lean",
-    "commit": "ae9b9c9b87d56c590ca2a128d27a2bbeeb8d18d6",
+    "commit": "1133851c562ff6070281f6c98276e3193ad1feee",
     "path": "undecidability_of_abstract_freeness_on_two_letters",
     "toolchain": "leanprover/lean4:v4.37.1",
     "mathlib_rev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
@@ -17,7 +17,11 @@
     "challenge_bytes": 52015,
     "compared_endpoints": 16,
     "audit_checks": 193,
-    "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "audit_exit_code": 0,
     "audit_disallowed_axioms": [],
     "build_challenge": "PASS (4,001 jobs, 16 intentional theorem sorrys only)",
@@ -35,7 +39,7 @@
       ]
     },
     "palomar_validators": {
-      "commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+      "commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
       "package_sources_checked": 26,
       "package_source_errors": 0,
       "whole_tree_sources_checked": 224,
@@ -43,7 +47,8 @@
       "metadata_version": "v0.4",
       "result_origin": "source-based",
       "repository_role": "substantive-development"
-    }
+    },
+    "scope": "Comparator checks 16 statements. Audit.lean also checks the general results identified in verification/CLAIM_MAP.txt."
   },
   "written_proof_review": {
     "reviewer": "GPT 6.3 Astra",
@@ -58,5 +63,17 @@
   },
   "previous_edition_r4": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r4/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters",
   "previous_edition_r2": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r2/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters",
-  "archived_edition": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r5/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters"
+  "archived_edition": "https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r5/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters",
+  "artifact_validation": {
+    "checked_on": "2026-12-26",
+    "command": "./build_report.sh",
+    "engine": "pdfTeX-1.40.26",
+    "outcome": "Two clean builds in the same environment gave identical PDF bytes. All 18 pages matched the staged edition in text and rendering. Checked 21 distinct external links against the staged targets with the updated proof commit. The final pass had no warnings or overfull boxes.",
+    "pdf_sha256": "cb9220bf15df56860c3b0a2a1e1355071efb1ccb24eee329512906d400a30b02",
+    "source_sha256": {
+      "undecidability_of_abstract_freeness_on_two_letters.tex": "264046b88a32f21e5da52ddfcc79f0a3fa87af1f3b1a488d7c107e197625d172",
+      "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+      "build_report.sh": "3bc18a603735ea4e074b3b0b17adbad7a47af41fef1e77bd574343cdd1f63c73"
+    }
+  }
 }

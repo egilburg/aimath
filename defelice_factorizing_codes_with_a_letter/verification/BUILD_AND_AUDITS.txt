@@ -10,7 +10,7 @@ Two clean builds produce byte-identical PDFs with zero pass-2 warnings.
 
 The standalone Lean 4.37.1 formalization (with pinned Mathlib
 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) is hosted at:
-https://github.com/egilburg/aimath/tree/2fab797ab893d70eb2aca65cee3055b1ad269830/defelice_factorizing_codes_with_a_letter
+https://github.com/egilburg/aimath/tree/1133851c562ff6070281f6c98276e3193ad1feee/defelice_factorizing_codes_with_a_letter
 
 From that project directory (on Linux with bubblewrap for Comparator), run:
 

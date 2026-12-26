@@ -1,7 +1,7 @@
 {
   "scope": "Public report source files and linked standalone Lean 4.37.1 proof project.",
   "repository": "egilburg/aimath",
-  "revision": "ae9b9c9b87d56c590ca2a128d27a2bbeeb8d18d6",
+  "revision": "1133851c562ff6070281f6c98276e3193ad1feee",
   "project_path": "undecidability_of_abstract_freeness_on_two_letters",
   "entrypoint": "undecidability_of_abstract_freeness_on_two_letters/Challenge.lean",
   "solution": "undecidability_of_abstract_freeness_on_two_letters/Solution.lean",
@@ -14,7 +14,7 @@
   "inputs": [
     {
       "file": "undecidability_of_abstract_freeness_on_two_letters.tex",
-      "sha256": "1bbf9e8d1da7b725ddd108d5c12b972c70f64416ef7873e1e6202fdb6e001a20"
+      "sha256": "264046b88a32f21e5da52ddfcc79f0a3fa87af1f3b1a488d7c107e197625d172"
     },
     {
       "file": "disclosure.tex",

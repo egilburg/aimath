@@ -1,3 +1,13 @@
+Revision r5, 25 December 2026
+
+The written mathematics and attribution carry forward from r4. The r5
+edition links to a standalone Lean 4.37.1 project. The claim map distinguishes
+the 16 Comparator statements from the general results checked by the library
+audit. See DECLARATIONS.txt for the 193 signatures and axiom reports.
+No independent human expert review is recorded.
+
+Earlier review history
+
 Revision r4, released 2026-12-19.
 The abstract and references now credit the earlier binary undecidability result and unweighted cycle criterion. The expanded comparison is at
 https://github.com/ChristopheSeverin/Formal-verification-of-the-theory-of-codes/pull/2.

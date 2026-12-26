@@ -425,7 +425,7 @@ possible. This proves Theorem~\ref{thm:main}.
 \section*{Lean verification}
 
 The accompanying
-\href{https://github.com/egilburg/aimath/tree/2fab797ab893d70eb2aca65cee3055b1ad269830/defelice_factorizing_codes_with_a_letter}{standalone Lean 4.37.1 project}
+\href{https://github.com/egilburg/aimath/tree/1133851c562ff6070281f6c98276e3193ad1feee/defelice_factorizing_codes_with_a_letter}{standalone Lean 4.37.1 project}
 (with pinned mathlib \texttt{58f6e1ab}) verifies Theorem~\ref{thm:main}.
 It proves the lower bound for all positively factorizing codes on
 every finite alphabet of size \(q\geq2\). For each prescribed letter
@@ -437,20 +437,20 @@ De Felice's two-term-factor case, and the three-by-three reduction.
 
 The project exports \(9\) compared statements in the namespace
 \texttt{DeFeliceLetterCodePalomar} via the Mathlib-only statement file
-\href{https://github.com/egilburg/aimath/blob/2fab797ab893d70eb2aca65cee3055b1ad269830/defelice_factorizing_codes_with_a_letter/Challenge.lean}{\texttt{Challenge.lean}}
+\href{https://github.com/egilburg/aimath/blob/1133851c562ff6070281f6c98276e3193ad1feee/defelice_factorizing_codes_with_a_letter/Challenge.lean}{\texttt{Challenge.lean}}
 and proof entrypoint
-\href{https://github.com/egilburg/aimath/blob/2fab797ab893d70eb2aca65cee3055b1ad269830/defelice_factorizing_codes_with_a_letter/Solution.lean}{\texttt{Solution.lean}},
+\href{https://github.com/egilburg/aimath/blob/1133851c562ff6070281f6c98276e3193ad1feee/defelice_factorizing_codes_with_a_letter/Solution.lean}{\texttt{Solution.lean}},
 backed by the library modules under \texttt{DeFeliceLetterCode/} and
 its bundled prerequisite libraries. It rebuilds cleanly from an empty
 build directory, passes
-\href{https://github.com/egilburg/aimath/blob/2fab797ab893d70eb2aca65cee3055b1ad269830/defelice_factorizing_codes_with_a_letter/Audit.lean}{\texttt{Audit.lean}}
+\href{https://github.com/egilburg/aimath/blob/1133851c562ff6070281f6c98276e3193ad1feee/defelice_factorizing_codes_with_a_letter/Audit.lean}{\texttt{Audit.lean}}
 with warnings as errors (\(64\) transitive axiom checks using only
 standard Lean axioms), and passes sandboxed
 \texttt{lake comparator {-}{-}paranoid} across six independent kernels.
 The
-\href{https://github.com/egilburg/aimath/blob/2fab797ab893d70eb2aca65cee3055b1ad269830/defelice_factorizing_codes_with_a_letter/verification/CLAIM_MAP.md}{claim map}
+\href{https://github.com/egilburg/aimath/blob/1133851c562ff6070281f6c98276e3193ad1feee/defelice_factorizing_codes_with_a_letter/verification/CLAIM_MAP.md}{claim map}
 and
-\href{https://github.com/egilburg/aimath/blob/2fab797ab893d70eb2aca65cee3055b1ad269830/defelice_factorizing_codes_with_a_letter/README.md}{project guide}
+\href{https://github.com/egilburg/aimath/blob/1133851c562ff6070281f6c98276e3193ad1feee/defelice_factorizing_codes_with_a_letter/README.md}{project guide}
 give the checked declarations and reproduction commands.
 
 \begin{thebibliography}{9}

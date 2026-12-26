@@ -18,7 +18,7 @@ verification/BUILD_AND_AUDITS.txt for build and replay commands and
 verification/CLAIM_MAP.txt for the precise Lean coverage. This edition
 replaces the bundled r4 Lean 4.33.1 supplement with links to the standalone
 Lean 4.37.1 proof project at:
-https://github.com/egilburg/aimath/tree/ae9b9c9b87d56c590ca2a128d27a2bbeeb8d18d6/undecidability_of_abstract_freeness_on_two_letters
+https://github.com/egilburg/aimath/tree/1133851c562ff6070281f6c98276e3193ad1feee/undecidability_of_abstract_freeness_on_two_letters
 
 GPT 6.3 Astra independently reviewed the written mathematics on 2026-12-12 UTC
 and reported no blocking gaps within the stated claims. No human expert review
