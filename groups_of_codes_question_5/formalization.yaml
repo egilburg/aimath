@@ -1,0 +1,170 @@
+version: "v0.4"
+
+project:
+  name: "Groups of codes: Local degree and the Frobenius question"
+  description: >-
+    Answers Questions 5b and 5c of Berstel–Perrin–Reutenauer, Codes and
+    Automata (p. 592), by proving two sharp bounds on the permutation groups
+    associated with finite codes. Theorem A (Question 5b) proves that for any
+    finite code X of size n, any trim unambiguous one-root automaton for X*,
+    and any idempotent e in its transition monoid whose H-class preimage is not
+    contained in the powers of a single word, the local permutation group G_e
+    on Fix(e) has degree |Fix(e)| ≤ max(0, n − 1), extending the prefix bound
+    of Perrin and Rindone to all nonempty finite codes; the empty code attains
+    degree 0 > −1, and explicit binary codes attain equality for every n ≥ 0
+    (including a non-prefix, non-suffix family X_d of size d + 1 attaining
+    degree d for every d ≥ 2 with an explicit flower idempotent). Theorem B
+    (Question 5c) identifies the minimum-rank flower local group of any finite
+    maximal prefix code X with the global group G(X) on its complete
+    proper-prefix decoder, proves the Kraft–McMillan maximality criterion,
+    shows that no finite maximal prefix code has a Frobenius global group of
+    degree d ≥ 4 (ruling out the dihedral action D_5 on five points), and
+    verifies sharpness at degree three via the explicit 9-word binary maximal
+    bifix code realizing S_3.
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [math.CO, math.GR, cs.FL]
+  msc2020: ["94A45", "68Q45", "20M35", "20B15"]
+
+sources:
+  - title: "Groups of codes: Local degree and the Frobenius question, public r1"
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/6051350feba02c0a2a91b1dccac71431d7454ae3/groups_of_codes_question_5/groups_of_codes_question_5.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: Codes and Automata
+    type: book
+    authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
+    id: doi:10.1017/CBO9781139195768
+    location: https://doi.org/10.1017/CBO9781139195768
+    relationship: adapts
+    note: >-
+      Cambridge University Press, 2010; poses Question 5 (p. 592), defines the
+      local and global actions (Props. 9.1.6–7, §9.5, Prop. 9.5.2), proves the
+      bifix Frobenius exclusion (Thm. 11.6.5) extended by Theorem B to all finite
+      maximal prefix codes, and supplies the degree-three maximal bifix S_3
+      sharpness example (Ex. 11.6.3 and Rem. 11.6.6) verified in Section 10
+      (p. 8).
+  - title: Codes and Automata. Corrections and Complements
+    type: other
+    authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
+    location: https://www-igm.univ-mlv.fr/~berstel/LivreCodes/CorrectionsComplements.pdf
+    relationship: background
+    note: >-
+      23 January 2025, entries for pp. 433 and 592; records the withdrawal of
+      Question 5a following Liu's counterexample.
+  - title: Groups and decompositions of codes
+    type: paper
+    authors: [Yun Liu]
+    id: doi:10.1016/j.tcs.2012.03.040
+    location: https://doi.org/10.1016/j.tcs.2012.03.040
+    relationship: background
+    note: >-
+      Theoretical Computer Science 443 (2012), 70–81; counterexample leading to
+      the withdrawal of Question 5a.
+  - title: On syntactic groups
+    type: paper
+    authors: [Dominique Perrin, Giuseppina Rindone]
+    id: doi:10.36045/bbms/1074791330
+    location: https://doi.org/10.36045/bbms/1074791330
+    relationship: background
+    note: >-
+      Bull. Belg. Math. Soc. Simon Stevin 10, suppl. (2003), 749–759; prior
+      n − 1 local degree bound for finite prefix codes extended by Theorem A to
+      all nonempty finite codes.
+
+status:
+  scope: >-
+    Complete unconditional scope of the accompanying 8-page report (Sections
+    2–10 after the Section 1 disclosure): Section 3 faithful local action,
+    Theorem A (Question 5b upper bound |Fix(e)| ≤ max(0, |X| − 1), empty-code
+    failure 0 > −1, and binary sharpness for every n ≥ 0, Sections 2–4),
+    Section 5 explicit binary non-prefix non-suffix sharpness family X_d with
+    explicit flower idempotent, Section 6 flower-to-decoder global group
+    identification, Section 7 Kraft–McMillan inequality and maximality
+    criterion, Theorem B (Question 5c Frobenius exclusion for degree d ≥ 4 on
+    both decoder and flower actions, ruling out D_5, Sections 6–10), and
+    Section 10 (p. 8) degree-three sharpness via the 9-word binary maximal
+    bifix S_3 code, together with 19 key internal lemmas audited in Audit.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: >-
+        Lean 4 formalization in the Lean v4.37.1 module system, exact statement
+        comparison, and local 6-kernel independent-kernel Comparator checks.
+  notes: >-
+    AI agents assisted with the original mathematical proof development and the
+    Lean v4.37.1 module-system formalization. Independent human expert review
+    has not yet been recorded. The public formalization is maintained in
+    https://github.com/egilburg/aimath.
+
+fidelity:
+  divergences: >-
+    All 8 Comparator targets in Challenge.lean unfold codes, prefix/suffix/bifix
+    maximality, trim unambiguous one-root letter automata, transition-monoid
+    idempotents, H-classes, faithful local permutation groups, flower automata,
+    unambiguous relation rank, proper-prefix decoders, global groups G(X),
+    permutation-group isomorphism, Frobenius actions, D_5 on ZMod 5, the
+    sharpness family X_d, and the 9-word degree-three bifix code directly from
+    Mathlib primitives. Binary alphabets are encoded as Fin 2 (0 = a, 1 = b)
+    avoiding String/Char primitives. Because Section 1 of the compiled PDF is
+    the document status and AI disclosure, the mathematical sections are
+    numbered 2–10 in the PDF (one higher than the internal prefixes
+    section_5 / section_6 / section_9 used in three Lean declaration names). In
+    Theorem A (Section 5), the proof directly establishes that e = φ(u^d) is
+    already idempotent on the flower automaton of X_d, strengthening the
+    abstract idempotent-power existential while proving the exact same
+    existential conclusion.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Machine-checked with Lean v4.37.1, Audit.lean (-DwarningAsError=true), and
+    local 6-kernel source-mode lake comparator --paranoid (bubblewrap), plus
+    independent read-back review of all 8 Challenge/Solution statements against
+    the accompanying report. The verification receipts are recorded in
+    verification/PORT.md. Independent human expert review is unrecorded.
+
+alignment:
+  namespace: GroupsOfCodesQuestion5Palomar
+  statements:
+    - source: Section 3 (Faithful local action on Fix(e))
+      lean: GroupsOfCodesQuestion5Palomar.local_group_faithful_action
+      module: Solution
+      status: proved
+    - source: Theorem A (Question 5b — local degree upper bound, Sections 2–4)
+      lean: GroupsOfCodesQuestion5Palomar.theorem_A_local_degree_bound
+      module: Solution
+      status: proved
+    - source: Theorem A (Question 5b — empty-code failure and binary equality for all n, Section 3)
+      lean: GroupsOfCodesQuestion5Palomar.theorem_A_empty_code_and_small_sharpness
+      module: Solution
+      status: proved
+    - source: Section 5 (Explicit binary sharpness family X_d for d ≥ 2)
+      lean: GroupsOfCodesQuestion5Palomar.theorem_A_explicit_sharpness_family
+      module: Solution
+      status: proved
+    - source: Section 6 (Flower vs. proper-prefix decoder group identification)
+      lean: GroupsOfCodesQuestion5Palomar.section_5_flower_decoder_identification
+      module: Solution
+      status: proved
+    - source: Section 7 (Kraft–McMillan inequality and maximality criterion)
+      lean: GroupsOfCodesQuestion5Palomar.section_6_kraft_mcmillan_maximality
+      module: Solution
+      status: proved
+    - source: Theorem B (Question 5c — Frobenius exclusion for degree d ≥ 4 and D_5, Sections 6–10)
+      lean: GroupsOfCodesQuestion5Palomar.theorem_B_no_frobenius_group_ge_four
+      module: Solution
+      status: proved
+    - source: Section 10, p. 8 (Sharpness at degree three — 9-word maximal bifix S_3 code)
+      lean: GroupsOfCodesQuestion5Palomar.section_9_degree_three_sharpness
+      module: Solution
+      status: proved
