@@ -1,0 +1,38 @@
+{
+  "scope": "Public report source files and linked standalone Lean 4.37.1 proof project.",
+  "repository": "egilburg/aimath",
+  "revision": "3e7de5d662e2ef51fc741d9270158c1cb11fc71d",
+  "project_path": "analytic_prefix_frequency_laws",
+  "entrypoint": "analytic_prefix_frequency_laws/Challenge.lean",
+  "solution": "analytic_prefix_frequency_laws/Solution.lean",
+  "comparator": "analytic_prefix_frequency_laws/comparator.json",
+  "checksums": "analytic_prefix_frequency_laws/verification/PROOF_SHA256SUMS",
+  "local_mathematical_modules": 272,
+  "tracked_lean_files": 275,
+  "compared_declarations": 11,
+  "audited_declarations": 28,
+  "entry_point": "analytic_laws_for_recognizable_prefix_frequencies.tex",
+  "build": "./build_report.sh",
+  "inputs": [
+    {
+      "file": "analytic_laws_for_recognizable_prefix_frequencies.tex",
+      "sha256": "63839b62213b5c664ab549c0cb37e0045078c2a8ce45f5bf3200b26729135728"
+    },
+    {
+      "file": "disclosure.tex",
+      "sha256": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c"
+    },
+    {
+      "file": "bibliography.bib",
+      "sha256": "d34b3ed044b1bad2a425fb364df06898d19794936028dd2d6d61788f8138056e"
+    },
+    {
+      "file": "bibliography_foundations.bib",
+      "sha256": "e210ab0b3a67ddbcc32ddd6204a4b34c9fceb4fdef62d4bcb7fa7cd820cffa3c"
+    },
+    {
+      "file": "build_report.sh",
+      "sha256": "a95e53f348b88c6261b4df45af71fc22e099c9f0ad18b1bcaa5a3de1e6b86208"
+    }
+  ]
+}
