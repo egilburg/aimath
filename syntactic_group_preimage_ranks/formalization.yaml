@@ -45,7 +45,9 @@ sources:
       Bull. Belg. Math. Soc. Simon Stevin 10, suppl. (2003), 749-759. States the
       rank conjecture n - 1 ≥ d(r_G - 1) as equation (1) on p. 751 (disproved
       here by the 5-word binary bifix code in Section 3) and proves d ≤ n - 1
-      for non-special groups of prefix codes in Theorem 5 (p. 752).
+      for non-special groups of prefix codes in Theorem 5 (p. 752). The new
+      rank bound uses their branching-set idea, counting all such sets with
+      multiplicity from their outgoing edges.
   - title: Codes and Automata
     type: book
     authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
@@ -66,7 +68,7 @@ sources:
 
 status:
   scope: >-
-    Complete unconditional formalization of all mathematical claims in Sections
+    Unconditional formalization of the main results in Sections
     2-5 of r1 (26 December 2026): syntactic congruence and faithful local
     action (Section 2), 5-word binary bifix counterexample with folded 7-vertex
     9-edge graph, basis {a^7, ba^{-4}, aba^{-5}}, invertible basis change to
@@ -74,7 +76,7 @@ status:
     directed-loop generation, spanning-tree rank bound and folded equality,
     Schreier's index-rank formula, prefix-code upper bound in ℤ, and minimality
     corollary (Section 4), simultaneous sharpness family X_m for all m ≥ 2 with
-    arbitrary I and G ≤ S_I, concrete X_4 instance (d = 3, r_H = 5), and
+    nonempty I and G ≤ S_I, concrete X_4 instance (d = 3, r_H = 5), and
     boundary sharpness cases m = d = 1 and d > m ≥ 0 (Section 5). The open
     arbitrary-code extension noted at the end of Section 5 is out of scope.
   sorry_count: 0
