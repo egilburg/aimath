@@ -14,7 +14,7 @@
   "inputs": [
     {
       "file": "complexity_of_finite_maximal_code_inclusion.tex",
-      "sha256": "550a534e5ec781b6bded447097fbecc5cfcb3f750aed725af06ed572cdeda1d3"
+      "sha256": "d1964aa9f0f287863fece38f139fe929e92954230d4c7b7fad10e30576121ec0"
     },
     {
       "file": "disclosure.tex",
@@ -24,5 +24,6 @@
       "file": "build_report.sh",
       "sha256": "720ca766912102add9aa0d8519ded387bd47f87f7522b9a6aea229ef180aaf13"
     }
-  ]
+  ],
+  "documentation_revision": "8db55d0841a4f93c57b8b658ddcb3d102094d588"
 }

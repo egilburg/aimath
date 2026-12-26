@@ -516,27 +516,29 @@ the specializations used by Comparator.
 Edition archive: https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r5/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/undecidability_of_abstract_freeness_on_two_letters
 
+2026-12-26-r1 — Groups of codes: Local degree and the Frobenius question
+
+Question 5 of Codes and Automata. The authors withdrew 5a. The report
+gives the sharp local bound for 5b, including the empty-code exception,
+and extends the Frobenius exclusion in 5c to finite maximal prefix codes.
+The degree-three example comes from the book. Written proofs, eight pages.
+Edition archive: https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r1/groups_of_codes_question_5
+
 2026-12-26-r7 — The Complexity of Finite Maximal Code Inclusion
 
-The report carries over the mathematical statements, proofs, tables, appendices,
-attribution, and bibliography from r6, removing the legacy bundled lean/
-supplement, updating the canonical disclosure template, deterministic pdflatex
-build script, and Lean verification links to the standalone Lean 4.37.1 project.
-Lean verifies both numbered theorems and both numbered lemmas (19 compared
-statements in Challenge.lean / Solution.lean across all 6 independent Comparator
-kernels, plus 55 original r6 declarations for 74 transitive axiom checks in
-Audit.lean): Lemma 1 / PDF Lemma 3 (residue-class uniqueness and bivariate
-congruence with and without a marker) and pins orientation, Theorem 1
-(unconditional NP-hardness of ordinary and positive variable-alphabet inclusion
-with input length <= 30, unconditional NP-completeness at every fixed output cap
-L >= 61, quartic-size positive completions of length <= 61 via in-kernel
-verification of all 1,571 local equality profiles, and exclusion over every
-finite superalphabet), Lemma 2 / PDF Lemma 4 (forced factor degrees and
-low-slice locking below the r-th b-slice), Theorem 2 (unconditional
-NP-completeness of all four logarithmically capped binary inclusion variants
-counting distinct codewords with duplicate-singleton rejection guards), and
-unconditional FinTM2 Cook-Levin NP-completeness of NAE3SATLanguage and
-Graph3ColorableLanguage. The three bundled Python replays remain unchanged and
-pass.
+The mathematical text and proofs carry forward from r6. This edition links
+the standalone Lean 4.37.1 project. Its 19 compared statements cover both
+theorems and Lemmas 3 and 4. The audit checks those statements and the 55
+original declarations. All six Comparator kernels accepted the proofs.
+
+With a variable alphabet, ordinary and positive inclusion are NP-hard even
+when each input word has length at most 30. Both are NP-complete at every
+fixed output cap of at least 61. The reduction gives positive completions
+of polynomial size and length at most 61 on satisfiable instances, and
+excludes finite maximal completions over any finite superalphabet otherwise.
+On a binary alphabet, all four logarithmically capped variants are
+NP-complete. The length bound counts distinct input words.
+
 Edition archive: https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r7/complexity_of_finite_maximal_code_inclusion
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion
+Claim map: https://github.com/egilburg/aimath/blob/8db55d0841a4f93c57b8b658ddcb3d102094d588/complexity_of_finite_maximal_code_inclusion/verification/CLAIM_MAP.md

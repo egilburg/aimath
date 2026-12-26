@@ -16,31 +16,32 @@
   "formalization": {
     "project": "https://github.com/egilburg/aimath/tree/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion",
     "revision": "6d122d27bec9326f39a20dcb7895fa683f6b5f57",
-    "claim_map": "https://github.com/egilburg/aimath/blob/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion/verification/CLAIM_MAP.md",
-    "verification": "https://github.com/egilburg/aimath/blob/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion/verification/PORT.md",
+    "claim_map": "https://github.com/egilburg/aimath/blob/8db55d0841a4f93c57b8b658ddcb3d102094d588/complexity_of_finite_maximal_code_inclusion/verification/CLAIM_MAP.md",
+    "verification": "https://github.com/egilburg/aimath/blob/8db55d0841a4f93c57b8b658ddcb3d102094d588/complexity_of_finite_maximal_code_inclusion/verification/PORT.md",
     "lean": "leanprover/lean4:v4.37.1",
     "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
     "proof_hashes": "https://github.com/egilburg/aimath/blob/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion/verification/PROOF_SHA256SUMS",
-    "comparator_path": "complexity_of_finite_maximal_code_inclusion/comparator.json"
+    "comparator_path": "complexity_of_finite_maximal_code_inclusion/comparator.json",
+    "documentation_revision": "8db55d0841a4f93c57b8b658ddcb3d102094d588"
   },
   "review": "The written arguments carry forward from r6. Lean 4.37.1 verifies 19 mapped statements across all 6 Comparator kernels. No human expert review recorded.",
   "files_sha256": {
     "CORRECTIONS.txt": "fedb589d0d8821fb571084bd31f6992e780a47e7aa8ffcb3ead47f3d7dc552fe",
     "LICENSE.txt": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
-    "README.txt": "35b5fc4592f54d158b049be0c008c6bd56c59ef6408427d10f9a62abb2d1a9f9",
+    "README.txt": "3015cc6add1ede2c5ba4af4376b813e2d1b8faf7b6690704fe31c05833e55d72",
     "THIRD_PARTY_NOTICES.txt": "cb86eb943c7855e703833a050a9450a54e06b33fdd390e78bab9075d06a50632",
     "build_report.sh": "720ca766912102add9aa0d8519ded387bd47f87f7522b9a6aea229ef180aaf13",
     "citation.bib": "5ea5873bde99bb4a6fcf35fda0cc9ad386fb241a5c915d6fd7a1f98c271c60f2",
-    "complexity_of_finite_maximal_code_inclusion.pdf": "908b0b6a70c39ba1ebac64cd70c7796614aaea2feac0fca60f5bffb40b60041f",
-    "complexity_of_finite_maximal_code_inclusion.tex": "550a534e5ec781b6bded447097fbecc5cfcb3f750aed725af06ed572cdeda1d3",
+    "complexity_of_finite_maximal_code_inclusion.pdf": "813ca8c7703818a1ceae3b724f22855e370feb76efb915d5108810277e5b3648",
+    "complexity_of_finite_maximal_code_inclusion.tex": "d1964aa9f0f287863fece38f139fe929e92954230d4c7b7fad10e30576121ec0",
     "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
     "verification/BUILD_AND_AUDITS.txt": "c70ff9306e589f69424c3daa1d3aa863bdfcf8a83bae60b09a9acfb9f6f45a8b",
-    "verification/CLAIM_MAP.txt": "67524e35d9ca3df0a24913ee7d69c68aaf178b2eceaae8641dfb15ed6adb475d",
+    "verification/CLAIM_MAP.txt": "694ef4fbd70323a59efff808d6b52f6c9d6ee22babf8bcbd6b4f8bcc4271dd21",
     "verification/DECLARATIONS.txt": "38e1294c8a55fa9d45dfab2c3a5c6774bc1529fd198636e2af510b5923f5974e",
-    "verification/PROVENANCE.json": "6004bf08ca318c0923613b7912cc69cf69d6a3f38dcf4beccebb65bc39e83434",
+    "verification/PROVENANCE.json": "35b7149debd030708025708f3aa5f80cc08c08eb20e9c46a8eeb2e24191d2dd3",
     "verification/check_local_constant_length.py": "e12e8b83507aea1b50a093287b941e7fb1b14278ad631d9304888d4a6bc44f50",
     "verification/check_order_thirty.py": "e2a32cd2dfe2a7abaccc5193de7e7fff59135c03d07b66234a4c2c86d9e0b4e3",
-    "verification/source_closure.json": "1ac2fc5bb623bdf8cd87280908b384df4dfdb6081104507b93a4696233d5f23a",
+    "verification/source_closure.json": "0676872e11ed3295c9ce706b2b45c418574f86ec85ea82638f8b2507bd7fd2e0",
     "verification/verify_binary_r2_bound.py": "7a88873c979e51adbe2b172ee2d7e57421b0e2e190415881b7a93de8aa0ae018"
   }
 }

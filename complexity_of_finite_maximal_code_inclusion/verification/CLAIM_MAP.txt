@@ -5,7 +5,7 @@ Standalone Lean 4.37.1 proof project:
 https://github.com/egilburg/aimath/tree/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion
 
 Markdown claim map in the proof project:
-https://github.com/egilburg/aimath/blob/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion/verification/CLAIM_MAP.md
+https://github.com/egilburg/aimath/blob/8db55d0841a4f93c57b8b658ddcb3d102094d588/complexity_of_finite_maximal_code_inclusion/verification/CLAIM_MAP.md
 
 Run the commands in BUILD_AND_AUDITS.txt to build the standalone Lean 4.37.1
 project, run Audit.lean (74 transitive axiom checks), and run sandboxed
@@ -15,7 +15,7 @@ statements live in namespace ComplexityFMCInclusionPalomar in Challenge.lean
 bundled prerequisite libraries (ReutenauerFactorization, BoundedCodeFactors,
 BinaryNonfreeFactorization).
 
-1. Lemma 1 / PDF Lemma 3 (Residue classes, lem:fiber) & Pins (Section 3 / Eq. (3))
+1. PDF Lemma 3 (Residue classes, lem:fiber) & Pins (Section 3 / Eq. (3))
    - ComplexityFMCInclusionPalomar.lemma_1_fiber_marker_unique
    - ComplexityFMCInclusionPalomar.lemma_1_fiber_marker_poly
    - ComplexityFMCInclusionPalomar.lemma_1_fiber_nomarker_unique
@@ -23,7 +23,9 @@ BinaryNonfreeFactorization).
    - ComplexityFMCInclusionPalomar.pins_orientation
    Backed by ComplexityFMCInclusion/FiberLemma.lean (plus modular convolution
    forms lemma_1_fiber_marker_conv and lemma_1_fiber_nomarker_conv audited in
-   Audit.lean) and ReutenauerFactorization/MainTheorem.lean.
+   Audit.lean) and ReutenauerFactorization/MainTheorem.lean. The library
+   lemma lemma_1_fiber_nomarker_not_zero_zero separately excludes a mixed
+   word in the reserved class (0, 0).
 
 2. Theorem 1 (Variable alphabet, thm:unbounded, Section 4)
    - ComplexityFMCInclusionPalomar.theorem_1_unbounded_ordinary_hard
@@ -40,7 +42,7 @@ BinaryNonfreeFactorization).
    <= 20,000,000 (N + M + 1)^4 on YES instances, and exclusion over every finite
    superalphabet on NO instances.
 
-3. Lemma 2 / PDF Lemma 4 (Locking below the r-th slice, lem:lock) & Eq. (11) (eq:degrees)
+3. PDF Lemma 4 (Locking below the r-th slice, lem:lock) & Eq. (11) (eq:degrees)
    - ComplexityFMCInclusionPalomar.lemma_2_binary_locking
    Backed by ComplexityFMCInclusion/BinaryLocking.lean (PF_deg_eq, QF_deg_eq,
    binary_locking). Verifies deg P = p + 2k - 1, deg Q = p + k - 1, and factor/code
@@ -59,6 +61,8 @@ BinaryNonfreeFactorization).
    guard 2^L <= |D|^15 counting distinct codewords (D.toFinset.card) for both
    same-length and explicit-cap ordinary and positive variants, plus concrete
    rejection of duplicate-singleton inputs [[a], [a]] from all four languages.
+   The same-length check is in TM2Algorithms.lean. The supplied-cap check
+   is proved directly in Solution.lean.
 
 5. Unconditional FinTM2 Cook-Levin & Source NP-Completeness
    - ComplexityFMCInclusionPalomar.nae3sat_npComplete

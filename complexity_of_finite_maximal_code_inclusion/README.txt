@@ -13,6 +13,9 @@ verification/CLAIM_MAP.txt for the precise Lean coverage. This edition
 replaces the bundled r6 Lean 4.33.1 supplement with links to the standalone
 Lean 4.37.1 proof project at:
 https://github.com/egilburg/aimath/tree/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion
+The corrected PDF lemma references and audit notes are in the
+claim map at https://github.com/egilburg/aimath/blob/8db55d0841a4f93c57b8b658ddcb3d102094d588/complexity_of_finite_maximal_code_inclusion/verification/CLAIM_MAP.md
+The proof statements and proofs are unchanged.
 No human expert review is recorded.
 
 For citation use citation.bib. See CORRECTIONS.txt for versioned corrections.

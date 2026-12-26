@@ -75,7 +75,9 @@
     },
     "scope": "Theorem 1, Theorem 2, and both numbered lemmas (Lemma 3 / lem:fiber + pins orientation and Lemma 4 / lem:lock + Eq. (11) degrees), including the length-30 input restriction, all fixed output caps L >= 61, quartic length-61 positive witness, superalphabet exclusion, both binary logarithmic formulations with distinct-word guards, and unconditional FinTM2 Cook-Levin NP-completeness of NAE3SATLanguage and Graph3ColorableLanguage.",
     "limits": "The attainment examples and the separate binary block-encoding observation in Section 6 remain in the written proof. The least hard fixed cap, unrestricted NP membership, unrestricted binary hardness, and general decidability are open.",
-    "source_closure": "verification/source_closure.json"
+    "source_closure": "verification/source_closure.json",
+    "documentation_revision": "8db55d0841a4f93c57b8b658ddcb3d102094d588",
+    "documentation_note": "The later revision corrects PDF cross-references, module locations, and audit comments. The proof files and all audit commands are unchanged."
   },
   "computational_recheck": {
     "checked_on": "2026-12-26",
@@ -86,11 +88,11 @@
   "artifact_validation": {
     "checked_on": "2026-12-26",
     "command": "./build_report.sh",
-    "engine": "pdfTeX-1.40.25",
-    "outcome": "Two clean builds in the same environment gave identical 14-page PDF bytes with empty Author metadata and zero pass-2 warnings or overfull boxes. Pages 4-14 are pixel-identical to r6; pages 1-3 were visually inspected. Checked all 15 distinct embedded URIs against staged targets with the updated proof commit (0 stale or private URIs).",
-    "pdf_sha256": "908b0b6a70c39ba1ebac64cd70c7796614aaea2feac0fca60f5bffb40b60041f",
+    "engine": "pdfTeX-1.40.26",
+    "outcome": "Two clean builds under different parent paths produced identical 14-page PDFs. The final pass had no warnings or overfull boxes. Author metadata is empty. All 14 pages match the initial r7 rendering and text. Pages 4–14 also match r6. All 15 distinct external destinations were checked, including the original proof and updated guide, audit and claim map.",
+    "pdf_sha256": "813ca8c7703818a1ceae3b724f22855e370feb76efb915d5108810277e5b3648",
     "source_sha256": {
-      "complexity_of_finite_maximal_code_inclusion.tex": "550a534e5ec781b6bded447097fbecc5cfcb3f750aed725af06ed572cdeda1d3",
+      "complexity_of_finite_maximal_code_inclusion.tex": "d1964aa9f0f287863fece38f139fe929e92954230d4c7b7fad10e30576121ec0",
       "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
       "build_report.sh": "720ca766912102add9aa0d8519ded387bd47f87f7522b9a6aea229ef180aaf13"
     }
