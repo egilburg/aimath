@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SyntacticGroupPreimageRanksPalomar.section_1_syntactic_monoid_and_faithful_action",
+    "SyntacticGroupPreimageRanksPalomar.section_2_five_word_counterexample",
+    "SyntacticGroupPreimageRanksPalomar.section_3_graph_rank_and_schreier",
+    "SyntacticGroupPreimageRanksPalomar.section_3_prefix_code_upper_bound",
+    "SyntacticGroupPreimageRanksPalomar.section_3_minimality_corollary",
+    "SyntacticGroupPreimageRanksPalomar.section_4_simultaneous_sharpness_family",
+    "SyntacticGroupPreimageRanksPalomar.section_4_x4_instance",
+    "SyntacticGroupPreimageRanksPalomar.section_4_boundary_sharpness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

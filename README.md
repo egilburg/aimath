@@ -98,3 +98,9 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](analytic_prefix_frequency_laws/) ·
 [Claim map](analytic_prefix_frequency_laws/verification/CLAIM_MAP.md) ·
 [Report edition r3](https://github.com/egilburg/aimath/tree/analytic_prefix_frequency_laws-r3/analytic_prefix_frequency_laws)
+
+## Preimage ranks of syntactic groups: A counterexample and a sharp bound for finite prefix codes
+
+[Lean project and build instructions](syntactic_group_preimage_ranks/) ·
+[Claim map](syntactic_group_preimage_ranks/verification/CLAIM_MAP.md) ·
+[Report edition r1](https://github.com/egilburg/aimath/tree/syntactic_group_preimage_ranks-r1/syntactic_group_preimage_ranks)
