@@ -1,0 +1,86 @@
+{
+  "title": "Groups of codes: Local degree and the Frobenius question",
+  "publication_id": "groups_of_codes_question_5",
+  "version": "r1",
+  "date": "2026-12-26",
+  "source": "https://github.com/egilburg/aimath",
+  "tag": "groups_of_codes_question_5-r1",
+  "edition_url": "https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r1/groups_of_codes_question_5",
+  "pdf_url": "https://github.com/egilburg/aimath/blob/groups_of_codes_question_5-r1/groups_of_codes_question_5/groups_of_codes_question_5.pdf",
+  "manuscript": "groups_of_codes_question_5.pdf",
+  "editable_source": "groups_of_codes_question_5.tex",
+  "pages": 8,
+  "license": "CC-BY-4.0",
+  "citation": "citation.bib",
+  "corrections": "https://github.com/egilburg/aimath/issues",
+  "review": {
+    "written_review": {
+      "checked_on": "2026-12-26",
+      "method": "Codex (GPT-6) checked the written arguments against the question, including the empty action, the common extremum and noncancellation, the minimum-image reduction, the exceptional trajectory and the integer lift of the first-entry congruence. No unresolved defect was found in this check.",
+      "result": "passed",
+      "scope": "Theorems A and B, sharpness and the scope of the withdrawal in 5a."
+    },
+    "reported_review": "The submitter reported on 26 December 2026 that Gemini Neon passed the eight-page report in its proof review and prior-art check. The review date and search details were not supplied.",
+    "limits": "AI review and finite checks do not establish correctness or priority. No professional peer review or formal verification is claimed."
+  },
+  "formal_verification": false,
+  "verification": "verification/PROVENANCE.json",
+  "claim_map": "verification/CLAIM_MAP.txt",
+  "inventory_scope": "All files except PUBLICATION.json and SHA256SUMS. SHA256SUMS additionally covers PUBLICATION.json.",
+  "files": [
+    {
+      "path": "CORRECTIONS.txt",
+      "bytes": 679,
+      "sha256": "30b3cd0ab10fc683e1d2cbccf3b203338a55a98425e677a030d34f69d7ef8d69",
+      "mode": "100644"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 17023,
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "mode": "100644"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 2483,
+      "sha256": "b3332a7e1c3ef64f814cab97e86363e52ed410d976153701cfda04956128c6fb",
+      "mode": "100644"
+    },
+    {
+      "path": "citation.bib",
+      "bytes": 364,
+      "sha256": "6bb137d0b8ddb4d812405d8c638c63921a4b34688ea5c940998f6e262ac5b701",
+      "mode": "100644"
+    },
+    {
+      "path": "disclosure.tex",
+      "bytes": 1190,
+      "sha256": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+      "mode": "100644"
+    },
+    {
+      "path": "groups_of_codes_question_5.pdf",
+      "bytes": 190550,
+      "sha256": "f84b5438db105fb6d2599a1a9bfc2b91d6686f55fb33fcdf309d5ca23b192987",
+      "mode": "100644"
+    },
+    {
+      "path": "groups_of_codes_question_5.tex",
+      "bytes": 32501,
+      "sha256": "d3f0dadefab7c38a83233a843043b343fa33d6b5632c880d9cbae387d4589d96",
+      "mode": "100644"
+    },
+    {
+      "path": "verification/CLAIM_MAP.txt",
+      "bytes": 1939,
+      "sha256": "72038312ea280d77c577cd3bd472dcc42d3ccd669147b6f1fcacf72dabb89522",
+      "mode": "100644"
+    },
+    {
+      "path": "verification/PROVENANCE.json",
+      "bytes": 2556,
+      "sha256": "aa840b41bc10daaa8566e61f4decc415324568b954e8b165d248334f040b9d85",
+      "mode": "100644"
+    }
+  ]
+}

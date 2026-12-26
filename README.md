@@ -8,6 +8,8 @@ AI-generated mathematical reports. Some reports include reproducible Lean verifi
 
 Each report package includes a PDF, editable TeX, references, build instructions, citation and license information, and verification records. Reports with Lean verification identify the focused sources and pinned dependencies in the edition archive or on the [Lean branch](https://github.com/egilburg/aimath/tree/lean). The verification records describe the propositions and assumptions checked for each edition.
 
+The [eight-page report on Question 5 of *Codes and Automata*](https://github.com/egilburg/aimath/blob/groups_of_codes_question_5-r1/groups_of_codes_question_5/groups_of_codes_question_5.pdf) proves the sharp local degree bound and the Frobenius group exclusion for finite maximal prefix codes. [Edition r1](https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r1/groups_of_codes_question_5) includes the written proofs and verification notes.
+
 The r5 edition of [*Exact mortality at half rank*](https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r5/exact_half_rank_mortality) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/3c426336e649a9cb3237216c57b1bcdca2762124/exact_half_rank_mortality).
 
 The r3 edition of [*A counterexample to the commutative equivalence conjecture*](https://github.com/egilburg/aimath/tree/commutative_equivalence_counterexample-r3/commutative_equivalence_counterexample) links to the [standalone Lean 4.37.1 proof](https://github.com/egilburg/aimath/tree/7728acbdecb16ac9e98afe4f18b38822e0401f46/commutative_equivalence_counterexample) of both theorems and Corollary 3.

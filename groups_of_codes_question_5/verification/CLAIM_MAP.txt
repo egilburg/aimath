@@ -1,0 +1,35 @@
+Groups of codes: Local degree and the Frobenius question
+Revision r1 · 26 December 2026
+
+Question 5, “Groups of codes”, Codes and Automata, p. 592
+
+5a · Sections 1–2, p. 1
+The abstract and Section 2 report the authors’ withdrawal. See the entries
+for pp. 433 and 592 in the corrections dated 23 January 2025 and Liu [3].
+The prefix result in Proposition 11.1.6 survives. The report makes no
+assertion about the finiteness of Liu’s counterexample.
+
+5b · Theorem A, Sections 2–5, pp. 1–4
+Use a trim unambiguous automaton for the code star with one state serving
+as both initial and final. Fix an idempotent whose H-class preimage contains
+two noncommuting words. The degree counts fixed states, including the empty
+action of degree zero. Section 3 handles the empty and small codes and
+constructs the two periods. Section 4 uses equation (1) and the unique
+maximal term to exclude n fixed points for n ≥ 1. Section 5 gives equality
+over two letters for all n ≥ 3. The maximum is zero at n = 0, where the
+literal bound n−1 fails.
+
+5c · Theorem B, Sections 6–10, pp. 4–8
+The action is on a minimum image of the complete prefix decoder. Frobenius
+means transitive with nontrivial stabilizer and at most one fixed point per
+nonidentity element. Section 6 identifies this action with the book’s group.
+Sections 7–9 reduce a counterexample in degree ≥ 4 to a periodic chain in
+degree five. The first-entry sum in Section 10 excludes both remaining
+actions, including the dihedral action. On p. 8 the nine first returns of
+Example 11.6.3 give a maximal bifix code with group S₃ on three points.
+Sharpness refers to this degree-three example. The exclusion concerns the
+global group and says nothing about arbitrary local subgroups.
+
+The manuscript contains the arguments. The checks in PROVENANCE.json cover
+written reasoning, examples and the document build. No formalization or
+professional review is claimed.

@@ -1,0 +1,613 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.93]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=24pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{microtype,xcolor,titlesec,fancyhdr,lastpage}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162F44}
+\definecolor{teal}{HTML}{00695F}
+\definecolor{muted}{HTML}{4B6173}
+\definecolor{ruleline}{HTML}{B4CCCF}
+\hypersetup{pdftitle={Groups of codes: Local degree and the Frobenius question},
+ pdfauthor={},pdfsubject={The local degree bound and Frobenius groups of finite maximal prefix codes},
+ colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true}
+\urlstyle{same}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 0.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.058}
+\raggedbottom
+\setcounter{secnumdepth}{1}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\textcolor{teal}{\thesection.}}{0.42em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\newcommand{\partnamehere}{Question 5}
+\newcommand{\running}[1]{\gdef\partnamehere{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{teal}\bfseries GROUPS OF CODES}
+\fancyhead[R]{\small\color{muted}\partnamehere}
+\fancyfoot[L]{\small\color{muted}Revision r1\quad\textbar\quad 26 December 2026}
+\fancyfoot[R]{\small\color{ink}\bfseries\thepage\enspace\textcolor{ruleline}{/}\enspace\pageref*{LastPage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleline}\leaders\hrule height .6pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\newcommand{\lead}[1]{\textcolor{ink}{\textbf{#1}}}
+\newcommand{\done}{\unskip\nobreak\hfill\textcolor{teal}{\ensuremath{\square}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\Fix}{Fix}
+\newcommand{\pagepart}[1]{\clearpage\running{#1}}
+\newcommand{\book}{\emph{Codes and Automata}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\thispagestyle{opening}
+{\color{teal}\bfseries\small QUESTION 5\quad\textbar\quad CODES AND AUTOMATA}\par
+\vspace{1pt}
+{\fontsize{29}{33}\selectfont\bfseries\color{ink}Groups of codes\par}
+{\fontsize{15}{19}\selectfont\color{ink}Local degree and the Frobenius question
+\par}
+\vspace{1pt}
+Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\par
+{\small\color{muted}Revision r1\enspace\textperiodcentered\enspace 26 December 2026\enspace\textperiodcentered\enspace\href{https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r1/groups_of_codes_question_5}{Archived edition}\par}
+\vspace{-4pt}\textcolor{teal}{\rule{\linewidth}{1.1pt}}\par
+\input{disclosure}
+
+\section*{Abstract}
+We answer Question~5 of \book{} by proving two sharp bounds on the
+degrees of permutation groups associated with codes.
+
+\lead{5a.} The authors withdrew the decomposition question in 2025,
+citing a counterexample of Yun Liu.
+
+\lead{5b.} For an \(n\)-word code, suppose two noncommuting words map
+into the \(\mathcal H\)-class of an idempotent. The maximum degree on
+its fixed points is \(n-1\) for \(n\ge1\). The empty code gives degree
+zero and violates the literal bound.
+
+\lead{5c.} No finite maximal prefix code has a Frobenius group of
+degree at least four. This rules out \(D_5\) on five points. The cutoff
+is sharp. The book gives a finite maximal bifix code realizing the
+Frobenius action of \(S_3\) on three points.
+
+\section{Question 5 and the two actions}\label{setup}
+We follow the three paragraphs of \emph{Groups of codes} \cite[p.~592]{BPR}.
+A code \(X\) consists of nonempty words whose products \(X^*\) factor
+uniquely over \(X\), including the empty product \(\eps\).
+Prefix codes forbid proper prefixes among members. Bifix codes also
+forbid proper suffixes. Maximality forbids enlarging the code over the same alphabet.
+
+\lead{5a.} For thin maximal prefix codes, invariant partitions give
+code decompositions \cite[Prop.~11.1.6]{BPR}. Thin means some word is
+absent as a factor. Liu's example \cite{Liu} led the authors to withdraw
+the extension to all thin maximal codes \cite[entries for pp.~433 and 592]{Corr}.
+
+\lead{Common setup.} Fix a trim unambiguous letter automaton for \(X^*\)
+with \(o\) as sole initial and final state. Every state lies on
+an accepting path, unique for its label. Adjoining access and exit paths
+gives uniqueness between fixed endpoints. First returns spell exactly
+\(X\). Longer products already have a path through \(o\) internally,
+and codewords cannot split. These paths cover all states. For finite
+\(X\), deleting \(o\) leaves a finite acyclic graph since a cycle would
+give arbitrarily long first returns.
+
+\pagepart{5b \enspace / \enspace A distinguished cut}
+\section{The sharp local degree bound}\label{degree}
+Let \(\varphi(w)\) be the path relation of \(w\) in the automaton above,
+with products in reading order. For \(e^2=e\) in the transition monoid
+\(\mathcal M\), its \(\mathcal H\)-class \(H_e\) is the group of units
+of \(e\mathcal M e\). Write \(S=\Fix(e)=\{q:q\,e\,q\}\).
+
+\lead{Theorem A (5b).} If \(|X|=n\) and \(\varphi^{-1}(H_e)\) is not
+contained in the powers of one word, then
+\[
+                       \deg G_e=|S|\le\max\{0,n-1\}.
+\]
+Equality occurs for every \(n\) over a binary alphabet. This strengthens
+the bound \(n\) recorded in \cite[p.~592]{BPR} and extends the prefix
+result of Perrin and Rindone \cite{PR} to all nonempty finite codes.
+
+\lead{The action.} Restriction to \(S\) gives the action of
+\cite[Props.~9.1.6--7]{BPR}. Indeed \(e=PR\), where \(P,R\) restrict
+the output and input of \(e\), respectively, to \(S\). Expand any
+\(e\)-step into sufficiently many steps. A repeated intermediate state
+is fixed by idempotence. Distinct fixed states cannot be joined by an
+\(e\)-step, since two steps could pass through either endpoint,
+contradicting unambiguity.
+Hence \(RP=1_S\). For \(h\in e\mathcal M e\), restriction \(RhP\)
+preserves products and recovers \(h=P(RhP)R\). Units act faithfully
+by permutations since an invertible relation is a bijection.
+
+\lead{The empty code and small examples.} Section 2.1 of \cite[p.~55]{BPR} allows
+\(X=\varnothing\). Then \(X^*=\{\eps\}\), so trimness forces just
+\(o\) and no edges. The identity has only \(\eps\) as preimage.
+All nonempty words induce the empty relation \(0\), with
+\(H_0=\{0\}\) and no fixed states. Over \(\{a,b\}\) the words \(a,b\)
+do not commute. Thus the maximum is \(0>-1\).
+
+For \(n=1\) use one state with just an \(a\)-loop over \(\{a,b\}\).
+The words \(b,ba\) induce zero. For \(n=2\) use both loops, so \(a,b\)
+induce the identity of degree one.
+
+\subsection{Two equal-length loops suffice}
+Assume \(n\ge1\) and suppose for a contradiction that \(e\) fixes
+\(n\) distinct states. Choose that many.
+The hypothesis gives noncommuting words. Indeed commuting nonempty
+words share a root, by cancelling the shorter from the longer in
+\(xy=yx\) and inducting on length. All roots of a word are powers of
+one shortest root, since the shifts preserving its two-sided repetition
+form a subgroup of \(\Z\). Fixing one nonempty member thus handles a
+whole commuting family. Positive powers preserve noncommutation, so
+take powers mapping to \(e\) in the finite group \(H_e\). Multiplying
+these in opposite orders and repeating equally gives distinct words
+\(u,v\) inducing \(e\), of common length \(L>\max_{x\in X}|x|\).
+
+Order the letters involved so \(u>v\) lexicographically, and set
+\[
+                          U=u^3v,\qquad V=uv .
+\]
+At each selected state choose the \(u,v\) loops. Repeating either period
+gives \(n\) rows tiled by codewords between root visits. Rows cannot meet
+at the same phase. Switching there on either of two laps would give two
+paths with the same endpoints and label. The prefix \(r_i\) up to the
+first boundary at or after zero in row \(i\) is the same on both readings,
+since the common initial \(u\) is longer than every tile.
+
+Let \(p\) be the earliest start of a least rotation of \(U^\infty\),
+numbering from zero. For \(i<2L\) the rotation at \(i+L\) is smaller
+than that at \(i\). After \(2L-i\) equal letters they compare as
+\(v\) versus \(u\). Hence \(p\ge2L\). No two equal adjacent blocks of
+length \(h\le L\), \(h>0\), can meet at \(p\). Otherwise deleting the
+first \(h\) equal letters from the strict comparison of rotations at
+\(p-h\) and \(p\) would put the rotation at \(p\) above that at \(p+h\).
+
+The tiles covering letter \(p\) in the \(n\) rows are all different.
+Equal starts would be a meeting. Copies of the same tile starting
+\(h>0\) apart would give equal blocks on \([p-h,p)\) and \([p,p+h)\).
+Thus every \(x\in X\) occurs once here. Mark its proper prefix
+\(\ell_x\) ending just before \(p\). All marked starts lie in the first lap.
+
+\pagepart{5b \enspace / \enspace The finite comparison}
+\section{A finite relation with an impossible leading term}\label{finite}
+We record the full prefix at each tile start. Telescoping forces a
+dependence among these records, but the marked cut will make one
+coefficient in that dependence impossible to cancel.
+
+Represent the letters used by the ordered digits \(1,\ldots,b-2\).
+The map \([w](z)=0.w+b^{-|w|}z\), using base \(b\), satisfies
+\([uv]=[u][v]\) under composition. We use finite rational sums of
+\emph{formal} basis maps \(z\mapsto c+b^{-k}z\), \(c\in\Z[1/b]\),
+\(k\ge0\) integral. Distinct maps are independent by definition.
+Multiply by distributing composition, with \(1=[\eps]\). The degree
+\(k\) adds, so right multiplication by \(1-[x]\) for nonempty \(x\)
+is injective by the lowest nonzero degree.
+
+\subsection{One redundant equation}
+For \(W=U,V\), let \(P_{ix}(W)\) sum the maps of prefixes ending at
+starts of \(x\) in row \(i\) at times \(0\le t<|W|\). Subtracting each
+next boundary prefix from the present one telescopes from \(r_i\)
+to \(Wr_i\), even if a tile crosses the end of the period. Thus
+\[
+         \sum_x P_{ix}(W)(1-[x])=(1-[W])[r_i].
+\]
+We claim there exist finite sums \(A_i,B_i\), not all zero, with
+\begin{equation}\label{dep}
+ A_i(1-[U])=B_i(1-[V]),\qquad
+ \sum_i A_iP_{ix}(U)=\sum_i B_iP_{ix}(V)\quad(x\in X).
+\end{equation}
+Omit one column \(x\) of the second system. Sum the column differences over all
+\(x\) with right factors \(1-[x]\). The result is zero by telescoping
+and the first system, because the two readings have the same \(r_i\). Injectivity restores the omitted column.
+
+There are now \(2n-1\) equations in \(2n\) sums. To justify counting,
+put \(D=4L\) and restrict each unknown to the basis with \(0\le k\le K\)
+and \(c\in[0,K]\cap b^{-(K+D)}\Z\). Every right multiplier consists
+of words of length at most \(D\). Right composition by \([w]\) sends
+\((k,c)\) to \((k+|w|,c+b^{-k}0.w)\), so outputs use the same grid with
+\(k\le K+D,\ 0\le c\le K+1\). The ratio of output to input dimensions
+per equation and unknown is at most
+\[
+ \frac{K+D+1}{K+1}\cdot
+ \frac{(K+1)b^{K+D}+1}{K b^{K+D}+1}\longrightarrow1.
+\]
+For large \(K\) this is below \(2n/(2n-1)\). There are then more
+scalar unknowns than equations, giving a nonzero solution.
+
+\subsection{The same maximum works in both systems}
+Let \(F_t\) be the value of \(U^\infty\) from position \(t\), read as a
+base-\(b\) fraction. Choose irrational \(z\) between the two least
+distinct rotation values. The length-\(t\) prefix map at \(z\) gives
+\(F_0+b^{-t}(z-F_t)\). This exceeds \(F_0\) exactly at starts of least
+rotations. The first, at \(p\), gives the unique maximum \(y=g(z)\), with \(g\) the marked
+prefix map of length \(p\). All prefixes of \(V^\infty\) give less.
+They either agree up to their length before \(p\), or contain the first
+smaller digit before \(2L\), forcing a value below \(F_0\) even with tail
+\(z\). Both \([U]\) and \([V]\) contract toward fixed points at most
+\(F_0\), so both send \(y\) strictly down.
+
+Among all basis maps in the unknowns choose \(f\) maximizing \(f(y)\).
+It is unique since \(y\) is irrational. Every term from a right factor
+\([U]\) or \([V]\) gives less at \(y\). Thus \eqref{dep} forces equal
+coefficients of \(f\) in \(A_i,B_i\). Choose a row where they are
+nonzero, with marked tile \(x\). Multiply that column on the right by
+\([\ell_x]\). Each start now gives an actual prefix, since \(\ell_x\) is a proper
+prefix of \(x\). Only the marked occurrence on the \(U\) side gives
+\(g\), since reaching length \(p\) means covering letter \(p\).
+For every competing product \(f'g'\), positivity of slopes gives
+\(f'(g'(z))\le f'(y)\le f(y)\), with equality only for \(g'=g,\ f'=f\).
+Thus \(fg\) cannot cancel. This proves the bound.\done
+
+\pagepart{5b and 5c \enspace / \enspace From local to global}
+\section{Equality for larger codes}\label{sharp}
+For \(n=d+1,\ d\ge2\), the following binary code attains \(d\).
+\[
+ X_d=\{a,ab^da\}\cup\{b^iab^{d-i}:1\le i<d\}.
+\]
+This code is neither prefix nor suffix. A product starting with \(b\)
+has its first factor determined by the initial run length. If it starts
+with \(ab^da\), taking \(a\) alone would leave \(d\) initial \(b\)'s,
+which is impossible. Otherwise an initial \(a\) stands alone. Thus
+the first factor is forced, proving unique decipherability.
+
+Use the flower, one loop per codeword at \(q_0=o\) with disjoint interiors.
+It is trim and unambiguous by unique decipherability. Mark \(q_i\) after
+\(b^i\) on the corresponding loop. Put \(u=ab^{d-1}\), \(v=ab^du\).
+Both words allow \(q_i\to q_{i-1\bmod d}\). For \(u\), from \(q_i\)
+with \(i>0\) the return consumes \(ab^{d-i}\), leaving \(b^{i-1}\).
+From \(q_0\) use the short loop. For \(v\), the prefix \(ab^d\)
+allows \(q_i\to q_i\) when \(i>0\), while from \(q_0\) use the long loop.
+
+Take an idempotent power \(e\) of \(\varphi(u^d)\), say induced by \(w\).
+Its fixed states are exactly the marked ones. The only other state
+admitting \(a\) lies after \(ab^d\) on the long loop, impossible as
+an endpoint since \(w\) ends in \(ab^{d-1}\). Now \(e\varphi(v^d)e\)
+fixes every marked state. No cross pair is possible there, since its
+square would be ambiguous. By faithful restriction it equals \(e\).
+The words \(w,wv^dw\) cannot commute since only the latter contains
+\(b^d\) even under repetition. This proves sharpness.\done
+
+\section{The global group of a prefix code}\label{global}
+\lead{Theorem B (5c).} The exclusion of \cite[Thm.~11.6.5]{BPR}
+extends from finite maximal bifix codes to finite maximal prefix codes.
+In degree \(d\ge4\), \(G(X)\) cannot be Frobenius, that is, transitive
+with a nontrivial point stabilizer and no nonidentity element fixing
+two points. This rules out the dihedral action \(D_5\) on five points.
+
+Use the proper-prefix decoder with root \(0=\eps\). Append letters,
+returning to zero on completing a codeword. Maximality forces every
+letter to occur and every edge to exist, since otherwise one could
+add a word. The decoder is finite and strongly connected, and deleting
+zero leaves an acyclic graph. For right actions \(qw\) on its states
+\(Q\), call a smallest image \(Qw\) a \emph{line} and its size \(d\).
+Every word sends each line bijectively onto a line by minimality.
+A word with image a line \(I\) permutes \(I\), so a power projects
+onto \(I\), fixing it pointwise. Returns to \(I\) form a group there
+since inverses are powers.
+
+\subsection{Identification with the book's action}
+We recover the flower action at a minimum-rank idempotent
+\cite[\S9.5, Prop.~9.5.2]{BPR}. No word induces the empty relation
+since every word extends to a return from zero. Relation rank is the least size of an intermediate
+set in a factorization with a unique intermediate point per related pair.
+It cannot increase when extending a word on either side, by extending
+the outside factors and using unambiguity. For an idempotent it equals
+the fixed-point count by the factorization in Section~\ref{degree}.
+Two diagonal pairs cannot share an intermediate point without a cross pair.
+
+Concatenate a word of minimum flower rank, a letter, and a word of
+minimum decoder rank. Take a power \(z\) longer than every codeword
+and idempotent in both monoids. Such powers exist by eventual periodicity
+in the finite product monoid. Both ranks remain minimal. Put \(I=Qz\).
+Every two-sided decoder path lifts uniquely to the flower by taking
+the petal between successive root visits. Conversely a petal projects
+by its prefixes. Periodic \(z\)-paths therefore identify fixed flower
+states with \(I\). Reading \(zwz\) between infinite \(z\)-repetitions
+gives the restriction \(q\mapsto qwz\) on \(I\). Indeed the outer
+copies of \(z\) reach beyond the neighboring root visits and so determine
+the periodic petals at both cuts. Since \(wz\) returns \(I\) and \(z\) fixes \(I\)
+pointwise, these restrictions give precisely the return permutations.
+Faithfulness proves the identification.
+
+\pagepart{5c \enspace / \enspace The reduced decoder}
+\section{Reducing the decoder to cyclic coordinates}\label{reduce}
+Any word bijection \(I\to J\) between lines has a word inverse on \(J\).
+Follow it by a projection to \(I\) and undo the resulting permutation by
+a power. Thus the groups on lines are conjugate. They are transitive by
+following a path between prescribed points with a projection.
+
+The identification uses only strong connectivity, completeness and
+acyclic root deletion for the decoder of first returns. A finite complete
+prefix tree gives a maximal code even among all codes. For an alphabet of size \(q\), its leaves
+have total weight \(\sum_x q^{-|x|}=1\) by splitting weight equally
+among children. For any finite code of maximum length \(M\), the
+\(m\)-th power of this sum is at most \(mM+1\), by grouping distinct
+\(m\)-fold products by length. Taking \(m\)-th roots precludes adding a word.
+
+Suppose Theorem~B fails. Choose a smallest finite strongly connected
+complete deterministic automaton with this minimum action and acyclic
+root deletion, allowing any finite alphabet.
+
+\lead{Separation.} Identify states agreeing under all minimum-rank
+words. This is a congruence since prepending a word preserves minimum
+rank. Each line embeds by its projection and all words remain injective
+on it. The action is unchanged, since a return in the quotient followed
+by projection to the original line realizes that same permutation
+upstairs. Paths avoiding the quotient root lift to paths avoiding
+the root. Minimality thus forces separation by minimum words.
+
+\lead{Connectedness.} Join states lying on a common line. Each state
+lies on a line by strong connectivity. Letters act on the connected
+components. On the root component \(D\) take as letters the first-return
+words to \(D\) in this component automaton. They form a finite alphabet,
+since a path avoiding \(D\) lifts to one avoiding zero. The new automaton
+is complete and strongly connected by factoring paths between points of
+\(D\) at each return. Root deletion remains acyclic, since a cycle avoiding
+zero expands to one avoiding zero. A line through zero still admits its
+projection, no word merges its points, and every old return to this line
+factors over the new letters. The same minimum action is retained.
+Hence \(D=Q\).
+
+\subsection{Cyclic order from one letter}
+Each letter \(a\) has just one cycle since every cycle contains zero.
+A high power sends a line to a line \(I\) on this cycle. Identify the
+cycle with \(\Z/k\Z\), with \(a\) adding one. Let \(i(x)\) be the position of \(x\in I\).
+Choose a point \(o\in I\), possibly different from the root, and
+set \(i(o)=0\).
+For any minimum word followed by a projection onto \(I\), let \(c(t)\)
+be the output at position \(t\). Then \(h_t(x)=c(t+i(x))\) is a
+return permutation on \(I\). For fixed \(t\) put
+\(g_x=h_t^{-1}\circ h_{t+i(x)}\). We have
+\[
+ g_x(o)=x,\qquad
+ g_x(y)=h_t^{-1}\big(c(t+i(x)+i(y))\big)=g_y(x).
+\]
+Thus \(x\ne o\) implies \(g_x(y)\ne g_y(o)=y\) for all \(y\).
+These \(d-1\) permutations exhaust the fixed-point-free elements.
+Indeed if a stabilizer has size \(s\), there are
+\(ds-1-d(s-1)=d-1\) such elements, since distinct stabilizers intersect
+only at the identity. Hence \(g_x\) depends only on \(x\), independently
+of \(t,c\).
+
+Iterating \(h_{t+i(x)}=h_t\circ g_x\) in both directions gives a
+homomorphism from \(U=\langle i(x):x\in I\rangle\) sending \(i(x)\)
+to \(g_x\). Each relation among shifts gives a permutation identity
+by cancelling \(h_t\). The image is cyclic and transitive, hence regular,
+as an element fixing one point fixes all translates. It has order \(d\) and consists of
+the identity and all fixed-point-free elements, so is preserved by
+conjugacies between lines.
+
+For \(u\in U\), the shift \(du\) therefore gives \(c(t+du)=c(t)\).
+Since the final projection is injective on the preceding image,
+positions \(t,t+du\) agree under every minimum word. Separation gives
+\(du=0\). There are at most \(d\) solutions and \(U\) contains \(d\)
+positions. Thus every line on the cycle is a coset of the order-\(d\)
+subgroup. A high power of \(a\) maps adjacent states of the connected
+graph to equal residues modulo \(k/d\). It maps onto the whole cycle,
+so \(k=d\).
+
+\pagepart{5c \enspace / \enspace Comparing letter cycles}
+\section{Affine maps and the order of visits}\label{align}
+For each letter \(a\), write \(A_x=0a^x\), \(x\in\Z/d\Z\), on its
+cycle \(A\). Its rotation is fixed-point-free of order \(d\), hence
+generates the cyclic regular subgroup. A word bijection between letter cycles
+conjugates these subgroups, hence carries a unit step to a fixed
+generating step. It has form \(x\mapsto mx+r\) with \(m\) a unit.
+A nonidentity element stabilizing zero on one cycle has \(m-1\) a
+unit, since it fixes no other point. Such an element exists. Since \(m,m-1\)
+cannot both be units modulo an even number, \(d\) is odd and \(d\ge5\).
+
+Two distinct lines share at most one point. Each minimum word pairs
+points of the lines by equal outputs. This pairing is a word bijection
+by composing with the inverse from the image to the second line.
+Two common points force all pairings to agree since their relative
+permutations fix both. Then paired points are equal by separation.
+
+\subsection{Alignment}
+Let \(h_A(q)\) be the coordinate after a high power of \(a\) divisible
+by \(d\), so \(h_A(qa)=h_A(q)+1\). The cycle name includes its letter.
+For distinct cycles \(L,A\) let \(t\) be least with \(La^t=A\).
+Until then only the trajectory from zero lies on \(A\), by the
+intersection property. The map \(f(x)=h_A(L_x)+t=mx+r\), with \(r=t\bmod d\), gives
+a path avoiding zero for positive input and output. Write \(g\) for
+the reverse closure, and order residues from \(0\) to \(d-1\).
+
+No positive \(x,z\) have \(0<f(x)\le z,\ 0<g(z)\le x\), since the
+two paths and intervening forward arcs would close a walk off zero.
+At least \(x-1\) positive inputs of \(g\) map into \(\{1,\ldots,x\}\).
+If \(f(x)>0\), all must be below \(f(x)\), so \(f(x)=0\) or \(f(x)\ge x\).
+If \(f(d-1)=0\), then \(r=m\) and \(f(d-2)=-m\) forces \(m=1,2\).
+If \(f(d-1)=d-1\), then \(r=m-1\) and \(f(d-2)=-1-m\) forces
+\(m=1,d-1\). The alternatives \(2,d-1\) give respectively \(d-4,1\)
+at \(d-3\), both impossible. Thus \(f(x)=x+r\) with \(r\in\{0,1\}\).
+As \(r=t\bmod d\), we obtain
+\begin{equation}\label{order}
+ h_A(L_x)=x,\qquad L_y\longrightarrow A_x\ \text{off zero for }0<y<x .
+\end{equation}
+For the path, close at \(y+r\) and continue to \(x\). Coincident
+cycle sets have identical order by acyclicity off zero. Thus
+\eqref{order} always holds. In particular each \(x\mapsto h_A(L_xw)\)
+is a local group element in these coordinates, by projecting back
+to \(L\). For slope \(m\ne1\), removing its translation shows
+\(m-1\) is a unit.
+
+\subsection{The first nontranslation}
+Consider tuples \((L,w,A,B)\) with letter cycles \(L,A,B\) and a
+nonempty word \(w\) of length \(k\) such that for some \(m\ne1\),
+\begin{equation}\label{pair}
+ \begin{aligned}
+ h_A(L_xw)&=mx+k,\qquad h_B(L_xw)=x+k &&\text{for all }x,\\
+ h_A(0v)&=h_B(0v)=|v| &&\text{for each proper suffix }v\text{ of }w.
+ \end{aligned}
+\end{equation}
+Choose a shortest word giving a nontranslation between any two letter
+cycles. One exists by the nontrivial stabilizer. Shorter maps translate
+by length, by induction starting at \eqref{order}. Indeed a first letter
+\(c\) sends zero to \(C_1\), and the suffix adds its length. This gives
+the intercept for \(w\) too. Take \(B\) from its last letter and use
+the increment law on the shorter prefix.
+
+For any tuple \((L,w,A,B)\) satisfying \eqref{pair}, no positive input can reach zero during \(w\).
+Otherwise the remaining proper suffix would give equal projections,
+contradicting \((m-1)x\ne0\). Thus such words have bounded length.
+Let \(t\ge0\) be least with \(Lwa^t=A\), called joint closure. During
+the final \(a\)-steps at most one trajectory enters \(A\) before closure.
+It stays there and two would force equality of lines.
+
+\pagepart{5c \enspace / \enspace The return to the source}
+\section{One exceptional trajectory}\label{return}
+At closure the map is \(f(x)=mx+k+t\). Whenever \(0<f(x)<x\),
+an interior visit to zero is necessary, by the reverse path in
+\eqref{order}. At most one input can do this. Yet \(f(x)-x\) permutes
+the residues. Reducing the ordinary differences adds \(d\) per descent
+and increases their sum from zero to \(d(d-1)/2\). There are
+\((d-1)/2\) descents, at most one to zero and at most one to a positive
+output. Hence \(d=5\) and exactly one input \(e\) satisfies
+\(0<f(e)<e\). The stabilizer of zero is a nontrivial subgroup of \(\F_5^\times\).
+Its orders two and four give respectively the dihedral and full affine
+actions. The following argument treats them together.
+
+\subsection{Two ways out of a root visit}
+Write \(u=wa^j\) up to the first visit of this trajectory to zero,
+so \(1\le j<t\). Set \(R_x=L_xu\), hence \(R_e=0\). In \(\F_5\),
+\begin{equation}\label{R}
+      h_A(R_x)=m(x-e),\qquad |u|=-me,\qquad h_L(R_x)=x-e .
+\end{equation}
+The first two follow by evaluating \(mx+k+j\) at \(e\) and substituting back.
+For the third, use the letter \(b\) of \(L\) and the first
+\(s\ge0\) with \(Rb^s=L\). Only trajectory \(e\) can be on \(L\)
+before this closure, since it starts that segment at zero. Thus for
+positive \(x\ne e\) the return path from \(L_x\) avoids zero unless
+its endpoint is zero. A positive endpoint must exceed \(x\), since
+even equality closes a nonempty walk off zero.
+
+A nontranslation back to \(L\) would have two positive inputs with
+positive output at most the input. With zero intercept both descents
+qualify. Otherwise the positive descent and the unique fixed point
+qualify. Hence the return is a translation. Subtracting \(s\) and
+using \(R_e=0\) proves \eqref{R}. The two slopes differ on \(R\),
+so \(R\ne L\) by \eqref{order} and \(s>0\). Let \(\delta\) be the
+least residue of \(s-e\), the return offset. Zero is impossible.
+For positive offset the inputs with positive output at most the input
+are \(6-\delta,\ldots,4\), all of which must equal \(e\). Thus
+\begin{equation}\label{offset}
+            \delta=1\quad\text{or}\quad(\delta,e)=(2,4).
+\end{equation}
+
+\subsection{From one word to the next}
+Since \(h_L(0u)=-e\ne |u|\), choose the shortest suffix \(cz\)
+of \(u\) with \(h_L(0cz)\ne|cz|\). Here \(c\) is the actual preceding
+letter, with cycle \(C\), and \(z\ne\eps\) by \eqref{order}.
+The values at \(0,1\) show \(h_L(C_xz)=Mx+|z|\) with \(M\ne1\).
+Every suffix \(v\) of \(u\), including \(u\), satisfies
+\(h_A(0v)=|v|\) by \eqref{pair} and the appended \(a\)-steps.
+Thus \(h_A(C_xz)=x+|z|\), again by \(0,1\).
+Consequently \((C,z,L,A)\) satisfies \eqref{pair}. Call it the predecessor.
+
+Crucially \(z\) cannot begin with \(c\). If \(z=cz'\), the root
+values on \(z'\) and \(cz'\) show \(h_L(C_xz')\) has slope one.
+Replacing \(x\) by \(x+1\) gives the same slope for \(h_L(C_xz)\),
+a contradiction.
+
+\subsection{A period of runs}
+There are only finitely many such tuples by the length bound.
+Iterating predecessors therefore gives a periodic chain. Use cyclic indices with predecessor
+\(i-1\) of \(i\). A run is a maximal block of identical letters.
+Appending \(a^{j_i}\) adds at most one run, and taking the suffix
+\(z=w_{i-1}\) removes at least one whole run, since \(c\) differs
+from the first letter of \(z\). Around a period both counts must be
+exact. Thus at each step, with \(a,c\) the current letters,
+\begin{equation}\label{shift}
+              u_i=w_i a^{j_i}=c^{J_i} w_{i-1},\qquad J_i>0 .
+\end{equation}
+If each word has \(\ell\) runs, the appended run is removed after
+\(\ell\) further steps. Hence \(J_{i-\ell}=j_i\) as integers.
+
+\pagepart{5c \enspace / \enspace Closing the period}
+\section{Summing the first-entry times}\label{sum}
+Let \(\rho(n)\) denote the least residue modulo five. Set
+\(x_i=\rho(J_i)\), \(p_i=\rho(j_i)\) and \(y_i=f_i(e_i)\), so
+\(0<y_i<e_i\). Equation \eqref{shift} gives
+\(\sum_i x_i=\sum_i p_i\) over one period.
+
+\subsection{The removed run}
+At step \(i\) abbreviate \(x=x_i\) and suppress other current indices.
+We have \(R_0=C_x z\) by \eqref{shift}. Its projections onto \(L,A\)
+differ by \eqref{R}, so \(x\ne0\) by the predecessor formulas.
+The path from \(C_x\) through \(z\) avoids zero by \eqref{pair}.
+It continues by \(b^s\) to \(L_\delta\) without hitting zero, since
+\(R_e\) was already on \(L\). By \eqref{order} and \eqref{offset},
+\begin{equation}\label{small}
+             1\le x_i\le\delta_i\le2,\qquad 1\le p_i\le2 .
+\end{equation}
+The second bound follows from \(p_i=x_{i-\ell}\).
+
+\subsection{Two expressions for one entry time}
+In the predecessor closure from \(Cz\) to \(L\) the exceptional input
+is \(E=e_{i-1}\ge2\). If \(x=E\), then \(x=2,\ \delta=2,\ e=4\).
+But \(R_0=C_E z\) reaches zero after \(j_{i-1}\) steps of \(b\), so
+\(0=h_L(R_0)+j_{i-1}=-e+j_{i-1}\) modulo five. This would give
+\(p_{i-1}=4\), impossible.
+
+Thus \(x\ne E\). Only \(E\) enters \(L\) before the predecessor's
+joint closure. Consequently the first entry time of \(R_0=C_xz\)
+under \(b\) is \(t_{i-1}\). From \(R\) this same first entry time is
+\(s_i\), since the trajectory of \(e_i\) is already on \(L\).
+After its zero visit the predecessor's exceptional trajectory takes
+\(t_{i-1}-j_{i-1}\) steps around \(L\) to reach \(y_{i-1}\). Hence
+\[
+ e_i+\delta_i\equiv s_i=t_{i-1}\equiv p_{i-1}+y_{i-1}\pmod5 .
+\]
+The left sum is in \([3,6]\) and the right in \([2,5]\). Their difference
+lies in \([-2,4]\), so they are equal as integers. Summing yields
+\[
+          0<\sum_i(e_i-y_i)=\sum_i(p_i-\delta_i)
+             =\sum_i(x_i-\delta_i)\le0 .
+\]
+This contradiction proves Theorem~B, including both degree-five actions.\done
+
+\subsection{Sharpness at degree three}
+For the bifix example of \cite[Ex.~11.6.3 and Rem.~11.6.6]{BPR}, use the rows on \(0,A_1,A_2,B_1,B_2\)
+\[
+ a=(A_1,A_2,0,A_2,0),\qquad b=(B_1,0,B_2,B_2,0).
+\]
+The first returns \(X=\{ab,aaa,aaba,aabb,baa,baba,babb,bba,bbb\}\)
+form a complete prefix tree and are suffix-free, so \(X\) is maximal
+bifix by Section~\ref{reduce}. Each letter maps either three-cycle
+bijectively onto its own, giving minimum rank three. On the \(a\)-cycle,
+\(a,ba\) act as \(x+1,2-x\) modulo three and generate \(S_3\).
+Transpositions fix one point and three-cycles fix none, so the action
+is Frobenius.
+
+\renewcommand{\refname}{References}
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{BPR} J. Berstel, D. Perrin and C. Reutenauer.
+\href{https://doi.org/10.1017/CBO9781139195768}{\emph{Codes and Automata}}.
+Cambridge University Press, 2010, p.~592.
+
+\bibitem{Corr} J. Berstel, D. Perrin and C. Reutenauer.
+\href{https://www-igm.univ-mlv.fr/~berstel/LivreCodes/CorrectionsComplements.pdf}
+{\emph{Codes and Automata. Corrections and Complements}}.
+23 January 2025, entries for pp.~433 and 592.
+\bibitem{Liu} Y. Liu.
+\href{https://doi.org/10.1016/j.tcs.2012.03.040}{Groups and decompositions of codes}.
+\emph{Theoretical Computer Science} 443 (2012), 70--81.
+\bibitem{PR} D. Perrin and G. Rindone.
+\href{https://doi.org/10.36045/bbms/1074791330}{On syntactic groups}.
+\emph{Bull. Belg. Math. Soc. Simon Stevin} 10, suppl. (2003), 749--759.
+\end{thebibliography}
+\endgroup
+\end{document}

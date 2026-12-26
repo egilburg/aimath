@@ -515,3 +515,11 @@ include the general field, rank and alphabet versions. The claim map identifies
 the specializations used by Comparator.
 Edition archive: https://github.com/egilburg/aimath/tree/undecidability_of_abstract_freeness_on_two_letters-r5/abstract_freeness/undecidability_of_abstract_freeness_on_two_letters
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/bfc66e1165e9bd1462072945d9a2edf3e99caa13/undecidability_of_abstract_freeness_on_two_letters
+
+2026-12-26-r1 — Groups of codes: Local degree and the Frobenius question
+
+Question 5 of Codes and Automata. The authors withdrew 5a. The report
+gives the sharp local bound for 5b, including the empty-code exception,
+and extends the Frobenius exclusion in 5c to finite maximal prefix codes.
+The degree-three example comes from the book. Written proofs, eight pages.
+Edition archive: https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r1/groups_of_codes_question_5

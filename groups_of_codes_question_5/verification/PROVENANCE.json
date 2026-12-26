@@ -1,0 +1,49 @@
+{
+  "title": "Groups of codes: Local degree and the Frobenius question",
+  "publication_id": "groups_of_codes_question_5",
+  "version": "r1",
+  "date": "2026-12-26",
+  "edition_url": "https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r1/groups_of_codes_question_5",
+  "checked_on": "2026-12-26",
+  "written_review": {
+    "checked_on": "2026-12-26",
+    "method": "Codex (GPT-6) checked the written arguments against the question, including the empty action, the common extremum and noncancellation, the minimum-image reduction, the exceptional trajectory and the integer lift of the first-entry congruence. No unresolved defect was found in this check.",
+    "result": "passed",
+    "scope": "Theorems A and B, sharpness and the scope of the withdrawal in 5a."
+  },
+  "reported_review": "The submitter reported on 26 December 2026 that Gemini Neon passed the eight-page report in its proof review and prior-art check. The review date and search details were not supplied.",
+  "limits": "AI review and finite checks do not establish correctness or priority. No professional peer review or formal verification is claimed.",
+  "inputs": [
+    {
+      "path": "disclosure.tex",
+      "bytes": 1190,
+      "sha256": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+      "mode": "100644"
+    },
+    {
+      "path": "groups_of_codes_question_5.tex",
+      "bytes": 32501,
+      "sha256": "d3f0dadefab7c38a83233a843043b343fa33d6b5632c880d9cbae387d4589d96",
+      "mode": "100644"
+    }
+  ],
+  "output": {
+    "path": "groups_of_codes_question_5.pdf",
+    "bytes": 190550,
+    "sha256": "f84b5438db105fb6d2599a1a9bfc2b91d6686f55fb33fcdf309d5ca23b192987",
+    "mode": "100644"
+  },
+  "build": {
+    "toolchain": [
+      "pdfTeX 1.40.26 (TeX Live 2025/dev/Debian)",
+      "latexmk 4.86"
+    ],
+    "commands": [
+      "mkdir -p build",
+      "TZ=UTC SOURCE_DATE_EPOCH=1798243200 FORCE_SOURCE_DATE=1 latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build groups_of_codes_question_5.tex"
+    ],
+    "result": "Passed. Eight A4 pages. All eight pages inspected. No unresolved references or overfull boxes.",
+    "environment": "UTC, fixed source date for pdfTeX, standard TeX installation. No modified TeX packages."
+  },
+  "additional_checks": "Finite examples checked on 26 December 2026 included the binary equality family through n = 25, the first returns and S₃ action on p. 8, and the degree-five first-entry comparisons. These checks are supplementary. The proofs in the report do not depend on computation."
+}
