@@ -15,7 +15,7 @@ the Palomar Comparator layout.
 - `Audit.lean` — Comprehensive audit checking all 19 Comparator endpoints in
   `SharpCubicCodeCompletionPalomar`, all 78 original `r4` `Audit.lean`
   declarations in `SharpCubicCodeCompletion`, and all 4 declarations in
-  `SharpCubicCodeCompletion.Review` (101 declarations total, strictly within
+  `SharpCubicCodeCompletion.Review` (101 declarations total, using only axioms from
   `{propext, Classical.choice, Quot.sound}`).
 - `comparator.json` — Comparator manifest pinning the 19 endpoints and
   permitted axioms.
@@ -27,7 +27,7 @@ the Palomar Comparator layout.
   libraries (including modularized `BoundedCodeFactors/TM2Compiler.lean` and
   split `TM2AlgorithmsBase.lean` + `TM2Algorithms.lean`, all ≤ 10,000 lines).
 - `verification/CLAIM_MAP.md` — Claim-to-declaration map covering all 19
-  Comparator endpoints and the 82 original audited declarations.
+  Comparator endpoints and the 82 audited library declarations.
 - `verification/PORT.md` — Migration notes (`v4.33.1` → `v4.37.1`) and
   verification receipts.
 - `verification/PROOF_SHA256SUMS` — SHA-256 checksums of all package files.
@@ -53,14 +53,13 @@ Every `.lean` file begins with a `module` header and stays well within the
 ## Scope notes
 
 - `theorem_1_decidable_reconstruct` in `Challenge.lean` states finite-witness
-  existence in `Prop`; the actual computable solvers `solveCap3`,
-  `solveCap3Alpha`, and `decidable_hasCapCompletion3` live in
-  `SharpCubicCodeCompletion/Cap3Decidability.lean` and are audited directly in
-  `Audit.lean`.
-- `lemma_5_unary_row_criterion` in `Challenge.lean` states bounded finite-list
-  solution existence; the computable `solveUnaryRow` decision procedure and
-  soundness theorem live in `SharpCubicCodeCompletion/UnarySolver.lean` and
-  are audited in `Audit.lean`.
+  existence in `Prop`. The proof uses the executable `solveCap3`.
+  Part B of `Audit.lean` checks the soundness and success criteria for
+  `solveCap3` and `solveCap3Alpha`, plus `decidable_hasCapCompletion3`.
+- `lemma_5_unary_row_criterion` states bounded finite-list solution existence.
+  Part B checks `lem_unary_row` and `solveUnaryRow_sound` for the executable
+  `solveUnaryRow`. In the two statement comments about solvers, “audited
+  directly” refers to these results about the procedures.
 - Complexity claims use explicitly spelled finite alphabets and words under
   Mathlib's finite-alphabet `Turing.FinTM2` verifier model.
 - Capped and unrestricted finite maximal code completion are distinct problems.

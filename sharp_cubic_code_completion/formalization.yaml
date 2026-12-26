@@ -116,10 +116,11 @@ fidelity:
     library: (1) theorem_1_decidable_reconstruct states finite-witness existence
     in Prop without a Computable predicate; the actual computable solveCap3,
     solveCap3Alpha, and decidable_hasCapCompletion3 live in
-    Cap3Decidability.lean and are audited directly in Audit.lean Part B.
+    Cap3Decidability.lean. Part B checks both solvers’ soundness and success
+    criteria and the decidable_hasCapCompletion3 definition.
     (2) lemma_5_unary_row_criterion states equivalence between finite-set and
-    bounded nodup-list solutions; the computable solveUnaryRow procedure is
-    audited in Audit.lean Part B. (3) lemma_4_balanced_positivity_and_orientation
+    bounded nodup-list solutions. Part B checks lem_unary_row and
+    solveUnaryRow_sound for the executable solver. (3) lemma_4_balanced_positivity_and_orientation
     matches original lem_structure; eq_gap_layers is audited in Audit.lean
     Part B and reversal/swap orientation for balanced factorizations appears in
     lemma_6_balanced_chart_complete. (4) lemma_6_balanced_chart_sound omits the

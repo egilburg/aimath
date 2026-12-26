@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "ComplexityFMCInclusionPalomar",
+ "name": "SharpCubicCodeCompletionPalomar",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }
