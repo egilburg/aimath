@@ -27,6 +27,12 @@
       "completed_on": "2026-12-26",
       "scope": "Challenge.lean (11 Comparator endpoints), Solution.lean, Audit.lean (28 checks), comparator.json, formalization.yaml, README.md, verification/CLAIM_MAP.md against r2 TeX and PUBLIC_LEAN_FORMAT.",
       "outcome": "Passed with 0 mathematical or quantifier defects after adding verification/PORT.md and polishing two metadata notes in formalization.yaml."
+    },
+    {
+      "role": "Automated release review of the r3 formalization and report",
+      "completed_on": "2026-12-26",
+      "scope": "Theorem 3.1, the definitions, proof bridges and 11 compared statements, the transitive axiom audit, and the written-only examples and limitations.",
+      "outcome": "The recorded clean builds, audit and six kernel results apply unchanged to the pinned proof. The documentation revision corrects theorem references, audit scope and port history. Sections 2\u20138 match r2."
     }
   ],
   "proof_review_reuse": {
@@ -40,7 +46,7 @@
     "repository": "egilburg/aimath",
     "revision": "3e7de5d662e2ef51fc741d9270158c1cb11fc71d",
     "project_path": "analytic_prefix_frequency_laws",
-    "prior_r2_source_revision": "73edf1d96438cde89dbac16c70106003b35d2f06",
+    "prior_r2_source_revision": "eb0992eb84a3eb2ccb7fd224e2fc486fea9d6f81",
     "dependency": {
       "repository": "https://github.com/leanprover-community/mathlib4.git",
       "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
@@ -56,7 +62,7 @@
     "verification": {
       "clean_challenge_build": "PASS (6,337 jobs, 11 intentional theorem sorrys only)",
       "clean_full_build": "PASS (7,835 jobs, 0 errors, 0 warnings outside Challenge.lean)",
-      "strict_audit": "PASS (28 transitive axiom checks, all subsets of {propext, Classical.choice, Quot.sound})",
+      "strict_audit": "PASS (28 transitive axiom checks, each using exactly propext, Classical.choice and Quot.sound)",
       "comparator_paranoid": {
         "status": "PASS",
         "elapsed_seconds": 564,
@@ -76,6 +82,12 @@
         "metadata_schema": "v0.4",
         "provenance_classification": "source-based / substantive-development"
       }
-    }
+    },
+    "documentation_revision": "6f2d5a5dbb1ce07451122ea09a2795fa7ba5f77a"
+  },
+  "artifact_validation": {
+    "engine": "pdfTeX-1.40.26",
+    "pdf_sha256": "a418fb4392dd22ac4f7ddfc81bdddd5b78f94a0772c0bcbfa2b91ed0a3cb991c",
+    "outcome": "Two isolated builds produced identical 12-page PDFs with 17 distinct external destinations and no final-pass warnings or overfull boxes."
   }
 }

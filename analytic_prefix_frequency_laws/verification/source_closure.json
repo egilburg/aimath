@@ -16,7 +16,7 @@
   "inputs": [
     {
       "file": "analytic_laws_for_recognizable_prefix_frequencies.tex",
-      "sha256": "f6d40eecf6dd738434520083d0fd18ff9894031be768b98d7dd496d056581066"
+      "sha256": "63839b62213b5c664ab549c0cb37e0045078c2a8ce45f5bf3200b26729135728"
     },
     {
       "file": "disclosure.tex",

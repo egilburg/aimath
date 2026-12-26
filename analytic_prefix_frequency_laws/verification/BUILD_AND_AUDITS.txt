@@ -6,8 +6,8 @@ From an isolated copy of the package root, run:
     ./build_report.sh
 
 The report uses pdfTeX and BibTeX with ordinary TeX Live packages and Latin
-Modern. Two clean builds produce byte-identical 12-page PDFs (SHA-256
-f27701dc57f01396458d8075a307eed91a886452f48ba9260c3ee01961fc9749) with zero
+Modern. With pdfTeX 1.40.26, two clean builds produce byte-identical 12-page PDFs (SHA-256
+a418fb4392dd22ac4f7ddfc81bdddd5b78f94a0772c0bcbfa2b91ed0a3cb991c) with zero
 pass-3 warnings or overfull boxes.
 
 The standalone Lean 4.37.1 formalization (with pinned Mathlib
@@ -28,7 +28,7 @@ Recorded local verification results (26 December 2026):
 - Clean full build: PASS (7,835 jobs, 0 errors, 0 warnings outside
   Challenge.lean; 275 tracked .lean files).
 - Strict Audit.lean: PASS (28 transitive axiom checks — 11 Comparator
-  endpoints + 17 original library declarations — all strictly subsets of
+  endpoints + 17 library declarations, including all 8 from r2. Each uses exactly
   {propext, Classical.choice, Quot.sound}).
 - Sandboxed 6-kernel lake comparator --paranoid (bubblewrap, 564s): PASS
   ("Your solution is okay!") across Lean paranoid, lean4lean (50,729 decls),

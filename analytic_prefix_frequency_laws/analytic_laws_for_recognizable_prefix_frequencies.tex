@@ -380,8 +380,8 @@ dependency (revision \code{58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf}). Lean and
 mathlib are verification infrastructure, not sources of originality for the
 mathematical statement~\cite{Lean4,Mathlib}. The standalone Lean project is
 maintained at the \href{https://github.com/egilburg/aimath/tree/3e7de5d662e2ef51fc741d9270158c1cb11fc71d/analytic_prefix_frequency_laws}{pinned \code{aimath} proof revision}
-(\href{https://github.com/egilburg/aimath/blob/3e7de5d662e2ef51fc741d9270158c1cb11fc71d/analytic_prefix_frequency_laws/verification/CLAIM_MAP.md}{statement map};
-\href{https://github.com/egilburg/aimath/blob/3e7de5d662e2ef51fc741d9270158c1cb11fc71d/analytic_prefix_frequency_laws/verification/PORT.md}{port record}),
+(\href{https://github.com/egilburg/aimath/blob/6f2d5a5dbb1ce07451122ea09a2795fa7ba5f77a/analytic_prefix_frequency_laws/verification/CLAIM_MAP.md}{statement map};
+\href{https://github.com/egilburg/aimath/blob/6f2d5a5dbb1ce07451122ea09a2795fa7ba5f77a/analytic_prefix_frequency_laws/verification/PORT.md}{port record}),
 at commit
 \code{3e7de5d662e2ef51fc741d9270158c1cb11fc71d}.
 
@@ -389,8 +389,8 @@ The Comparator interface in
 \href{https://github.com/egilburg/aimath/blob/3e7de5d662e2ef51fc741d9270158c1cb11fc71d/analytic_prefix_frequency_laws/Challenge.lean}{\code{Challenge.lean}}
 and
 \href{https://github.com/egilburg/aimath/blob/3e7de5d662e2ef51fc741d9270158c1cb11fc71d/analytic_prefix_frequency_laws/Solution.lean}{\code{Solution.lean}}
-exposes 11 compared theorems in namespace
-\code{AnalyticPrefixFrequencyLawsPalomar}, bridged to
+compares 11 theorems in namespace
+\code{AnalyticPrefixFrequencyLawsPalomar}. The first uses
 \code{SourceFullAtomicLaw.lean} in namespace
 \code{IndependentZeroBlocks.FiniteStateSource}. The headline endpoint
 \begin{center}
@@ -426,8 +426,8 @@ The standalone Lean~4.37.1 project contains 275 tracked \code{.lean} files
 builds of \code{Challenge} (6,337 jobs) and the full project (7,835 jobs)
 passed with zero errors and zero warnings outside the 11 deliberate theorem
 holes in \code{Challenge.lean}. Strict axiom checking (\code{Audit.lean}, 28
-transitive checks covering all 11 Comparator endpoints and all 17 original
-library declarations) reported only \code{propext}, \code{Classical.choice},
+transitive checks covering all 11 Comparator endpoints and 17 library
+declarations, including the 8 from r2) reported only \code{propext}, \code{Classical.choice},
 and \code{Quot.sound}. Sandboxed comparison
 ({\small\texttt{lake comparator {-}{-}paranoid}}) passed across all six independent
 kernels (Lean paranoid, \code{lean4lean}, \code{nanoda}, \code{con-leche},
@@ -457,7 +457,7 @@ Correspondence tables, build commands, declaration types, provenance metadata,
 and SHA-256 checksums are in \code{verification/} and in the
 \href{https://github.com/egilburg/aimath/tree/3e7de5d662e2ef51fc741d9270158c1cb11fc71d/analytic_prefix_frequency_laws}{standalone Lean~4.37.1 proof}
 (pinned commit \code{3e7de5d662e2ef51fc741d9270158c1cb11fc71d}, ported from
-Lean~4.33.1 source \code{73edf1d96438cde89dbac16c70106003b35d2f06}). No global
+the public r2 supplement at \code{eb0992eb84a3eb2ccb7fd224e2fc486fea9d6f81}). No global
 priority determination is supplied by formal verification.
 
 \bibliographystyle{plainnat}
