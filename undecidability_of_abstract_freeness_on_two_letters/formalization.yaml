@@ -153,20 +153,19 @@ related_formalizations:
 
 status:
   scope: >-
-    Complete mathematical scope of the r4 full report's formal endpoints:
-    Theorem 1 (freeness cutoffs by alphabet, degree, codimension, and fixed vs
-    varying finite field extensions), Π⁰₁-completeness of homogeneous freeness,
-    Theorem 2 (Σ⁰₂-completeness and nonfree-promised separation of finite
-    presentability, Hilbert-series rationality, and algebraicity across variable
-    degree-two alphabets, two letters over 𝔽₂, fixed degree over ℚ, and fixed
-    degree over varying extensions of 𝔽₂), binary quadratic FP decision and
-    rationality over 𝔽₂, binary quadratic free-basis classification over ℚ,
-    Proposition 3 (weighted one-marker cycle criterion), Corollary 4 (no
-    computable relation-degree bound for the exact 12-marker PCP outputs),
-    Proposition 5 (canonical core relations, FP equivalence, reciprocal Hilbert
-    series, and minimal four-rule example over 𝔽₂), Proposition 6 (one-marker
-    presentations and binary cubic specialization over 𝔽₂), and the exact
-    12-marker PCP presentation reductions. All 174 original r4 audit checks
+    The library proves the general results of the r4 full report. The 16
+    Comparator statements cover the freeness cutoffs, homogeneous Π⁰₁
+    completeness, and the Σ⁰₂ completeness and nonfree promise results
+    on finite presentability, rationality and algebraicity. Comparator uses
+    general effective fields for the variable-alphabet case, 𝔽₂ for the
+    unrestricted binary growth result, ℚ for the infinite-field degree bound
+    and p = 2 for varying finite extensions. It also checks binary quadratic
+    cases, weighted cycles, core presentations, the reciprocal Hilbert series,
+    the four-rule example, one-marker and binary cubic cases, and existence
+    of PCP reductions and an obstruction to computable relation-degree bounds.
+    The general field, rank and alphabet parameters and the particular
+    12-marker reductions are documented in verification/CLAIM_MAP.md.
+    All 174 original r4 audit checks
     plus the 3 concrete fixture endpoints from r4's StatementCheck.lean
     (core_path_coordinate_check, affine_closing_slot_check,
     affine_coefficient_bit_length_check) and all 16 Comparator endpoints remain
@@ -191,6 +190,13 @@ automation:
 
 fidelity:
   divergences: >-
+    Comparator specializes the varying prime to 2 and several statements to
+    ℚ or 𝔽₂. The general library declarations in Audit.lean cover every
+    prime and the fields specified in the paper. The weighted cycle and
+    presentation comparisons use ranks two and one over ℚ, respectively.
+    The one-marker comparison takes one tape letter over ℚ. The reduction
+    endpoints quantify over reductions. The library also checks the specific
+    12-marker construction. See verification/CLAIM_MAP.md for the names.
     In the rendered PDF, Section 1 is Document status and AI disclosure, so
     manuscript §§1–7 appear as Sections 2–8 (Appendices A–C unchanged).
     Challenge.lean states all 16 headline theorem endpoints using only Mathlib
@@ -229,67 +235,67 @@ review:
 alignment:
   namespace: AbstractFreenessFullPalomar
   statements:
-    - source: Theorem 1 (manuscript §1 / PDF §2, freeness cutoffs by alphabet, degree, codimension, and infinite-field threshold)
+    - source: Theorem 1 (PDF §2, freeness cutoffs by alphabet, degree, codimension, and infinite-field threshold)
       lean: AbstractFreenessFullPalomar.freeness_endpoint
       module: Solution
       status: proved
-    - source: Theorem 1 (manuscript §1 & §5 / PDF §2 & §6, fixed 𝔽₂ decidability vs varying extensions of 𝔽₂ undecidability)
+    - source: Theorem 1 (PDF §2 & §6, fixed 𝔽₂ decidability vs varying extensions of 𝔽₂ undecidability)
       lean: AbstractFreenessFullPalomar.fixed_and_varying_fields
       module: Solution
       status: proved
-    - source: Theorem 1 / §5 (PDF §6, Π⁰₁-completeness of homogeneous freeness across codim-12, binary, infinite-field bounded-degree, and varying extensions)
+    - source: Theorem 1 (PDF §6, Π⁰₁-completeness of homogeneous freeness across codim-12, binary, infinite-field bounded-degree, and varying extensions of 𝔽₂)
       lean: AbstractFreenessFullPalomar.pi01_completeness_endpoint
       module: Solution
       status: proved
-    - source: Theorem 2 (manuscript §1 & §7 / PDF §2 & §8, Σ⁰₂-completeness and nonfree-promised separation in variable degree-2 alphabets)
+    - source: Theorem 2 (PDF §2 & §8, Σ⁰₂-completeness and nonfree-promised separation in variable degree-2 alphabets)
       lean: AbstractFreenessFullPalomar.quadratic_growth_endpoint
       module: Solution
       status: proved
-    - source: Theorem 2 (manuscript §7 / PDF §8, Σ⁰₂-completeness and separation on two letters over 𝔽₂)
+    - source: Theorem 2 (PDF §8, Σ⁰₂-completeness and separation on two letters over 𝔽₂)
       lean: AbstractFreenessFullPalomar.binary_growth_f2
       module: Solution
       status: proved
-    - source: Theorem 2 (manuscript §7 / PDF §8, Σ⁰₂-completeness and separation with fixed degree bound over ℚ)
+    - source: Theorem 2 (PDF §8, Σ⁰₂-completeness and separation with fixed degree bound over ℚ)
       lean: AbstractFreenessFullPalomar.bounded_growth_rat
       module: Solution
       status: proved
-    - source: Theorem 2 (manuscript §7 / PDF §8, Σ⁰₂-completeness and separation with fixed degree bound over varying extensions of 𝔽₂)
+    - source: Theorem 2 (PDF §8, Σ⁰₂-completeness and separation with fixed degree bound over varying extensions of 𝔽₂)
       lean: AbstractFreenessFullPalomar.bounded_growth_varying_extensions
       module: Solution
       status: proved
-    - source: Theorem 2 (manuscript §4 / PDF §5, inhomogeneous binary quadratic FP decision and filtered rationality over 𝔽₂)
+    - source: Theorem 2 (PDF §5, inhomogeneous binary quadratic FP decision and filtered rationality over 𝔽₂)
       lean: AbstractFreenessFullPalomar.binary_quadratic_growth_f2
       module: Solution
       status: proved
-    - source: Proposition / §4 (PDF §5, free binary quadratic case over ℚ yields ambient-filtered free basis and Hilbert series)
+    - source: Section 5 (free binary quadratic case over ℚ yields ambient-filtered free basis and Hilbert series)
       lean: AbstractFreenessFullPalomar.binary_quadratic_free_basis_rat
       module: Solution
       status: proved
-    - source: Proposition 3 (manuscript §2 / PDF §3, weighted one-marker cycle criterion for rank-2 weights over ℚ)
+    - source: Proposition 3 (PDF §3, weighted one-marker cycle criterion for rank-2 weights over ℚ)
       lean: AbstractFreenessFullPalomar.weighted_cycle_endpoint
       module: Solution
       status: proved
-    - source: Proposition 5 (manuscript §6 / PDF §7, canonical core relations, FP equivalence, and reciprocal Hilbert series for scalar weights over ℚ)
+    - source: Proposition 5 (PDF §7, canonical core relations, FP equivalence, and reciprocal Hilbert series for scalar weights over ℚ)
       lean: AbstractFreenessFullPalomar.weighted_presentation_endpoint
       module: Solution
       status: proved
-    - source: Proposition 5 (manuscript §6 / PDF §7, minimal four-rule example over 𝔽₂)
+    - source: Proposition 5 (PDF §7, one defining relation for the four-rule example over 𝔽₂)
       lean: AbstractFreenessFullPalomar.four_rule_presentation_f2
       module: Solution
       status: proved
-    - source: Proposition 6 (manuscript §6 / PDF §7, one-marker presentations and filtered growth over ℚ)
+    - source: Proposition 6 (PDF §7, one tape letter and filtered growth over ℚ)
       lean: AbstractFreenessFullPalomar.one_marker_endpoint
       module: Solution
       status: proved
-    - source: Proposition 6 (manuscript §6 / PDF §7, binary cubic specialization over 𝔽₂)
+    - source: Proposition 6 (PDF §7, binary cubic specialization over 𝔽₂)
       lean: AbstractFreenessFullPalomar.binary_cubic_endpoint
       module: Solution
       status: proved
-    - source: Corollary 4 (manuscript §3 & Appendix A / PDF §4 & Appendix A, no computable relation-degree bound for 12-marker PCP outputs)
+    - source: Corollary 4 (PDF §4 & Appendix A, existence of a reduction with no computable relation-degree bound over 𝔽₂)
       lean: AbstractFreenessFullPalomar.relation_degree_endpoint
       module: Solution
       status: proved
-    - source: §3 & §6 (PDF §4 & §7, exact 12-marker PCP reductions for both freeness and finite presentability)
+    - source: PDF §§4 and 7 (existence of linked PCP reductions for both freeness and finite presentability)
       lean: AbstractFreenessFullPalomar.pcp12_presentation_endpoint
       module: Solution
       status: proved

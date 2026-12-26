@@ -29,7 +29,7 @@ shared Public Lean / Palomar `v4.37.1` format.
    `HomogeneousUpperBounds.lean`, `FixedDegreeFreeness.lean`,
    `PowerOfTwoClock.lean`, `PresentationAndGrowth.lean`, and
    `OneMarkerPathsCore.lean`), achieving 0 warnings outside `Challenge.lean`.
-3. Created Mathlib-only `Challenge.lean` (996 lines, 52,015 bytes, 13 Mathlib
+3. Created Mathlib-only `Challenge.lean` (996 lines, 52,015 bytes, 15 Mathlib
    `public import`s, 16 deliberate theorem `sorry`s, 0 `sorry`s in definitions)
    and `Solution.lean` (character-identical vocabulary definitions with explicit
    bridges to `DecidingAbstractFreenessFull`), plus `comparator.json` listing all

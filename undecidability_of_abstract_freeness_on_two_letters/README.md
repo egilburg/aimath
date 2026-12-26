@@ -4,7 +4,7 @@ The [current report (r5)](https://github.com/egilburg/aimath/tree/undecidability
 
 [Challenge.lean](Challenge.lean) defines the statements and their mathematical vocabulary using only Mathlib imports. Its 16 theorem bodies are deliberate holes for Comparator. [Solution.lean](Solution.lean) proves all 16 corresponding statements using the ported `r4` proof development in [DecidingAbstractFreenessFull/](DecidingAbstractFreenessFull/) and [DecidingAbstractFreenessFull.lean](DecidingAbstractFreenessFull.lean). [Claim map](verification/CLAIM_MAP.md) · [Port and verification](verification/PORT.md)
 
-Note on section numbering: in the rendered PDF, Section 1 is *Document status and AI disclosure*, so manuscript §§1–7 appear as Sections 2–8 (Appendices A–C unchanged).
+The [claim map](verification/CLAIM_MAP.md#scope-of-the-general-results) identifies the general theorems checked in the library and the specializations compared in `Challenge.lean`. For example, the fixed-degree results hold for every infinite effective field and for varying extensions of every prime field. Comparator checks ℚ and extensions of 𝔽₂ for these two cases.
 
 ## Build and verify
 

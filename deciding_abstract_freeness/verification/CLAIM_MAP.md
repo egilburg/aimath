@@ -21,7 +21,7 @@ Note on section numbering: in the rendered PDF, Section 1 is *Document status an
 
 Additional library declarations audited in `Audit.lean`:
 - Section 2 (`FreeAlgBasics.lean`, `Computability.lean`): `isFreeAlgSubalgebra_iff_exists_fin_basis`, `instEffectiveFieldRat`, `instEffectiveFieldFintype`.
-- Section 4 (`FreeAlgBasics.lean`, `TwelveMarkerPCP.lean`): `binaryHomogEmbed_injective`, `RawPoly.mapAlph`, `adjoinRawPolyList_encodeQuadBinomToSignedTwoLetter_eq`, `undecidable_free_homog_of_two_le_card`, `undecidable_free_ring_homog_of_two_le_card`, `undecidable_free_of_two_le_card`, `undecidable_free_ring_of_two_le_card`.
+- Section 4 (`FreeAlgBasics.lean`, `PCPVerifierMachine.lean`, `TwelveMarkerPCP.lean`): `binaryHomogEmbed_injective`, `RawPoly.mapAlph`, `adjoinRawPolyList_encodeQuadBinomToSignedTwoLetter_eq`, `undecidable_free_homog_of_two_le_card`, `undecidable_free_ring_homog_of_two_le_card`, `undecidable_free_of_two_le_card`, `undecidable_free_ring_of_two_le_card`.
 - Section 5 (`UnaryAlgorithm.lean`, `TwelveMarkerPCP.lean`): `decidable_free_one_letter`, `decidable_free_of_card_eq_one`, `decidable_free_ring_of_card_eq_one`, `stabHNF`, `stabHNF_coord_mem_iff`, `stabHNF_list_mem_iff`, `minMonicRel`, `minMonicRel_spec`, `inAdjoinPoly`, `inAdjoinPoly_eq_true_iff`, `unaryFreeDecider`, `unaryFreeDeciderSome`, `computable_unaryFreeDecider`, `unaryFreeDecider_iff`. Note that Section 5 prose describes computing quotient coordinates via Smith normal form, while `UnaryAlgorithm.lean` computes the stabilized `K[t]`-submodule via upper-triangular Hermite normal form and Gaussian elimination to establish the identical decidability theorem.
 
 Unformalized scope:
