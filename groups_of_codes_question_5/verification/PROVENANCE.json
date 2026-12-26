@@ -15,7 +15,7 @@
     "checked_on": "2026-12-26",
     "project_url": "https://github.com/egilburg/aimath/tree/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5",
     "revision": "6e6ceef650299e8ad0dd7df7f6f084a0cd89e628",
-    "claim_map_url": "https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/verification/CLAIM_MAP.md",
+    "claim_map_url": "https://github.com/egilburg/aimath/blob/095c979def29af7ffeb7a8e9b423596fd80494d9/groups_of_codes_question_5/verification/CLAIM_MAP.md",
     "port_url": "https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/verification/PORT.md",
     "proof_hashes_url": "https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/verification/PROOF_SHA256SUMS",
     "comparator_path": "groups_of_codes_question_5/comparator.json",
@@ -38,7 +38,8 @@
       "Lean default (accepted)"
     ],
     "result": "passed",
-    "scope": "All 8 Comparator targets in Challenge.lean / Solution.lean (Section 3 faithful local action, Theorem A upper bound, empty-code failure and binary sharpness for all n, Section 5 non-prefix non-suffix family X_d, Section 6 flower-to-decoder identification, Section 7 Kraft-McMillan maximality, Theorem B degree >= 4 Frobenius exclusion including D_5, and Section 10 p. 8 degree-three maximal bifix S_3 code) plus 19 supporting internal lemmas in Audit.lean."
+    "scope": "All 8 Comparator targets in Challenge.lean / Solution.lean (Section 3 faithful local action, Theorem A upper bound, empty-code failure and binary sharpness for all n, Section 5 non-prefix non-suffix family X_d, Section 6 flower-to-decoder identification, Section 7 Kraft-McMillan maximality, Theorem B degree >= 4 Frobenius exclusion including D_5, and Section 10 p. 8 degree-three maximal bifix S_3 code) plus 19 supporting internal lemmas in Audit.lean.",
+    "documentation_revision": "095c979def29af7ffeb7a8e9b423596fd80494d9"
   },
   "reported_review": "The submitter reported on 26 December 2026 that Gemini Neon passed the eight-page report in its proof review and prior-art check. The review date and search details were not supplied.",
   "limits": "Lean verification establishes only the encoded propositions from their encoded assumptions in the recorded environment; it does not by itself verify the prose, interpretation, literature coverage, novelty, or significance. No independent professional human peer review is claimed.",
@@ -52,26 +53,26 @@
     {
       "path": "groups_of_codes_question_5.tex",
       "bytes": 34321,
-      "sha256": "de753896b936c55adc0743855f3625a4f2ff47924df32416d3513e0b1f6a068c",
+      "sha256": "84fa3685b623013f4870a4ef6ea05ef0e0aa07e01c9ebbce0efc8d96e22f95cf",
       "mode": "100644"
     }
   ],
   "output": {
     "path": "groups_of_codes_question_5.pdf",
-    "bytes": 216984,
-    "sha256": "c20043beba6b749146b8e3e419c0245010e6f788e2eed3e2a2b9523948409700",
+    "bytes": 217039,
+    "sha256": "81ee14533b965e87d40f7526753394ac1ed4e295e064d21a289272e2ad678a96",
     "mode": "100644"
   },
   "build": {
     "toolchain": [
-      "pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian)"
+      "pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)"
     ],
     "commands": [
       "mkdir -p build",
       "TZ=UTC SOURCE_DATE_EPOCH=1798243200 FORCE_SOURCE_DATE=1 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build groups_of_codes_question_5.tex",
       "TZ=UTC SOURCE_DATE_EPOCH=1798243200 FORCE_SOURCE_DATE=1 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build groups_of_codes_question_5.tex"
     ],
-    "result": "Passed. Two clean deterministic builds byte-identical. Eight A4 pages, empty Author, zero pass-2 warnings or overfull boxes. Changed pages (1 and 8) visually inspected; all 12 embedded URIs verified.",
+    "result": "Two clean builds at different paths produced identical eight-page PDFs. The final passes had no warnings or overfull boxes. All 12 distinct destinations were checked. The two claim-map links now point to the corrected table. All page text matches the initial r2 rendering.",
     "environment": "UTC, fixed source date for pdfTeX, standard TeX Live installation. No modified TeX packages."
   },
   "additional_checks": "Finite examples checked on 26 December 2026 included the binary equality family through n = 25, the first returns and S₃ action on p. 8, and the degree-five first-entry comparisons, alongside the full Lean 4.37.1 formalization."

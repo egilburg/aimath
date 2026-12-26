@@ -16,7 +16,7 @@ Read verification/CLAIM_MAP.txt for the scope and proof locations and
 verification/PROVENANCE.json for dated checks and hashes. Revision r2 links
 the standalone Lean 4.37.1 / Palomar formalization on the lean branch:
   Standalone Lean proof: https://github.com/egilburg/aimath/tree/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5
-  Lean claim map:        https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/verification/CLAIM_MAP.md
+  Lean claim map:        https://github.com/egilburg/aimath/blob/095c979def29af7ffeb7a8e9b423596fd80494d9/groups_of_codes_question_5/verification/CLAIM_MAP.md
   Comparator config:     groups_of_codes_question_5/comparator.json (8 targets)
 
 All 8 Comparator targets in GroupsOfCodesQuestion5Palomar and 19 supporting

@@ -33,12 +33,13 @@
   "formalization": {
     "project": "https://github.com/egilburg/aimath/tree/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5",
     "revision": "6e6ceef650299e8ad0dd7df7f6f084a0cd89e628",
-    "claim_map": "https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/verification/CLAIM_MAP.md",
+    "claim_map": "https://github.com/egilburg/aimath/blob/095c979def29af7ffeb7a8e9b423596fd80494d9/groups_of_codes_question_5/verification/CLAIM_MAP.md",
     "verification": "https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/verification/PORT.md",
     "proof_hashes": "https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/verification/PROOF_SHA256SUMS",
     "lean": "leanprover/lean4:v4.37.1",
     "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-    "comparator_path": "groups_of_codes_question_5/comparator.json"
+    "comparator_path": "groups_of_codes_question_5/comparator.json",
+    "documentation_revision": "095c979def29af7ffeb7a8e9b423596fd80494d9"
   },
   "verification": "verification/PROVENANCE.json",
   "claim_map": "verification/CLAIM_MAP.txt",
@@ -59,7 +60,7 @@
     {
       "path": "README.txt",
       "bytes": 3477,
-      "sha256": "945ab4915b4960dd76c5878523b301ece33aa9d91558e6900d91ef02213deb8c",
+      "sha256": "7b333e7fe1615bad71bcb57215a2693f7fa4c2840f9b321a847f01054ef158a7",
       "mode": "100644"
     },
     {
@@ -76,26 +77,26 @@
     },
     {
       "path": "groups_of_codes_question_5.pdf",
-      "bytes": 216984,
-      "sha256": "c20043beba6b749146b8e3e419c0245010e6f788e2eed3e2a2b9523948409700",
+      "bytes": 217039,
+      "sha256": "81ee14533b965e87d40f7526753394ac1ed4e295e064d21a289272e2ad678a96",
       "mode": "100644"
     },
     {
       "path": "groups_of_codes_question_5.tex",
       "bytes": 34321,
-      "sha256": "de753896b936c55adc0743855f3625a4f2ff47924df32416d3513e0b1f6a068c",
+      "sha256": "84fa3685b623013f4870a4ef6ea05ef0e0aa07e01c9ebbce0efc8d96e22f95cf",
       "mode": "100644"
     },
     {
       "path": "verification/CLAIM_MAP.txt",
       "bytes": 4083,
-      "sha256": "2d28dcdab8c6c48ffb3bb4eb7a48085a9d504f3a194dbe9fc59ad89015e5d8bc",
+      "sha256": "9c515ddb9214c564e267f587f1542263ef4ad157318146116e7d36707208fe92",
       "mode": "100644"
     },
     {
       "path": "verification/PROVENANCE.json",
-      "bytes": 4809,
-      "sha256": "dba0b976e0b5e4e577a134ad43362a998fd9bf788cfe17588be1336b8604aa3c",
+      "bytes": 4969,
+      "sha256": "cdf343e6b4b2827f3bb7da815c49d38df46a522de0f8fd384f208eba9285632a",
       "mode": "100644"
     }
   ]

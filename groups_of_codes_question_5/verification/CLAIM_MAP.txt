@@ -5,7 +5,7 @@ Question 5, “Groups of codes”, Codes and Automata, p. 592
 
 Standalone Lean 4.37.1 proof (commit 6e6ceef650299e8ad0dd7df7f6f084a0cd89e628)
 Project:   https://github.com/egilburg/aimath/tree/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5
-Claim map: https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/verification/CLAIM_MAP.md
+Claim map: https://github.com/egilburg/aimath/blob/095c979def29af7ffeb7a8e9b423596fd80494d9/groups_of_codes_question_5/verification/CLAIM_MAP.md
 Port log:  https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/verification/PORT.md
 Package:   GroupsOfCodesQuestion5Palomar (Lean v4.37.1, Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf)
 
