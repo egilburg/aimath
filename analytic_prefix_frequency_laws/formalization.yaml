@@ -1,0 +1,237 @@
+version: "v0.4"
+
+project:
+  name: Analytic laws for recognizable prefix frequencies
+  description: >-
+    Consider Boolean combinations of polynomial zero tests of finitely
+    represented scalar word functions over an arbitrary commutative ring,
+    evaluated along chronological prefixes emitted by a finite-state labelled
+    source with arbitrary initial state on fixed positive edge support. This
+    formalization proves Theorem 3.1 (Common analytic boundary law) and
+    Equations (1)–(6) and (12): on an exact independent-selector coupling of
+    the source (Section 6.2), a single nonempty aligned selector marker h
+    (chosen after the polynomial family and before the Boolean operation,
+    initial state, and positive edge weights) determines an initial
+    marker-free block gap U whose explicit rational-coefficient branch series
+    D_u(p) give the almost-sure, L¹, and countable-atomic distributional limit
+    of the chronological prefix frequency. Every weight w_u(p) = q_p P_p(u) is
+    strictly positive, sums to 1, and is real analytic in p; every branch
+    D_u(p) and finite mixed moment M_k(p) is real analytic on the positive
+    parameter cone and matches the path-measure integral; finite families share
+    one simultaneous full-measure event at fixed p and obey the vector joint
+    law; and the complexified joint exponential transform H(z, t) is jointly
+    holomorphic near every positive real p and every complex t, entire in t at
+    fixed p, and matches the path-measure exponential integral.
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [math.PR, math.DS, cs.FL]
+  msc2020: ["60J10", "37A30", "68Q45", "13E10"]
+
+sources:
+  - title: Analytic laws for recognizable prefix frequencies, public r2
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/eb0992eb84a3eb2ccb7fd224e2fc486fea9d6f81/analytic_prefix_frequency_laws/analytic_laws_for_recognizable_prefix_frequencies.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: Stability in a group
+    type: paper
+    authors: [Gabriel Conant]
+    location: https://arxiv.org/abs/1902.07194v3
+    relationship: adapts
+    note: >-
+      Groups, Geometry, and Dynamics 15(4) (2021), 1297–1330, Corollary 4.15.
+      The proof adapts stable-group invariant means and rationality of
+      invariant means on stable sets to supply the parameter-independent
+      rational branch coefficients m_{s, ξ, u, v}.
+  - title: Abstract ergodic theorems and weak almost periodic functions
+    type: paper
+    authors: [William F. Eberlein]
+    location: https://doi.org/10.1090/S0002-9947-1949-0036455-9
+    relationship: adapts
+    note: >-
+      Trans. Amer. Math. Soc. 67(1) (1949), 217–240. Mean-ergodic Banach-space
+      framework adapted for the formal stationary prefix-convergence route.
+  - title: Critères de compacité dans les espaces fonctionnels généraux
+    type: paper
+    authors: [Alexandre Grothendieck]
+    location: https://doi.org/10.2307/2372076
+    relationship: adapts
+    note: >-
+      Amer. J. Math. 74(1) (1952), 168–186. Double-limit weak-compactness
+      criterion adapted in the countable-orbit Banach-space proof.
+  - title: On the definition of a family of automata
+    type: paper
+    authors: [Marcel-Paul Schützenberger]
+    location: https://doi.org/10.1016/S0019-9958(61)80020-X
+    relationship: background
+    note: >-
+      Information and Control 4 (1961), 245–270. Classical weighted-automata
+      and recognizable-series linear representation background.
+  - title: Convergence theorems for weakly almost periodic Markov operators
+    type: paper
+    authors: [Robert Sine]
+    location: https://doi.org/10.1007/BF02757721
+    relationship: background
+    note: >-
+      Israel J. Math. 19 (1974), 246–255. Weakly almost periodic Markov
+      operator context.
+  - title: Sample path convergence of stable Markov processes
+    type: paper
+    authors: [B. Jamison, R. Sine]
+    location: https://doi.org/10.1007/BF00533239
+    relationship: background
+    note: >-
+      Z. Wahrscheinlichkeitstheorie verw. Gebiete 28 (1974), 173–177. Context
+      comparison for the written empirical-measure discussion in Lemma 4.3.
+  - title: Density of rational languages under shift invariant measures
+    type: paper
+    authors: [Valérie Berthé, Herman Goulet-Ouellet, Dominique Perrin]
+    location: https://arxiv.org/abs/2504.16708v2
+    relationship: background
+    note: >-
+      ICALP 2025, Article 143, Theorem 20. Context comparison for rational
+      languages under general shift-invariant measures.
+  - title: Sequential densities of rational languages
+    type: paper
+    authors: [Alexi Block Gorman, Dominique Perrin]
+    location: https://arxiv.org/abs/2603.17188v1
+    relationship: background
+    note: >-
+      Context comparison for sequential densities under varying source laws.
+  - title: Random walks on semaphore codes and delay de Bruijn semigroups
+    type: paper
+    authors: [John Rhodes, Anne Schilling, Pedro V. Silva]
+    location: https://arxiv.org/abs/1509.03383v2
+    relationship: background
+    note: >-
+      Internat. J. Algebra Comput. 26(4) (2016), 635–673. Context comparison
+      for product-form word weights in reset and semaphore constructions.
+
+related_formalizations:
+  - id: https://github.com/egilburg/aimath/tree/eb0992eb84a3eb2ccb7fd224e2fc486fea9d6f81/analytic_prefix_frequency_laws/lean
+    relationship: adapts
+    note: >-
+      The standalone r2 Lean 4.33.1 supplement supplied 270 modules under
+      SierpinskiFormal/ for this v4.37.1 module-system port, supplemented with
+      SourceInitialGapWeights.lean from the original Lean 4.33.1 development
+      so every CLAIM_MAP initial-gap weight theorem is included.
+
+status:
+  scope: >-
+    Complete mathematical scope of the r2 report's formalized core: Theorem 3.1
+    (clauses 1–5), Equations (1)–(6) and (12), and the exact selector-to-source
+    coupling of Section 6.2. Covers arbitrary commutative rings R, finite
+    families of finitely represented scalar word functions and multivariate
+    polynomials, arbitrary-start finite-state labelled sources on fixed
+    positive support, common nonempty selector marker chosen before Boolean
+    operation, initial state, and parameters, almost-sure and L¹ prefix-limit
+    convergence, countable-atomic distributional law with strictly positive
+    normalized real-analytic initial-gap weights, explicit parameter-independent
+    rational branch series with real analyticity on the positive cone,
+    simultaneous full-measure convergence and vector joint law for finite
+    families, real-analytic mixed moments matching path integrals, and jointly
+    holomorphic (entire in transform variables) complex exponential transforms
+    matching path integrals. The written examples and outer-tail truncation
+    remarks in Section 8 and external literature comparisons remain outside the
+    declared formal endpoints.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: Lean module-system port, exact statement comparison, and build and axiom checks.
+  notes: >-
+    The source report credits AI for the original mathematics and GPT-6 Astra
+    for final review of the r2 report. This Lean port reuses the 270
+    SierpinskiFormal modules from the r2 supplement plus SourceInitialGapWeights.lean
+    from the original Lean 4.33.1 development and the CC BY 4.0 license,
+    porting them to Lean v4.37.1 with module headers and Palomar Comparator
+    entrypoints. The source report contains its full AI disclosure. The public
+    formalization is maintained in https://github.com/egilburg/aimath.
+
+fidelity:
+  divergences: >-
+    In the rendered r2/r3 PDF, Section 1 is the opening Document status and AI
+    disclosure section, so the mathematical content appears in Sections 2–9
+    (Main Theorem 3.1 in Section 3, algebraic compression and stable means
+    Lemmas 4.1–4.3 in Section 4, one-marker law Proposition 5.1 and Lemma 5.2
+    in Section 5, block and source transfer in Section 6, uniform analyticity
+    Lemma 7.1 and Eq. (12) in Section 7, examples in Section 8, and formal
+    correspondence in Section 9). As documented in Section 9 of the report, the
+    formal proof uses the weakly almost periodic prefix-convergence theorem,
+    exact finite-prefix conditioning, translated return means, and Lemma 5.2
+    rather than the narrative reward-martingale exposition of Proposition 5.1
+    and Section 6.1. Challenge.lean states the branch series D_u(p), mixed
+    moments M_k(p), and complex exponential transform H(z, t) directly as the
+    elementary tsum formulas of Equations (5), (6), and (12) using only Mathlib
+    imports, without exposing internal Banach-space BoundedContinuousFunction
+    wrappers; Solution.lean bridges these definitions to SierpinskiFormal's
+    Banach-space analytic theorems via AnalyticAt.congr on open neighborhoods.
+    All 17 original library audit declarations (including all 8 endpoints from
+    r2 ReportProof.lean) remain checked in Audit.lean alongside all 11
+    Comparator endpoints (28 transitive axiom checks total).
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The r2 verification record and claim map document review of the written
+    arguments and the earlier Lean 4.33.1 verification. Machine-checked in Lean
+    v4.37.1 with Audit.lean (-DwarningAsError=true) and sandboxed lake
+    comparator --paranoid across all 6 independent kernels (reproducible in
+    Linux with bubblewrap), plus independent read-back review of all 11
+    Challenge/Solution statements against the r2 report. Details are recorded
+    in verification/PORT.md. Independent human expert review is unrecorded.
+
+alignment:
+  namespace: AnalyticPrefixFrequencyLawsPalomar
+  statements:
+    - source: Theorem 3.1 (clauses 1–3) and Eq. (6) (common selector marker, rational branch coefficients, real-analytic branches, a.s./L¹/distributional atomic law)
+      lean: AnalyticPrefixFrequencyLawsPalomar.exists_commonReset_source_polynomialWord_analytic_atomic_law
+      module: Solution
+      status: proved
+    - source: Theorem 3.1 (clause 1) and Eq. (1) (physical emitted-path prefix-frequency a.s. and L¹ convergence)
+      lean: AnalyticPrefixFrequencyLawsPalomar.source_atomicLaw_pathwise
+      module: Solution
+      status: proved
+    - source: Theorem 3.1 (simultaneous full-measure event for any finite family at fixed source law p)
+      lean: AnalyticPrefixFrequencyLawsPalomar.source_atomic_family_simultaneous
+      module: Solution
+      status: proved
+    - source: Theorem 3.1 (clause 2) and Eq. (4) (exact initial-gap probability, strict positivity, normalization sum 1, real analyticity)
+      lean: AnalyticPrefixFrequencyLawsPalomar.sourceInitialGapWeight_properties
+      module: Solution
+      status: proved
+    - source: Theorem 3.1 (clause 4) (finite-family vector joint law on the common initial block gap)
+      lean: AnalyticPrefixFrequencyLawsPalomar.source_joint_initialBlockGap_law
+      module: Solution
+      status: proved
+    - source: Theorem 3.1 (clause 4) and Eq. (12) (real analyticity of finite mixed moments M_k(p))
+      lean: AnalyticPrefixFrequencyLawsPalomar.analyticAt_sourceBlockMixedMoment
+      module: Solution
+      status: proved
+    - source: Theorem 3.1 (clause 4) and Eq. (12) (mixed moment M_k(p) equals actual path-measure integral)
+      lean: AnalyticPrefixFrequencyLawsPalomar.sourceBlockMixedMoment_eq_integral
+      module: Solution
+      status: proved
+    - source: Theorem 3.1 (clause 5) and Eq. (5) (joint local holomorphy of H(z, t) near positive real p and all complex t)
+      lean: AnalyticPrefixFrequencyLawsPalomar.analyticAt_sourceComplexExpTransform
+      module: Solution
+      status: proved
+    - source: Theorem 3.1 (clause 5) and Eq. (5) (for fixed positive real p, t ↦ H(p, t) is entire on ℂ^J)
+      lean: AnalyticPrefixFrequencyLawsPalomar.sourceComplexExpTransform_entire
+      module: Solution
+      status: proved
+    - source: Theorem 3.1 (clause 5) and Eq. (5) (H(p, t) equals actual path-measure exponential integral)
+      lean: AnalyticPrefixFrequencyLawsPalomar.sourceComplexExpTransform_eq_integral
+      module: Solution
+      status: proved
+    - source: Section 6.2 (exact selector-to-source coupling matching edge-recursive finite-prefix expectations)
+      lean: AnalyticPrefixFrequencyLawsPalomar.source_selector_coupling_exact
+      module: Solution
+      status: proved
