@@ -1,6 +1,12 @@
-Corrections for analytic_prefix_frequency_laws-r2
+Corrections for analytic_prefix_frequency_laws-r3
 
 Report suspected mathematical, formalization, attribution, or packaging errors at:
 https://github.com/egilburg/aimath/issues
 
 Please identify the affected release/version and the specific claim or file. An issue report is not itself a confirmed error. Corrections, if required, will use a new forward commit/version; earlier archived editions remain historically identifiable.
+
+Revision r3 (26 December 2026) carries forward the mathematical text, proofs,
+examples, and literature attributions of r2 (10 September 2026), updating the
+title block, canonical disclosure template, deterministic build script,
+Lean 4.37.1 bibliography entry, and pinned standalone Lean 4.37.1 verification
+links (aimath:lean commit 3e7de5d662e2ef51fc741d9270158c1cb11fc71d).

@@ -1,0 +1,39 @@
+VERIFICATION AND REPRODUCIBILITY
+Revision r3 (26 December 2026)
+
+From an isolated copy of the package root, run:
+
+    ./build_report.sh
+
+The report uses pdfTeX and BibTeX with ordinary TeX Live packages and Latin
+Modern. With pdfTeX 1.40.26, two clean builds produce byte-identical 12-page PDFs (SHA-256
+a418fb4392dd22ac4f7ddfc81bdddd5b78f94a0772c0bcbfa2b91ed0a3cb991c) with zero
+pass-3 warnings or overfull boxes.
+
+The standalone Lean 4.37.1 formalization (with pinned Mathlib
+58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) is hosted at:
+https://github.com/egilburg/aimath/tree/3e7de5d662e2ef51fc741d9270158c1cb11fc71d/analytic_prefix_frequency_laws
+
+From that project directory (on Linux with bubblewrap for Comparator), run:
+
+    lake exe cache get
+    LAKE_ARTIFACT_CACHE=false lake build Challenge
+    LAKE_ARTIFACT_CACHE=false lake build
+    lake env lean -DwarningAsError=true Audit.lean
+    lake comparator --paranoid
+
+Recorded local verification results (26 December 2026):
+- Clean Challenge build: PASS (6,337 jobs, 11 intentional theorem sorrys only;
+  Challenge.lean 431 lines / 21,707 bytes).
+- Clean full build: PASS (7,835 jobs, 0 errors, 0 warnings outside
+  Challenge.lean; 275 tracked .lean files).
+- Strict Audit.lean: PASS (28 transitive axiom checks — 11 Comparator
+  endpoints + 17 library declarations, including all 8 from r2. Each uses exactly
+  {propext, Classical.choice, Quot.sound}).
+- Sandboxed 6-kernel lake comparator --paranoid (bubblewrap, 564s): PASS
+  ("Your solution is okay!") across Lean paranoid, lean4lean (50,729 decls),
+  nanoda, con-leche (50,732 decls, parse 4.8s, check 25.8s, peak RSS 0.40 GiB),
+  con-ron (50,732 decls), and Lean default.
+
+See verification/DECLARATIONS.txt for the recorded 28-declaration Audit.lean
+output and verification/CLAIM_MAP.txt for correspondence to the report.
