@@ -98,3 +98,9 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](analytic_prefix_frequency_laws/) ·
 [Claim map](analytic_prefix_frequency_laws/verification/CLAIM_MAP.md) ·
 [Report edition r3](https://github.com/egilburg/aimath/tree/analytic_prefix_frequency_laws-r3/analytic_prefix_frequency_laws)
+
+## Sharp order bounds and a complexity transition for finite maximal code completion
+
+[Lean project and build instructions](sharp_cubic_code_completion/) ·
+[Claim map](sharp_cubic_code_completion/verification/CLAIM_MAP.md) ·
+[Report edition r5](https://github.com/egilburg/aimath/tree/sharp_cubic_code_completion-r5/sharp_cubic_code_completion)

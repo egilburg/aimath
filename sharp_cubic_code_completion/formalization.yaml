@@ -1,0 +1,227 @@
+version: "v0.4"
+
+project:
+  name: Sharp order bounds and a complexity transition for finite maximal code completion
+  description: >-
+    Over an arbitrary finite alphabet with a distinguished letter a, this
+    formalization studies finite maximal code completions in which every output
+    word contains at most three other letters (markers). It proves the sharp
+    pure-letter order bound n ≤ 2H (Theorem 1, plus the cap-2 bound and
+    multiword sharpness family), classifies the exact singleton exceptions
+    a^s β a^s γ a^s β a^s with minimum cap four and sharp 2H family for every
+    H ≥ 1 (Theorem 2), proves the complexity transition under Mathlib's
+    finite-alphabet Turing.FinTM2 model between polynomial-time cap-2 decision
+    and reconstruction and NP-complete cap-3 decision on explicitly spelled
+    variable-alphabet inputs (Theorem 3, with the Section 7 certificate count
+    bound), proves balanced cubic factorization structure (Lemma 4), the unary
+    row criterion (Lemma 5), balanced chart soundness, completeness, and the
+    worked {aabb, aabbb, bb} example (Lemma 6), the same-order run cutoff
+    R = 2H + 2n² + 8n + 1 and length bound 4R + 3 (Proposition 7), and binary
+    cap-3 NP-completeness both unconditionally and under the UD {2, 3}-marker
+    promise via reduction from Graph 3-Colorability (Theorem 8), which is
+    proved NP-complete unconditionally via FinTM2 Cook–Levin.
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [cs.CC, cs.FL, math.CO]
+  msc2020: ["68Q17", "68Q15", "68R15", "94A45"]
+
+sources:
+  - title: Sharp order bounds and a complexity transition for finite maximal code completion, public r4
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/3d1cfcc03bea640b53a638fc6eecd17f1d61c335/sharp_cubic_code_completion/sharp_cubic_code_completion.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: Sharp order bounds and a complexity transition for finite maximal code completion, r4 Lean supplement
+    type: code
+    location: https://github.com/egilburg/aimath/tree/3d1cfcc03bea640b53a638fc6eecd17f1d61c335/sharp_cubic_code_completion/lean
+    relationship: adapts
+    license: CC-BY-4.0
+    note: >-
+      Supplies the original Lean 4.33.1 formalization across
+      SharpCubicCodeCompletion, ShorAndStrongTriangle, and ReviewChecks ported
+      to Lean v4.37.1 module syntax here.
+  - title: The Complexity of Finite Maximal Code Inclusion, standalone Lean v4.37.1 package
+    type: code
+    location: https://github.com/egilburg/aimath/tree/b6fb7b673572ea70cbd8ac11221df1b43dbc6e7f/complexity_of_finite_maximal_code_inclusion
+    relationship: adapts
+    license: CC-BY-4.0
+    note: >-
+      Reuses the 22 already-ported Lean v4.37.1 module files across
+      BinaryNonfreeFactorization, BoundedCodeFactors (including TM2Compiler.lean),
+      ReutenauerFactorization, and ComplexityFMCInclusion (including split
+      TM2AlgorithmsBase.lean and TM2Algorithms.lean), eliminating both
+      >10,000-line legacy files (PolyTime.lean and monolithic TM2Algorithms.lean).
+  - title: Noncommutative factorization of variable-length codes
+    type: paper
+    authors: [Christophe Reutenauer]
+    location: https://doi.org/10.1016/0022-4049(85)90069-6
+    relationship: formalizes
+    note: >-
+      Journal of Pure and Applied Algebra 36 (1985), 167–186. Proved from
+      scratch in ReutenauerFactorization/MainTheorem.lean.
+  - title: Codes and Automata
+    type: book
+    authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
+    location: https://doi.org/10.1017/CBO9781139195768.017
+    relationship: background
+    note: >-
+      Cambridge University Press, 2009 (Appendix, Research Problems).
+  - title: Some simplified NP-complete graph problems
+    type: paper
+    authors: [M. R. Garey, D. S. Johnson, L. Stockmeyer]
+    location: https://doi.org/10.1016/0304-3975(76)90059-1
+    relationship: background
+    note: >-
+      Theoretical Computer Science 1 (1976), 237–267. Graph 3-Colorability is
+      proved unconditionally NP-complete inside this formalization via
+      Cook–Levin for Mathlib's Turing.FinTM2 verifier model.
+
+status:
+  scope: >-
+    Complete formal scope of the r4 report's 8 numbered results (Theorems 1, 2,
+    3, and 8; Lemmas 4, 5, and 6; Proposition 7) plus the Section 7 certificate
+    bound, nonempty-alphabet review theorems, worked chart example, cap-2
+    multiword sharpness family, and unconditional FinTM2 Cook–Levin
+    NP-completeness of Graph3ColorableLanguage. The finite Python control
+    replays remain in the report package. Capped and unrestricted completion
+    remain distinct questions, and complexity bounds measure explicitly spelled
+    alphabets and words.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: Lean module-system port, reuse of 22 v4.37.1 prerequisite modules, Comparator Challenge/Solution packaging, independent read-back review, and build/axiom/Comparator verification.
+  notes: >-
+    The source report credits AI for the original mathematics and GPT 6.2 Astra
+    and Gemini Neon for joint mathematical review of the report. This standalone
+    v4.37.1 port reuses 22 module-system prerequisite files from
+    complexity_of_finite_maximal_code_inclusion and ports the 18 remaining
+    SharpCubicCodeCompletion, ShorAndStrongTriangle, and ReviewChecks files.
+    The source report contains its full AI disclosure.
+
+fidelity:
+  divergences: >-
+    Challenge.lean defines noncommutative formal power series directly as
+    WordSeries A := List A → ℤ and a standalone binary alphabet BinLet
+    (bridged in Solution.lean to FPS A ℤ and BinaryNonfreeFactorization.AB) so
+    Challenge.lean depends only on Mathlib. Independent read-back review noted
+    the following exact scope distinctions relative to the r4 prose and original
+    library: (1) theorem_1_decidable_reconstruct states finite-witness existence
+    in Prop without a Computable predicate; the actual computable solveCap3,
+    solveCap3Alpha, and decidable_hasCapCompletion3 live in
+    Cap3Decidability.lean. Part B checks both solvers’ soundness and success
+    criteria and the decidable_hasCapCompletion3 definition.
+    (2) lemma_5_unary_row_criterion states equivalence between finite-set and
+    bounded nodup-list solutions. Part B checks lem_unary_row and
+    solveUnaryRow_sound for the executable solver. (3) lemma_4_balanced_positivity_and_orientation
+    matches original lem_structure; eq_gap_layers is audited in Audit.lean
+    Part B and reversal/swap orientation for balanced factorizations appears in
+    lemma_6_balanced_chart_complete. (4) lemma_6_balanced_chart_sound omits the
+    factor-set equalities cf.P = bc.toPFinset ∧ cf.Q = bc.toQFinset, which are
+    proved in BalancedChart.toCubicCompletion and audited in Audit.lean Part B.
+    (5) theorem_1_sharp_cap2_multiword carries the 2 ≤ H guard on the
+    minimality clause, matching original sharp_cap2_multiword_order_2H.
+    All 22 reused prerequisite modules eliminate the >10,000-line legacy
+    PolyTime.lean (11,248L) and TM2Algorithms.lean (11,436L); unused legacy
+    Counterexample.lean (5,448L), FourLetter.lean (1,138L), and Stability.lean
+    (301L) are omitted. All 101 declarations (19 Comparator endpoints + 78
+    original r4 Audit.lean + 4 ReviewChecks.lean) are audited in Audit.lean.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Verified in Lean v4.37.1 with clean Challenge and full builds (0 warnings
+    outside Challenge.lean), Audit.lean (-DwarningAsError=true, 101 audited
+    declarations, standard axioms only), sandboxed lake comparator --paranoid
+    across all 6 independent kernels, upstream PalomarSubmission source and
+    metadata validators, and an independent read-back review comparing
+    Challenge.lean, Solution.lean, Audit.lean, and comparator.json against the
+    r4 manuscript and original Lean package. Independent human expert review is
+    unrecorded.
+
+alignment:
+  namespace: SharpCubicCodeCompletionPalomar
+  statements:
+    - source: Theorem 1 (thm:order, cap 3)
+      lean: SharpCubicCodeCompletionPalomar.theorem_1_order_bound
+      module: Solution
+      status: proved
+    - source: Theorem 1 (thm:order, cap 2)
+      lean: SharpCubicCodeCompletionPalomar.theorem_1_order_bound_cap2
+      module: Solution
+      status: proved
+    - source: Theorem 1 sharpness (cap 2, multiword)
+      lean: SharpCubicCodeCompletionPalomar.theorem_1_sharp_cap2_multiword
+      module: Solution
+      status: proved
+    - source: Theorem 1 (thm:order, finite witness extraction)
+      lean: SharpCubicCodeCompletionPalomar.theorem_1_decidable_reconstruct
+      module: Solution
+      status: proved
+    - source: Theorem 2 (thm:single, singleton classification)
+      lean: SharpCubicCodeCompletionPalomar.theorem_2_singleton_classification
+      module: Solution
+      status: proved
+    - source: Theorem 2 sharpness at H = 1
+      lean: SharpCubicCodeCompletionPalomar.theorem_2_sharp_at_height_one
+      module: Solution
+      status: proved
+    - source: Theorem 3 (thm:complexity, cap 2 decision in P)
+      lean: SharpCubicCodeCompletionPalomar.theorem_3_cap2_inP
+      module: Solution
+      status: proved
+    - source: Theorem 3 (thm:complexity, cap 2 polynomial-time reconstruction)
+      lean: SharpCubicCodeCompletionPalomar.theorem_3_cap2_reconstruct_polyTime
+      module: Solution
+      status: proved
+    - source: Theorem 3 (thm:complexity, cap 3 variable-alphabet NP-completeness)
+      lean: SharpCubicCodeCompletionPalomar.theorem_3_varAlphaCap3_npComplete
+      module: Solution
+      status: proved
+    - source: Theorem 3 certificate bound (Section 7)
+      lean: SharpCubicCodeCompletionPalomar.theorem_3_cap3_certificate_bound
+      module: Solution
+      status: proved
+    - source: Lemma 4 (lem:structure, balanced positivity and factorization)
+      lean: SharpCubicCodeCompletionPalomar.lemma_4_balanced_positivity_and_orientation
+      module: Solution
+      status: proved
+    - source: Lemma 5 (lem:unary-row, unary row criterion)
+      lean: SharpCubicCodeCompletionPalomar.lemma_5_unary_row_criterion
+      module: Solution
+      status: proved
+    - source: Lemma 6 (lem:chart, soundness)
+      lean: SharpCubicCodeCompletionPalomar.lemma_6_balanced_chart_sound
+      module: Solution
+      status: proved
+    - source: Lemma 6 (lem:chart, completeness)
+      lean: SharpCubicCodeCompletionPalomar.lemma_6_balanced_chart_complete
+      module: Solution
+      status: proved
+    - source: Lemma 6 worked example ({aabb, aabbb, bb})
+      lean: SharpCubicCodeCompletionPalomar.lemma_6_worked_chart_example
+      module: Solution
+      status: proved
+    - source: Proposition 7 (prop:runs, run cutoff and word-length bound)
+      lean: SharpCubicCodeCompletionPalomar.proposition_7_runs_cutoff
+      module: Solution
+      status: proved
+    - source: Theorem 8 (thm:cubic-hardness, unconditional binary cap-3 NP-completeness)
+      lean: SharpCubicCodeCompletionPalomar.theorem_8_binary_cap3_npComplete
+      module: Solution
+      status: proved
+    - source: Theorem 8 (thm:cubic-hardness, binary UD {2,3}-marker promise NP-completeness)
+      lean: SharpCubicCodeCompletionPalomar.theorem_8_binary_cap3_ud_markers23_npComplete
+      module: Solution
+      status: proved
+    - source: Complexity foundations (FinTM2 Cook-Levin Graph 3-Colorability NP-completeness)
+      lean: SharpCubicCodeCompletionPalomar.graph3Colorable_npComplete
+      module: Solution
+      status: proved
