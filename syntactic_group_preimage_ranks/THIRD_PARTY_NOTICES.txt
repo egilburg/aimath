@@ -1,0 +1,18 @@
+The project-created Lean proof files and documentation in this package are
+licensed under CC BY 4.0 (see LICENSE.txt).
+
+This formalization disproves the rank conjecture printed as equation (1) in
+Dominique Perrin and Giuseppina Rindone, "On syntactic groups" (Bull. Belg.
+Math. Soc. Simon Stevin 10, suppl., 2003, pp. 749-759;
+DOI: 10.36045/bbms/1074791330), and proves a sharp binomial upper bound for
+nonempty finite prefix codes together with a simultaneous sharpness family and
+boundary cases. It also cites background context from Jean Berstel, Dominique
+Perrin, and Christophe Reutenauer, "Codes and Automata" (Cambridge University
+Press, 2010; DOI: 10.1017/CBO9781139195768). No external code, downloaded
+files, or copies of cited works are distributed here. Cited works retain their
+own rights and terms.
+
+Lean 4 (v4.37.1) and its standard library are installed separately under their
+own licenses. Mathlib and its public dependencies are fetched at the pinned
+revisions in lake-manifest.json. Mathlib is licensed under Apache 2.0. See the
+pinned dependency sources for their licenses and notices.
