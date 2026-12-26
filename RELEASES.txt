@@ -556,3 +556,24 @@ NP-complete. The length bound counts distinct input words.
 Edition archive: https://github.com/egilburg/aimath/tree/complexity_of_finite_maximal_code_inclusion-r7/complexity_of_finite_maximal_code_inclusion
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/6d122d27bec9326f39a20dcb7895fa683f6b5f57/complexity_of_finite_maximal_code_inclusion
 Claim map: https://github.com/egilburg/aimath/blob/8db55d0841a4f93c57b8b658ddcb3d102094d588/complexity_of_finite_maximal_code_inclusion/verification/CLAIM_MAP.md
+
+2026-12-26-r3 — Analytic laws for recognizable prefix frequencies
+
+The mathematical text, proofs, examples, and literature attributions (Sections
+2–8) carry forward unchanged from r2. This edition moves the Lean development
+from the bundled r2 Lean 4.33.1 supplement to the standalone Lean 4.37.1
+Palomar project on the lean branch (275 tracked .lean files, Mathlib
+58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf). Its 11 compared Comparator
+endpoints in AnalyticPrefixFrequencyLawsPalomar cover Theorem 3.1 (clauses
+1–5, Equations (1)–(6) and (12)), Equation (4) initial-gap weights, joint
+atomic vector laws, analytic mixed moments and integral identities, locally
+holomorphic and entire joint exponential transforms and integral identities,
+and Section 6.2 exact selector-to-source coupling. Strict Audit.lean checks
+all 11 Comparator endpoints alongside all 17 original library declarations
+(28 transitive checks within {propext, Classical.choice, Quot.sound}). All six
+independent Comparator kernels (Lean paranoid, lean4lean, nanoda, con-leche,
+con-ron, Lean default) accepted the proofs (`lake comparator --paranoid`).
+Twelve pages.
+Edition archive: https://github.com/egilburg/aimath/tree/analytic_prefix_frequency_laws-r3/analytic_prefix_frequency_laws
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/3e7de5d662e2ef51fc741d9270158c1cb11fc71d/analytic_prefix_frequency_laws
+Claim map: https://github.com/egilburg/aimath/blob/3e7de5d662e2ef51fc741d9270158c1cb11fc71d/analytic_prefix_frequency_laws/verification/CLAIM_MAP.md

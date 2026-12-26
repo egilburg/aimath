@@ -1,0 +1,81 @@
+{
+  "edition": "public",
+  "revision": "r3",
+  "edition_date": "2026-12-26",
+  "edition_url": "https://github.com/egilburg/aimath/tree/analytic_prefix_frequency_laws-r3/analytic_prefix_frequency_laws",
+  "human_expert_review": {
+    "status": "not_recorded_for_this_edition"
+  },
+  "proof_review": [
+    {
+      "model": "GPT-6 Astra",
+      "role": "Final review of the r2 report (mathematical, attribution, verification, and release claims)",
+      "completed_on": "2026-09-10",
+      "scope": "Complete written report (Sections 2\u20138), prior-art attributions, and Lean 4.33.1 correspondence.",
+      "outcome": "Passed and carried forward verbatim for Sections 2\u20138 into r3.",
+      "target": {
+        "file": "analytic_laws_for_recognizable_prefix_frequencies.tex",
+        "sha256": "51ee5b3d3bb90fe8a084a0acb401a6aa3679a6626f8c25e62b19913f76b4a339",
+        "edition": "r2",
+        "url": "https://github.com/egilburg/aimath/blob/eb0992eb84a3eb2ccb7fd224e2fc486fea9d6f81/analytic_prefix_frequency_laws/analytic_laws_for_recognizable_prefix_frequencies.tex",
+        "correspondence": "Mathematical text, proofs, examples, and literature attributions (Sections 2\u20138) are unchanged from public r2; r3 updates only the title block, canonical disclosure.tex template, deterministic build_report.sh, Lean 4.37.1 bibliography entry, and pinned standalone Lean 4.37.1 verification links."
+      }
+    },
+    {
+      "model": "Automated read-back review subagent",
+      "role": "Independent statement read-back review of the v4.37.1 Palomar port",
+      "completed_on": "2026-12-26",
+      "scope": "Challenge.lean (11 Comparator endpoints), Solution.lean, Audit.lean (28 checks), comparator.json, formalization.yaml, README.md, verification/CLAIM_MAP.md against r2 TeX and PUBLIC_LEAN_FORMAT.",
+      "outcome": "Passed with 0 mathematical or quantifier defects after adding verification/PORT.md and polishing two metadata notes in formalization.yaml."
+    }
+  ],
+  "proof_review_reuse": {
+    "edition": "r2 public",
+    "sha256": "51ee5b3d3bb90fe8a084a0acb401a6aa3679a6626f8c25e62b19913f76b4a339",
+    "url": "https://github.com/egilburg/aimath/blob/eb0992eb84a3eb2ccb7fd224e2fc486fea9d6f81/analytic_prefix_frequency_laws/analytic_laws_for_recognizable_prefix_frequencies.tex",
+    "written_proofs": "Sections 2\u20138 (exposition, Theorem 3.1, Lemmas 4.1\u20134.3, Proposition 5.1, Lemma 5.2, Sections 6\u20137, Examples 8.1\u20138.3) are unchanged from r2 to r3."
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "repository": "egilburg/aimath",
+    "revision": "3e7de5d662e2ef51fc741d9270158c1cb11fc71d",
+    "project_path": "analytic_prefix_frequency_laws",
+    "prior_r2_source_revision": "73edf1d96438cde89dbac16c70106003b35d2f06",
+    "dependency": {
+      "repository": "https://github.com/leanprover-community/mathlib4.git",
+      "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+    },
+    "files_checked": 275,
+    "compared_targets": 11,
+    "audited_declarations": 28,
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "verification": {
+      "clean_challenge_build": "PASS (6,337 jobs, 11 intentional theorem sorrys only)",
+      "clean_full_build": "PASS (7,835 jobs, 0 errors, 0 warnings outside Challenge.lean)",
+      "strict_audit": "PASS (28 transitive axiom checks, all subsets of {propext, Classical.choice, Quot.sound})",
+      "comparator_paranoid": {
+        "status": "PASS",
+        "elapsed_seconds": 564,
+        "kernels": {
+          "lean_paranoid": "accepts",
+          "lean4lean": "accepts (50,729 declarations)",
+          "nanoda": "accepts",
+          "con_leche": "accepts (50,732 declarations; parse 4.8s, check 25.8s, peak RSS 0.40 GiB)",
+          "con_ron": "accepts (50,732 declarations)",
+          "lean_default": "accepts"
+        }
+      },
+      "palomar_validators": {
+        "package_lean_files_checked": 275,
+        "whole_lean_branch_files_checked": 563,
+        "errors": 0,
+        "metadata_schema": "v0.4",
+        "provenance_classification": "source-based / substantive-development"
+      }
+    }
+  }
+}

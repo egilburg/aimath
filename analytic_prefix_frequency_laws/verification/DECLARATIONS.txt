@@ -1,0 +1,474 @@
+# Recorded output of `lake env lean -DwarningAsError=true Audit.lean`
+# Standalone Lean 4.37.1 proof revision: 3e7de5d662e2ef51fc741d9270158c1cb11fc71d
+# Path: analytic_prefix_frequency_laws/Audit.lean (28 transitive axiom checks)
+# All transitive axiom sets are subsets of {propext, Classical.choice, Quot.sound}.
+
+@AnalyticPrefixFrequencyLawsPalomar.exists_commonReset_source_polynomialWord_analytic_atomic_law : ∀ {R : Type u_1}
+  {A : Type u_2} {Q : Type u_3} {I : Type u_4} {J : Type u_5} [inst : CommRing R] [inst_1 : Fintype Q] [DecidableEq Q]
+  [Fintype J] (S : AnalyticPrefixFrequencyLawsPalomar.FiniteStateSource Q A) {f : I → List A → R}
+  (D : (i : I) → AnalyticPrefixFrequencyLawsPalomar.ScalarWordRepresentation R A (f i)) (P : J → MvPolynomial I R),
+  ∃ h,
+    h ≠ [] ∧
+      ∀ (op : (J → Bool) → Bool),
+        ∃ m,
+          (∀ (q : Q) (s : Fin h.length) (ξ : Fin ↑s → S.Selector) (u v : List (Fin h.length → S.Selector)),
+              ↑(m q s ξ u v) ∈ Set.Icc 0 1) ∧
+            ∀ (q : Q) (p : (r : Q) → S.Edge r → ℝ),
+              (∀ (r : Q) (e : S.Edge r), 0 < p r e) →
+                (∀
+                    (u :
+                      AnalyticPrefixFrequencyLawsPalomar.GapWords
+                        (AnalyticPrefixFrequencyLawsPalomar.endoMarkerBlock h)),
+                    AnalyticAt ℝ (fun z => S.sourceBlockBranch h (m q) z u) p) ∧
+                  S.SourceBlockAtomicLaw p h.length (AnalyticPrefixFrequencyLawsPalomar.endoMarkerBlock h) q
+                    (fun w =>
+                      AnalyticPrefixFrequencyLawsPalomar.scalarWordBooleanPredicate op
+                        (fun j w => (MvPolynomial.eval fun i => f i w) (P j)) w)
+                    (S.sourceBlockBranch h (m q) p)
+@AnalyticPrefixFrequencyLawsPalomar.source_atomicLaw_pathwise : ∀ {A : Type u_1} {Q : Type u_2} [inst : Fintype Q]
+  [DecidableEq Q] (S : AnalyticPrefixFrequencyLawsPalomar.FiniteStateSource Q A) (p : (r : Q) → S.Edge r → ℝ),
+  (∀ (r : Q) (e : S.Edge r), 0 < p r e) →
+    ∀ (ell : ℕ) (e : Fin ell → S.Selector) (q : Q) (event : List A → Bool)
+      (D : AnalyticPrefixFrequencyLawsPalomar.GapWords e → ℝ),
+      S.SourceBlockAtomicLaw p ell e q event D →
+        (∀ᵐ (ω : ℕ → S.Selector) ∂S.selectorMeasure p,
+            Filter.Tendsto (fun N => S.pathFrequency q event N ω) Filter.atTop
+              (nhds
+                (D
+                  (AnalyticPrefixFrequencyLawsPalomar.initialMarkerGap e
+                    (AnalyticPrefixFrequencyLawsPalomar.iidBlockPath ell ω))))) ∧
+          Filter.Tendsto
+            (fun N =>
+              ∫ (ω : ℕ → S.Selector),
+                ‖S.pathFrequency q event N ω -
+                    D
+                      (AnalyticPrefixFrequencyLawsPalomar.initialMarkerGap e
+                        (AnalyticPrefixFrequencyLawsPalomar.iidBlockPath ell ω))‖ ∂S.selectorMeasure p)
+            Filter.atTop (nhds 0)
+@AnalyticPrefixFrequencyLawsPalomar.source_atomic_family_simultaneous : ∀ {A : Type u_1} {Q : Type u_2} {K : Type u_3}
+  [inst : Fintype Q] [DecidableEq Q] [Fintype K] (S : AnalyticPrefixFrequencyLawsPalomar.FiniteStateSource Q A)
+  (p : (r : Q) → S.Edge r → ℝ),
+  (∀ (r : Q) (e : S.Edge r), 0 < p r e) →
+    ∀ (ell : ℕ) (e : Fin ell → S.Selector) (q : K → Q) (event : K → List A → Bool)
+      (B : K → AnalyticPrefixFrequencyLawsPalomar.GapWords e → ℝ),
+      (∀ (k : K), S.SourceBlockAtomicLaw p ell e (q k) (event k) (B k)) →
+        ∀ᵐ (ω : ℕ → S.Selector) ∂S.selectorMeasure p,
+          ∀ (k : K),
+            Filter.Tendsto (fun N => S.pathFrequency (q k) (event k) N ω) Filter.atTop
+              (nhds
+                (B k
+                  (AnalyticPrefixFrequencyLawsPalomar.initialMarkerGap e
+                    (AnalyticPrefixFrequencyLawsPalomar.iidBlockPath ell ω))))
+@AnalyticPrefixFrequencyLawsPalomar.sourceInitialGapWeight_properties : ∀ {Q : Type u_1} {A : Type u_2}
+  [inst : Fintype Q] [DecidableEq Q] (S : AnalyticPrefixFrequencyLawsPalomar.FiniteStateSource Q A)
+  (h : List S.Selector),
+  h ≠ [] →
+    ∀ (p : (r : Q) → S.Edge r → ℝ),
+      (∀ (r : Q) (e : S.Edge r), 0 < p r e) →
+        (∀ (u : AnalyticPrefixFrequencyLawsPalomar.GapWords (AnalyticPrefixFrequencyLawsPalomar.endoMarkerBlock h)),
+            (S.selectorMeasure p)
+                {ω |
+                  AnalyticPrefixFrequencyLawsPalomar.initialMarkerGap
+                      (AnalyticPrefixFrequencyLawsPalomar.endoMarkerBlock h)
+                      (AnalyticPrefixFrequencyLawsPalomar.iidBlockPath h.length ω) =
+                    u} =
+              ENNReal.ofReal (S.sourceInitialGapWeight h p u)) ∧
+          (∀ (u : AnalyticPrefixFrequencyLawsPalomar.GapWords (AnalyticPrefixFrequencyLawsPalomar.endoMarkerBlock h)),
+              0 < S.sourceInitialGapWeight h p u) ∧
+            HasSum (S.sourceInitialGapWeight h p) 1 ∧
+              ∀
+                (u :
+                  AnalyticPrefixFrequencyLawsPalomar.GapWords (AnalyticPrefixFrequencyLawsPalomar.endoMarkerBlock h)),
+                AnalyticAt ℝ (fun z => S.sourceInitialGapWeight h z u) p
+@AnalyticPrefixFrequencyLawsPalomar.source_joint_initialBlockGap_law : ∀ {Q : Type u_1} {A : Type u_2} {J : Type u_3}
+  [inst : Fintype Q] [DecidableEq Q] [Fintype J] (S : AnalyticPrefixFrequencyLawsPalomar.FiniteStateSource Q A)
+  (h : List S.Selector),
+  h ≠ [] →
+    ∀ (p : (r : Q) → S.Edge r → ℝ),
+      (∀ (r : Q) (e : S.Edge r), 0 < p r e) →
+        ∀
+          (D :
+            J → AnalyticPrefixFrequencyLawsPalomar.GapWords (AnalyticPrefixFrequencyLawsPalomar.endoMarkerBlock h) → ℝ),
+          MeasureTheory.Measure.map
+              (fun ω j =>
+                D j
+                  (AnalyticPrefixFrequencyLawsPalomar.initialMarkerGap
+                    (AnalyticPrefixFrequencyLawsPalomar.endoMarkerBlock h)
+                    (AnalyticPrefixFrequencyLawsPalomar.iidBlockPath h.length ω)))
+              (S.selectorMeasure p) =
+            MeasureTheory.Measure.sum fun u =>
+              ENNReal.ofReal (S.sourceInitialGapWeight h p u) • MeasureTheory.Measure.dirac fun j => D j u
+@AnalyticPrefixFrequencyLawsPalomar.analyticAt_sourceBlockMixedMoment : ∀ {Q : Type u_1} {A : Type u_2} {J : Type u_3}
+  [inst : Fintype Q] [DecidableEq Q] [inst_2 : Fintype J] (S : AnalyticPrefixFrequencyLawsPalomar.FiniteStateSource Q A)
+  (h : List S.Selector) (m : J → AnalyticPrefixFrequencyLawsPalomar.BlockBranchCoefficients h),
+  (∀ (j : J) (s : Fin h.length) (ξ : Fin ↑s → S.Selector) (u v : List (Fin h.length → S.Selector)),
+      ↑(m j s ξ u v) ∈ Set.Icc 0 1) →
+    ∀ (k : J → ℕ) (p : (r : Q) → S.Edge r → ℝ),
+      (∀ (r : Q) (e : S.Edge r), 0 < p r e) → AnalyticAt ℝ (S.sourceBlockMixedMoment h m k) p
+@AnalyticPrefixFrequencyLawsPalomar.sourceBlockMixedMoment_eq_integral : ∀ {Q : Type u_1} {A : Type u_2} {J : Type u_3}
+  [inst : Fintype Q] [DecidableEq Q] [inst_2 : Fintype J] (S : AnalyticPrefixFrequencyLawsPalomar.FiniteStateSource Q A)
+  (h : List S.Selector),
+  h ≠ [] →
+    ∀ (m : J → AnalyticPrefixFrequencyLawsPalomar.BlockBranchCoefficients h),
+      (∀ (j : J) (s : Fin h.length) (ξ : Fin ↑s → S.Selector) (u v : List (Fin h.length → S.Selector)),
+          ↑(m j s ξ u v) ∈ Set.Icc 0 1) →
+        ∀ (k : J → ℕ) (p : (r : Q) → S.Edge r → ℝ),
+          (∀ (r : Q) (e : S.Edge r), 0 < p r e) →
+            S.sourceBlockMixedMoment h m k p =
+              ∫ (ω : ℕ → S.Selector),
+                ∏ j,
+                  S.sourceBlockBranch h (m j) p
+                      (AnalyticPrefixFrequencyLawsPalomar.initialMarkerGap
+                        (AnalyticPrefixFrequencyLawsPalomar.endoMarkerBlock h)
+                        (AnalyticPrefixFrequencyLawsPalomar.iidBlockPath h.length ω)) ^
+                    k j ∂S.selectorMeasure p
+@AnalyticPrefixFrequencyLawsPalomar.analyticAt_sourceComplexExpTransform : ∀ {Q : Type u_1} {A : Type u_2}
+  {J : Type u_3} [inst : Fintype Q] [DecidableEq Q] [inst_2 : Fintype J]
+  (S : AnalyticPrefixFrequencyLawsPalomar.FiniteStateSource Q A) (h : List S.Selector)
+  (m : J → AnalyticPrefixFrequencyLawsPalomar.BlockBranchCoefficients h),
+  (∀ (j : J) (s : Fin h.length) (ξ : Fin ↑s → S.Selector) (u v : List (Fin h.length → S.Selector)),
+      ↑(m j s ξ u v) ∈ Set.Icc 0 1) →
+    ∀ (p : (r : Q) → S.Edge r → ℝ),
+      (∀ (r : Q) (e : S.Edge r), 0 < p r e) →
+        ∀ (t : J → ℂ),
+          AnalyticAt ℂ (fun zt => S.sourceComplexExpTransform h m zt.1 zt.2) (S.complexifySourceWeights p, t)
+@AnalyticPrefixFrequencyLawsPalomar.sourceComplexExpTransform_entire : ∀ {Q : Type u_1} {A : Type u_2} {J : Type u_3}
+  [inst : Fintype Q] [DecidableEq Q] [inst_2 : Fintype J] (S : AnalyticPrefixFrequencyLawsPalomar.FiniteStateSource Q A)
+  (h : List S.Selector) (m : J → AnalyticPrefixFrequencyLawsPalomar.BlockBranchCoefficients h),
+  (∀ (j : J) (s : Fin h.length) (ξ : Fin ↑s → S.Selector) (u v : List (Fin h.length → S.Selector)),
+      ↑(m j s ξ u v) ∈ Set.Icc 0 1) →
+    ∀ (p : (r : Q) → S.Edge r → ℝ),
+      (∀ (r : Q) (e : S.Edge r), 0 < p r e) →
+        ∀ (t : J → ℂ), AnalyticAt ℂ (S.sourceComplexExpTransform h m (S.complexifySourceWeights p)) t
+@AnalyticPrefixFrequencyLawsPalomar.sourceComplexExpTransform_eq_integral : ∀ {Q : Type u_1} {A : Type u_2}
+  {J : Type u_3} [inst : Fintype Q] [DecidableEq Q] [inst_2 : Fintype J]
+  (S : AnalyticPrefixFrequencyLawsPalomar.FiniteStateSource Q A) (h : List S.Selector),
+  h ≠ [] →
+    ∀ (m : J → AnalyticPrefixFrequencyLawsPalomar.BlockBranchCoefficients h),
+      (∀ (j : J) (s : Fin h.length) (ξ : Fin ↑s → S.Selector) (u v : List (Fin h.length → S.Selector)),
+          ↑(m j s ξ u v) ∈ Set.Icc 0 1) →
+        ∀ (p : (r : Q) → S.Edge r → ℝ),
+          (∀ (r : Q) (e : S.Edge r), 0 < p r e) →
+            ∀ (t : J → ℂ),
+              S.sourceComplexExpTransform h m (S.complexifySourceWeights p) t =
+                ∫ (ω : ℕ → S.Selector),
+                  Complex.exp
+                    (∑ j,
+                      t j *
+                        ↑(S.sourceBlockBranch h (m j) p
+                            (AnalyticPrefixFrequencyLawsPalomar.initialMarkerGap
+                              (AnalyticPrefixFrequencyLawsPalomar.endoMarkerBlock h)
+                              (AnalyticPrefixFrequencyLawsPalomar.iidBlockPath h.length ω)))) ∂S.selectorMeasure p
+@AnalyticPrefixFrequencyLawsPalomar.source_selector_coupling_exact : ∀ {Q : Type u_1} {A : Type u_2} [inst : Fintype Q]
+  (S : AnalyticPrefixFrequencyLawsPalomar.FiniteStateSource Q A) (p : (r : Q) → S.Edge r → ℝ),
+  (∀ (r : Q) (e : S.Edge r), 0 < p r e) →
+    ∀ (F : List A → ℝ) (q : Q) (n : ℕ),
+      ∫ (ω : ℕ → S.Selector), F (S.pathPrefix q n ω) ∂S.selectorMeasure p =
+        S.sourceExpectation (S.normalizedSourceWeights p) F q n
+'AnalyticPrefixFrequencyLawsPalomar.exists_commonReset_source_polynomialWord_analytic_atomic_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AnalyticPrefixFrequencyLawsPalomar.source_atomicLaw_pathwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AnalyticPrefixFrequencyLawsPalomar.source_atomic_family_simultaneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AnalyticPrefixFrequencyLawsPalomar.sourceInitialGapWeight_properties' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AnalyticPrefixFrequencyLawsPalomar.source_joint_initialBlockGap_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AnalyticPrefixFrequencyLawsPalomar.analyticAt_sourceBlockMixedMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AnalyticPrefixFrequencyLawsPalomar.sourceBlockMixedMoment_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AnalyticPrefixFrequencyLawsPalomar.analyticAt_sourceComplexExpTransform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AnalyticPrefixFrequencyLawsPalomar.sourceComplexExpTransform_entire' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AnalyticPrefixFrequencyLawsPalomar.sourceComplexExpTransform_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AnalyticPrefixFrequencyLawsPalomar.source_selector_coupling_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IndependentZeroBlocks.FiniteStateSource.exists_commonReset_source_polynomialWord_analytic_atomic_law : ∀ {R : Type u_1}
+  {A : Type u_2} {Q : Type u_3} {J : Type u_4} [inst : CommRing R] [inst_1 : Fintype Q] [Fintype J]
+  (S : IndependentZeroBlocks.FiniteStateSource Q A) {I : Type u_5} {f : I → List A → R}
+  (D : (i : I) → IndependentZeroBlocks.ScalarWordRepresentation R A (f i)) (P : J → MvPolynomial I R),
+  ∃ h,
+    h ≠ [] ∧
+      ∀ (op : (J → Bool) → Bool),
+        ∃ m,
+          ∃ (hm :
+            ∀ (q : Q) (s : Fin h.length) (ξ : Fin ↑s → S.Selector) (u v : List (Fin h.length → S.Selector)),
+              ↑(m q s ξ u v) ∈ Set.Icc 0 1),
+            ∀ (q : Q) (p : (r : Q) → S.Edge r → ℝ) (hp : ∀ (r : Q) (e : S.Edge r), 0 < p r e),
+              (∀ (u : IndependentZeroBlocks.GapWords (IndependentZeroBlocks.endoMarkerBlock h)),
+                  AnalyticAt ℝ (fun z => S.sourceBlockBranch h (m q) ⋯ z u) p) ∧
+                IndependentZeroBlocks.IIDBlockAtomicLaw (S.normalizedSelectorLaw p hp) h.length
+                  (IndependentZeroBlocks.endoMarkerBlock h)
+                  (fun w =>
+                    IndependentZeroBlocks.scalarWordBooleanPredicate op
+                      (fun j w => (MvPolynomial.eval fun i => f i w) (P j)) (S.transducer.outputWord q w))
+                  (S.sourceBlockBranch h (m q) ⋯ p)
+@IndependentZeroBlocks.FiniteStateSource.source_atomic_family_simultaneous : ∀ {A : Type u_1} {Q : Type u_2}
+  [inst : Fintype Q] {K : Type u_3} [Fintype K] (S : IndependentZeroBlocks.FiniteStateSource Q A)
+  (p : (r : Q) → S.Edge r → ℝ) (hp : ∀ (r : Q) (e : S.Edge r), 0 < p r e) (ell : ℕ) (e : Fin ell → S.Selector)
+  (q : K → Q) (event : K → List A → Bool) (B : K → IndependentZeroBlocks.GapWords e → ℝ),
+  (∀ (k : K),
+      IndependentZeroBlocks.IIDBlockAtomicLaw (S.normalizedSelectorLaw p hp) ell e
+        (fun w => event k (S.transducer.outputWord (q k) w)) (B k)) →
+    ∀ᵐ (ω : ℕ → S.Selector) ∂(S.normalizedSelectorLaw p hp).iidMeasure,
+      ∀ (k : K),
+        Filter.Tendsto (fun N => S.pathFrequency (q k) (event k) N ω) Filter.atTop
+          (nhds (B k (IndependentZeroBlocks.initialMarkerGap e (IndependentZeroBlocks.iidBlockPath ell ω))))
+@IndependentZeroBlocks.FiniteStateSource.source_atomicLaw_pathwise : ∀ {A : Type u_1} {Q : Type u_2} [inst : Fintype Q]
+  (S : IndependentZeroBlocks.FiniteStateSource Q A) (p : (r : Q) → S.Edge r → ℝ)
+  (hp : ∀ (r : Q) (e : S.Edge r), 0 < p r e) (ell : ℕ) (e : Fin ell → S.Selector) (q : Q) (event : List A → Bool)
+  (D : IndependentZeroBlocks.GapWords e → ℝ),
+  IndependentZeroBlocks.IIDBlockAtomicLaw (S.normalizedSelectorLaw p hp) ell e
+      (fun w => event (S.transducer.outputWord q w)) D →
+    (∀ᵐ (ω : ℕ → S.Selector) ∂(S.normalizedSelectorLaw p hp).iidMeasure,
+        Filter.Tendsto (fun N => S.pathFrequency q event N ω) Filter.atTop
+          (nhds (D (IndependentZeroBlocks.initialMarkerGap e (IndependentZeroBlocks.iidBlockPath ell ω))))) ∧
+      Filter.Tendsto
+        (fun N =>
+          ∫ (ω : ℕ → S.Selector),
+            ‖S.pathFrequency q event N ω -
+                D
+                  (IndependentZeroBlocks.initialMarkerGap e
+                    (IndependentZeroBlocks.iidBlockPath ell ω))‖ ∂(S.normalizedSelectorLaw p hp).iidMeasure)
+        Filter.atTop (nhds 0)
+@IndependentZeroBlocks.FiniteStateSource.analyticAt_sourceBlockBranch : ∀ {Q : Type u_1} {A : Type u_2}
+  [inst : Fintype Q] (S : IndependentZeroBlocks.FiniteStateSource Q A) (h : List S.Selector)
+  (m : IndependentZeroBlocks.BlockBranchCoefficients h)
+  (hm :
+    ∀ (s : Fin h.length) (ξ : Fin ↑s → S.Selector) (u v : List (Fin h.length → S.Selector)), ↑(m s ξ u v) ∈ Set.Icc 0 1)
+  (p : (r : Q) → S.Edge r → ℝ),
+  (∀ (r : Q) (e : S.Edge r), 0 < p r e) →
+    ∀ (u : IndependentZeroBlocks.GapWords (IndependentZeroBlocks.endoMarkerBlock h)),
+      AnalyticAt ℝ (fun z => S.sourceBlockBranch h m hm z u) p
+@IndependentZeroBlocks.FiniteStateSource.analyticAt_sourceBlockMixedMoment : ∀ {Q : Type u_1} {A : Type u_2}
+  {J : Type u_3} [inst : Fintype Q] [inst_1 : Fintype J] (S : IndependentZeroBlocks.FiniteStateSource Q A)
+  (h : List S.Selector) (m : J → IndependentZeroBlocks.BlockBranchCoefficients h)
+  (hm :
+    ∀ (j : J) (s : Fin h.length) (ξ : Fin ↑s → S.Selector) (u v : List (Fin h.length → S.Selector)),
+      ↑(m j s ξ u v) ∈ Set.Icc 0 1)
+  (k : J → ℕ) (p : (r : Q) → S.Edge r → ℝ),
+  (∀ (r : Q) (e : S.Edge r), 0 < p r e) → AnalyticAt ℝ (S.sourceBlockMixedMoment h m hm k) p
+@IndependentZeroBlocks.FiniteStateSource.sourceBlockMixedMoment_eq_integral : ∀ {Q : Type u_1} {A : Type u_2}
+  {J : Type u_3} [inst : Fintype Q] [inst_1 : Fintype J] (S : IndependentZeroBlocks.FiniteStateSource Q A)
+  (h : List S.Selector),
+  h ≠ [] →
+    ∀ (m : J → IndependentZeroBlocks.BlockBranchCoefficients h)
+      (hm :
+        ∀ (j : J) (s : Fin h.length) (ξ : Fin ↑s → S.Selector) (u v : List (Fin h.length → S.Selector)),
+          ↑(m j s ξ u v) ∈ Set.Icc 0 1)
+      (k : J → ℕ) (p : (r : Q) → S.Edge r → ℝ) (hp : ∀ (r : Q) (e : S.Edge r), 0 < p r e),
+      S.sourceBlockMixedMoment h m hm k p =
+        ∫ (ω : ℕ → S.Selector),
+          ∏ j,
+            S.sourceBlockBranch h (m j) ⋯ p
+                (IndependentZeroBlocks.initialMarkerGap (IndependentZeroBlocks.endoMarkerBlock h)
+                  (IndependentZeroBlocks.iidBlockPath h.length ω)) ^
+              k j ∂(S.normalizedSelectorLaw p hp).iidMeasure
+@IndependentZeroBlocks.FiniteStateSource.analyticAt_sourceComplexExpTransform : ∀ {Q : Type u_1} {A : Type u_2}
+  {J : Type u_3} [inst : Fintype Q] [inst_1 : Fintype J] (S : IndependentZeroBlocks.FiniteStateSource Q A)
+  (h : List S.Selector) (m : J → IndependentZeroBlocks.BlockBranchCoefficients h)
+  (hm :
+    ∀ (j : J) (s : Fin h.length) (ξ : Fin ↑s → S.Selector) (u v : List (Fin h.length → S.Selector)),
+      ↑(m j s ξ u v) ∈ Set.Icc 0 1)
+  (p : (r : Q) → S.Edge r → ℝ),
+  (∀ (r : Q) (e : S.Edge r), 0 < p r e) →
+    ∀ (t : J → ℂ),
+      AnalyticAt ℂ (fun zt => S.sourceComplexExpTransform h m hm zt.1 zt.2) (S.complexifySourceWeights p, t)
+@IndependentZeroBlocks.FiniteStateSource.sourceComplexExpTransform_entire : ∀ {Q : Type u_1} {A : Type u_2}
+  {J : Type u_3} [inst : Fintype Q] [inst_1 : Fintype J] (S : IndependentZeroBlocks.FiniteStateSource Q A)
+  (h : List S.Selector) (m : J → IndependentZeroBlocks.BlockBranchCoefficients h)
+  (hm :
+    ∀ (j : J) (s : Fin h.length) (ξ : Fin ↑s → S.Selector) (u v : List (Fin h.length → S.Selector)),
+      ↑(m j s ξ u v) ∈ Set.Icc 0 1)
+  (p : (r : Q) → S.Edge r → ℝ),
+  (∀ (r : Q) (e : S.Edge r), 0 < p r e) →
+    ∀ (t : J → ℂ), AnalyticAt ℂ (S.sourceComplexExpTransform h m hm (S.complexifySourceWeights p)) t
+@IndependentZeroBlocks.FiniteStateSource.sourceComplexExpTransform_eq_integral : ∀ {Q : Type u_1} {A : Type u_2}
+  {J : Type u_3} [inst : Fintype Q] [inst_1 : Fintype J] (S : IndependentZeroBlocks.FiniteStateSource Q A)
+  (h : List S.Selector),
+  h ≠ [] →
+    ∀ (m : J → IndependentZeroBlocks.BlockBranchCoefficients h)
+      (hm :
+        ∀ (j : J) (s : Fin h.length) (ξ : Fin ↑s → S.Selector) (u v : List (Fin h.length → S.Selector)),
+          ↑(m j s ξ u v) ∈ Set.Icc 0 1)
+      (p : (r : Q) → S.Edge r → ℝ) (hp : ∀ (r : Q) (e : S.Edge r), 0 < p r e) (t : J → ℂ),
+      S.sourceComplexExpTransform h m hm (S.complexifySourceWeights p) t =
+        ∫ (ω : ℕ → S.Selector),
+          Complex.exp
+            (∑ j,
+              t j *
+                ↑(S.sourceBlockBranch h (m j) ⋯ p
+                    (IndependentZeroBlocks.initialMarkerGap (IndependentZeroBlocks.endoMarkerBlock h)
+                      (IndependentZeroBlocks.iidBlockPath h.length ω)))) ∂(S.normalizedSelectorLaw p hp).iidMeasure
+@IndependentZeroBlocks.FiniteStateSource.analyticAt_sourceInitialGapWeight : ∀ {Q : Type u_1} {A : Type u_2}
+  [inst : Fintype Q] (S : IndependentZeroBlocks.FiniteStateSource Q A) (h : List S.Selector)
+  (p : (r : Q) → S.Edge r → ℝ),
+  (∀ (r : Q) (e : S.Edge r), 0 < p r e) →
+    ∀ (u : IndependentZeroBlocks.GapWords (IndependentZeroBlocks.endoMarkerBlock h)),
+      AnalyticAt ℝ (fun z => S.sourceInitialGapWeight h z u) p
+@IndependentZeroBlocks.FiniteStateSource.hasSum_sourceInitialGapWeight : ∀ {Q : Type u_1} {A : Type u_2}
+  [inst : Fintype Q] (S : IndependentZeroBlocks.FiniteStateSource Q A) (h : List S.Selector)
+  (p : (r : Q) → S.Edge r → ℝ), (∀ (r : Q) (e : S.Edge r), 0 < p r e) → HasSum (S.sourceInitialGapWeight h p) 1
+@IndependentZeroBlocks.FiniteStateSource.sourceInitialGapWeight_probability : ∀ {Q : Type u_1} {A : Type u_2}
+  [inst : Fintype Q] (S : IndependentZeroBlocks.FiniteStateSource Q A) (h : List S.Selector),
+  h ≠ [] →
+    ∀ (p : (r : Q) → S.Edge r → ℝ) (hp : ∀ (r : Q) (e : S.Edge r), 0 < p r e)
+      (u : IndependentZeroBlocks.GapWords (IndependentZeroBlocks.endoMarkerBlock h)),
+      (S.normalizedSelectorLaw p hp).iidMeasure
+          {ω |
+            IndependentZeroBlocks.initialMarkerGap (IndependentZeroBlocks.endoMarkerBlock h)
+                (IndependentZeroBlocks.iidBlockPath h.length ω) =
+              u} =
+        ENNReal.ofReal (S.sourceInitialGapWeight h p u)
+@IndependentZeroBlocks.joint_initialBlockGap_law : ∀ {A : Type u_1} [inst : MeasurableSpace A]
+  [MeasurableSingletonClass A] [inst_2 : Fintype A] [inst_3 : DecidableEq A] {J : Type u_2} [Fintype J]
+  (P : IndependentZeroBlocks.FiniteProbabilityWeights A) (ell : ℕ),
+  0 < ell →
+    ∀ (e : Fin ell → A),
+      0 < (P.blockLaw ell).weight e →
+        ∀ (D : J → IndependentZeroBlocks.GapWords e → ℝ),
+          MeasureTheory.Measure.map
+              (fun ω j => D j (IndependentZeroBlocks.initialMarkerGap e (IndependentZeroBlocks.iidBlockPath ell ω)))
+              P.iidMeasure =
+            MeasureTheory.Measure.sum fun u =>
+              ENNReal.ofReal ((P.blockLaw ell).weight e * IndependentZeroBlocks.wordWeight (P.blockLaw ell).weight ↑u) •
+                MeasureTheory.Measure.dirac fun j => D j u
+@IndependentZeroBlocks.exists_module_oneMarker_atomic_law : ∀ {R : Type u_1} {A : Type u_2} {X : Type u_3}
+  {B : Type u_4} [inst : CommRing R] [inst_1 : AddCommGroup X] [inst_2 : Module R X] [inst_3 : AddCommGroup B]
+  [inst_4 : Module R B] [IsNoetherian R X] [IsNoetherian R (Module.Dual R X)] [IsNoetherian R B]
+  [IsNoetherian R (Module.Dual R B)] [inst_9 : Fintype A] [Nonempty A] [inst_11 : DecidableEq A]
+  [inst_12 : TopologicalSpace A] [DiscreteTopology A] [inst_14 : MeasurableSpace A] [MeasurableSingletonClass A]
+  [BorelSpace A] {d : ℕ} (op : (Fin d → Bool) → Bool) (T : A → Module.End R X) (e : A) (U : B →ₗ[R] X) (V : X →ₗ[R] B),
+  IndependentZeroBlocks.endoWord T [e] = U ∘ₗ V →
+    (∀ (y : List A), Function.Bijective ⇑(IndependentZeroBlocks.compressedReturn T U V y)) →
+      ∀ (left : Fin d → Module.Dual R X) (seed : X),
+        ∃ m,
+          (∀ (u v : List A), ↑(m u v) ∈ Set.Icc 0 1) ∧
+            ∀ (P : IndependentZeroBlocks.FiniteProbabilityWeights A),
+              (∀ (a : A), 0 < P.weight a) →
+                (∀ (u : IndependentZeroBlocks.GapWords e),
+                    IndependentZeroBlocks.oneMarkerBranch e m P.weight u ∈ Set.Icc 0 1) ∧
+                  (∀ᵐ (ω : ℕ → A) ∂P.iidMeasure,
+                      Filter.Tendsto
+                        (fun N =>
+                          IndependentZeroBlocks.stationaryBooleanFrequency IndependentZeroBlocks.digitHead
+                            IndependentZeroBlocks.digitShift
+                            (IndependentZeroBlocks.moduleBooleanCoefficientNonzero op T left seed) N ω)
+                        Filter.atTop
+                        (nhds
+                          (IndependentZeroBlocks.oneMarkerBranch e m P.weight
+                            (IndependentZeroBlocks.initialMarkerGap e ω)))) ∧
+                    Filter.Tendsto
+                        (fun N =>
+                          ∫ (ω : ℕ → A),
+                            ‖IndependentZeroBlocks.stationaryBooleanFrequency IndependentZeroBlocks.digitHead
+                                  IndependentZeroBlocks.digitShift
+                                  (IndependentZeroBlocks.moduleBooleanCoefficientNonzero op T left seed) N ω -
+                                IndependentZeroBlocks.oneMarkerBranch e m P.weight
+                                  (IndependentZeroBlocks.initialMarkerGap e ω)‖ ∂P.iidMeasure)
+                        Filter.atTop (nhds 0) ∧
+                      MeasureTheory.Measure.map
+                          (fun ω =>
+                            IndependentZeroBlocks.oneMarkerBranch e m P.weight
+                              (IndependentZeroBlocks.initialMarkerGap e ω))
+                          P.iidMeasure =
+                        MeasureTheory.Measure.sum fun u =>
+                          ENNReal.ofReal (P.weight e * IndependentZeroBlocks.wordWeight P.weight ↑u) •
+                            MeasureTheory.Measure.dirac (IndependentZeroBlocks.oneMarkerBranch e m P.weight u)
+@Sierpinski.analyticAt_banachWordSeries : ∀ {D : Type u_1} {F : Type u_2} [inst : Fintype D]
+  [inst_1 : NormedAddCommGroup F] [inst_2 : NormedSpace ℂ F] [CompleteSpace F] (c : List D → F),
+  (∀ (w : List D), ‖c w‖ ≤ 1) →
+    ∀ (p : D → ℂ), Sierpinski.finiteL1Norm p < 1 → AnalyticAt ℂ (Sierpinski.banachWordSeries c) p
+@IndependentZeroBlocks.blockComplexMixedMoment_eq_integral : ∀ {A : Type u_1} {J : Type u_2} [inst : MeasurableSpace A]
+  [MeasurableSingletonClass A] [inst_2 : Fintype A] [inst_3 : DecidableEq A] [inst_4 : TopologicalSpace A]
+  [inst_5 : DiscreteTopology A] [inst_6 : Fintype J] (P : IndependentZeroBlocks.FiniteProbabilityWeights A),
+  (∀ (a : A), 0 < P.weight a) →
+    ∀ (h : List A),
+      h ≠ [] →
+        ∀ (m : J → IndependentZeroBlocks.BlockBranchCoefficients h)
+          (hm :
+            ∀ (j : J) (s : Fin h.length) (ξ : Fin ↑s → A) (u v : List (Fin h.length → A)), ↑(m j s ξ u v) ∈ Set.Icc 0 1)
+          (k : J → ℕ),
+          (IndependentZeroBlocks.blockComplexMixedMoment h m hm k fun a => ↑(P.weight a)) =
+            ∫ (ω : ℕ → A),
+              ↑(∏ j,
+                  IndependentZeroBlocks.blockMarkerBranch h.length (IndependentZeroBlocks.endoMarkerBlock h) (m j)
+                      P.weight
+                      (IndependentZeroBlocks.initialMarkerGap (IndependentZeroBlocks.endoMarkerBlock h)
+                        (IndependentZeroBlocks.iidBlockPath h.length ω)) ^
+                    k j) ∂P.iidMeasure
+@IndependentZeroBlocks.blockComplexExpTransform_eq_integral : ∀ {A : Type u_1} {J : Type u_2} [inst : MeasurableSpace A]
+  [MeasurableSingletonClass A] [inst_2 : Fintype A] [inst_3 : DecidableEq A] [inst_4 : TopologicalSpace A]
+  [inst_5 : DiscreteTopology A] [inst_6 : Fintype J] (P : IndependentZeroBlocks.FiniteProbabilityWeights A),
+  (∀ (a : A), 0 < P.weight a) →
+    ∀ (h : List A),
+      h ≠ [] →
+        ∀ (m : J → IndependentZeroBlocks.BlockBranchCoefficients h)
+          (hm :
+            ∀ (j : J) (s : Fin h.length) (ξ : Fin ↑s → A) (u v : List (Fin h.length → A)), ↑(m j s ξ u v) ∈ Set.Icc 0 1)
+          (t : J → ℂ),
+          IndependentZeroBlocks.blockComplexExpTransform h m hm (fun a => ↑(P.weight a)) t =
+            ∫ (ω : ℕ → A),
+              Complex.exp
+                (∑ j,
+                  t j *
+                    ↑(IndependentZeroBlocks.blockMarkerBranch h.length (IndependentZeroBlocks.endoMarkerBlock h) (m j)
+                        P.weight
+                        (IndependentZeroBlocks.initialMarkerGap (IndependentZeroBlocks.endoMarkerBlock h)
+                          (IndependentZeroBlocks.iidBlockPath h.length ω)))) ∂P.iidMeasure
+'IndependentZeroBlocks.FiniteStateSource.exists_commonReset_source_polynomialWord_analytic_atomic_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentZeroBlocks.FiniteStateSource.source_atomic_family_simultaneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentZeroBlocks.FiniteStateSource.source_atomicLaw_pathwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentZeroBlocks.FiniteStateSource.analyticAt_sourceBlockBranch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentZeroBlocks.FiniteStateSource.analyticAt_sourceBlockMixedMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentZeroBlocks.FiniteStateSource.sourceBlockMixedMoment_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentZeroBlocks.FiniteStateSource.analyticAt_sourceComplexExpTransform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentZeroBlocks.FiniteStateSource.sourceComplexExpTransform_entire' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentZeroBlocks.FiniteStateSource.sourceComplexExpTransform_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentZeroBlocks.FiniteStateSource.analyticAt_sourceInitialGapWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentZeroBlocks.FiniteStateSource.hasSum_sourceInitialGapWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentZeroBlocks.FiniteStateSource.sourceInitialGapWeight_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependentZeroBlocks.joint_initialBlockGap_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentZeroBlocks.exists_module_oneMarker_atomic_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski.analyticAt_banachWordSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentZeroBlocks.blockComplexMixedMoment_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentZeroBlocks.blockComplexExpTransform_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
