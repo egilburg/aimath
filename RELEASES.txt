@@ -524,6 +524,20 @@ and extends the Frobenius exclusion in 5c to finite maximal prefix codes.
 The degree-three example comes from the book. Written proofs, eight pages.
 Edition archive: https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r1/groups_of_codes_question_5
 
+2026-12-26-r2 — Groups of codes: Local degree and the Frobenius question
+
+Links the standalone Lean 4.37.1 / Palomar formalization on the lean branch
+for all mathematical results of r1 (Theorems A and B, empty-code exception
+and binary sharpness family X_d, flower-to-decoder group identification,
+Kraft–McMillan maximality, Frobenius exclusion for degree d ≥ 4 including
+D_5, and the book's 9-word degree-three maximal bifix S_3 code). Exposes
+8 unfolded Comparator targets in GroupsOfCodesQuestion5Palomar (27 transitive
+standard-axiom checks in Audit.lean) verified across all six independent
+Comparator kernels (`lake comparator --paranoid`). Eight pages.
+Edition archive: https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r2/groups_of_codes_question_5
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5
+Claim map: https://github.com/egilburg/aimath/blob/095c979def29af7ffeb7a8e9b423596fd80494d9/groups_of_codes_question_5/verification/CLAIM_MAP.md
+
 2026-12-26-r7 — The Complexity of Finite Maximal Code Inclusion
 
 The mathematical text and proofs carry forward from r6. This edition links

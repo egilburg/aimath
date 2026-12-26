@@ -1,12 +1,12 @@
 {
   "title": "Groups of codes: Local degree and the Frobenius question",
   "publication_id": "groups_of_codes_question_5",
-  "version": "r1",
+  "version": "r2",
   "date": "2026-12-26",
   "source": "https://github.com/egilburg/aimath",
-  "tag": "groups_of_codes_question_5-r1",
-  "edition_url": "https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r1/groups_of_codes_question_5",
-  "pdf_url": "https://github.com/egilburg/aimath/blob/groups_of_codes_question_5-r1/groups_of_codes_question_5/groups_of_codes_question_5.pdf",
+  "tag": "groups_of_codes_question_5-r2",
+  "edition_url": "https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r2/groups_of_codes_question_5",
+  "pdf_url": "https://github.com/egilburg/aimath/blob/groups_of_codes_question_5-r2/groups_of_codes_question_5/groups_of_codes_question_5.pdf",
   "manuscript": "groups_of_codes_question_5.pdf",
   "editable_source": "groups_of_codes_question_5.tex",
   "pages": 8,
@@ -20,18 +20,35 @@
       "result": "passed",
       "scope": "Theorems A and B, sharpness and the scope of the withdrawal in 5a."
     },
+    "formal_verification": {
+      "checked_on": "2026-12-26",
+      "method": "Standalone Lean 4.37.1 / Palomar formalization (GroupsOfCodesQuestion5Palomar), Audit.lean (-DwarningAsError=true, 27 standard-axiom checks), and sandboxed lake comparator --paranoid across six independent kernels.",
+      "result": "passed",
+      "scope": "All 8 Comparator targets (Sections 2–10) and 19 internal supporting lemmas."
+    },
     "reported_review": "The submitter reported on 26 December 2026 that Gemini Neon passed the eight-page report in its proof review and prior-art check. The review date and search details were not supplied.",
-    "limits": "AI review and finite checks do not establish correctness or priority. No professional peer review or formal verification is claimed."
+    "limits": "Lean verification establishes only the encoded propositions from their encoded assumptions in the recorded environment; it does not by itself verify the prose, interpretation, literature coverage, novelty, or significance. No independent professional human peer review is claimed."
   },
-  "formal_verification": false,
+  "formal_verification": true,
+  "formalization": {
+    "project": "https://github.com/egilburg/aimath/tree/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5",
+    "revision": "6e6ceef650299e8ad0dd7df7f6f084a0cd89e628",
+    "claim_map": "https://github.com/egilburg/aimath/blob/095c979def29af7ffeb7a8e9b423596fd80494d9/groups_of_codes_question_5/verification/CLAIM_MAP.md",
+    "verification": "https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/verification/PORT.md",
+    "proof_hashes": "https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/verification/PROOF_SHA256SUMS",
+    "lean": "leanprover/lean4:v4.37.1",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "comparator_path": "groups_of_codes_question_5/comparator.json",
+    "documentation_revision": "095c979def29af7ffeb7a8e9b423596fd80494d9"
+  },
   "verification": "verification/PROVENANCE.json",
   "claim_map": "verification/CLAIM_MAP.txt",
   "inventory_scope": "All files except PUBLICATION.json and SHA256SUMS. SHA256SUMS additionally covers PUBLICATION.json.",
   "files": [
     {
       "path": "CORRECTIONS.txt",
-      "bytes": 679,
-      "sha256": "30b3cd0ab10fc683e1d2cbccf3b203338a55a98425e677a030d34f69d7ef8d69",
+      "bytes": 762,
+      "sha256": "e78f2265de2bbc30066c0c988d7af69b14e8c5f874d66c5f408a2eb9dfd6336d",
       "mode": "100644"
     },
     {
@@ -42,14 +59,14 @@
     },
     {
       "path": "README.txt",
-      "bytes": 2483,
-      "sha256": "b3332a7e1c3ef64f814cab97e86363e52ed410d976153701cfda04956128c6fb",
+      "bytes": 3477,
+      "sha256": "7b333e7fe1615bad71bcb57215a2693f7fa4c2840f9b321a847f01054ef158a7",
       "mode": "100644"
     },
     {
       "path": "citation.bib",
-      "bytes": 364,
-      "sha256": "6bb137d0b8ddb4d812405d8c638c63921a4b34688ea5c940998f6e262ac5b701",
+      "bytes": 400,
+      "sha256": "33f52a7ec1068b26c931d658ae6256d206ea3ccf6250beb6c670ec0d51aa56df",
       "mode": "100644"
     },
     {
@@ -60,26 +77,26 @@
     },
     {
       "path": "groups_of_codes_question_5.pdf",
-      "bytes": 190550,
-      "sha256": "f84b5438db105fb6d2599a1a9bfc2b91d6686f55fb33fcdf309d5ca23b192987",
+      "bytes": 217039,
+      "sha256": "81ee14533b965e87d40f7526753394ac1ed4e295e064d21a289272e2ad678a96",
       "mode": "100644"
     },
     {
       "path": "groups_of_codes_question_5.tex",
-      "bytes": 32501,
-      "sha256": "d3f0dadefab7c38a83233a843043b343fa33d6b5632c880d9cbae387d4589d96",
+      "bytes": 34321,
+      "sha256": "84fa3685b623013f4870a4ef6ea05ef0e0aa07e01c9ebbce0efc8d96e22f95cf",
       "mode": "100644"
     },
     {
       "path": "verification/CLAIM_MAP.txt",
-      "bytes": 1939,
-      "sha256": "72038312ea280d77c577cd3bd472dcc42d3ccd669147b6f1fcacf72dabb89522",
+      "bytes": 4083,
+      "sha256": "9c515ddb9214c564e267f587f1542263ef4ad157318146116e7d36707208fe92",
       "mode": "100644"
     },
     {
       "path": "verification/PROVENANCE.json",
-      "bytes": 2556,
-      "sha256": "aa840b41bc10daaa8566e61f4decc415324568b954e8b165d248334f040b9d85",
+      "bytes": 4969,
+      "sha256": "cdf343e6b4b2827f3bb7da815c49d38df46a522de0f8fd384f208eba9285632a",
       "mode": "100644"
     }
   ]
