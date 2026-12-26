@@ -1,0 +1,79 @@
+{
+  "title": "Preimage ranks of syntactic groups: A counterexample and a sharp bound for finite prefix codes",
+  "publication_id": "syntactic_group_preimage_ranks",
+  "version": "r1",
+  "date": "2026-12-26",
+  "edition_url": "https://github.com/egilburg/aimath/tree/syntactic_group_preimage_ranks-r1/syntactic_group_preimage_ranks",
+  "checked_on": "2026-12-26",
+  "written_review": {
+    "checked_on": "2026-12-26",
+    "method": "Astra and Gemini Neon assisted with mathematical development and cross-checking. An independent read-back review verified all 8 Lean Comparator statements and documentation against the report text with zero blockers.",
+    "result": "passed",
+    "scope": "Sections 2-5 (faithful local action, 5-word counterexample, sharp prefix-code upper bound and minimality for noncyclic G = H, simultaneous sharpness family X_m, X_4 instance, and boundary cases)."
+  },
+  "formal_verification": {
+    "checked_on": "2026-12-26",
+    "project_url": "https://github.com/egilburg/aimath/tree/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks",
+    "revision": "401fd10466ba94045a21e1b87850ec7182e8fa2d",
+    "claim_map_url": "https://github.com/egilburg/aimath/blob/76b5acd213c81fdbe35384dd6541846d6ab2e5c2/syntactic_group_preimage_ranks/verification/CLAIM_MAP.md",
+    "port_url": "https://github.com/egilburg/aimath/blob/76b5acd213c81fdbe35384dd6541846d6ab2e5c2/syntactic_group_preimage_ranks/verification/PORT.md",
+    "proof_hashes_url": "https://github.com/egilburg/aimath/blob/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks/verification/PROOF_SHA256SUMS",
+    "comparator_path": "syntactic_group_preimage_ranks/comparator.json",
+    "lean": "leanprover/lean4:v4.37.1",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "package": "SyntacticGroupPreimageRanksPalomar",
+    "comparator_targets": 8,
+    "audited_declarations": 33,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernels": [
+      "Lean paranoid (accepted)",
+      "lean4lean (accepted, 11729 declarations)",
+      "nanoda (accepted)",
+      "con-leche (accepted, 11732 declarations, --verified)",
+      "con-ron (accepted, 11732 declarations, --verified)",
+      "Lean default (accepted)"
+    ],
+    "result": "passed",
+    "scope": "All 8 Comparator targets in Challenge.lean / Solution.lean (Sections 2-5: syntactic monoid and faithful local action, 5-word binary bifix counterexample with r_H = 3 and 4 < 6, graph rank and Schreier's formula, sharp prefix-code upper bound, minimality for noncyclic G = H, simultaneous sharpness family X_m for m >= 2, X_4 instance with r_H = 5, and boundary sharpness cases m = d = 1 and d > m >= 0) plus 25 supporting internal lemmas in Audit.lean.",
+    "documentation_revision": "76b5acd213c81fdbe35384dd6541846d6ab2e5c2",
+    "method": "Lean 4.37.1. Matched unchanged sources and build configuration to the full build, 33 transitive axiom checks and six-kernel Comparator results for the eight targets. Independently rebuilt Challenge and checked the statements against the report."
+  },
+  "limits": "Lean verification establishes only the encoded propositions from their encoded assumptions in the recorded environment; it does not by itself verify the prose, interpretation, literature coverage, novelty, or significance. No independent professional human peer review is claimed.",
+  "inputs": [
+    {
+      "path": "disclosure.tex",
+      "bytes": 1190,
+      "sha256": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+      "mode": "100644"
+    },
+    {
+      "path": "syntactic_group_preimage_ranks.tex",
+      "bytes": 19635,
+      "sha256": "3e094fd5de4c7e790837e2924aaafab1521b64fcc6435935a890a5cfc02e8737",
+      "mode": "100644"
+    }
+  ],
+  "output": {
+    "path": "syntactic_group_preimage_ranks.pdf",
+    "bytes": 230118,
+    "sha256": "0755c83f5a371a1ecc7008d4989c9f40a5330f62d4b6fe1da5065ae3c0017822",
+    "mode": "100644"
+  },
+  "build": {
+    "toolchain": [
+      "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)"
+    ],
+    "commands": [
+      "mkdir -p build",
+      "TZ=UTC SOURCE_DATE_EPOCH=1798243200 FORCE_SOURCE_DATE=1 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build syntactic_group_preimage_ranks.tex",
+      "TZ=UTC SOURCE_DATE_EPOCH=1798243200 FORCE_SOURCE_DATE=1 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build syntactic_group_preimage_ranks.tex"
+    ],
+    "result": "Two clean builds in separate directories produced identical four-page A4 PDFs (0755c83f5a371a1ecc7008d4989c9f40a5330f62d4b6fe1da5065ae3c0017822, 230118 bytes). Empty Author field. No second-pass warnings or overfull boxes. Inspected all four pages and checked the 11 distinct embedded links.",
+    "environment": "UTC, fixed source date for pdfTeX, standard TeX Live installation. No modified TeX packages."
+  },
+  "additional_checks": "Replayed the finite checks for the counterexample and sharpness family. In X_3, the preimage ranks for S_3 and A_3 are respectively 2 and 3. This specialization illustrates the qualification G = H in the minimality claim."
+}

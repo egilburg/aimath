@@ -1,0 +1,13 @@
+Corrections to Preimage ranks of syntactic groups: A counterexample and a sharp bound for finite prefix codes
+Revision r1, 26 December 2026
+https://github.com/egilburg/aimath/tree/syntactic_group_preimage_ranks-r1/syntactic_group_preimage_ranks
+
+Open a correction issue at https://github.com/egilburg/aimath/issues.
+Give the edition tag syntactic_group_preimage_ranks-r1, the page and claim or
+equation, the proposed correction and supporting reasoning or evidence.
+For a build problem include the command, tool versions and relevant output.
+
+Use RELEASES.txt in the repository root to check for later editions.
+A correction to the paper will receive a new revision and archive link.
+This r1 tag is the initial public edition and links the standalone
+Lean 4.37.1 proof on the lean branch.
