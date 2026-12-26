@@ -1,0 +1,29 @@
+Third-party notices
+
+The project-controlled Lean source files, metadata, and verification notes in
+this directory are distributed under CC BY 4.0. LICENSE.txt contains the full
+legal code. It does not relicense external dependencies or assert ownership of
+prior mathematics.
+
+No compiler binary, Mathlib checkout, dependency cache, or third-party research
+PDF is bundled in this directory.
+
+Upstream dependencies (separately fetched at the pins declared in
+lean-toolchain and lake-manifest.json):
+- Lean 4 (v4.37.1): Apache-2.0 with bundled-component notices
+  (https://github.com/leanprover/lean4)
+- mathlib4 (58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) and its pinned
+  transitive Lake dependencies (batteries, aesop, Qq, proofwidgets,
+  importGraph, plausible, LeanSearchClient, Cli): retain their respective
+  upstream licenses in their upstream distributions.
+
+Mathematical attribution:
+- Finite linear representations and their algebraic closure constructions are
+  classical in weighted automata and rational-series theory (Schützenberger,
+  1961).
+- Weak almost periodicity and the double-limit compactness criterion follow
+  Eberlein (1949), Grothendieck (1952), and Sine (1974).
+- Parameter-independent rational invariant means on stable sets follow Conant
+  (2021), Corollary 4.15.
+- Standard finite-length Artinian module theory and martingale/upward-Lévy
+  foundations follow the Stacks Project (Tag 00JB) and Durrett (2019).

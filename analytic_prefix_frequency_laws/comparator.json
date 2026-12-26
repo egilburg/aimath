@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AnalyticPrefixFrequencyLawsPalomar.exists_commonReset_source_polynomialWord_analytic_atomic_law",
+    "AnalyticPrefixFrequencyLawsPalomar.source_atomicLaw_pathwise",
+    "AnalyticPrefixFrequencyLawsPalomar.source_atomic_family_simultaneous",
+    "AnalyticPrefixFrequencyLawsPalomar.sourceInitialGapWeight_properties",
+    "AnalyticPrefixFrequencyLawsPalomar.source_joint_initialBlockGap_law",
+    "AnalyticPrefixFrequencyLawsPalomar.analyticAt_sourceBlockMixedMoment",
+    "AnalyticPrefixFrequencyLawsPalomar.sourceBlockMixedMoment_eq_integral",
+    "AnalyticPrefixFrequencyLawsPalomar.analyticAt_sourceComplexExpTransform",
+    "AnalyticPrefixFrequencyLawsPalomar.sourceComplexExpTransform_entire",
+    "AnalyticPrefixFrequencyLawsPalomar.sourceComplexExpTransform_eq_integral",
+    "AnalyticPrefixFrequencyLawsPalomar.source_selector_coupling_exact"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
