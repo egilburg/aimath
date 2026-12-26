@@ -6,13 +6,13 @@ https://github.com/egilburg/aimath/tree/6618fcad867854266aa48a7623b17df68ffc05c0
 
 Build and audit instructions are in BUILD_AND_AUDITS.txt. The full markdown
 claim map and port notes are in the Lean project:
-https://github.com/egilburg/aimath/blob/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion/verification/CLAIM_MAP.md
-https://github.com/egilburg/aimath/blob/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion/verification/PORT.md
+https://github.com/egilburg/aimath/blob/f91599c05c9f5866953004e13bb40b0cc7e04310/sharp_cubic_code_completion/verification/CLAIM_MAP.md
+https://github.com/egilburg/aimath/blob/f91599c05c9f5866953004e13bb40b0cc7e04310/sharp_cubic_code_completion/verification/PORT.md
 
 All 19 Comparator endpoints live in namespace SharpCubicCodeCompletionPalomar
 (Challenge.lean / Solution.lean) and are listed in comparator.json. Audit.lean
 checks all 101 declarations (19 Comparator endpoints + 78 original r4
-Audit.lean declarations + 4 ReviewChecks.lean declarations) strictly within
+Audit.lean declarations + 4 ReviewChecks.lean declarations) using only axioms from
 {propext, Classical.choice, Quot.sound}.
 
 Theorem 1. Order selection
@@ -22,9 +22,9 @@ Theorem 1. Order selection
   ({a^H bb, bb a^{H-1}}, with 2 <= H guarding minimality, matching
   SharpCubicCodeCompletion.sharp_cap2_multiword_order_2H)
 - SharpCubicCodeCompletionPalomar.theorem_1_decidable_reconstruct
-  (Prop-level finite witness existence in Challenge.lean; computable
-  solveCap3, solveCap3Alpha, and decidable_hasCapCompletion3 are audited
-  directly in Audit.lean Part B)
+  (Prop-level finite witness existence in Challenge.lean. The proof uses solveCap3.
+  Part B checks the soundness and success criteria of solveCap3 and
+  solveCap3Alpha, plus decidable_hasCapCompletion3.)
 
 Theorem 2. Singleton classification
 - SharpCubicCodeCompletionPalomar.theorem_2_singleton_classification
@@ -48,8 +48,7 @@ lemma_6_balanced_chart_complete.)
 Lemma 5. Unary row criterion
 - SharpCubicCodeCompletionPalomar.lemma_5_unary_row_criterion
 (Finite-set vs. bounded nodup-list solution existence in Challenge.lean;
-computable solveUnaryRow and UnaryRowEq details are audited in Audit.lean
-Part B.)
+Part B checks lem_unary_row and solveUnaryRow_sound for solveUnaryRow.)
 
 Lemma 6. Balanced row criterion
 - SharpCubicCodeCompletionPalomar.lemma_6_balanced_chart_sound

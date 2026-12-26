@@ -16,11 +16,12 @@
   "formalization": {
     "project": "https://github.com/egilburg/aimath/tree/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion",
     "revision": "6618fcad867854266aa48a7623b17df68ffc05c0",
-    "claim_map": "https://github.com/egilburg/aimath/blob/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion/verification/CLAIM_MAP.md",
-    "verification": "https://github.com/egilburg/aimath/blob/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion/verification/PORT.md",
+    "claim_map": "https://github.com/egilburg/aimath/blob/f91599c05c9f5866953004e13bb40b0cc7e04310/sharp_cubic_code_completion/verification/CLAIM_MAP.md",
+    "verification": "https://github.com/egilburg/aimath/blob/f91599c05c9f5866953004e13bb40b0cc7e04310/sharp_cubic_code_completion/verification/PORT.md",
     "lean": "leanprover/lean4:v4.37.1",
     "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
     "proof_hashes": "https://github.com/egilburg/aimath/blob/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion/verification/PROOF_SHA256SUMS",
-    "comparator_path": "sharp_cubic_code_completion/comparator.json"
+    "comparator_path": "sharp_cubic_code_completion/comparator.json",
+    "documentation_revision": "f91599c05c9f5866953004e13bb40b0cc7e04310"
   }
 }

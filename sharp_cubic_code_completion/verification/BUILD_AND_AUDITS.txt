@@ -25,8 +25,8 @@ From that project directory (on Linux with bubblewrap for Comparator), run:
 See verification/DECLARATIONS.txt for the recorded 101-declaration Audit.lean
 output and verification/CLAIM_MAP.txt for correspondence to the report. The
 detailed standalone claim map and port notes live in the Lean project at:
-https://github.com/egilburg/aimath/blob/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion/verification/CLAIM_MAP.md
-https://github.com/egilburg/aimath/blob/6618fcad867854266aa48a7623b17df68ffc05c0/sharp_cubic_code_completion/verification/PORT.md
+https://github.com/egilburg/aimath/blob/f91599c05c9f5866953004e13bb40b0cc7e04310/sharp_cubic_code_completion/verification/CLAIM_MAP.md
+https://github.com/egilburg/aimath/blob/f91599c05c9f5866953004e13bb40b0cc7e04310/sharp_cubic_code_completion/verification/PORT.md
 
 Run the independent finite Python controls from verification/:
 

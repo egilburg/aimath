@@ -24,6 +24,12 @@
       "recorded_on": "2026-11-20",
       "scope": "Algebra and hardness proofs. Subsequent review covered the generalized singleton statement.",
       "outcome": "Checked the indicated mathematical arguments."
+    },
+    {
+      "role": "Automated review of the r5 port and statement correspondence",
+      "completed_on": "2026-12-26",
+      "scope": "The eight numbered results, quantitative bounds, algorithms, input conventions and the promise-preserving binary hardness reduction.",
+      "outcome": "Checked the definitions, all 19 statement pairs, both exports, all 101 audit results and six kernel acceptances. Rebuilt the final Challenge in isolation. The 43 Lean sources match the pinned proof. Only the descriptive root name changed in the Lake manifest. All nine dependency entries match."
     }
   ],
   "human_expert_review": {
@@ -39,7 +45,7 @@
     "mathlib_revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
     "method": "Clean Challenge and full builds with LAKE_ARTIFACT_CACHE=false (0 errors, 0 warnings outside Challenge.lean), Audit.lean with -DwarningAsError=true (101 declarations), and sandboxed lake comparator --paranoid across all 6 independent kernels (696s, peak system mem 1,667 MiB, peak swap 26 MiB, peak tracked kernel RSS 592.5 MiB).",
     "scope": "Theorems 1–3 and 8, Lemmas 4–6, Proposition 7, the Section 7 certificate bound, cap-2 multiword sharpness, worked chart example, nonempty-alphabet review theorems, and unconditional FinTM2 Cook–Levin NP-completeness of Graph3ColorableLanguage.",
-    "limits": "The complexity claims use explicitly spelled alphabets and words under Turing.FinTM2. theorem_1_decidable_reconstruct states Prop-level witness existence and lemma_5_unary_row_criterion states bounded nodup-list equivalence; the computable solvers solveCap3, solveCap3Alpha, decidable_hasCapCompletion3, and solveUnaryRow are audited directly in Audit.lean Part B. See CLAIM_MAP.md and PORT.md for all five read-back review scope notes. Capped and unrestricted completion remain distinct questions.",
+    "limits": "The complexity claims assume explicitly spelled alphabets and words under Turing.FinTM2. Theorem 1 compares witness existence in Prop. Its proof uses solveCap3. Lemma 5 compares bounded list and finite-set solution existence. Part B checks the soundness and success criteria of solveCap3 and solveCap3Alpha, decidable_hasCapCompletion3, lem_unary_row and solveUnaryRow_sound. See the claim map for the remaining scope distinctions. Capped and unrestricted completion are distinct problems.",
     "allowed_and_observed_axioms": [
       "Classical.choice",
       "Quot.sound",
@@ -167,7 +173,8 @@
     },
     "instructions": "verification/BUILD_AND_AUDITS.txt",
     "claim_map": "verification/CLAIM_MAP.txt",
-    "declarations_log": "verification/DECLARATIONS.txt"
+    "declarations_log": "verification/DECLARATIONS.txt",
+    "documentation_revision": "f91599c05c9f5866953004e13bb40b0cc7e04310"
   },
   "computational_checks": {
     "status": "passed",
@@ -185,12 +192,12 @@
   "artifact_validation": {
     "checked_on": "2026-12-26",
     "tools": [
-      "pdfTeX 1.40.25",
-      "Poppler"
+      "pdfTeX 1.40.26",
+      "PyMuPDF"
     ],
-    "result": "Two clean deterministic builds reproduce this 14-page PDF with empty Author metadata and zero pass-2 warnings or overfull boxes. Pages 1–3 were visually inspected. All 26 embedded PDF URIs were checked with zero stale r4, v4.33, or private links.",
-    "report_sha256": "eff7728dc37402cb8c9a3f2351120a4107a9991f27d00c982313b17c44673d3b",
-    "tex_sha256": "82c5be66b25a4726a2b14fcbce836cc1bb1a726912ad793e6c5b89f1ecbcf7b4",
+    "result": "Two isolated builds produced identical 14-page PDFs with empty Author metadata and no final-pass warnings or overfull boxes. Text and rendering match the initial r5 on every page. The 26 distinct URI destinations include the corrected claim map and project guide.",
+    "report_sha256": "5c90133f338d2501a8b659a6ec6d60e30a1a057e206c0196125e8bfdd14b299a",
+    "tex_sha256": "b22c55aaacb32129ac976a0079300da25aabb888017114b32b9d6a7ec1152c44",
     "source_closure": "verification/source_closure.json"
   }
 }
