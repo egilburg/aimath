@@ -14,10 +14,12 @@ project:
     one-marker rewrite cycles (Section 3), the 12-marker PCP reduction,
     homogeneous binary encoding, and Corollary 4 showing no computable relation
     degree bound (Section 4 and Appendix A), the binary quadratic classification
-    with ambient-filtered free bases and characteristic-two finite
-    presentability/rationality decision (Section 5), Proposition 5 on canonical
-    core relations, reciprocal Hilbert series, and the minimal four-rule
-    example, Proposition 6 on one-marker presentations and their binary cubic
+    with free bases adapted to the ambient filtration, decidability of finite
+    presentability over effective fields, and rationality of the filtered
+    Hilbert series over any field (Section 5), Proposition 5 on canonical
+    core relations, reciprocal Hilbert series, and a minimal presentation
+    with one relation for the four-rule example, Proposition 6 on
+    one-marker presentations and their binary cubic
     specialization (Section 7), and Theorem 2 establishing Σ⁰₂-completeness and
     nonfree-promised separation of finite presentability, Hilbert-series
     rationality, and Hilbert-series algebraicity (Section 8 and Appendix B).
