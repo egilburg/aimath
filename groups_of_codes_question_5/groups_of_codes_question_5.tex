@@ -33,7 +33,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\color{teal}\bfseries GROUPS OF CODES}
 \fancyhead[R]{\small\color{muted}\partnamehere}
-\fancyfoot[L]{\small\color{muted}Revision r1\quad\textbar\quad 26 December 2026}
+\fancyfoot[L]{\small\color{muted}Revision r2\quad\textbar\quad 26 December 2026}
 \fancyfoot[R]{\small\color{ink}\bfseries\thepage\enspace\textcolor{ruleline}{/}\enspace\pageref*{LastPage}}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{ruleline}\leaders\hrule height .6pt\hfill}}
 \fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
@@ -53,6 +53,7 @@
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{4pt}
 \thispagestyle{opening}
+\enlargethispage{12pt}
 {\color{teal}\bfseries\small QUESTION 5\quad\textbar\quad CODES AND AUTOMATA}\par
 \vspace{1pt}
 {\fontsize{29}{33}\selectfont\bfseries\color{ink}Groups of codes\par}
@@ -60,8 +61,10 @@
 \par}
 \vspace{1pt}
 Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\par
-{\small\color{muted}Revision r1\enspace\textperiodcentered\enspace 26 December 2026\enspace\textperiodcentered\enspace\href{https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r1/groups_of_codes_question_5}{Archived edition}\par}
-\vspace{-4pt}\textcolor{teal}{\rule{\linewidth}{1.1pt}}\par
+{\small\color{muted}Revision r2\enspace\textperiodcentered\enspace 26 December 2026\enspace\textperiodcentered\enspace\href{https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r2/groups_of_codes_question_5}{Archived edition}\enspace\textperiodcentered\enspace\href{https://github.com/egilburg/aimath/tree/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5}{Lean proof}\enspace\textperiodcentered\enspace\href{https://github.com/egilburg/aimath/blob/095c979def29af7ffeb7a8e9b423596fd80494d9/groups_of_codes_question_5/verification/CLAIM_MAP.md}{Claim map}\par}
+\vspace{-6pt}\textcolor{teal}{\rule{\linewidth}{1.1pt}}\par
+\newcommand{\ReportAIAttribution}{Astra, Gemini Neon, and Antigravity assisted with proofs, checks, and Lean~4.37.1 formalization.}
+\newcommand{\ReportLeanVerified}{}
 \input{disclosure}
 
 \section*{Abstract}
@@ -589,11 +592,22 @@ bijectively onto its own, giving minimum rank three. On the \(a\)-cycle,
 Transpositions fix one point and three-cycles fix none, so the action
 is Frobenius.
 
+\enlargethispage{14pt}
+{\small\lead{Lean verification.} The \href{https://github.com/egilburg/aimath/tree/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5}{standalone Lean~4.37.1 proof}
+(\texttt{GroupsOfCodesQuestion5Palomar}) unconditionally checks Theorems~A and~B, both sharpness families, flower--decoder identification, and Kraft--McMillan maximality via
+\href{https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/Challenge.lean}{\texttt{Challenge.lean}},
+\href{https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/Solution.lean}{\texttt{Solution.lean}} (\(8\) targets),
+\href{https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/Audit.lean}{\texttt{Audit.lean}} (\(27\) standard-axiom checks),
+and sandboxed \texttt{lake comparator {-}{-}paranoid} across six kernels; see the
+\href{https://github.com/egilburg/aimath/blob/095c979def29af7ffeb7a8e9b423596fd80494d9/groups_of_codes_question_5/verification/CLAIM_MAP.md}{claim map}
+and \href{https://github.com/egilburg/aimath/blob/6e6ceef650299e8ad0dd7df7f6f084a0cd89e628/groups_of_codes_question_5/README.md}{project guide}.\par}
+
+\vspace{-3pt}
 \renewcommand{\refname}{References}
 \begingroup
 \small
 \begin{thebibliography}{9}
-\setlength{\itemsep}{3pt}
+\setlength{\itemsep}{2pt}
 \bibitem{BPR} J. Berstel, D. Perrin and C. Reutenauer.
 \href{https://doi.org/10.1017/CBO9781139195768}{\emph{Codes and Automata}}.
 Cambridge University Press, 2010, p.~592.

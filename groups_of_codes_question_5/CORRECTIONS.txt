@@ -1,12 +1,13 @@
 Corrections to Groups of codes: Local degree and the Frobenius question
-Revision r1, 26 December 2026
-https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r1/groups_of_codes_question_5
+Revision r2, 26 December 2026
+https://github.com/egilburg/aimath/tree/groups_of_codes_question_5-r2/groups_of_codes_question_5
 
 Open a correction issue at https://github.com/egilburg/aimath/issues.
-Give the edition tag groups_of_codes_question_5-r1, the page and claim or
+Give the edition tag groups_of_codes_question_5-r2, the page and claim or
 equation, the proposed correction and supporting reasoning or evidence.
 For a build problem include the command, tool versions and relevant output.
 
 Use RELEASES.txt in the repository root to check for later editions.
 A correction to the paper will receive a new revision and archive link.
-The r1 tag identifies the original snapshot.
+The r1 tag identifies the original written-only snapshot; r2 adds links to
+the standalone Lean 4.37.1 proof on the lean branch.
