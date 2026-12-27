@@ -6,14 +6,14 @@ Standalone Lean 4.37.1 package (pinned commit):
 https://github.com/egilburg/aimath/tree/55d86b2ecae7812b8650bc553b129e6bc9ada603/shor_and_strong_triangle
 
 Full package claim map:
-https://github.com/egilburg/aimath/blob/55d86b2ecae7812b8650bc553b129e6bc9ada603/shor_and_strong_triangle/verification/CLAIM_MAP.md
+https://github.com/egilburg/aimath/blob/95c8804ea82478ca4a6fea77538e53a9f9d4c35d/shor_and_strong_triangle/verification/CLAIM_MAP.md
 
 All 21 Comparator endpoints are declared in Challenge.lean (Mathlib-only,
 tactic-free definitions, zero String/Char.ofNat primitives) and proved
 unconditionally in Solution.lean under namespace ShorAndStrongTrianglePalomar.
 Audit.lean checks 58 declarations total (21 Comparator endpoints + 34 original
 r4 Audit.lean declarations + 3 original r4 FactorizationAudit.lean declarations),
-all strictly within {propext, Classical.choice, Quot.sound}.
+57 using {propext, Classical.choice, Quot.sound} and one axiom-free.
 
 Lemma 1: lemma_1_necessary
 Lemma 2: lemma_2_common_border (+ cordero_multiplier_closure)
@@ -27,6 +27,10 @@ Theorem 6: theorem_6_triangle, theorem_6_below_72_shortLiteral,
 Theorem 7: theorem_7_144, theorem_7_max_code_order_ge_144, X2_max_code_order_ge_144
 Theorem 8: theorem_8_cap4, theorem_8_cap4_binary
 Supporting: reutenauer_factorization, exists_unique_pure_power
+
+Corollary 5 also uses the audited shorFive_isCode and shor16_isCode.
+The complete-bayonet witnesses at 72 and 144 do not establish existence
+of finite maximal completions. The cap-four exclusion is binary.
 
 See verification/DECLARATIONS.txt for the recorded Audit.lean output and
 verification/BUILD_AND_AUDITS.txt for reproduction commands.

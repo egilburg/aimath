@@ -7,5 +7,9 @@
   "toolchain": "leanprover/lean4:v4.37.1",
   "mathlib_commit": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "legacy_bundled_lean_removed": true,
-  "files_in_lean_package": 144
+  "lean_source_files": 144,
+  "project_files": 156,
+  "documentation_revision": "95c8804ea82478ca4a6fea77538e53a9f9d4c35d",
+  "proof_inventory": "https://github.com/egilburg/aimath/blob/55d86b2ecae7812b8650bc553b129e6bc9ada603/shor_and_strong_triangle/verification/PROOF_SHA256SUMS",
+  "proof_inventory_sha256": "5de6620b27088796561846da10f4e655f60965a893dd87b63b888942b1dc2726"
 }

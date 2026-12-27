@@ -631,4 +631,4 @@ passed under Lean default and con-ron (47,827 declarations accepted); 6-kernel
 774s). Eleven pages.
 Edition archive: https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r5/shor_and_strong_triangle
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/55d86b2ecae7812b8650bc553b129e6bc9ada603/shor_and_strong_triangle
-Claim map: https://github.com/egilburg/aimath/blob/55d86b2ecae7812b8650bc553b129e6bc9ada603/shor_and_strong_triangle/verification/CLAIM_MAP.md
+Claim map: https://github.com/egilburg/aimath/blob/95c8804ea82478ca4a6fea77538e53a9f9d4c35d/shor_and_strong_triangle/verification/CLAIM_MAP.md
