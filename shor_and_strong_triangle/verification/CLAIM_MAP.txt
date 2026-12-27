@@ -1,76 +1,36 @@
 LEAN CLAIM MAP
 Finite noncompletion of Shor’s code and sharp triangle violations for complete bayonet codes
-Revision r4
+Revision r5
 
-The eight numbered results are checked. The entrypoint is
-lean/ShorAndStrongTriangle.lean. Declarations below are in
-ShorAndStrongTriangle unless explicitly qualified.
+Standalone Lean 4.37.1 package (pinned commit):
+https://github.com/egilburg/aimath/tree/55d86b2ecae7812b8650bc553b129e6bc9ada603/shor_and_strong_triangle
 
-Lemma 1
-  lemma_1_necessary (BayonetCBC.lean). The unique positive pure power
-  exists in every finite maximal code over a finite alphabet with distinct
-  a and b. The residue table has exactly n cells and each cell has a unique
-  literal preimage in the one-b layer. Bayonet.IsCBC includes normalized
-  exponents, distinct cells, and unique decipherability with a^n.
+Full package claim map:
+https://github.com/egilburg/aimath/blob/95c8804ea82478ca4a6fea77538e53a9f9d4c35d/shor_and_strong_triangle/verification/CLAIM_MAP.md
 
-Lemma 2
-  lemma_2_common_border (CommonBorder.lean). Every table in the gap-join
-  closure is a complete table. The common border gives a rectangle
-  partition, cross-tiling of the visible sets and their cardinalities.
-  cordero_multiplier_closure also checks the cited multiplier property.
+All 21 Comparator endpoints are declared in Challenge.lean (Mathlib-only,
+tactic-free definitions, zero String/Char.ofNat primitives) and proved
+unconditionally in Solution.lean under namespace ShorAndStrongTrianglePalomar.
+Audit.lean checks 58 declarations total (21 Comparator endpoints + 34 original
+r4 Audit.lean declarations + 3 original r4 FactorizationAudit.lean declarations),
+57 using {propext, Classical.choice, Quot.sound} and one axiom-free.
 
-Lemma 3
-  lemma_3_parity (ParityCore.lean). The CRT splits and independent shifts
-  in the 2-primary coordinate give the tilings. The orientation is uniform
-  and exactly one factor is parity balanced.
+Lemma 1: lemma_1_necessary
+Lemma 2: lemma_2_common_border (+ cordero_multiplier_closure)
+Lemma 3: lemma_3_parity
+Theorem 4: theorem_4_no_cbc_completion, theorem_4_no_finite_maximal_completion
+Corollary 5: corollary_5_shor_family, shor16_no_finite_maximal_completion,
+             all_66_catalogue_codes_uncompletable (catalogue66Cells drops string labels)
+Theorem 6: theorem_6_triangle, theorem_6_below_72_shortLiteral,
+           theorem_6_early_72_witness, theorem_6_excess_72_sharp,
+           theorem_6_finite_maximal_order_ge_72
+Theorem 7: theorem_7_144, theorem_7_max_code_order_ge_144, X2_max_code_order_ge_144
+Theorem 8: theorem_8_cap4, theorem_8_cap4_binary
+Supporting: reutenauer_factorization, exists_unique_pure_power
 
-Theorem 4
-  theorem_4_no_finite_maximal_completion and theorem_4_no_cbc_completion
-  (ParityObstruction.lean). The two positive even and two odd differences
-  with crossed equal odd parts exclude a finite maximal completion at
-  every order over any finite alphabet containing the two letters.
-  The CBC statement also permits residue embeddings preserving
-  injectivity. Literal inclusion in a normalized table is that special
-  case because reduction fixes its exponents.
+Corollary 5 also uses the audited shorFive_isCode and shor16_isCode.
+The complete-bayonet witnesses at 72 and 144 do not establish existence
+of finite maximal completions. The cap-four exclusion is binary.
 
-Corollary 5
-  shorFive_isCode, corollary_5_shor_family, shor16_isCode and
-  shor16_no_finite_maximal_completion (ParityObstruction.lean).
-  The first two check the five-word family for h ≥ 3, including the
-  displayed h = 3 case. all_66_catalogue_codes_uncompletable checks
-  the 38 Y tables, 25 Z tables and three additional displayed examples.
-
-Theorem 6
-  theorem_6_triangle (TriangleMain.lean) bundles the order-71 upper
-  bound at every cutoff, first violating cutoff 31 at order 72 with
-  maximum count 32, upper excess two and first attainment at cutoff 32,
-  and the 72d family with at least 34d words through length 32d.
-  shortCells counts the bayonet layer by the literal length i+j+1.
-  theorem_6_finite_maximal_order_ge_72 gives the necessary pure order
-  for a violation in an actual finite maximal code.
-
-Theorem 7
-  theorem_7_144 (Order144Lower.lean) proves existence and minimality
-  for the literal embeddings of X1–X4. It checks that each seed is the
-  exact short section through length twelve. The finite maximal code
-  consequence is theorem_7_max_code_order_ge_144.
-
-Theorem 8
-  theorem_8_cap4 and theorem_8_cap4_binary (Cap4Main.lean).
-  The signed factor proof excludes binary finite maximal completions
-  of the literal X2 through cap four at every pure a-order, over the
-  named binary alphabet or any relabelling of its two letters.
-
-Supporting factorization
-  ReutenauerFactorization.reutenauer_factorization_fps and
-  ReutenauerFactorization.reutenauer_factorization prove the integral
-  polynomial factorization for finite maximal codes over finite alphabets.
-  FactorizationAudit.lean also checks existence and uniqueness of the
-  pure codeword used in the bayonet reduction.
-
-The verified order-72 and order-144 attainments are complete bayonet
-tables. The cap-four result concerns actual binary finite maximal codes.
-
-See BUILD_AND_AUDITS.txt in this directory for reproduction commands.
-The recorded statement and transitive-axiom checks are in lean-audit.txt
-and factorization-audit.txt.
+See verification/DECLARATIONS.txt for the recorded Audit.lean output and
+verification/BUILD_AND_AUDITS.txt for reproduction commands.
