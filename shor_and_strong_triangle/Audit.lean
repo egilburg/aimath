@@ -1,0 +1,138 @@
+module
+
+public import ReutenauerFactorization
+public import ShorAndStrongTriangle
+public import Solution
+
+/-!
+# Verification Audit for `ShorAndStrongTrianglePalomar`
+
+Checks types and transitive axioms for:
+- Part A: All 21 Palomar Comparator endpoints in `Solution.lean`
+- Part B: All 34 original `r4` `Audit.lean` declarations
+- Part C: All 3 original `r4` `FactorizationAudit.lean` declarations
+Total: 58 audited declarations. All must depend strictly on
+`{propext, Classical.choice, Quot.sound}` (or fewer).
+-/
+
+-- === Part A: 21 Palomar Comparator Endpoints ===
+#check @ShorAndStrongTrianglePalomar.lemma_1_necessary
+#print axioms ShorAndStrongTrianglePalomar.lemma_1_necessary
+#check @ShorAndStrongTrianglePalomar.lemma_2_common_border
+#print axioms ShorAndStrongTrianglePalomar.lemma_2_common_border
+#check @ShorAndStrongTrianglePalomar.cordero_multiplier_closure
+#print axioms ShorAndStrongTrianglePalomar.cordero_multiplier_closure
+#check @ShorAndStrongTrianglePalomar.lemma_3_parity
+#print axioms ShorAndStrongTrianglePalomar.lemma_3_parity
+#check @ShorAndStrongTrianglePalomar.theorem_4_no_cbc_completion
+#print axioms ShorAndStrongTrianglePalomar.theorem_4_no_cbc_completion
+#check @ShorAndStrongTrianglePalomar.theorem_4_no_finite_maximal_completion
+#print axioms ShorAndStrongTrianglePalomar.theorem_4_no_finite_maximal_completion
+#check @ShorAndStrongTrianglePalomar.corollary_5_shor_family
+#print axioms ShorAndStrongTrianglePalomar.corollary_5_shor_family
+#check @ShorAndStrongTrianglePalomar.shor16_no_finite_maximal_completion
+#print axioms ShorAndStrongTrianglePalomar.shor16_no_finite_maximal_completion
+#check @ShorAndStrongTrianglePalomar.all_66_catalogue_codes_uncompletable
+#print axioms ShorAndStrongTrianglePalomar.all_66_catalogue_codes_uncompletable
+#check @ShorAndStrongTrianglePalomar.theorem_6_triangle
+#print axioms ShorAndStrongTrianglePalomar.theorem_6_triangle
+#check @ShorAndStrongTrianglePalomar.theorem_6_below_72_shortLiteral
+#print axioms ShorAndStrongTrianglePalomar.theorem_6_below_72_shortLiteral
+#check @ShorAndStrongTrianglePalomar.theorem_6_early_72_witness
+#print axioms ShorAndStrongTrianglePalomar.theorem_6_early_72_witness
+#check @ShorAndStrongTrianglePalomar.theorem_6_excess_72_sharp
+#print axioms ShorAndStrongTrianglePalomar.theorem_6_excess_72_sharp
+#check @ShorAndStrongTrianglePalomar.theorem_6_finite_maximal_order_ge_72
+#print axioms ShorAndStrongTrianglePalomar.theorem_6_finite_maximal_order_ge_72
+#check @ShorAndStrongTrianglePalomar.theorem_7_144
+#print axioms ShorAndStrongTrianglePalomar.theorem_7_144
+#check @ShorAndStrongTrianglePalomar.theorem_7_max_code_order_ge_144
+#print axioms ShorAndStrongTrianglePalomar.theorem_7_max_code_order_ge_144
+#check @ShorAndStrongTrianglePalomar.X2_max_code_order_ge_144
+#print axioms ShorAndStrongTrianglePalomar.X2_max_code_order_ge_144
+#check @ShorAndStrongTrianglePalomar.theorem_8_cap4
+#print axioms ShorAndStrongTrianglePalomar.theorem_8_cap4
+#check @ShorAndStrongTrianglePalomar.theorem_8_cap4_binary
+#print axioms ShorAndStrongTrianglePalomar.theorem_8_cap4_binary
+#check @ShorAndStrongTrianglePalomar.reutenauer_factorization
+#print axioms ShorAndStrongTrianglePalomar.reutenauer_factorization
+#check @ShorAndStrongTrianglePalomar.exists_unique_pure_power
+#print axioms ShorAndStrongTrianglePalomar.exists_unique_pure_power
+
+-- === Part B: Original r4 Audit.lean Declarations ===
+#check @ShorAndStrongTriangle.lemma_1_necessary
+#print axioms ShorAndStrongTriangle.lemma_1_necessary
+#check @ShorAndStrongTriangle.lemma_2_common_border
+#print axioms ShorAndStrongTriangle.lemma_2_common_border
+#check @ShorAndStrongTriangle.cordero_multiplier_closure
+#print axioms ShorAndStrongTriangle.cordero_multiplier_closure
+#check @ShorAndStrongTriangle.lemma_3_parity
+#print axioms ShorAndStrongTriangle.lemma_3_parity
+#check @ShorAndStrongTriangle.theorem_4_no_cbc_completion
+#print axioms ShorAndStrongTriangle.theorem_4_no_cbc_completion
+#check @ShorAndStrongTriangle.theorem_4_no_finite_maximal_completion
+#print axioms ShorAndStrongTriangle.theorem_4_no_finite_maximal_completion
+#check @ShorAndStrongTriangle.corollary_5_shor_family_no_cbc
+#print axioms ShorAndStrongTriangle.corollary_5_shor_family_no_cbc
+#check @ShorAndStrongTriangle.corollary_5_shor_family
+#print axioms ShorAndStrongTriangle.corollary_5_shor_family
+#check @ShorAndStrongTriangle.shor16_no_cbc_completion
+#print axioms ShorAndStrongTriangle.shor16_no_cbc_completion
+#check @ShorAndStrongTriangle.shor16_no_finite_maximal_completion
+#print axioms ShorAndStrongTriangle.shor16_no_finite_maximal_completion
+#check @ShorAndStrongTriangle.all_66_catalogue_codes_no_cbc
+#print axioms ShorAndStrongTriangle.all_66_catalogue_codes_no_cbc
+#check @ShorAndStrongTriangle.all_66_catalogue_codes_uncompletable
+#print axioms ShorAndStrongTriangle.all_66_catalogue_codes_uncompletable
+#check @ShorAndStrongTriangle.theorem_6_below_72
+#print axioms ShorAndStrongTriangle.theorem_6_below_72
+#check @ShorAndStrongTriangle.theorem_6_below_72_shortLiteral
+#print axioms ShorAndStrongTriangle.theorem_6_below_72_shortLiteral
+#check @ShorAndStrongTriangle.theorem_6_early_72
+#print axioms ShorAndStrongTriangle.theorem_6_early_72
+#check @ShorAndStrongTriangle.theorem_6_early_72_witness
+#print axioms ShorAndStrongTriangle.theorem_6_early_72_witness
+#check @ShorAndStrongTriangle.theorem_6_excess_72
+#print axioms ShorAndStrongTriangle.theorem_6_excess_72
+#check @ShorAndStrongTriangle.theorem_6_excess_72_sharp
+#print axioms ShorAndStrongTriangle.theorem_6_excess_72_sharp
+#check @ShorAndStrongTriangle.theorem_6_scaling
+#print axioms ShorAndStrongTriangle.theorem_6_scaling
+#check @ShorAndStrongTriangle.theorem_6_triangle
+#print axioms ShorAndStrongTriangle.theorem_6_triangle
+#check @ShorAndStrongTriangle.theorem_6_finite_maximal_order_ge_72
+#print axioms ShorAndStrongTriangle.theorem_6_finite_maximal_order_ge_72
+#check @ShorAndStrongTriangle.theorem_7_upper
+#print axioms ShorAndStrongTriangle.theorem_7_upper
+#check @ShorAndStrongTriangle.theorem_7_lower
+#print axioms ShorAndStrongTriangle.theorem_7_lower
+#check @ShorAndStrongTriangle.theorem_7_144
+#print axioms ShorAndStrongTriangle.theorem_7_144
+#check @ShorAndStrongTriangle.theorem_7_max_code_order_ge_144
+#print axioms ShorAndStrongTriangle.theorem_7_max_code_order_ge_144
+#check @ShorAndStrongTriangle.X2_max_code_order_ge_144
+#print axioms ShorAndStrongTriangle.X2_max_code_order_ge_144
+#check @ShorAndStrongTriangle.theorem_8_cap4
+#print axioms ShorAndStrongTriangle.theorem_8_cap4
+#check @ShorAndStrongTriangle.theorem_8_cap4_binary
+#print axioms ShorAndStrongTriangle.theorem_8_cap4_binary
+#check @ShorAndStrongTriangle.shorFive_isCode
+#print axioms ShorAndStrongTriangle.shorFive_isCode
+#check @ShorAndStrongTriangle.shor16_isCode
+#print axioms ShorAndStrongTriangle.shor16_isCode
+#check @ShorAndStrongTriangle.catalogue66_length
+#print axioms ShorAndStrongTriangle.catalogue66_length
+#check @Order72.complete_bayonet_code
+#print axioms Order72.complete_bayonet_code
+#check @ShorAndStrongTriangle.Witness31.complete_bayonet_code
+#print axioms ShorAndStrongTriangle.Witness31.complete_bayonet_code
+#check @Order144.complete_bayonet_code
+#print axioms Order144.complete_bayonet_code
+
+-- === Part C: Original r4 FactorizationAudit.lean Declarations ===
+#check @ReutenauerFactorization.reutenauer_factorization_fps
+#print axioms ReutenauerFactorization.reutenauer_factorization_fps
+#check @ReutenauerFactorization.reutenauer_factorization
+#print axioms ReutenauerFactorization.reutenauer_factorization
+#check @ReutenauerFactorization.exists_unique_pure_power
+#print axioms ReutenauerFactorization.exists_unique_pure_power

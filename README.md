@@ -110,3 +110,9 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](syntactic_group_preimage_ranks/) ·
 [Claim map](syntactic_group_preimage_ranks/verification/CLAIM_MAP.md) ·
 [Report edition r1](https://github.com/egilburg/aimath/tree/syntactic_group_preimage_ranks-r1/syntactic_group_preimage_ranks)
+
+## Finite noncompletion of Shor's code and sharp triangle violations for complete bayonet codes
+
+[Lean project and build instructions](shor_and_strong_triangle/) ·
+[Claim map](shor_and_strong_triangle/verification/CLAIM_MAP.md) ·
+[Report edition r5](https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r5/shor_and_strong_triangle)

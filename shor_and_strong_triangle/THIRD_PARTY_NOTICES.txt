@@ -1,0 +1,4 @@
+The report and project-created proof material use CC BY 4.0. Cited works
+retain their own rights. Lean and TeX Live are installed separately.
+Mathlib and its public dependencies are fetched at the pinned revisions.
+Mathlib uses Apache 2.0. See the dependency sources for their notices.
