@@ -28,16 +28,29 @@ bayonet codes* (public revision `r5`, formalizing the `r4` theorem statements).
 
 - Toolchain: `leanprover/lean4:v4.37.1`
 - Mathlib: `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`
-- Axioms used: strictly subset of `{propext, Classical.choice, Quot.sound}`
-- Reproduction commands:
-  ```sh
-  LAKE_ARTIFACT_CACHE=false lake build Challenge
-  rm -rf .lake/build && LAKE_ARTIFACT_CACHE=false lake build
-  lake env lean -DwarningAsError=true Audit.lean
-  LAKE_ARTIFACT_CACHE=false lake comparator
-  ```
+- The audit found one axiom-free declaration and 57 using exactly `{propext, Classical.choice, Quot.sound}`
+- Reproduction on Linux with Lean, Python 3 and bubblewrap installed
+
+```bash
+set -e
+LAKE_ARTIFACT_CACHE=false lake build Challenge
+rm -rf .lake/build && LAKE_ARTIFACT_CACHE=false lake build
+lake env lean -DwarningAsError=true Audit.lean
+cfg=$(mktemp)
+trap 'rm -f "$cfg"' EXIT
+python3 - "$cfg" "$(lean --print-prefix)/bin/con-ron" <<'PY'
+import json, sys
+with open("comparator.json") as f:
+    config = json.load(f)
+config["external_kernels"] = {"con-ron": [sys.argv[2]]}
+with open(sys.argv[1], "w") as f:
+    json.dump(config, f)
+PY
+LAKE_ARTIFACT_CACHE=false lake comparator --config "$cfg"
+```
+
 - **Kernel replay note:** Local end-to-end verification replays the full exported
-  proof under both `Lean default` (`lake comparator`) and `con-ron` (Palomar's
+  proof under both `Lean default` and `con-ron` (Palomar's
   mandatory independent second kernel). A representative 6-kernel
   `lake comparator --paranoid` spike covering the 4 heaviest shards (one from each
   shard family: `DualBelow72/Shard26`, `DualEarly72/Shard16`, `DualExcess72/Shard07`,

@@ -7,12 +7,12 @@
 
 ## Reused Foundation Modules (16 files)
 
-Reused verbatim from the companion Lean `v4.37.1` package `sharp_cubic_code_completion`:
+The companion Lean `v4.37.1` package `sharp_cubic_code_completion` supplies 16 modules. Fifteen are identical. Only the final 20 `#print axioms` commands were removed from `BayonetWitnesses.lean`.
 
 - `BinaryNonfreeFactorization/{Binary,Defs}.lean` (replacing legacy `CodeFoundations/{BinaryAlphabet,Words}.lean`)
 - `BoundedCodeFactors/{Converse,Mass,Series}.lean` (replacing legacy `CodeFoundations/{Converse,Mass,Series}.lean`)
 - `ReutenauerFactorization/{Corollaries,FPS,FlowerAutomaton,GaussLemma,MainTheorem,MinimalIdeal,PolyDivision}.lean`
-- `ShorAndStrongTriangle/{BayonetCBC,BayonetWitnesses,Cap4Foundations,CyclicTiling}.lean` (with 20 stray `#print axioms` lines stripped from `BayonetWitnesses.lean`)
+- `ShorAndStrongTriangle/{BayonetCBC,BayonetWitnesses,Cap4Foundations,CyclicTiling}.lean`
 
 ## Lean v4.37.1 Compatibility Changes
 
@@ -25,6 +25,6 @@ Reused verbatim from the companion Lean `v4.37.1` package `sharp_cubic_code_comp
 ## Kernel Replay Verification & Honest Disclosure
 
 - **End-to-end replay:** Verified across the full exported proof under both `Lean default` (`lake comparator`) and `con-ron` (Palomar's mandatory independent second kernel).
-- **6-kernel `--paranoid` spike:** Prior to the full port, a representative 6-kernel `lake comparator --paranoid` spike ran over the 4 heaviest certificate shards (one from each shard family: `DualBelow72/Shard26`, `DualEarly72/Shard16`, `DualExcess72/Shard07`, `OrderGraphsCerts/Shard27`). All 6 kernels accepted (`Your solution is okay!`, 774 s total, `7,430` declarations; `Lean paranoid` 180 s / 4.07 GiB, `lean4lean` 192 s / 3.64 GiB, `nanoda` 110 s / 3.10 GiB monotonically rising, `con-leche` 68 s / 3.51 GiB, `con-ron` 59 s / 3.21 GiB, `Lean default` 130 s / 3.50 GiB).
+- **6-kernel `--paranoid` spike:** Prior to the full port, a representative 6-kernel `lake comparator --paranoid` spike ran over the 4 heaviest certificate shards (one from each shard family: `DualBelow72/Shard26`, `DualEarly72/Shard16`, `DualExcess72/Shard07`, `OrderGraphsCerts/Shard27`). All 6 kernels accepted (`Your solution is okay!`, 774 s total, `lean4lean` checked 7,430 declarations and `con-leche` and `con-ron` accepted 7,433 each; `Lean paranoid` 180 s / 4.07 GiB, `lean4lean` 192 s / 3.64 GiB, `nanoda` 110 s / 3.10 GiB monotonically rising, `con-leche` 68 s / 3.51 GiB, `con-ron` 59 s / 3.21 GiB, `Lean default` 130 s / 3.50 GiB).
 - **Scope limitation:** Full end-to-end 6-kernel `--paranoid` replay across all 102 shards was not run on the 7.8 GiB local verification host because the spike extrapolates to ~3.2–5.2+ hours (weighted by shard bytes vs. shard count) with monotonic RSS growth in `nanoda` and 2-worker parallel peak risk in `con-leche`. Palomar's standard runner requires `Lean default` + `con-ron`.
 - **Committed `comparator.json`:** Strictly Palomar-standard (`challenge_module`, `solution_module`, `theorem_names`, `permitted_axioms` only; no `external_kernels` key).

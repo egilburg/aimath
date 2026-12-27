@@ -37,7 +37,7 @@ original `r4` `FactorizationAudit.lean` declarations).
 
 ## Additional Audited Library Declarations (`Audit.lean` Parts B & C)
 
-All remaining declarations from the original `r4` `Audit.lean` and
+The following 16 supporting declarations supplement the library results in the table. All declarations from the original `r4` `Audit.lean` and
 `FactorizationAudit.lean` are also type-checked and axiom-audited:
 
 - `corollary_5_shor_family_no_cbc`, `shor16_no_cbc_completion`, `all_66_catalogue_codes_no_cbc`
@@ -48,6 +48,17 @@ All remaining declarations from the original `r4` `Audit.lean` and
 - `ReutenauerFactorization.reutenauer_factorization_fps`
 
 ## Scope Notes
+
+- Corollary 5 uses the separate `shorFive_isCode` check for unique
+  decipherability. Its noncompletion statement alone would not imply that
+  the input is a code. The audit also includes `shor16_isCode`.
+- The cutoff counts in the bundled Theorem 6 count bayonet cells. The
+  separate literal-dictionary bound below order 72 assumes `k < n`, so
+  the unary word is excluded. The sharp excess upper bound is in
+  `theorem_6_triangle`.
+- The lower bounds on pure order in a finite maximal code leave existence
+  of such completions open. For `X2` the exclusion applies to binary codes
+  with at most four occurrences of the marker per word.
 
 - The order-72 and order-144 attainments are complete bayonet tables (`IsCBC`).
   The cap-4 exclusion (`Theorem 8`) concerns actual binary finite maximal codes.
