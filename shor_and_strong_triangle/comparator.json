@@ -1,0 +1,32 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ShorAndStrongTrianglePalomar.lemma_1_necessary",
+    "ShorAndStrongTrianglePalomar.lemma_2_common_border",
+    "ShorAndStrongTrianglePalomar.cordero_multiplier_closure",
+    "ShorAndStrongTrianglePalomar.lemma_3_parity",
+    "ShorAndStrongTrianglePalomar.theorem_4_no_cbc_completion",
+    "ShorAndStrongTrianglePalomar.theorem_4_no_finite_maximal_completion",
+    "ShorAndStrongTrianglePalomar.corollary_5_shor_family",
+    "ShorAndStrongTrianglePalomar.shor16_no_finite_maximal_completion",
+    "ShorAndStrongTrianglePalomar.all_66_catalogue_codes_uncompletable",
+    "ShorAndStrongTrianglePalomar.theorem_6_triangle",
+    "ShorAndStrongTrianglePalomar.theorem_6_below_72_shortLiteral",
+    "ShorAndStrongTrianglePalomar.theorem_6_early_72_witness",
+    "ShorAndStrongTrianglePalomar.theorem_6_excess_72_sharp",
+    "ShorAndStrongTrianglePalomar.theorem_6_finite_maximal_order_ge_72",
+    "ShorAndStrongTrianglePalomar.theorem_7_144",
+    "ShorAndStrongTrianglePalomar.theorem_7_max_code_order_ge_144",
+    "ShorAndStrongTrianglePalomar.X2_max_code_order_ge_144",
+    "ShorAndStrongTrianglePalomar.theorem_8_cap4",
+    "ShorAndStrongTrianglePalomar.theorem_8_cap4_binary",
+    "ShorAndStrongTrianglePalomar.reutenauer_factorization",
+    "ShorAndStrongTrianglePalomar.exists_unique_pure_power"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,246 @@
+version: "v0.4"
+
+project:
+  name: Finite noncompletion of Shor's code and sharp triangle violations for complete bayonet codes
+  description: >-
+    This formalization proves that five words already prevent any finite maximal
+    completion of Shor's code over any finite enlargement of the alphabet (and
+    excludes Shor's 16-word code and all 66 named Cordero catalogue codes
+    Y1–Y38, Z1–Z25, P1–P3 via an opposing-parity obstruction on cyclic group
+    tilings and Cordero's gap-join/multiplier closure). For complete bayonet
+    codes (CBCs), it establishes the exact triangle bound through order 71, the
+    first violation at order 72 and cutoff 31 with sharp maximum count 32, the
+    sharp excess bound +2 at order 72 attained at cutoff 32 (34 words), and a
+    72d scaling family with at least 34d words through length 32d. It determines
+    the exact least CBC order 144 for all four 13-word seeds X1–X4 with exact
+    short-section match through length 12, and excludes binary finite maximal
+    completions of sparse X2 through marker cap four using Reutenauer's integral
+    polynomial factorization C - 1 = P (A - 1) Q.
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [cs.FL, math.CO]
+  msc2020: ["68R15", "94A45", "20K01", "05B10"]
+
+sources:
+  - title: Finite noncompletion of Shor's code and sharp triangle violations for complete bayonet codes, public r4
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/19d2139ba2dbbb14b4ff85ef192168445c9b1d69/shor_and_strong_triangle/shor_and_strong_triangle.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: Finite noncompletion of Shor's code and sharp triangle violations for complete bayonet codes, r4 Lean supplement
+    type: code
+    location: https://github.com/egilburg/aimath/tree/19d2139ba2dbbb14b4ff85ef192168445c9b1d69/shor_and_strong_triangle/lean
+    relationship: adapts
+    license: CC-BY-4.0
+    note: >-
+      Supplies the original Lean 4.33.1 formalization (143 files, including the
+      102 kernel-checked certificate shards across DualBelow72, DualEarly72,
+      DualExcess72, and OrderGraphsCerts) ported to Lean v4.37.1 module syntax
+      here with the 5 List.range.toArray kernel-reduction compatibility updates.
+  - title: Sharp order bounds and a complexity transition for finite maximal code completion, standalone Lean v4.37.1 package
+    type: code
+    location: https://github.com/egilburg/aimath/tree/afb101339da3643acfe0bc4444e41b916bec111a/sharp_cubic_code_completion
+    relationship: adapts
+    license: CC-BY-4.0
+    note: >-
+      Reuses 16 Lean v4.37.1 modules. Fifteen match byte for byte. Only the
+      20 trailing print-axiom commands were removed in BayonetWitnesses.lean.
+      BinaryNonfreeFactorization/{Binary,Defs}, BoundedCodeFactors/{Converse,Mass,Series},
+      ReutenauerFactorization/* (7 files), and
+      ShorAndStrongTriangle/{BayonetCBC,BayonetWitnesses,Cap4Foundations,CyclicTiling}.
+  - title: Factorizations of cyclic groups and bayonet codes
+    type: paper
+    authors: [Christophe Cordero]
+    location: https://doi.org/10.25596/jalc-2024-011
+    relationship: background
+    note: >-
+      Journal of Automata, Languages and Combinatorics 29 (2024), 11–39 (arXiv:2301.13566v1).
+  - title: A note with computer exploration on the triangle conjecture
+    type: paper
+    authors: [Christophe Cordero]
+    location: https://doi.org/10.1007/978-3-030-13435-8_30
+    relationship: background
+    note: >-
+      LATA 2019, LNCS 11417, 409–420. Supplies the 66 catalogue codes and four seeds X1–X4.
+  - title: A counterexample to the triangle conjecture
+    type: paper
+    authors: [Peter W. Shor]
+    location: https://doi.org/10.1016/0097-3165(85)90032-9
+    relationship: background
+    note: >-
+      Journal of Combinatorial Theory, Series A 38 (1985), 110–112.
+  - title: Noncommutative factorization of variable-length codes
+    type: paper
+    authors: [Christophe Reutenauer]
+    location: https://doi.org/10.1016/0022-4049(85)90069-6
+    relationship: formalizes
+    note: >-
+      Journal of Pure and Applied Algebra 36 (1985), 167–186. Proved from
+      scratch in ReutenauerFactorization/MainTheorem.lean.
+  - title: Codes and Automata
+    type: book
+    authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
+    location: https://doi.org/10.1017/CBO9781139195768.017
+    relationship: background
+    note: >-
+      Cambridge University Press, 2009 (Appendix, The inclusion problem).
+
+related_formalizations:
+  - id: https://github.com/egilburg/aimath/tree/19d2139ba2dbbb14b4ff85ef192168445c9b1d69/shor_and_strong_triangle/lean
+    relationship: adapts
+    note: The r4 Lean 4.33.1 supplement supplies the original results and certificate shards.
+  - id: https://github.com/egilburg/aimath/tree/afb101339da3643acfe0bc4444e41b916bec111a/sharp_cubic_code_completion
+    relationship: adapts
+    note: The companion Lean 4.37.1 project supplies 16 foundation modules.
+
+status:
+  scope: >-
+    Complete formal scope of all 8 numbered results (Lemmas 1–3, Corollary 5,
+    Theorems 4, 6, 7, 8) plus cordero_multiplier_closure, Shor's 16-word code,
+    all 66 Cordero catalogue codes (Y1–Y38, Z1–Z25, P1–P3), finite-maximal order
+    lower bounds (>= 72 and >= 144), binary cap-4 exclusion of sparse X2
+    (alphabet-relabelling invariant), Reutenauer's integral factorization, and
+    existence/uniqueness of positive pure powers. The verified order-72 and
+    order-144 attainments are complete bayonet tables; the cap-4 exclusion
+    concerns actual binary finite maximal codes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: Lean v4.37.1 module-system port, reuse of 16 v4.37.1 prerequisite modules, Comparator Challenge/Solution packaging, independent read-back review, and build/axiom/Lean-default/con-ron verification.
+  notes: >-
+    The source report credits AI for the original mathematics and GPT 6.2 Astra
+    and Gemini Neon for mathematical review. The r5 provenance also records
+    earlier Codex review. This
+    standalone v4.37.1 port reuses 16 module-system files from the companion
+    sharp_cubic_code_completion Lean package and ports the remaining 125
+    ShorAndStrongTriangle and umbrella files. The source report contains its
+    full AI disclosure.
+
+fidelity:
+  divergences: >-
+    Challenge.lean defines all target concepts using Mathlib-only imports with
+    tactic-free definitions and zero String/Char.ofNat primitives (in particular,
+    catalogue66Cells drops the String labels "Y1".."P3" from catalogue66 and
+    retains the exact 66 exponent-pair lists; Solution.lean proves
+    catalogue66Cells = catalogue66.map (fun e => e.2.1) by rfl). The binary
+    alphabet AB is defined standalone in Challenge.lean and bridged via an
+    explicit equivalence to BinaryNonfreeFactorization.AB in Solution.lean.
+    The legacy CodeFoundations/* namespace is replaced by the reused
+    BinaryNonfreeFactorization/* and BoundedCodeFactors/* modules. Five
+    Array.range/Array.map calls (1 in DivisorGraphCore.lean, 4 in
+    OrderGraphsCerts/Types.lean) are replaced by ((List.range ...).map ...).toArray
+    for Lean v4.37.1 module-mode kernel reduction. All 58 declarations (21
+    Comparator endpoints + 34 original r4 Audit.lean + 3 original r4
+    FactorizationAudit.lean) are audited in Audit.lean.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Verified in Lean v4.37.1 with clean Challenge and full builds (0 warnings
+    outside Challenge.lean), Audit.lean (-DwarningAsError=true, 58 audited
+    declarations, standard axioms only), sandboxed end-to-end replay under
+    Lean default (lake comparator) and con-ron (Palomar's mandatory independent
+    second kernel), upstream PalomarSubmission source and metadata validators,
+    and an independent read-back review against the r4 manuscript, Audit.lean,
+    and FactorizationAudit.lean. Because full 6-kernel --paranoid replay
+    extrapolates to ~3.2-5.2+ hours with nanoda monotonic RSS risk on a 7.8 GiB
+    VM, 6-kernel lake comparator --paranoid was executed as a representative
+    spike over the 4 heaviest certificate shards (one per family; all 6 kernels
+    accepted, 774s) rather than replayed end-to-end. Independent human expert
+    review is unrecorded.
+
+alignment:
+  namespace: ShorAndStrongTrianglePalomar
+  statements:
+    - source: Lemma 1 (lemma_1_necessary)
+      lean: ShorAndStrongTrianglePalomar.lemma_1_necessary
+      module: Solution
+      status: proved
+    - source: Lemma 2 (lemma_2_common_border)
+      lean: ShorAndStrongTrianglePalomar.lemma_2_common_border
+      module: Solution
+      status: proved
+    - source: Cordero [Cor24, Thm 7.2] (cordero_multiplier_closure)
+      lean: ShorAndStrongTrianglePalomar.cordero_multiplier_closure
+      module: Solution
+      status: proved
+    - source: Lemma 3 (lemma_3_parity)
+      lean: ShorAndStrongTrianglePalomar.lemma_3_parity
+      module: Solution
+      status: proved
+    - source: Theorem 4 (theorem_4_no_cbc_completion)
+      lean: ShorAndStrongTrianglePalomar.theorem_4_no_cbc_completion
+      module: Solution
+      status: proved
+    - source: Theorem 4 (theorem_4_no_finite_maximal_completion)
+      lean: ShorAndStrongTrianglePalomar.theorem_4_no_finite_maximal_completion
+      module: Solution
+      status: proved
+    - source: Corollary 5 (corollary_5_shor_family)
+      lean: ShorAndStrongTrianglePalomar.corollary_5_shor_family
+      module: Solution
+      status: proved
+    - source: Corollary 5 (shor16_no_finite_maximal_completion)
+      lean: ShorAndStrongTrianglePalomar.shor16_no_finite_maximal_completion
+      module: Solution
+      status: proved
+    - source: Corollary 5 (all_66_catalogue_codes_uncompletable)
+      lean: ShorAndStrongTrianglePalomar.all_66_catalogue_codes_uncompletable
+      module: Solution
+      status: proved
+    - source: Theorem 6 (theorem_6_triangle)
+      lean: ShorAndStrongTrianglePalomar.theorem_6_triangle
+      module: Solution
+      status: proved
+    - source: Theorem 6 (theorem_6_below_72_shortLiteral)
+      lean: ShorAndStrongTrianglePalomar.theorem_6_below_72_shortLiteral
+      module: Solution
+      status: proved
+    - source: Theorem 6 (theorem_6_early_72_witness)
+      lean: ShorAndStrongTrianglePalomar.theorem_6_early_72_witness
+      module: Solution
+      status: proved
+    - source: Theorem 6 (theorem_6_excess_72_sharp)
+      lean: ShorAndStrongTrianglePalomar.theorem_6_excess_72_sharp
+      module: Solution
+      status: proved
+    - source: Theorem 6 (theorem_6_finite_maximal_order_ge_72)
+      lean: ShorAndStrongTrianglePalomar.theorem_6_finite_maximal_order_ge_72
+      module: Solution
+      status: proved
+    - source: Theorem 7 (theorem_7_144)
+      lean: ShorAndStrongTrianglePalomar.theorem_7_144
+      module: Solution
+      status: proved
+    - source: Theorem 7 (theorem_7_max_code_order_ge_144)
+      lean: ShorAndStrongTrianglePalomar.theorem_7_max_code_order_ge_144
+      module: Solution
+      status: proved
+    - source: Theorem 7 (X2_max_code_order_ge_144)
+      lean: ShorAndStrongTrianglePalomar.X2_max_code_order_ge_144
+      module: Solution
+      status: proved
+    - source: Theorem 8 (theorem_8_cap4)
+      lean: ShorAndStrongTrianglePalomar.theorem_8_cap4
+      module: Solution
+      status: proved
+    - source: Theorem 8 (theorem_8_cap4_binary)
+      lean: ShorAndStrongTrianglePalomar.theorem_8_cap4_binary
+      module: Solution
+      status: proved
+    - source: Supporting factorization (reutenauer_factorization)
+      lean: ShorAndStrongTrianglePalomar.reutenauer_factorization
+      module: Solution
+      status: proved
+    - source: Supporting pure power (exists_unique_pure_power)
+      lean: ShorAndStrongTrianglePalomar.exists_unique_pure_power
+      module: Solution
+      status: proved
