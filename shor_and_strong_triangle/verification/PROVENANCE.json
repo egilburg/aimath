@@ -1,12 +1,12 @@
 {
-  "edition": "r4",
-  "revision": "r4",
-  "edition_date": "2026-12-04",
+  "edition": "r5",
+  "revision": "r5",
+  "edition_date": "2026-12-27",
   "proof_review": [
     {
       "model": "OpenAI Codex LLM",
       "completed_on": "2026-11-29",
-      "scope": "Five words of Shor’s code prevent finite maximal completion at all orders and under alphabet extension. A parity criterion excludes 66 named catalogue examples. The complete-bayonet triangle bound first fails at order 72, with exact cutoff and excess bounds. Four named seeds first embed at order 144. Sparse X2 has no binary finite maximal completion through b-cap four.",
+      "scope": "Five words of Shor\u2019s code prevent finite maximal completion at all orders and under alphabet extension. A parity criterion excludes 66 named catalogue examples. The complete-bayonet triangle bound first fails at order 72, with exact cutoff and excess bounds. Four named seeds first embed at order 144. Sparse X2 has no binary finite maximal completion through b-cap four.",
       "limits": "The triangle refutation applies to complete bayonet codes. The triangle conjecture for actual finite maximal codes and ordinary completion of the four seeds remain separate. Lean coverage is limited to the explicit witnesses.",
       "outcome": "Checked the full written proof and the advertised claims.",
       "applies_to": "Earlier written proof carried forward in this edition."
@@ -29,39 +29,88 @@
     }
   ],
   "written_proof_source": {
-    "edition": "r2",
-    "url": "https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r2/shor_and_strong_triangle"
+    "edition": "r4",
+    "url": "https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r4/shor_and_strong_triangle"
   },
   "human_expert_review": {
     "status": "not_recorded"
   },
   "lean": {
     "status": "passed",
-    "checked_on": "2026-12-04",
-    "toolchain": "leanprover/lean4:v4.33.1",
-    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "scope": "All eight numbered results and the stated supporting corollaries, including the Reutenauer factorization used in the binary cap-four proof.",
-    "entrypoint": "lean/ShorAndStrongTriangle.lean",
-    "audit": "lean/Audit.lean",
-    "factorization_audit": "lean/FactorizationAudit.lean",
-    "statement_checks": 37,
-    "transitive_axiom_checks": 37,
+    "checked_on": "2026-12-27",
+    "repository": "egilburg/aimath",
+    "branch": "lean",
+    "revision": "55d86b2ecae7812b8650bc553b129e6bc9ada603",
+    "path": "shor_and_strong_triangle",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "mathlib_commit": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "module_files": 144,
+    "reused_files_from_sharp_cubic_code_completion": 16,
+    "ported_files": 125,
+    "certificate_shards": 102,
+    "comparator_endpoints": 21,
+    "audited_declarations": 58,
     "axioms_seen": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "clean_project_build": true,
-    "artifact_cache": false,
-    "build_command": "LAKE_ARTIFACT_CACHE=false lake build ReutenauerFactorization ShorAndStrongTriangle",
-    "dependency_cache": "Reused compiled public dependency artifacts at the pinned revisions.",
-    "build_jobs": 2966,
-    "statement_output": "verification/lean-audit.txt",
-    "factorization_statement_output": "verification/factorization-audit.txt",
-    "audit_output_sha256": {
-      "lean-audit.txt": "e0bbaead8afaa18834aae05448a61b6a03b73018e02a694330a8ba1732969a1c",
-      "factorization-audit.txt": "48b8e1f9318bdc66d3fa473abe6288152940689029c18f98f5a2639b303c5977"
-    }
+    "clean_challenge_build": {
+      "rc": 0,
+      "jobs": 3291,
+      "elapsed_seconds": 6,
+      "warnings": "21 intentional theorem sorrys only"
+    },
+    "clean_full_build": {
+      "rc": 0,
+      "jobs": 6985,
+      "elapsed_seconds": 2128,
+      "warnings_outside_challenge": 0
+    },
+    "audit_strict": {
+      "rc": 0,
+      "elapsed_seconds": 17,
+      "declarations_checked": 58,
+      "standard_axiom_declarations": 57,
+      "axiom_free_declarations": 1
+    },
+    "end_to_end_comparator": {
+      "verdict": "Your solution is okay!",
+      "rc": 0,
+      "kernels": [
+        "con-ron",
+        "Lean default"
+      ],
+      "con_ron_declarations_accepted": 47827,
+      "con_ron_elapsed_seconds": 953,
+      "con_ron_peak_rss_gib": 3.46,
+      "lean_default_peak_rss_gib": 3.81,
+      "max_swap_used_mib": 307,
+      "wall_clock_span_seconds": 25157,
+      "wall_clock_note": "Includes two host VM auto-pauses during Lean default replay."
+    },
+    "paranoid_6kernel_spike": {
+      "verdict": "Your solution is okay!",
+      "shards": [
+        "DualBelow72/Shard26",
+        "DualEarly72/Shard16",
+        "DualExcess72/Shard07",
+        "OrderGraphsCerts/Shard27"
+      ],
+      "declarations": 7430,
+      "elapsed_seconds": 774,
+      "kernels_accepted": [
+        "Lean paranoid",
+        "lean4lean",
+        "nanoda",
+        "con-leche",
+        "con-ron",
+        "Lean default"
+      ],
+      "note": "Full end-to-end 6-kernel --paranoid was not run on the 7.8 GiB local host (~3.2-5.2+ h extrapolation; monotonic RSS growth in nanoda)."
+    },
+    "declaration_output": "verification/DECLARATIONS.txt",
+    "hosted_github_actions": "disabled_unrun"
   },
   "computational_checks": {
     "status": "passed",

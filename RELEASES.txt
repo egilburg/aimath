@@ -615,3 +615,20 @@ accepted the 8 endpoints (`lake comparator --paranoid`). Four pages.
 Edition archive: https://github.com/egilburg/aimath/tree/syntactic_group_preimage_ranks-r1/syntactic_group_preimage_ranks
 Standalone Lean proof: https://github.com/egilburg/aimath/tree/401fd10466ba94045a21e1b87850ec7182e8fa2d/syntactic_group_preimage_ranks
 Claim map: https://github.com/egilburg/aimath/blob/76b5acd213c81fdbe35384dd6541846d6ab2e5c2/syntactic_group_preimage_ranks/verification/CLAIM_MAP.md
+
+2026-12-27-r5 — Finite noncompletion of Shor's code and sharp triangle violations for complete bayonet codes
+
+Migrates the bundled Lean 4.33.1 supplement to the standalone Palomar-compliant
+Lean 4.37.1 package on the lean branch (ShorAndStrongTrianglePalomar, 144 .lean
+files, 16 reused from sharp_cubic_code_completion, 102 kernel-checked
+certificate shards, Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf). Removes
+the legacy bundled lean/ directory from the report package. All 58 audited
+declarations (21 Comparator endpoints + 34 original r4 Audit.lean + 3 original
+FactorizationAudit.lean) passed Audit.lean (-DwarningAsError=true) using only
+{propext, Classical.choice, Quot.sound}. Local sandboxed end-to-end replay
+passed under Lean default and con-ron (47,827 declarations accepted); 6-kernel
+--paranoid was spike-verified on the 4 heaviest shards (all 6 kernels accepted,
+774s). Eleven pages.
+Edition archive: https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r5/shor_and_strong_triangle
+Standalone Lean proof: https://github.com/egilburg/aimath/tree/55d86b2ecae7812b8650bc553b129e6bc9ada603/shor_and_strong_triangle
+Claim map: https://github.com/egilburg/aimath/blob/55d86b2ecae7812b8650bc553b129e6bc9ada603/shor_and_strong_triangle/verification/CLAIM_MAP.md

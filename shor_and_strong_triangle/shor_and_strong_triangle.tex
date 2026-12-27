@@ -22,7 +22,7 @@
        and sharp triangle violations\\ for complete bayonet codes}
 \author{}
 \date{Source: \href{https://github.com/egilburg/aimath}{\nolinkurl{github.com/egilburg/aimath}}\\[0.6em]
-      \small Revision r4 \(\cdot\) 4 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r4/shor_and_strong_triangle}{Archived edition}}
+      \small Revision r5 \(\cdot\) 27 December 2026 \(\cdot\) \href{https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r5/shor_and_strong_triangle}{Archived edition}}
 \begin{document}
 \maketitle
 
@@ -868,13 +868,22 @@ non-Haj\'os structure address a different property from
 the short-word bound. His author versions document the
 exact strong conjecture tested here \cite{Cor19,Cor24}.
 
-The accompanying Lean 4.33.1 development checks all eight numbered
-results, including the all-order parity obstruction, the sharp
-order-\(72\) and order-\(144\) results, and the binary cap-four
-exclusion. It includes Reutenauer's polynomial factorization used
-in the cap-four proof. The \href{https://github.com/egilburg/aimath/blob/shor_and_strong_triangle-r4/shor_and_strong_triangle/verification/CLAIM_MAP.txt}{claim map} identifies the checked declarations.
-The \href{https://github.com/egilburg/aimath/blob/shor_and_strong_triangle-r4/shor_and_strong_triangle/verification/BUILD_AND_AUDITS.txt}{verification guide} gives commands for building Lean and replaying the
-catalogue, small-order and cap-four certificates.
+The accompanying \href{https://github.com/egilburg/aimath/tree/55d86b2ecae7812b8650bc553b129e6bc9ada603/shor_and_strong_triangle}{standalone Lean 4.37.1 project}
+(Mathlib \texttt{58f6e1ab}) checks all eight numbered results, including the
+all-order parity obstruction, the sharp order-\(72\) and order-\(144\) results,
+the binary cap-four exclusion, and Reutenauer's polynomial factorization used in
+the cap-four proof. The audit covers \(58\) declarations (\(21\) Comparator
+endpoints, \(34\) original \texttt{r4} audit declarations, and \(3\)
+factorization checks) using only standard Lean axioms. Local sandboxed
+end-to-end replay passed under both Lean's default kernel and \texttt{con-ron}
+(\(47{,}827\) declarations); six-kernel \texttt{lake comparator {-}{-}paranoid}
+was executed as a representative spike on the four heaviest certificate shards
+(all six kernels accepted). See the
+\href{https://github.com/egilburg/aimath/blob/55d86b2ecae7812b8650bc553b129e6bc9ada603/shor_and_strong_triangle/verification/CLAIM_MAP.md}{claim map}
+and the
+\href{https://github.com/egilburg/aimath/blob/shor_and_strong_triangle-r5/shor_and_strong_triangle/verification/BUILD_AND_AUDITS.txt}{verification guide}
+for reproduction of the Lean build and the catalogue, small-order and cap-four
+certificates.
 
 \begin{thebibliography}{99}
 \bibitem{BPR}

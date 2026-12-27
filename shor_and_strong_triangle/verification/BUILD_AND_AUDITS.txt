@@ -1,36 +1,40 @@
 VERIFICATION AND REPRODUCIBILITY
-Revision r4
+Revision r5
 
 From a writable copy of the package root, run
 
     sha256sum -c SHA256SUMS
 
-Run `sh build_report.sh` to rebuild the report with Latexmk, pdfTeX,
-TeX Live and Latin Modern.
+Run `sh build_report.sh` to rebuild the report deterministically with Latexmk,
+pdfTeX, TeX Live and Latin Modern (SOURCE_DATE_EPOCH=1798329600).
 
-Install elan to use the toolchain pinned in lean/lean-toolchain. The
-Lake manifest pins Mathlib and its public dependencies. From the
-package root run
+The standalone Lean 4.37.1 formalization (Mathlib
+58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) lives on the `lean` branch at
 
-    cd lean
-    lake exe cache get
-    LAKE_ARTIFACT_CACHE=false lake build ReutenauerFactorization ShorAndStrongTriangle
-    lake env lean -DwarningAsError=true Audit.lean > shor-audit.txt
-    lake env lean -DwarningAsError=true FactorizationAudit.lean > factorization-audit.txt
-    diff -u ../verification/lean-audit.txt shor-audit.txt
-    diff -u ../verification/factorization-audit.txt factorization-audit.txt
+    https://github.com/egilburg/aimath/tree/55d86b2ecae7812b8650bc553b129e6bc9ada603/shor_and_strong_triangle
 
-The cache command is optional and fetches public dependency artifacts.
-For a clean build use an empty lean/.lake/build directory. The
-ShorAndStrongTriangle entrypoint imports the supporting Reutenauer
-factorization and word-series foundations. BayonetCBC, CommonBorder,
-ParityCore and ParityObstruction cover the general lemmas and catalogue.
-TriangleMain assembles the divisor-graph classification and exact
-packing and Boolean certificates. Order144Lower checks the four
-embedding orders. Cap4Main assembles the binary signed-factor case split.
+From a writable checkout of that directory (with elan installed):
+
+    LAKE_ARTIFACT_CACHE=false lake build Challenge
+    rm -rf .lake/build && LAKE_ARTIFACT_CACHE=false lake build
+    lake env lean -DwarningAsError=true Audit.lean > declarations.txt
+    diff -u ../verification/DECLARATIONS.txt declarations.txt
+    LAKE_ARTIFACT_CACHE=false lake comparator
+
+To also replay under con-ron (Palomar's mandatory independent second kernel)
+using a temporary config adding "external_kernels": {"con-ron": ["con-ron"]}
+(do not commit external_kernels to comparator.json):
+
+    LAKE_ARTIFACT_CACHE=false lake comparator --config /path/to/local-comparator.json
+
+Note: Full end-to-end 6-kernel `lake comparator --paranoid` replay across all
+102 shards was not run on the 7.8 GiB local verification host (extrapolated
+~3.2-5.2+ hours with monotonic RSS growth in nanoda). A representative Phase 0
+spike covering the 4 heaviest shards (one per family) passed all 6 kernels
+(`Your solution is okay!`, 774 s).
 
 The following independent Python certificate replays are available from
-verification/certificates, relative to the package root
+verification/certificates, relative to the package root:
 
     python3 -B catalogue/replay.py
     python3 -B catalogue/check_72.py
@@ -42,5 +46,5 @@ verification/certificates, relative to the package root
     python3 -B sparse-cap4/dual_order3.py catalogue/primary_table.txt --rank 5
     python3 -B sparse-cap4/dual_order2_flow.py catalogue/primary_table.txt
 
-The inputs and scripts are the public r2 versions. CLAIM_MAP.txt gives
+The inputs and scripts are unchanged from public r2/r4. CLAIM_MAP.txt gives
 statement correspondence. PROVENANCE.json records check dates and scope.

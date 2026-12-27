@@ -1,11 +1,21 @@
 CORRECTIONS AND EDITION HISTORY
-Current manuscript/package version: r4
+Current manuscript/package version: r5
 
-This revision adds Lean verification of the eight numbered results.
-It carries over the written arguments and certificate replays from public r2.
+This revision migrates the bundled Lean 4.33.1 supplement to the standalone
+Palomar-compliant Lean 4.37.1 package on the lean branch (pinned commit
+55d86b2ecae7812b8650bc553b129e6bc9ada603), removes the legacy bundled lean/
+directory from the report package, and updates the report links and
+verification records. The mathematical theorems and certificate replays are
+carried over from public r4 (and public r2).
 
 Report issues with the revision, theorem or source location, and supporting
 evidence at https://github.com/egilburg/aimath/issues.
+
+Standalone Lean proof (v4.37.1)
+https://github.com/egilburg/aimath/tree/55d86b2ecae7812b8650bc553b129e6bc9ada603/shor_and_strong_triangle
+
+Earlier public r4
+https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r4/shor_and_strong_triangle
 
 Earlier public r2
 https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r2/shor_and_strong_triangle
