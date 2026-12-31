@@ -678,3 +678,11 @@ PDF: https://github.com/egilburg/aimath/blob/finite_group_rank-r3/finite_group_r
 Edition archive: https://github.com/egilburg/aimath/tree/finite_group_rank-r3/finite_group_rank
 Lean proof: https://github.com/egilburg/aimath/tree/be7717d9288f0820a999f2b4562a4383a3a073a2/finite_group_rank
 Claim map: https://github.com/egilburg/aimath/blob/be7717d9288f0820a999f2b4562a4383a3a073a2/finite_group_rank/verification/CLAIM_MAP.md
+
+2026-12-31 · finite_group_rank-r4
+Perrin’s rank conjecture for bifix codes — A counterexample and uniform lower bounds
+Restores the two-paragraph disclosure and places both verification links in the title block. The mathematical text and proof are unchanged.
+PDF: https://github.com/egilburg/aimath/blob/finite_group_rank-r4/finite_group_rank/finite_group_rank_conjecture.pdf
+Edition archive: https://github.com/egilburg/aimath/tree/finite_group_rank-r4/finite_group_rank
+Lean proof: https://github.com/egilburg/aimath/tree/be7717d9288f0820a999f2b4562a4383a3a073a2/finite_group_rank
+Claim map: https://github.com/egilburg/aimath/blob/be7717d9288f0820a999f2b4562a4383a3a073a2/finite_group_rank/verification/CLAIM_MAP.md

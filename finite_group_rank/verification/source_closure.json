@@ -1,15 +1,15 @@
 {
-  "version": "r3",
+  "version": "r4",
   "command": "sh build_report.sh 1798675200 finite_group_rank_conjecture.tex",
   "environment": "pdfTeX 1.40.26, TeX Live 2025/dev (Debian), Latexmk 4.86, Python 3.12.14 and ReportLab 4.4.9 for the diagram",
   "inputs": {
-    "finite_group_rank_conjecture.tex": "8ba958254e094c85fcb092c588d2639051b7d4f18708cbde2dc57a07dbf3ea49",
+    "finite_group_rank_conjecture.tex": "90c657997f65983041dc67f76fc29800b3b6371342c3f61b5a6575cc597d0220",
     "build_report.sh": "dd652cdacd12ca410c5686b81369fd88a01efa04f5f024aa07216e343d7a84f7",
     "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
     "figure.py": "68a7cf16e4caaf319f73cf6d475bc25a2b213fd572709ce66573b924eaac0ef4"
   },
   "output": "finite_group_rank_conjecture.pdf",
-  "sha256": "9ce16092873f6505c2a691e809731fecb4e6a315357811f15df37fe12b75ad35",
+  "sha256": "0f0f588440f896446e9628c41265b4d49bb11872cc7bf909debefb5a2c7a61a1",
   "bibliography": "Included in the main TeX source.",
   "external_source_files": []
 }

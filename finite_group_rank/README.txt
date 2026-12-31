@@ -1,7 +1,7 @@
 Perrin’s rank conjecture for bifix codes
 A counterexample and uniform lower bounds
-Revision r3 · 31 December 2026
-https://github.com/egilburg/aimath/tree/finite_group_rank-r3/finite_group_rank
+Revision r4 · 31 December 2026
+https://github.com/egilburg/aimath/tree/finite_group_rank-r4/finite_group_rank
 
 Read finite_group_rank_conjecture.pdf (6 pages). The editable source is finite_group_rank_conjecture.tex and includes the references.
 
@@ -24,7 +24,7 @@ Compared the 2012 conjecture with the distinct 2003 question. Checked the minima
 
 The formalization covers the mapped statements under their encoded assumptions. The sharp bounds concern each rank across degrees. The minimum at an arbitrary prescribed pair of degree and rank remains open in general. Finite computations check examples only. No human expert review or priority assessment is recorded.
 
-This edition adds the Lean verification notice, a standalone proof and a guide connecting the eight formal statements to §§2–9. The mathematical argument is unchanged from r2.
+Revision r4 restores the two-paragraph disclosure by removing the extra verification sentence from §1. The title block links to the proof and claim map. The mathematics, proof inputs and earlier Lean verification are unchanged.
 
 Rebuild
 

@@ -1,5 +1,5 @@
 {
-  "version": "r3",
+  "version": "r4",
   "edition": "public",
   "checked_on": "2026-12-31",
   "scope": "For a nonempty finite bifix code with n words and a transitive full maximal subgroup of degree d ≥ 1 in the syntactic monoid of its star, let k be that group’s minimum number of generators. The known bound n ≥ d + 1 for k = 2 strengthens to n ≥ d + 2 for k ≥ 3. Ten binary words suffice at (d,k) = (8,3), contradicting the proposed seventeen. Equality in the new bounds at unbounded degrees for each fixed k ≥ 2 determines the best rank-only additive term. Exact minima at prescribed pairs remain open in general.",
@@ -33,14 +33,14 @@
     }
   ],
   "limits": "The formalization covers the mapped statements under their encoded assumptions. The sharp bounds concern each rank across degrees. The minimum at an arbitrary prescribed pair of degree and rank remains open in general. Finite computations check examples only. No human expert review or priority assessment is recorded.",
-  "source_sha256": "8ba958254e094c85fcb092c588d2639051b7d4f18708cbde2dc57a07dbf3ea49",
-  "pdf_sha256": "9ce16092873f6505c2a691e809731fecb4e6a315357811f15df37fe12b75ad35",
+  "source_sha256": "90c657997f65983041dc67f76fc29800b3b6371342c3f61b5a6575cc597d0220",
+  "pdf_sha256": "0f0f588440f896446e9628c41265b4d49bb11872cc7bf909debefb5a2c7a61a1",
   "pages": 6,
   "build": "sh build_report.sh 1798675200 finite_group_rank_conjecture.tex",
   "dependencies": "pdfTeX 1.40.26, TeX Live 2025/dev (Debian), Latexmk 4.86, Python 3.12.14 and ReportLab 4.4.9 for the diagram",
-  "artifact_review": "Two isolated builds with identical PDF bytes. Checked page renderings, edition labels, internal citations and PDF link targets.",
-  "revision": "r3",
-  "comparison": "This edition adds the Lean verification notice, a standalone proof and a guide connecting the eight formal statements to §§2–9. The mathematical argument is unchanged from r2.",
+  "artifact_review": "Two clean LaTeX builds produced identical PDFs. Checked all six pages, the entire disclosure up to the abstract against the canonical template, the edition labels and link targets. The archived r3 proof and claim map also apply to r4.",
+  "revision": "r4",
+  "comparison": "Revision r4 restores the two-paragraph disclosure by removing the extra verification sentence from §1. The title block links to the proof and claim map. The mathematics, proof inputs and earlier Lean verification are unchanged.",
   "standalone_lean": {
     "repository": "egilburg/aimath",
     "branch": "lean",
