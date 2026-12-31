@@ -1,0 +1,12 @@
+Perrin’s rank conjecture for bifix codes — A counterexample and uniform lower bounds
+Revision r1 · 31 December 2026
+
+For a nonempty finite bifix code with n words and a transitive full maximal subgroup of degree d ≥ 1 in the syntactic monoid of its star, let k be that group’s minimum number of generators. The known bound n ≥ d + 1 for k = 2 strengthens to n ≥ d + 2 for k ≥ 3. Ten binary words suffice at (d,k) = (8,3), contradicting the proposed seventeen. Equality in the new bounds at unbounded degrees for each fixed k ≥ 2 determines the best rank-only additive term. Exact minima at prescribed pairs remain open in general.
+
+§2 specifies the full group on an idempotent image in the minimal trim decoder. Rank counts generators of the finite group. Free rank of a group preimage is a separate invariant.
+§3 bounds the number of generators by counting branches of the subset graph and lifting its returns. This gives the uniform lower bounds and the trivial n ≥ 1 for k ≤ 1.
+§§4–5 build the binary code and compute the full transitive group. Degree eight and rank three give ten words, contradicting Conjecture 1 of Berstel et al. (2012).
+§§6–8 give binary equality families, use a finite-field construction to obtain the full return group and prove the exact generator count.
+§9 gives the optimal additive correction depending only on k and the best coefficient 1 in n−1 ≥ d f(k) for each k ≥ 2. Equality on an unbounded sequence of degrees does not settle all fixed pairs.
+
+AI review of a written proof. Finite computations check examples only. No formal proof, independent human review or priority assessment.
