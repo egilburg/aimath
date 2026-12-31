@@ -1,0 +1,23 @@
+The project-created Lean proof files and documentation in this package are
+licensed under CC BY 4.0 (see LICENSE.txt).
+
+This formalization gives a complete, unconditional Lean v4.37.1 proof of
+"Perrin's rank conjecture for bifix codes: A counterexample and uniform lower
+bounds" (Draft 4, 31 December 2026), disproving Conjecture 1 of Berstel,
+De Felice, Perrin, Reutenauer, and Rindone, "Recent results on syntactic groups
+of prefix codes" (European Journal of Combinatorics 33, 2012, pp. 1386-1401;
+DOI: 10.1016/j.ejc.2012.03.004), establishing the uniform lower bound
+n >= 1 (k <= 1), d + 1 (k = 2), d + 2 (k >= 3), the ten-word counterexample in
+degree 8 and rank 3, the infinite binary family with n = d + 2 for every fixed
+k >= 3 in arbitrarily large degrees over two copies of a finite field, the exact
+generator count of (K* wr C_2) semidirect F^2, and the sharp additive and
+multiplicative coefficients. It also cites background context from D. Perrin and
+G. Rindone, "On syntactic groups" (Bull. Belg. Math. Soc. 10, 2003,
+pp. 749-759; DOI: 10.36045/bbms/1074791330). No external code, downloaded files,
+or copies of cited works are distributed here. Cited works retain their own
+rights and terms.
+
+Lean 4 (v4.37.1) and its standard library are installed separately under their
+own licenses. Mathlib and its public dependencies are fetched at the pinned
+revisions in lake-manifest.json. Mathlib is licensed under Apache 2.0. See the
+pinned dependency sources for their licenses and notices.

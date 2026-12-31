@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FiniteGroupRankConjecturePalomar.uniform_lower_bound",
+    "FiniteGroupRankConjecturePalomar.binary_template_and_rank_two",
+    "FiniteGroupRankConjecturePalomar.ten_word_counterexample",
+    "FiniteGroupRankConjecturePalomar.even_omission_graph",
+    "FiniteGroupRankConjecturePalomar.projective_line_field_family",
+    "FiniteGroupRankConjecturePalomar.monomial_group_generator_count",
+    "FiniteGroupRankConjecturePalomar.infinite_family_all_ranks",
+    "FiniteGroupRankConjecturePalomar.best_coefficients_corollary"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

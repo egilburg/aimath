@@ -1,0 +1,161 @@
+version: "v0.4"
+
+project:
+  name: "Perrin's rank conjecture for bifix codes"
+  description: >-
+    Unconditional Lean v4.37.1 formalization of the main results of the
+    original proof "Perrin's rank conjecture for bifix codes" (Draft 4,
+    31 December 2026), disproving Conjecture 1 of Berstel, De Felice, Perrin,
+    Reutenauer and Rindone (2012) and establishing sharp uniform lower bounds.
+    Covers the uniform lower bound (n >= 1 for k in {0,1}, n >= d+1 for k = 2,
+    n >= d+2 for k >= 3) via branching estimates on the d-set SCC graph (plus
+    the empty-code remark and the folded-SCC free-rank link r_H >= k), the
+    binary construction template with the rank-2 sharpness family (n = d+1,
+    H = S_d) and cyclic one-word codes, the explicit 10-word binary bifix
+    counterexample of degree 8 and rank 3 (|H| = 32, 10 < 17), the
+    even-N omission-graph tree-access reduction, the infinite family over two
+    copies of GF(t^h) (h = 2k-2, t = 2^m >= 4h, q = t^h, d = 2q, n = 2q+2)
+    with full affine-monomial syntactic group (K* wr C_2) semidirect F^2, the
+    exact minimum generator count k, and the best additive and multiplicative
+    coefficients corollary (b(k) = 2 for k >= 3, b(2) = 1, f(k) = 1 for k >= 2).
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [math.CO, cs.FL]
+  msc2020: ["68R15", "94A45", "68Q45", "20F05"]
+
+sources:
+  - title: "Perrin's rank conjecture for bifix codes"
+    type: original-proof
+    location: https://github.com/egilburg/aimath/tree/finite_group_rank-r3/finite_group_rank
+    relationship: other
+    note: >-
+      Original proof developed directly in this project (Draft 4, 31 December
+      2026). Report r3 links the eight statements and their supporting proofs.
+  - title: "Recent results on syntactic groups of prefix codes"
+    type: paper
+    authors: [Jean Berstel, Clelia De Felice, Dominique Perrin, Christophe Reutenauer, Giuseppina Rindone]
+    id: doi:10.1016/j.ejc.2012.03.004
+    location: https://doi.org/10.1016/j.ejc.2012.03.004
+    relationship: adapts
+    note: >-
+      The binary construction varies Example 4.3.
+      European Journal of Combinatorics 33 (2012), 1386-1401. States
+      Conjecture 1 (p. 1393), n >= 1 + d(k-1), disproved by the 10-word
+      binary bifix code of degree 8 and rank 3; also proves Theorem 4.1
+      (rank-two lower bound).
+  - title: "On syntactic groups"
+    type: paper
+    authors: [Dominique Perrin, Giuseppina Rindone]
+    id: doi:10.36045/bbms/1074791330
+    location: https://doi.org/10.36045/bbms/1074791330
+    relationship: background
+    note: >-
+      Bulletin of the Belgian Mathematical Society 10 (2003), 749-759.
+      Background reference on syntactic groups of finite prefix and bifix codes.
+  - title: "Preimage ranks of syntactic groups"
+    type: other
+    location: https://github.com/egilburg/aimath/blob/syntactic_group_preimage_ranks-r1/syntactic_group_preimage_ranks/syntactic_group_preimage_ranks.pdf
+    relationship: adapts
+    note: >-
+      Section 3 of report r3 adapts the branching argument from Section 4
+      of this earlier report to count generators of the finite group.
+
+related_formalizations:
+  - id: https://github.com/egilburg/aimath/tree/76b5acd213c81fdbe35384dd6541846d6ab2e5c2/syntactic_group_preimage_ranks
+    relationship: related
+    note: >-
+      The earlier project treats free preimage rank. This standalone
+      project studies the finite group and imports no earlier project.
+
+status:
+  scope: >-
+    Unconditional Lean v4.37.1 formalization of the results in Sections 2-9 of r3
+    (31 December 2026): uniform lower bound (plus empty-code remark and
+    folded-SCC r_H >= k link), binary construction template and rank-2
+    sharpness family, 10-word counterexample (d = 8, k = 3, |H| = 32),
+    even-N omission-graph reduction, infinite binary bifix family over two
+    copies of GF(t^h) for all k >= 3 with full group (K* wr C_2) semidirect
+    F^2, exact generator count k, and best additive/multiplicative coefficients
+    corollary.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: >-
+        Lean 4 formalization in the Lean v4.37.1 module system, exact statement
+        comparison, and local 6-kernel independent-kernel Comparator checks.
+  notes: >-
+    AI agents assisted with the original mathematical proof development and the
+    Lean v4.37.1 module-system formalization. Independent human expert review
+    has not yet been recorded.
+
+fidelity:
+  divergences: >-
+    All 8 Comparator targets in Challenge.lean mirror the definitions of
+    FiniteGroupRankConjecture.Defs verbatim using only Mathlib primitives and
+    avoiding String/Char primitives (binary alphabets use Fin 2 with 0 = a and
+    1 = b). The folded-SCC link minGenCount_le_freeRank_of_folded makes the
+    backward-determinism hypothesis IsSCCFolded explicit rather than asserting
+    r_H >= k unconditionally for arbitrary prefix codes (IsSCCFolded is not
+    needed for the uniform lower bound in uniform_lower_bound part 1). Part 4
+    explicitly witnesses k = 0 < r_H = 2 on X = {a, b}. In Section 4, the
+    decoder binaryDecoder N M D A unifies M = N - 1 (rank-2 sharpness family,
+    exposing H ≃* S_N) and M = N - 2 (even-N omission family), and cyclicCode d
+    exposes H ≃* C_d. Section 5 explicitly includes the minimality corollary
+    10 <= |X| for every bifix code of degree 8 and rank 3. In Sections 6-8,
+    the target group is exposed both on Fin 2 x F (IsTargetGroupPerm) and on
+    F x F (IsMonomialAffinePerm) with explicit group isomorphisms from H.
+    monomial_group_generator_count assumes [CharP F 2] and 4 <= |K|. The construction
+    in Section 6 has characteristic 2 and t = 2^m >= 4h >= 16.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Machine-checked with Lean v4.37.1, Audit.lean (-DwarningAsError=true), and
+    local 6-kernel source-mode lake comparator --paranoid, plus independent
+    review against Draft 4. The eight statements were also checked against r3.
+    Verification receipts are recorded in verification/PORT.md. Independent
+    human expert review is unrecorded.
+
+alignment:
+  namespace: FiniteGroupRankConjecturePalomar
+  statements:
+    - source: "Sections 2-3 (Uniform lower bound, empty-code remark, and folded-SCC r_H >= k link)"
+      lean: FiniteGroupRankConjecturePalomar.uniform_lower_bound
+      module: Solution
+      status: proved
+    - source: "Section 4 (Binary template, rank-2 sharpness family, and cyclic one-word codes)"
+      lean: FiniteGroupRankConjecturePalomar.binary_template_and_rank_two
+      module: Solution
+      status: proved
+    - source: "Section 5 (Ten-word counterexample: d = 8, k = 3, |H| = 32, 10 < 17)"
+      lean: FiniteGroupRankConjecturePalomar.ten_word_counterexample
+      module: Solution
+      status: proved
+    - source: "Sections 5-6 (Even-N idempotent and omission-graph tree-access reduction)"
+      lean: FiniteGroupRankConjecturePalomar.even_omission_graph
+      module: Solution
+      status: proved
+    - source: "Sections 6-7 (Infinite binary bifix family over two copies of GF(t^h))"
+      lean: FiniteGroupRankConjecturePalomar.projective_line_field_family
+      module: Solution
+      status: proved
+    - source: "Section 8 (Exact minimum generator count k of (K* wr C_2) semidirect F^2)"
+      lean: FiniteGroupRankConjecturePalomar.monomial_group_generator_count
+      module: Solution
+      status: proved
+    - source: "Sections 6-8 (Infinite family for every rank k >= 3 with arbitrarily large d)"
+      lean: FiniteGroupRankConjecturePalomar.infinite_family_all_ranks
+      module: Solution
+      status: proved
+    - source: "Section 9 (Best additive and multiplicative coefficients corollary)"
+      lean: FiniteGroupRankConjecturePalomar.best_coefficients_corollary
+      module: Solution
+      status: proved

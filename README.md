@@ -122,3 +122,9 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](bifix_transformations/) ·
 [Claim map](bifix_transformations/verification/CLAIM_MAP.md) ·
 [Report edition r3](https://github.com/egilburg/aimath/tree/bifix_transformations-r3/bifix_transformations)
+
+## Perrin’s rank conjecture for bifix codes
+
+[Lean project and build instructions](finite_group_rank/) ·
+[Claim map](finite_group_rank/verification/CLAIM_MAP.md) ·
+[Report edition r3](https://github.com/egilburg/aimath/tree/finite_group_rank-r3/finite_group_rank)
