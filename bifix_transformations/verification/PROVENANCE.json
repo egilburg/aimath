@@ -1,5 +1,5 @@
 {
-  "version": "r1",
+  "version": "r2",
   "edition": "public",
   "checked_on": "2026-12-31",
   "scope": "Every finite F-maximal bifix code T of degree d over a nonempty recurrent factorial language F on a finite alphabet can be generated from the length-d layer of F by modified internal transformations. The intermediate codes are finite and F-maximal of degree d, with words drawn from factors of T. The construction takes polynomial time given T under this promise. The report bounds every such sequence and characterizes which individual moves preserve finiteness, maximality and degree together. A uniformly recurrent example drops from degree three to two.",
@@ -19,11 +19,12 @@
     }
   ],
   "limits": "AI review of a written proof. Finite computations check examples only. No formal proof, independent human review or priority assessment.",
-  "source_sha256": "08eb6cae4f375113b3c3318d4703a6fe3319803bfc813caaf3cd1d16b6991656",
-  "pdf_sha256": "0438a12d2c84734440a8e3acebc1681154e5e93c7603ecbeb23ab63a8d54acaa",
+  "source_sha256": "a639533092a0b17a0c7711bd3cca853a0879076cd6c28b769aeaed0f4c47b868",
+  "pdf_sha256": "f1f7cbbdc450037f54b0c52a7c9aab566effd913eaa0671d94bd3c0cb403c542",
   "pages": 5,
   "build": "sh build_report.sh 1798675200 bifix_transformations.tex",
   "dependencies": "pdfTeX 1.40.26, TeX Live 2025/dev (Debian), Latexmk 4.86",
   "artifact_review": "Two isolated builds with identical PDF bytes. Checked page renderings, edition labels, internal citations and PDF link targets.",
-  "revision": "r1"
+  "revision": "r2",
+  "comparison": "All mathematical text and build inputs except for the edition labels and archive link match r1. The proof review remains applicable."
 }

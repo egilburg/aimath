@@ -648,3 +648,17 @@ AI-reviewed written proof.
 PDF: https://github.com/egilburg/aimath/blob/finite_group_rank-r1/finite_group_rank/finite_group_rank_conjecture.pdf
 Edition archive: https://github.com/egilburg/aimath/tree/finite_group_rank-r1/finite_group_rank
 Claim map: https://github.com/egilburg/aimath/blob/finite_group_rank-r1/finite_group_rank/verification/CLAIM_MAP.txt
+
+2026-12-31 · bifix_transformations-r2
+Generating bifix codes in recurrent languages — A constructive answer to Perrin’s question on internal transformations
+Revision numbering and dependency notices updated. The proof and results are unchanged.
+PDF: https://github.com/egilburg/aimath/blob/bifix_transformations-r2/bifix_transformations/bifix_transformations.pdf
+Edition archive: https://github.com/egilburg/aimath/tree/bifix_transformations-r2/bifix_transformations
+Claim map: https://github.com/egilburg/aimath/blob/bifix_transformations-r2/bifix_transformations/verification/CLAIM_MAP.txt
+
+2026-12-31 · finite_group_rank-r2
+Perrin’s rank conjecture for bifix codes — A counterexample and uniform lower bounds
+Revision numbering and dependency notices updated. The proof and results are unchanged.
+PDF: https://github.com/egilburg/aimath/blob/finite_group_rank-r2/finite_group_rank/finite_group_rank_conjecture.pdf
+Edition archive: https://github.com/egilburg/aimath/tree/finite_group_rank-r2/finite_group_rank
+Claim map: https://github.com/egilburg/aimath/blob/finite_group_rank-r2/finite_group_rank/verification/CLAIM_MAP.txt

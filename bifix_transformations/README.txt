@@ -1,7 +1,7 @@
 Generating bifix codes in recurrent languages
 A constructive answer to Perrin’s question on internal transformations
-Revision r1 · 31 December 2026
-https://github.com/egilburg/aimath/tree/bifix_transformations-r1/bifix_transformations
+Revision r2 · 31 December 2026
+https://github.com/egilburg/aimath/tree/bifix_transformations-r2/bifix_transformations
 
 Read bifix_transformations.pdf (5 pages). The editable source is bifix_transformations.tex and includes the references.
 
@@ -22,3 +22,7 @@ Compare build/bifix_transformations.pdf with the supplied PDF. The expected dige
 Cite the report by title, revision and edition URL. See citation.bib. This AI-generated mathematical report is shared under CC BY 4.0 (LICENSE.txt). External tools and referenced works retain their own licenses.
 
 Run sha256sum -c SHA256SUMS to check the archive files. See CORRECTIONS.txt or https://github.com/egilburg/aimath/issues for corrections.
+
+Third-party notices
+
+The reader supplies the build tools. TeX Live distributes packages under their individual licenses. See the TeX Live distribution’s LICENSE.TL and the corresponding texmf-dist/doc entries, including pdfTeX (GPL), LaTeX (LPPL), Latin Modern (GUST Font License), AMSFonts (SIL Open Font License for current releases) and the URW base fonts (see the URW notices for Nimbus Sans). Latexmk is GPL version 2 or later. Debian packages include their notices under /usr/share/doc in each package’s copyright file. Referenced works retain their own licenses.

@@ -1,14 +1,14 @@
 {
-  "version": "r1",
+  "version": "r2",
   "command": "sh build_report.sh 1798675200 bifix_transformations.tex",
   "environment": "pdfTeX 1.40.26, TeX Live 2025/dev (Debian), Latexmk 4.86",
   "inputs": {
-    "bifix_transformations.tex": "08eb6cae4f375113b3c3318d4703a6fe3319803bfc813caaf3cd1d16b6991656",
+    "bifix_transformations.tex": "a639533092a0b17a0c7711bd3cca853a0879076cd6c28b769aeaed0f4c47b868",
     "build_report.sh": "2482ab9c740b59d1f98748d169fdd9b45ecc745a1cd6c8856d4f2c7b0db8f14b",
     "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c"
   },
   "output": "bifix_transformations.pdf",
-  "sha256": "0438a12d2c84734440a8e3acebc1681154e5e93c7603ecbeb23ab63a8d54acaa",
+  "sha256": "f1f7cbbdc450037f54b0c52a7c9aab566effd913eaa0671d94bd3c0cb403c542",
   "bibliography": "Included in the main TeX source.",
   "external_source_files": []
 }
