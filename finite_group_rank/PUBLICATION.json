@@ -2,28 +2,66 @@
   "publication_id": "finite_group_rank",
   "title": "Perrin’s rank conjecture for bifix codes",
   "subtitle": "A counterexample and uniform lower bounds",
-  "version": "r2",
+  "version": "r3",
   "released_on": "2026-12-31",
-  "tag": "finite_group_rank-r2",
-  "edition": "https://github.com/egilburg/aimath/tree/finite_group_rank-r2/finite_group_rank",
+  "tag": "finite_group_rank-r3",
+  "edition": "https://github.com/egilburg/aimath/tree/finite_group_rank-r3/finite_group_rank",
   "pdf": "finite_group_rank_conjecture.pdf",
   "manuscript_stem": "finite_group_rank_conjecture",
   "license": "CC-BY-4.0",
-  "verification": "AI-reviewed written proof",
+  "verification": "AI-reviewed written proof with a standalone Lean proof of the mapped statements",
   "claims": "verification/CLAIM_MAP.txt",
   "corrections": "https://github.com/egilburg/aimath/issues",
+  "standalone_lean": {
+    "repository": "egilburg/aimath",
+    "branch": "lean",
+    "revision": "be7717d9288f0820a999f2b4562a4383a3a073a2",
+    "path": "finite_group_rank",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "mathlib_commit": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "url": "https://github.com/egilburg/aimath/tree/be7717d9288f0820a999f2b4562a4383a3a073a2/finite_group_rank",
+    "claim_map_url": "https://github.com/egilburg/aimath/blob/be7717d9288f0820a999f2b4562a4383a3a073a2/finite_group_rank/verification/CLAIM_MAP.md",
+    "audit_url": "https://github.com/egilburg/aimath/blob/be7717d9288f0820a999f2b4562a4383a3a073a2/finite_group_rank/Audit.lean",
+    "verification_notes_url": "https://github.com/egilburg/aimath/blob/be7717d9288f0820a999f2b4562a4383a3a073a2/finite_group_rank/verification/PORT.md",
+    "comparator_endpoints": 8,
+    "audited_declarations": 34,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "verification_kernels_end_to_end": [
+      "Lean paranoid",
+      "lean4lean",
+      "nanoda",
+      "con-leche",
+      "con-ron",
+      "Lean default"
+    ]
+  },
+  "human_expert_review": "not_recorded",
+  "earlier_editions": [
+    {
+      "version": "r2",
+      "url": "https://github.com/egilburg/aimath/tree/finite_group_rank-r2/finite_group_rank"
+    },
+    {
+      "version": "r1",
+      "url": "https://github.com/egilburg/aimath/tree/finite_group_rank-r1/finite_group_rank"
+    }
+  ],
   "sha256": {
-    "CORRECTIONS.txt": "00e5ab298e418ddaee9d2383f7c044e4b4582e024ec3947c469d33285623b297",
+    "CORRECTIONS.txt": "edd3e1b424bf8c07da0644335547efb0d3d63e2ff63730715081a8152d2611b9",
     "LICENSE.txt": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
-    "README.txt": "8923ac24836ea10b98dea7f08e0b4d8740af067b41740b605d81a14d746b8cbf",
+    "README.txt": "d0499b3de094f045388fc7a83753312267384a8b6777ac35c70a3e787e5f24d6",
     "build_report.sh": "dd652cdacd12ca410c5686b81369fd88a01efa04f5f024aa07216e343d7a84f7",
-    "citation.bib": "b5368cfa04665be95b7ec5e41a4c2025b16059f1cc6ad7874dcf7aac6009d9eb",
+    "citation.bib": "1390a6ca5468cf4793ee85c9ed0409a8d02aba2666ffcfbdc6a0433d4c550644",
     "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
     "figure.py": "68a7cf16e4caaf319f73cf6d475bc25a2b213fd572709ce66573b924eaac0ef4",
-    "finite_group_rank_conjecture.pdf": "b5094dcbd679219ef7b470e5e01df90e0459f0e8783ad8ef1f6b96ffd3062072",
-    "finite_group_rank_conjecture.tex": "abda1a499b566a7fb8b107e9df4e66d2596e78513fc62dbe98a51047f5907780",
-    "verification/CLAIM_MAP.txt": "90ab727b4efb0e79621a0813c8e97a8ea797af0a2ef4eb539cd2552385195126",
-    "verification/PROVENANCE.json": "e4c5bf3580a94b658d465b4b375fcb1ca2f9933ef8d2a512204242392d9ee9aa",
-    "verification/source_closure.json": "c4732093feba26cc2ef29bfb33264ae9b6f452aea41f03e3a97a2dc45a78c34a"
+    "finite_group_rank_conjecture.pdf": "9ce16092873f6505c2a691e809731fecb4e6a315357811f15df37fe12b75ad35",
+    "finite_group_rank_conjecture.tex": "8ba958254e094c85fcb092c588d2639051b7d4f18708cbde2dc57a07dbf3ea49",
+    "verification/CLAIM_MAP.txt": "7971d0c813c79cf4848f6a7804eb73382501462d34605a9c33e0fa0577cc7fc0",
+    "verification/PROVENANCE.json": "626be0f4ec0d3c424ae2af255232c93458d3d99d1938c6832e061308cde3989a",
+    "verification/source_closure.json": "ccb716fe9912f280be75b9a75848af8b30fb9405ff2835581caea43b8240c68e"
   }
 }

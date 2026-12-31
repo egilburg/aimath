@@ -1,5 +1,5 @@
 Perrin’s rank conjecture for bifix codes — A counterexample and uniform lower bounds
-Revision r2 · 31 December 2026
+Revision r3 · 31 December 2026
 
 For a nonempty finite bifix code with n words and a transitive full maximal subgroup of degree d ≥ 1 in the syntactic monoid of its star, let k be that group’s minimum number of generators. The known bound n ≥ d + 1 for k = 2 strengthens to n ≥ d + 2 for k ≥ 3. Ten binary words suffice at (d,k) = (8,3), contradicting the proposed seventeen. Equality in the new bounds at unbounded degrees for each fixed k ≥ 2 determines the best rank-only additive term. Exact minima at prescribed pairs remain open in general.
 
@@ -9,4 +9,42 @@ For a nonempty finite bifix code with n words and a transitive full maximal subg
 §§6–8 give binary equality families, use a finite-field construction to obtain the full return group and prove the exact generator count.
 §9 gives the optimal additive correction depending only on k and the best coefficient 1 in n−1 ≥ d f(k) for each k ≥ 2. Equality on an unbounded sequence of degrees does not settle all fixed pairs.
 
-AI review of a written proof. Finite computations check examples only. No formal proof, independent human review or priority assessment.
+Lean proof notice
+
+Lean 4.37.1 checked eight theorems. They cover the uniform lower bounds, the ten-word binary counterexample, the equality families and the optimal coefficients. Rank means the minimum number of generators of the full group on the idempotent image. The additional folding hypothesis used in the comparison with free preimage rank is unnecessary for the uniform bounds.
+
+The following declarations are in Solution.lean.
+https://github.com/egilburg/aimath/blob/be7717d9288f0820a999f2b4562a4383a3a073a2/finite_group_rank/Solution.lean
+
+§§2–3 · Full group, branching estimate and uniform lower bounds
+FiniteGroupRankConjecturePalomar.uniform_lower_bound
+
+§4 · Binary template, symmetric groups and cyclic examples
+FiniteGroupRankConjecturePalomar.binary_template_and_rank_two
+
+§5 · Ten words at degree eight and rank three
+FiniteGroupRankConjecturePalomar.ten_word_counterexample
+
+§§5–6 · The two omitted positions and the return graph
+FiniteGroupRankConjecturePalomar.even_omission_graph
+
+§§6–7 · Field construction and the full transitive group
+FiniteGroupRankConjecturePalomar.projective_line_field_family
+
+§8 · Exact generator count of the affine monomial group
+FiniteGroupRankConjecturePalomar.monomial_group_generator_count
+
+§§6–8 · Equality at unbounded degrees for each rank at least three
+FiniteGroupRankConjecturePalomar.infinite_family_all_ranks
+
+§9 · Optimal additive and multiplicative coefficients
+FiniteGroupRankConjecturePalomar.best_coefficients_corollary
+
+Standalone project
+https://github.com/egilburg/aimath/tree/be7717d9288f0820a999f2b4562a4383a3a073a2/finite_group_rank
+Supporting lemmas and representations
+https://github.com/egilburg/aimath/blob/be7717d9288f0820a999f2b4562a4383a3a073a2/finite_group_rank/verification/CLAIM_MAP.md
+Reproduction and verification
+https://github.com/egilburg/aimath/blob/be7717d9288f0820a999f2b4562a4383a3a073a2/finite_group_rank/verification/PORT.md
+
+The formalization covers the mapped statements under their encoded assumptions. The sharp bounds concern each rank across degrees. The minimum at an arbitrary prescribed pair of degree and rank remains open in general. Finite computations check examples only. No human expert review or priority assessment is recorded.

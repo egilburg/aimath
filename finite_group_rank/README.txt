@@ -1,15 +1,30 @@
 Perrin’s rank conjecture for bifix codes
 A counterexample and uniform lower bounds
-Revision r2 · 31 December 2026
-https://github.com/egilburg/aimath/tree/finite_group_rank-r2/finite_group_rank
+Revision r3 · 31 December 2026
+https://github.com/egilburg/aimath/tree/finite_group_rank-r3/finite_group_rank
 
 Read finite_group_rank_conjecture.pdf (6 pages). The editable source is finite_group_rank_conjecture.tex and includes the references.
 
 For a nonempty finite bifix code with n words and a transitive full maximal subgroup of degree d ≥ 1 in the syntactic monoid of its star, let k be that group’s minimum number of generators. The known bound n ≥ d + 1 for k = 2 strengthens to n ≥ d + 2 for k ≥ 3. Ten binary words suffice at (d,k) = (8,3), contradicting the proposed seventeen. Equality in the new bounds at unbounded degrees for each fixed k ≥ 2 determines the best rank-only additive term. Exact minima at prescribed pairs remain open in general.
 
+Lean proof notice
+
+Lean 4.37.1 checked eight theorems. They cover the uniform lower bounds, the ten-word binary counterexample, the equality families and the optimal coefficients. Rank means the minimum number of generators of the full group on the idempotent image. The additional folding hypothesis used in the comparison with free preimage rank is unnecessary for the uniform bounds.
+
+Standalone proof and reproduction instructions
+https://github.com/egilburg/aimath/tree/be7717d9288f0820a999f2b4562a4383a3a073a2/finite_group_rank
+Correspondence to the eight theorems
+https://github.com/egilburg/aimath/blob/be7717d9288f0820a999f2b4562a4383a3a073a2/finite_group_rank/verification/CLAIM_MAP.md
+
 Verification
 
-Compared the 2012 conjecture with the distinct 2003 question. Checked the minimal decoder and the lifting and branching arguments. Reconstructed the ten-word example and its group of order 32, checked all 496 unordered pairs and found a generating triple. Reviewed the finite-field parameter choices, translation argument and generator counts for the unbounded families. The submitter reported that Gemini Neon verified the mathematics. The review date, exact inputs, procedure and transcript were not supplied. AI review of a written proof. Finite computations check examples only. No formal proof, independent human review or priority assessment. See verification/CLAIM_MAP.txt for the proof by section and verification/PROVENANCE.json for the review record.
+The clean statement build, full project build, transitive axiom audit of 34 declarations and six-kernel comparison of the eight statements passed on 31 December 2026. This edition retains the verified inputs. See verification/CLAIM_MAP.txt for the proof by section and verification/PROVENANCE.json for the review record.
+
+Compared the 2012 conjecture with the distinct 2003 question. Checked the minimal decoder and the lifting and branching arguments. Reconstructed the ten-word example and its group of order 32, checked all 496 unordered pairs and found a generating triple. Reviewed the finite-field parameter choices, translation argument and generator counts for the unbounded families. The submitter reported that Gemini Neon verified the mathematics. The review date, exact inputs, procedure and transcript were not supplied.
+
+The formalization covers the mapped statements under their encoded assumptions. The sharp bounds concern each rank across degrees. The minimum at an arbitrary prescribed pair of degree and rank remains open in general. Finite computations check examples only. No human expert review or priority assessment is recorded.
+
+This edition adds the Lean verification notice, a standalone proof and a guide connecting the eight formal statements to §§2–9. The mathematical argument is unchanged from r2.
 
 Rebuild
 

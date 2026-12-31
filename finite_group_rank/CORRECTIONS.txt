@@ -1,3 +1,11 @@
 Perrin’s rank conjecture for bifix codes
-Revision r2 · 31 December 2026
-This edition clarifies the revision numbering and dependency notices. The mathematical text is unchanged from r1. To report a correction, give the edition tag finite_group_rank-r2, page, claim and proposed change at https://github.com/egilburg/aimath/issues
+Revision r3 · 31 December 2026
+
+This edition adds the Lean verification notice, a standalone proof and a guide connecting the eight formal statements to §§2–9. The mathematical argument is unchanged from r2.
+
+Revision r2 clarified the revision numbering and dependency notices. Its mathematical text was unchanged from r1.
+
+Earlier public edition
+https://github.com/egilburg/aimath/tree/finite_group_rank-r2/finite_group_rank
+
+For corrections, give the edition tag finite_group_rank-r3, page, claim and proposed change at https://github.com/egilburg/aimath/issues. For a proof issue, include the theorem and proof commit be7717d9288f0820a999f2b4562a4383a3a073a2.
