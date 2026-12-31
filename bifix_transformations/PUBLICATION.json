@@ -2,10 +2,10 @@
   "publication_id": "bifix_transformations",
   "title": "Generating bifix codes in recurrent languages",
   "subtitle": "A constructive answer to Perrin’s question on internal transformations",
-  "version": "r1",
+  "version": "r2",
   "released_on": "2026-12-31",
-  "tag": "bifix_transformations-r1",
-  "edition": "https://github.com/egilburg/aimath/tree/bifix_transformations-r1/bifix_transformations",
+  "tag": "bifix_transformations-r2",
+  "edition": "https://github.com/egilburg/aimath/tree/bifix_transformations-r2/bifix_transformations",
   "pdf": "bifix_transformations.pdf",
   "manuscript_stem": "bifix_transformations",
   "license": "CC-BY-4.0",
@@ -13,16 +13,16 @@
   "claims": "verification/CLAIM_MAP.txt",
   "corrections": "https://github.com/egilburg/aimath/issues",
   "sha256": {
-    "CORRECTIONS.txt": "ef8ed58dce0edf37f974d86ebff3bb4478bdfb73ac9745832ab77eda43639356",
+    "CORRECTIONS.txt": "756cd789c2c567f5871a4963377421ca19c4aa296a5f6495a8d51e6dfd75a0f0",
     "LICENSE.txt": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
-    "README.txt": "00be9f19a4cbcf85d98c91e8c67705c38408a21e78ecd32c432bf648e72169ff",
-    "bifix_transformations.pdf": "0438a12d2c84734440a8e3acebc1681154e5e93c7603ecbeb23ab63a8d54acaa",
-    "bifix_transformations.tex": "08eb6cae4f375113b3c3318d4703a6fe3319803bfc813caaf3cd1d16b6991656",
+    "README.txt": "13b8a53009ebc573e4f68e63616e4ff4710eced7d816440699985dda5e52d199",
+    "bifix_transformations.pdf": "f1f7cbbdc450037f54b0c52a7c9aab566effd913eaa0671d94bd3c0cb403c542",
+    "bifix_transformations.tex": "a639533092a0b17a0c7711bd3cca853a0879076cd6c28b769aeaed0f4c47b868",
     "build_report.sh": "2482ab9c740b59d1f98748d169fdd9b45ecc745a1cd6c8856d4f2c7b0db8f14b",
-    "citation.bib": "79a87d26cc3a3a94eb4e4b84f8034a5d702f1b336096363b6dae6aee197557a2",
+    "citation.bib": "9af81975c36f20931ed767c10500c8f612703e1c7fb5e18cc745c02069d1cbe1",
     "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
-    "verification/CLAIM_MAP.txt": "c9c2b963f32bdc75860e81f0e844d031054934db0ec878f3ad112c335f31cbd3",
-    "verification/PROVENANCE.json": "efd6917f74ba192b8522f397bca06a7558de85641c23aa7e42ccf3aef5337f85",
-    "verification/source_closure.json": "5804cec5f0e89518dfe75d94d5acba4ab0b3c80ab6366125040a31865712184a"
+    "verification/CLAIM_MAP.txt": "42b452bb9773af9a36bbac55e78082de6d3d74d177609027d7185f1bb607c16d",
+    "verification/PROVENANCE.json": "0fdab00c16249ee6241eb10f9e22fa33e6adac92dfcaa80753bd896bae59dd7f",
+    "verification/source_closure.json": "bec1697cdc2b5fcc5bad5b2a99f01d956521f7a6910d687daf021cabc1dacc87"
   }
 }

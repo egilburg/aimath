@@ -1,5 +1,5 @@
 Generating bifix codes in recurrent languages — A constructive answer to Perrin’s question on internal transformations
-Revision r1 · 31 December 2026
+Revision r2 · 31 December 2026
 
 Every finite F-maximal bifix code T of degree d over a nonempty recurrent factorial language F on a finite alphabet can be generated from the length-d layer of F by modified internal transformations. The intermediate codes are finite and F-maximal of degree d, with words drawn from factors of T. The construction takes polynomial time given T under this promise. The report bounds every such sequence and characterizes which individual moves preserve finiteness, maximality and degree together. A uniformly recurrent example drops from degree three to two.
 

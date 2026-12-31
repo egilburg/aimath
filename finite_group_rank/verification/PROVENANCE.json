@@ -1,5 +1,5 @@
 {
-  "version": "r1",
+  "version": "r2",
   "edition": "public",
   "checked_on": "2026-12-31",
   "scope": "For a nonempty finite bifix code with n words and a transitive full maximal subgroup of degree d ≥ 1 in the syntactic monoid of its star, let k be that group’s minimum number of generators. The known bound n ≥ d + 1 for k = 2 strengthens to n ≥ d + 2 for k ≥ 3. Ten binary words suffice at (d,k) = (8,3), contradicting the proposed seventeen. Equality in the new bounds at unbounded degrees for each fixed k ≥ 2 determines the best rank-only additive term. Exact minima at prescribed pairs remain open in general.",
@@ -19,11 +19,12 @@
     }
   ],
   "limits": "AI review of a written proof. Finite computations check examples only. No formal proof, independent human review or priority assessment.",
-  "source_sha256": "015f18a0d6420c5c269e5f7dd2ad5a47a621bb7eb7d52ae6a71933f4b68674bf",
-  "pdf_sha256": "cbb628bd80a2a45852d9fe54028a1cc2f6b2e3fc0266d5e5ad6acf0a42a89ebc",
+  "source_sha256": "abda1a499b566a7fb8b107e9df4e66d2596e78513fc62dbe98a51047f5907780",
+  "pdf_sha256": "b5094dcbd679219ef7b470e5e01df90e0459f0e8783ad8ef1f6b96ffd3062072",
   "pages": 6,
   "build": "sh build_report.sh 1798675200 finite_group_rank_conjecture.tex",
   "dependencies": "pdfTeX 1.40.26, TeX Live 2025/dev (Debian), Latexmk 4.86, Python 3.12.14 and ReportLab 4.4.9 for the diagram",
   "artifact_review": "Two isolated builds with identical PDF bytes. Checked page renderings, edition labels, internal citations and PDF link targets.",
-  "revision": "r1"
+  "revision": "r2",
+  "comparison": "All mathematical text and build inputs except for the edition labels and archive link match r1. The proof review remains applicable."
 }
