@@ -1,0 +1,465 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[scaled=.93]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=23pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{microtype,xcolor,titlesec,fancyhdr,lastpage,graphicx}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{00665B}
+\definecolor{muted}{HTML}{455E70}
+\definecolor{ruleline}{HTML}{A8C8C8}
+\definecolor{wash}{HTML}{E4F3F0}
+\hypersetup{pdftitle={Perrin's rank conjecture for bifix codes},
+ pdfauthor={},pdfsubject={A counterexample and uniform lower bounds},
+ colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt plus 0.4pt minus 0.4pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.02}
+\raggedbottom
+\setcounter{secnumdepth}{1}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\textcolor{teal}{\thesection.}}{0.42em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\newcommand{\runningtopic}{The question}
+\newcommand{\pagepart}[1]{\clearpage\gdef\runningtopic{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{teal}\bfseries PERRIN'S RANK CONJECTURE FOR BIFIX CODES}
+\fancyhead[R]{\small\color{muted}\runningtopic}
+\fancyfoot[L]{\small\color{muted}Revision r1\quad\textbar\quad 31 December 2026}
+\fancyfoot[R]{\small\color{ink}\bfseries\thepage\enspace\textcolor{ruleline}{/}\enspace\pageref*{LastPage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleline}\leaders\hrule height .6pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\newcommand{\lead}[1]{\textcolor{ink}{\textbf{#1}}}
+\newcommand{\done}{\unskip\nobreak\hfill\textcolor{teal}{\ensuremath{\square}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+\thispagestyle{opening}
+{\fontsize{25}{30}\selectfont\bfseries\color{ink}Perrin's rank conjecture for bifix codes\par}
+{\fontsize{14}{17}\selectfont\color{teal}A counterexample and uniform lower bounds\par}
+Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\hfill
+{\small\color{muted}Revision r1\enspace\textperiodcentered\enspace 31 December 2026\enspace\textperiodcentered\enspace \href{https://github.com/egilburg/aimath/tree/finite_group_rank-r1/finite_group_rank}{Archived edition}}\par
+\vspace{-3pt}\textcolor{teal}{\rule{\linewidth}{1.1pt}}\par
+\newcommand{\ReportAIAttribution}{Astra developed and checked the argument. The submitter reports that Gemini Neon verified the mathematics.}
+\input{disclosure}
+
+\section*{Abstract}
+We disprove Perrin's rank conjecture, stated as Conjecture~1 by
+Berstel, De Felice, Perrin, Reutenauer and Rindone (2012).
+Let \(n=|X|\) for a nonempty finite bifix code \(X\) with a
+transitive syntactic group of degree \(d\). Let \(k\) be the
+minimum number of generators of that finite group.
+\par\smallskip
+\noindent\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\vspace{4pt}
+\makebox[.46\linewidth]{\lead{Conjectured inequality}}\hfill
+\makebox[.53\linewidth]{\lead{Uniform lower bound}}\par\smallskip
+\begin{minipage}[c]{.46\linewidth}\centering
+\(\displaystyle n\ge 1+d(k-1)\)
+\end{minipage}\hfill
+\begin{minipage}[c]{.53\linewidth}\centering
+\(\displaystyle n\ge\begin{cases}
+ 1 & k=0,1,\\
+ d+1 & k=2,\\
+ d+2 & k\ge3 .
+ \end{cases}\)
+\end{minipage}\par\vspace{3pt}
+\end{minipage}}\par\smallskip
+At \(d=8,\ k=3\), a binary code with ten words attains the new
+bound where the conjecture requires seventeen. For every fixed
+\(k\ge2\), binary codes attain the replacement in arbitrarily
+large degrees. This gives the largest possible additive
+correction to \(d\) depending on rank alone. In Perrin's
+multiplicative form \(n-1\ge d f(k)\), the best coefficient is
+\(f(k)=1\) for every \(k\ge2\).
+
+\section{The inequality and its scope}
+A bifix code is a set of nonempty words in which no word is a proper
+prefix or suffix of another. Let \(X\) be finite and nonempty.
+For the language \(X^*\) of concatenations, consider a full maximal
+subgroup of its syntactic monoid, acting transitively on the
+\(d\ge1\) points of its idempotent image in the minimal trim decoder. Write \(k\) for the minimum
+number of generators of this finite group, and \(n=|X|\).
+
+The theorem in the abstract applies to every such group.
+For \(k\ge2\) we optimize only bounds of the forms \(n\ge d+b(k)\)
+and \(n-1\ge d f(k)\). The exact minimum for a prescribed
+degree and rank remains open in general.
+The empty code, if allowed, has \(n=0\) and only the trivial
+group in degree one on a nonempty image.
+
+The rank-two lower bound was known \cite[Theorem~4.1]{B}.
+For \(k\ge2\), the 2012 realization theorem \cite[Theorem~4.2]{B} still gives an
+\emph{upper} bound of \(1+d(k-1)\) on the number of words needed.
+Conjecture~1 on page~1393, attributed there to Perrin,
+proposed the same quantity as a lower bound. The parameter here is the rank of the finite group.
+Perrin and Rindone's earlier inequality \cite[eq.~(1)]{PR} uses
+the rank of the free subgroup generated by the words mapping into
+the group. These ranks can differ even for the same code and group.
+
+\pagepart{The lower bound}
+\section{Counting the independent returns}
+Construct a decoder for \(X^*\) from the prefix tree of \(X\).
+Redirect every leaf to the root, the initial and only final state.
+An undefined transition rejects. Minimize by identifying states
+with the same accepted continuations. Every state can reach the
+root, so equivalent states enable the same letters.
+
+\lead{The full group.}
+The partial transformations of this minimal trim automaton form
+the syntactic monoid \(M\). Indeed a difference on a state can
+be tested by a word reaching it and a continuation distinguishing
+the results, treating an undefined result as rejecting everything.
+For \(e^2=e\) with nonempty image \(I\), the group of units of
+\(eMe\) acts faithfully on \(I\). Its permutations are precisely
+those induced by words mapping \(I\) onto itself
+\cite[Proposition~3.4]{B}. Such a word \(u\) gives a unit \(eue\)
+since some positive power equals \(e\). Conversely an element of
+\(eMe\) is determined by its restriction to \(I\).
+
+\lead{The branching estimate.}
+The following adaptation of the preimage argument of \cite[§4]{P}
+works for any finite nonempty prefix code. We claim
+\[
+                        k\le 1+\binom{n-1}{d}.                 \tag{1}
+\]
+On the \(d\)-sets of states use an edge for each letter defined
+and injective on the set, going to its image. Keep the strongly
+connected component of \(I\), with \(V\) vertices and \(E\) edges.
+Loops at \(I\) give the full group, since a lost or merged point
+cannot be recovered. Number the points along a directed spanning
+tree from \(I\). Tree edges act as identities in these numberings.
+Every other edge permutation belongs to the group. Follow the
+tree to its source, take the edge and return by any path. Cancel
+the loop using the tree to its target and the same return path.
+The resulting permutations generate by cancellation along loops.
+Hence \(k\le E-V+1\).
+
+Write \(a_v\) for the outdegree of decoder state \(v\) minus one.
+Each state enables a letter since the tree has a leaf below it.
+These nonnegative integers sum to at most \(n-1\), since the sum
+before minimization is \(n-1\) by counting tree edges. The excess
+outdegree at a set \(S\) is at most
+\(\min_{v\in S}a_v\le\prod_{v\in S}a_v\).
+Summing gives \(E-V\le\binom{n-1}{d}\), by choosing one object
+from each of \(d\) different piles of sizes \(a_v\).
+This proves (1), even for a component with no edges. If \(n\le d\) then \(k\le1\), and if \(n=d+1\)
+then \(k\le2\). This proves all the asserted lower bounds.\done
+
+\section{A binary construction for the examples}
+On \(N\) marks numbered from \(0\), let \(\rho\) add one modulo \(N\).
+Let \(D\) contain all nonzero marks. For a permutation \(A\) of \(D\), undefined elsewhere, take
+\[
+  X=\{b^N\}\cup\{b^j a b^{N-1-A(j)}:j\in D\}.                    \tag{2}
+\]
+This varies \cite[Example~4.3]{B}. The exponents on each side
+of \(a\) are distinct and below \(N\), proving bifixness.
+The \(b\)-cycle starts at the sole final mark \(0\).
+From \(j\in D\), reading \(a\) forces the indicated tail back
+to \(0\). Thus the first returns are exactly (2).
+With equal tail lengths identified, this decoder
+is minimal. Accepting powers of \(b\) distinguish marks and
+distinguish tail lengths. A tail of positive length \(l\) could
+only match mark \(N-l\), but that mark admits \(a\) whereas the tail does not.
+
+\lead{Two moves.} The word \(ab^{N-1}\) acts as \(A\) on \(D\)
+and nowhere else. Its \(\ord(A)\)-th power \(f\) is the partial
+identity on \(D\). Project each tail of remaining length \(l\) to
+\(-l\bmod N\). On defined steps, \(b\) projects to \(\rho\) and
+\(a\) to \(A\) followed by \(\rho\). Conversely the two moves \(\rho,A\)
+lift on marks by \(b,ab^{N-1}\). Thus on an idempotent image of
+marks, returns using \(\rho,A\) give the full group.
+
+If \(D\) is all the marks, \(f\) has image of size \(N\).
+For \(N\ge3\) take \(A=(0\,1)\). The rotation and this
+transposition generate the symmetric group by conjugation,
+giving rank two with \(N+1\) words. The one-word code
+\(\{b^d\}\) gives the cyclic group, trivial when \(d=1\).
+
+\pagepart{A ten-word counterexample}
+\section{Ten words where the conjecture requires seventeen}
+Henceforth omit \(0\) from \(D\) and take \(N\) even. The word
+\(f b^{N/2} f b^{N/2}\) is the partial identity on the marks
+other than \(0,N/2\). Between successive uses of \(A\), both
+omissions must return to the form \(\{0,j\}\). The only
+nontrivial rotation doing this is \(\rho^{-j}\), changing \(j\)
+to \(-j\). The other move \(A\) changes \(j\) to \(A(j)\).
+This accounts for initial and final rotations too.
+
+In (2) set \(N=10\) and \(A=(5\,9\,2\,4)(1\,3\,7\,6)\), fixing
+\(8\) on \(D\). This gives the following ten words.
+\[
+ b^{10},\quad bab^6,\quad b^2ab^5,\quad b^3ab^2,\quad
+ b^4ab^4,\quad b^5a,\quad b^6ab^8,\quad b^7ab^3,\quad
+ b^8ab,\quad b^9ab^7 .
+\]
+The base omission is \(5\), so the eight points are
+\(1,2,3,4,6,7,8,9\).
+Contract the three
+\(A\)-cycles of the second omission. Each edge below represents
+a rotation taking an omission to its negative.
+\begin{center}
+\vspace{-4pt}\includegraphics[width=.96\linewidth]{build/omissions.pdf}\vspace{-6pt}
+\end{center}
+\subsection{Which permutations generate the full group?}
+Use tree access \(t_j\) from \(5\) along the first cycle, then
+across the straight edges and along the other cycle.
+Products here act in reading order. Thus \(t_9=A,\ t_2=A^2,\
+t_4=A^3,\ t_8=A^2\rho^{-2},\ t_1=A\rho^{-9}\) and
+\(t_3=t_1A,\ t_7=t_1A^2,\ t_6=t_1A^3\).
+Inverse access is allowed because inverse rotations reverse the
+edges, and \(A^{-1}=A^3\) on \(D\).
+The two length-four cycle returns are trivial since \(A^4=1\).
+The fixed omission \(8\) gives one \(A\)-loop. Each curved edge
+gives one more return, since the opposite rotation is its inverse.
+The remaining generators on the eight retained marks follow by
+applying the indicated moves and undoing access.
+\[
+\begin{array}{rcl}
+ U=\rho^5 &=&(1\,6)(2\,7)(3\,8)(4\,9),\\
+ V=t_8 A t_8^{-1}&=&(1\,7\,9\,3)(2\,4\,8\,6),\\
+ t_3 \rho^{-3}t_7^{-1}&=&UV,\\
+ X_0=t_4 \rho^{-4}t_6^{-1}&=&(2\,8)(3\,4)(6\,7).
+\end{array}
+\]
+\subsection{Why two generators cannot suffice}
+The commuting \(U,V\) generate a transitive group of order eight.
+Indeed \(V\) has two orbits of size four and \(U\) exchanges them.
+Put \(C=(UX_0)^2=(1\,8\,9\,2)(3\,6\,7\,4)\).
+Each of \(U,V,X_0\) inverts \(C\), and
+\(V^{-1}X_0 V X_0=C^{-1},\ V^2=C^2\).
+Hence modulo \(\langle C\rangle\) the generators commute and
+square to one. The quotient thus has order at most eight.
+To see the reverse inequality, \(C\)
+is outside \(\langle U,V\rangle\) since only \(UV^{-1}\) there
+takes \(1\) to \(8\) and it differs on \(3\). Also \(X_0\) is
+odd while \(U,V,C\) are even. The group thus has order at least
+\(8\cdot2\cdot2\), forcing the quotient to have order eight.
+This quotient is therefore \(C_2^3\) and needs three generators. Since
+\(U,V,X_0\) already generate, the rank is exactly three.
+
+Thus \(n=10<1+8(3-1)=17\), disproving Conjecture~1.
+By (1) no smaller code could work in degree eight at rank three.\done
+
+\pagepart{Equality in unbounded degrees}
+\section{Two copies of a finite field}
+To rule out a larger additive term even at a single rank \(k\ge3\),
+put \(h=2k-2\). For every power of two \(t\ge4h\) we shall obtain
+a binary example with
+\[
+       q=t^h,\qquad d=2q,\qquad n=2q+2 .
+\]
+Write \(K=\F_t\subset F=\F_q\). The target group permutes two copies
+of \(F\). It allows independent maps from
+\[
+             H=\{x\mapsto ax+b:a\in K^*,\ b\in F\}
+\]
+on each copy and an exchange of copies. We first bound the returns
+by this group, then make their translations span \(F\) over \(K\).
+For field maps and matrices we now use function composition,
+with the rightmost factor applied first.
+
+\subsection{A path on a projective line}
+Write \(\infty=[1:0]\) on the projective line over \(F\), with
+finite coordinate \(x=X/Y\). For \(c\in F\) of absolute trace one,
+\[
+                  D_c(X,Y)=X^2+XY+cY^2
+\]
+is the norm of \(X+\theta Y\) over \(F\), where
+\(\theta^2+\theta=c\). Indeed the image of \(x\mapsto x^2+x\)
+is the trace-zero space, by its two-element kernel and the
+nonzero trace polynomial of degree less than \(q\). Conjugation
+in this quadratic extension acts by \(J(X,Y)=(X+Y,Y)\).
+
+The norm-one group is cyclic of order \(L=q+1\), since it is the kernel
+of the \((q+1)\)-st power map in the cyclic group of order \(q^2-1\). Multiplication by a
+generator has determinant one and preserves \(D_c\).
+It cycles all \(L\) projective points, since a power fixing a line
+is multiplication by a scalar in \(F\), and the only norm-one
+scalar is \(1\). Conjugation by \(J\) inverts the cycle.
+
+Fix \(c'\) of trace one and such a cycle \(S\) for \(D_{c'}\).
+Set \(P=JS\). Choose another trace-one parameter \(c\) later,
+and let \(R\) be the corresponding cycle for \(D_c\).
+Label points \(x_i=R^i\infty\) for \(i\bmod L\).
+Write \(p(i)\) for the index of \(Px_i\).
+On indices \(J\) acts by negation, so \(S\) acts by
+\(\sigma(i)=-p(i)\). The two involutions \(p\) and negation
+give a path with one loop at each end. Their product is a full
+cycle, so the graph is connected. Each has a unique fixed point
+since in \(S\)-cycle coordinates they act as
+\(j\mapsto-1-j\) and \(j\mapsto-j\), with \(L\) odd.
+
+\subsection{The code and its two moves}
+Use (2) with \(N=2L\). Reduction modulo \(2,L\) identifies
+the marks with two copies of the line, position \(i\) in either
+copy carrying label \(x_i\). Only \((0,\infty)\) is inactive.
+Choose a generator \(\lambda\) of \(K^*\). The permutation \(A\)
+acts by \(V(x)=w+\lambda(x-w)\) on the finite points of copy zero
+and by \(P\) on copy one. We shall choose \(w\in F\) below.
+
+At vertex \(i\) the omissions are \((0,\infty),(1,x_i)\).
+The base is \(i=0\), as the marks \(0,L\) are omitted.
+Use \(R^{-i}\) on copy one to put its hole at infinity.
+The nonidentity rotation of §5 adds \((1,-i)\) to the position
+indices, takes \(i\) to \(-i\) and simply exchanges the two
+copies. Call this move \(B\). The shift by \(-i\) on the incoming labels of
+copy one is undone by the new coordinate map \(R^i\). The move \(A\)
+takes \(i\) to \(p(i)\) by \(V\) and
+\[
+            W_i=R^{-p(i)} P R^i,\qquad W_i(x)=u_i x+v_i .
+\]
+Indeed \(W_i\) fixes infinity and so is affine.
+
+\pagepart{Producing all translations}
+\section{The full group of the construction}
+Take tree access along the path of §6. Inverses are available by
+powers of \(A\) and inverse rotations. Traversing an \(A\)-edge
+in both directions using \(A\) acts by \(V^2\) on copy zero and trivially on copy
+one. At the fixed point of \(p\), the single \(A\)-loop acts by
+\(V,W_i\), where \(W_i^2=1\) implies \(u_i=1\) in characteristic
+two. The \(B\)-edges cancel in pairs and the loop at zero is
+pure exchange. Transport along the path can interchange copies
+and conjugate by affine maps over \(F\), preserving multipliers.
+Orient the path away from zero to get a spanning tree.
+Each remaining edge either is a loop or runs opposite a
+tree edge. The latter gives the calculation above using the
+same move twice.
+The tree argument of §3 thus accounts for the full group. It is contained in
+\((H\times H)\rtimes C_2\).
+
+\subsection{Moving the center of a dilation}
+One step \(A\) then \(B\) moves the omission by \(\sigma\).
+After \(2j\) such steps from zero, copy zero is back in its
+place with map \(H_j\). By following that copy twice,
+\[
+ H_0=1,\qquad H_{j+1}=W_{i_j}\circ V\circ H_j,\qquad
+ i_j=\sigma^{2j+1}(0).
+\]
+Its multiplier is \(\lambda^j\alpha_j\), where
+\(\alpha_0=1,\ \alpha_{j+1}=u_{i_j}\alpha_j\).
+Use \(A^2\) there and undo the access. This gives a dilation
+of ratio \(\lambda^2\) on copy zero only, centered at
+\(c_j=H_j^{-1}(w)\). To compare consecutive centers, apply
+\(H_j^{-1}\) to \(V^{-1}W_{i_j}^{-1}(w)\) and to \(w\).
+Since \(V^{-1}\) fixes \(w\), subtraction gives
+\[
+        c_{j+1}-c_j=
+ \frac{W_{i_j}^{-1}(w)-w}{\lambda^{j+1}\alpha_j}.              \tag{3}
+\]
+Quotients of successive dilations give translations by these
+differences times \(1-\lambda^2\), up to sign. Conjugation
+gives all their \(K^*\)-multiples since \(\lambda^2\) generates
+\(K^*\). Thus \(h\) independent differences over \(K\) give
+every translation and hence all of \(H\) on copy zero.
+Exchange gives the full target group and transitivity.
+
+\subsection{Choosing the two parameters}
+Let \(e_1=(1,0)^{\mathsf T}\), let \(y_l\) be the second
+coordinate of \(S^l e_1\), and set
+\[
+    \eta=c+c',\qquad F_l=D_c(S^l e_1)=1+\eta y_l^2 .
+\]
+For \(1\le l\le2h\) the \(y_l\) are nonzero and distinct.
+They are the traces to \(F\) of powers of the chosen norm-one
+generator for \(S\). Trace and norm determine the element up
+to inversion, and \(4h<L\).
+
+At \(i=\sigma^l(0)\) the multiplier is \(u_i=F_{l+1}/F_l\).
+Indeed \(W_i\) is upper triangular of determinant one. If its
+first diagonal entry is \(a\), it has multiplier \(a^2\).
+This is the ratio of \(D_c\) after and before applying \(P\)
+to \(R^i e_1\), since \(R\) preserves the form. Replacing
+the vector by the proportional \(S^l e_1\) leaves the ratio
+unchanged. Now \(P=JS\) and \(J\) also preserves \(D_c\).
+
+Set \(Z_j=\alpha_j^{-1}\). The preceding calculation gives
+\[
+ Z_j=\prod_{a=1}^j\frac{F_{2a-1}}{F_{2a}},\qquad
+ [w](c_{j+1}-c_j)=\lambda^{-j-1}(Z_{j+1}-Z_j),                  \tag{4}
+\]
+where \([w]\) denotes the coefficient of \(w\) in (3).
+As rational functions of \(\eta\), the \(h\) coefficients for
+\(0\le j<h\) are linearly independent even over \(F\).
+Each introduces a new pole at \(1/y_{2j+2}^2\) which no
+earlier term has, by distinctness of the \(y_l\).
+
+\pagepart{Independence and generator count}
+\subsection{Avoiding the exceptional parameters}
+Over the common denominator \(F_2 F_4\cdots F_{2h}\), a nonzero
+\(K\)-linear combination has a nonzero numerator of degree at
+most \(h\). Up to scaling, there are \((q-1)/(t-1)\) combinations.
+They exclude at most \(h(q-1)/(t-1)<q/2\) values of \(\eta\).
+Choose a remaining value of trace zero, so \(c=c'+\eta\)
+has trace one and all denominators are nonzero by the norm
+formula. The coefficients in (4) are now independent over \(K\).
+Every nonzero combination of the actual differences (3) is
+therefore affine in \(w\) with nonzero slope. The same count
+excludes at most \((q-1)/(t-1)<q\) centers. Choose any other
+\(w\). This proves the required independence and finishes §7.\done
+
+\section{Why the finite group needs exactly \texorpdfstring{\(k\)}{k} generators}
+For counting generators, represent the same group faithfully on
+pairs, one point in each copy. Its maps on \(F^2\) are all
+\(x\mapsto Mx+b\), where \(M\) is a monomial matrix with nonzero
+entries in \(K^*\) and \(b\in F^2\). The degree of the original
+action on the disjoint union is still \(2q\).
+
+Suppose \(s\) such maps generate, with linear parts \(M_i\).
+These generate the whole linear quotient and have no common
+nonzero fixed vector since the quotient contains \(\lambda I_2\). The stacked matrices \(M_i-1\) thus have
+two independent rows over \(K\). Conjugate all generators by
+one translation, changing the columns \(b_i\) by \((M_i-1)u\)
+for the same \(u\in F^2\). Solve the two row equations to make
+two entries zero. All translation entries in products and
+inverses lie in the \(K\)-span of the remaining entries. All
+translations occur, so \(2s-2\ge h\) and \(s\ge k\).
+
+Conversely, for a \(K\)-basis \(b_1,\ldots,b_h\) of \(F\), use
+\[
+ (x,y)\mapsto(y+b_1,x),\qquad (x,y)\mapsto(\lambda x,y+b_2)
+\]
+and translations by \((b_3,b_4),\ldots,(b_{h-1},b_h)\).
+The square of the first and the \((t-1)\)-st power of the second
+translate by \((b_1,b_1)\) and \((0,b_2)\). The linear parts
+generate independent scalings and exchange. Conjugate translations
+to scale one coordinate and subtract the original translation
+to isolate that coordinate. Scaling and exchange now give all
+translations. This uses \(2+(h-2)/2=k\) generators.\done
+
+\section{The best coefficients}
+Fix \(k\ge3\) and let \(t\) grow through powers of two. The codes
+just constructed have
+\[
+               n-d=2,\qquad \frac{n-1}{d}=1+\frac1d\longrightarrow1 .
+\]
+Consequently a universal inequality \(n\ge d+b(k)\) requires
+\(b(k)\le2\), and \(n-1\ge d f(k)\) requires \(f(k)\le1\).
+At rank two the examples of §4 give difference one and ratio one. The lower
+bound of §3 proves validity at each limiting coefficient.
+Thus in the original multiplicative form the entire gain from
+higher rank disappears. In the additive form one extra word
+is necessary as soon as a third generator is needed.\done
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\bibitem{B} J. Berstel, C. De Felice, D. Perrin, C. Reutenauer and G. Rindone.
+\href{https://doi.org/10.1016/j.ejc.2012.03.004}{\emph{Recent results on syntactic groups of prefix codes}}.
+European Journal of Combinatorics 33 (2012), 1386--1401.
+\bibitem{PR} D. Perrin and G. Rindone.
+\href{https://doi.org/10.36045/bbms/1074791330}{\emph{On syntactic groups}}.
+Bulletin of the Belgian Mathematical Society 10 (2003), 749--759.
+\bibitem{P} \href{https://github.com/egilburg/aimath/blob/syntactic_group_preimage_ranks-r1/syntactic_group_preimage_ranks/syntactic_group_preimage_ranks.pdf}{\emph{Preimage ranks of syntactic groups}}. Report r1, 26 December 2026, §§3--4.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,29 @@
+{
+  "publication_id": "finite_group_rank",
+  "title": "Perrin’s rank conjecture for bifix codes",
+  "subtitle": "A counterexample and uniform lower bounds",
+  "version": "r1",
+  "released_on": "2026-12-31",
+  "tag": "finite_group_rank-r1",
+  "edition": "https://github.com/egilburg/aimath/tree/finite_group_rank-r1/finite_group_rank",
+  "pdf": "finite_group_rank_conjecture.pdf",
+  "manuscript_stem": "finite_group_rank_conjecture",
+  "license": "CC-BY-4.0",
+  "verification": "AI-reviewed written proof",
+  "claims": "verification/CLAIM_MAP.txt",
+  "corrections": "https://github.com/egilburg/aimath/issues",
+  "sha256": {
+    "CORRECTIONS.txt": "c1aba9e0129605392e88695c004a86453a0e5b25f5be3d950d04eb45c758545a",
+    "LICENSE.txt": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+    "README.txt": "28b4e5030992c9f9e16765c5be900684b0959be13518cf2b1e023a2f1e6a4d48",
+    "build_report.sh": "dd652cdacd12ca410c5686b81369fd88a01efa04f5f024aa07216e343d7a84f7",
+    "citation.bib": "319f2dfbe6c0ce9420fc12413cb2c6132be40d9ddb8406afdf2854b85b6b0e8e",
+    "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+    "figure.py": "68a7cf16e4caaf319f73cf6d475bc25a2b213fd572709ce66573b924eaac0ef4",
+    "finite_group_rank_conjecture.pdf": "cbb628bd80a2a45852d9fe54028a1cc2f6b2e3fc0266d5e5ad6acf0a42a89ebc",
+    "finite_group_rank_conjecture.tex": "015f18a0d6420c5c269e5f7dd2ad5a47a621bb7eb7d52ae6a71933f4b68674bf",
+    "verification/CLAIM_MAP.txt": "0d486530d5bc497cc8d03754fb439b96964fe6d9cf5a9951644c60bed30668ca",
+    "verification/PROVENANCE.json": "73e875e883cdedbb647b2b9cd8d40ece14b4b3d968396c2fb3b33ca75d5de46b",
+    "verification/source_closure.json": "a7e03bf5ebfc10f0b5fa79b1296d096f1f77025516f94269919c72c8d5a45bb1"
+  }
+}

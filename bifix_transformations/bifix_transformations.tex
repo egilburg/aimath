@@ -1,0 +1,417 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[scaled=.93]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=23pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{microtype,xcolor,titlesec,fancyhdr,lastpage,graphicx,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{00665B}
+\definecolor{muted}{HTML}{455E70}
+\definecolor{ruleline}{HTML}{A8C8C8}
+\definecolor{wash}{HTML}{E4F3F0}
+\hypersetup{pdftitle={Generating bifix codes in recurrent languages},
+ pdfauthor={},pdfsubject={A constructive answer to Perrin's generation question},
+ colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt plus 0.4pt minus 0.4pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.02}
+\raggedbottom
+\setcounter{secnumdepth}{1}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\textcolor{teal}{\thesection.}}{0.42em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\newcommand{\runningtopic}{The question}
+\newcommand{\pagepart}[1]{\clearpage\gdef\runningtopic{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{teal}\bfseries BIFIX CODES IN RECURRENT LANGUAGES}
+\fancyhead[R]{\small\color{muted}\runningtopic}
+\fancyfoot[L]{\small\color{muted}Revision r1\quad\textbar\quad 31 December 2026}
+\fancyfoot[R]{\small\color{ink}\bfseries\thepage\enspace\textcolor{ruleline}{/}\enspace\pageref*{LastPage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleline}\leaders\hrule height .6pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\newcommand{\lead}[1]{\textcolor{ink}{\textbf{#1}}}
+\newcommand{\done}{\unskip\nobreak\hfill\textcolor{teal}{\ensuremath{\square}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Fac}{\operatorname{Fac}}
+\newcommand{\ft}[1]{\mathsf{#1}}
+\begin{document}
+\thispagestyle{opening}
+{\fontsize{22}{27}\selectfont\bfseries\color{ink}Generating bifix codes in recurrent languages\par}
+{\fontsize{13}{16}\selectfont\color{teal}A constructive answer to Perrin's question on internal transformations\par}
+Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\hfill
+{\small\color{muted}Revision r1\enspace\textperiodcentered\enspace 31 December 2026\enspace\textperiodcentered\enspace \href{https://github.com/egilburg/aimath/tree/bifix_transformations-r1/bifix_transformations}{Archived edition}}\par
+\vspace{-3pt}\textcolor{teal}{\rule{\linewidth}{1.1pt}}\par
+\newcommand{\ReportAIAttribution}{Astra developed and checked the argument. Sol assisted with source comparisons and finite tests. The submitter reports that Gemini Neon verified the mathematics.}
+\input{disclosure}
+
+\section*{Abstract}
+Every finite maximal bifix code relative to a recurrent language can
+be generated from the uniform code of the same degree. This answers
+Perrin \cite[slide~7]{P} and Berstel et al.\ \cite[after Example~4.4.9]{St}.
+The target alone yields a construction with a quadratic bound on the
+number of moves. We characterize when a move preserves finiteness
+and degree and show that the degree bound of Berthé et al.\
+\cite[Proposition~2.9]{FI} can be strict.
+
+\section{The question and the answer}
+Let \(F\subseteq A^*\) be a nonempty factorial language over a finite
+alphabet, so it contains every factor of each of its words.
+Recurrence means that any \(u,v\in F\) admit a bridge \(t\) with
+\(utv\in F\). We assume recurrence throughout.
+In a bifix code \(B\subseteq F\setminus\{\varepsilon\}\),
+no word is a proper prefix or suffix of another. It is \(F\)-maximal if no further nonempty word
+of \(F\) can be added while retaining this property.
+Its \(F\)-degree is the largest number of parses of a word in \(F\) (§3).
+
+Take \(w\ne\varepsilon\) both a proper prefix and a proper suffix
+of words of \(B\), possibly different words. Put
+\[
+ G=Bw^{-1},\quad D=w^{-1}B,\quad
+ G_0=(wD)w^{-1},\quad D_0=w^{-1}(Gw),\quad
+ G_1=G\setminus G_0,\quad D_1=D\setminus D_0 .
+\]
+Thus \(G=\{g:gw\in B\}\) and \(D=\{u:wu\in B\}\).
+Following \cite[§2.2.3, (2.5)]{FI}, put
+\begin{equation}
+   M_w(B)=\bigl(B\cup\{w\}\cup(G_1wD_0^*D_1\cap F)\bigr)
+                  \setminus(Gw\cup wD).
+   \label{move}
+\end{equation}
+\noindent\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\vspace{3pt}
+\lead{Generation theorem.}
+Let \(T\) be a finite \(F\)-maximal bifix code of \(F\)-degree \(d\).
+There is a sequence of moves \eqref{move} from \(A^d\cap F\) to \(T\)
+through finite \(F\)-maximal bifix codes of degree \(d\).
+All intermediate words are factors of words in \(T\).
+At most \(\sum_{x\in T}\binom{|x|-1}{2}\) moves occur in any such sequence.
+\vspace{3pt}
+\end{minipage}}
+
+A move with arbitrary \(w\) can give an infinite code or lower the
+degree (§§6--7). We find a valid sequence by constructing predecessors.
+If \(F=\{\varepsilon\}\), the empty code already equals \(A^1\cap F\).
+Henceforth \(F\) contains a letter.
+
+\lead{Why the star matters.}
+In the Fibonacci language, moves with \(G_0=\varnothing\) cannot produce
+\(\{a,bab,baab\}\) from \(\{aa,ab,ba\}\) \cite[Example~4.4.9]{St}.
+A single starred move at \(a\) suffices \cite[Example~2.8]{FI}.
+Here \(G_1=D_1=\{b\}\), \(D_0=\{a\}\), and the factors of the
+form \(ba\,a^*b\) are \(bab\) and \(baab\).
+
+\pagepart{Choosing the cuts}
+\section{Counting strict enclosures}
+Write \(N_X(v)\) for the number of occurrences of words of a bifix code
+\(X\) in \(v\), counting overlaps. A parse writes \(v=szp\) with
+\(z\in X^*\), \(s\) having no suffix in \(X\), and \(p\) no prefix in \(X\).
+Each eligible prefix \(s\) gives exactly one parse by greedy decoding
+from the left. At most one codeword ends at each cut. Hence
+\begin{equation}
+ f_X(v)=|v|+1-N_X(v) \label{parse}
+\end{equation}
+counts parses, or equivalently suffixes of \(v\) with no prefix in \(X\)
+\cite[(6.5)]{BPR}. For coverage and the characterization of internal factors
+see \cite[Theorems~4.2.2 and 4.2.8]{St}. We give the counting argument
+needed to locate individual enclosures.
+
+\lead{Coverage.}
+Let \(X\) be finite and \(F\)-maximal, and \(L=\max_{x\in X}|x|\).
+Every length-\(L\) word in \(F\) has a codeword prefix and suffix.
+Indeed, if one lacked a prefix and another lacked a suffix, recurrence
+would join them into a word that could be added. Thus one of the two
+coverage properties holds everywhere. That property bounds \(f_X\)
+by \(L\), since only prefixes or suffixes of length below \(L\) can contribute.
+Failure of the other property would give unbounded counts. Recurrence
+puts arbitrarily many disjoint copies of the offending length-\(L\)
+word into one factor, each giving a distinct prefix without a codeword suffix or a distinct suffix without a codeword prefix.
+This last argument also proves coverage from finite degree alone.
+
+Choose a bi-infinite word with factor language \(F\). Enumerate the
+nonempty words in \(F\) and use recurrence twice at each stage to attach
+the next word to both sides of a central block by bridges.
+Draw an interval \([h,l)\) for each codeword occurrence.
+Precisely one starts and one ends at every integer. Hence the number
+covering any unit cell is constant, say \(c\).
+
+For the word \(v\) on \([a,b)\), let \(E_X(a,b)\) count intervals with
+\(h<a\) and \(l>b\). Of the \(c\) intervals covering \([b,b+1)\), those
+starting at or after \(a\) correspond to the suffixes counted by \(f_X(v)\).
+No long word is strictly enclosed, so \(c\) is the degree \(d\), and
+\begin{equation}
+ E_X(a,b)=d-f_X(v). \label{count}
+\end{equation}
+In particular this count is independent of the surrounding letters.
+
+\section{The choice of an enclosing word}
+Unless \(X=A^d\cap F\), there is a codeword strictly inside another.
+Indeed the shortest length \(m\) satisfies \(m\le d\) by \eqref{parse}
+at length \(m-1\). Equality forces every length-\(d\) factor into \(X\).
+If \(m<d\), a shortest word has \(m\) parses and thus a strict enclosure.
+
+Choose a longest codeword \(w\) that occurs strictly inside another.
+Each copy \([i,j)\) has \(r=d-f_X(w)>0\) enclosures.
+Their starts and ends are in the same order. An inversion would put a
+codeword longer than \(w\) strictly inside another.
+Assign the copy to the enclosure with earliest start, equivalently
+earliest end. For a given enclosure \([h,l)\), the tests are
+\begin{equation}
+ \text{assigned to }[h,l)
+ \quad\Longleftrightarrow\quad E_X(h,j)=0
+ \quad\Longleftrightarrow\quad E_X(i,l)=r-1. \label{tests}
+\end{equation}
+The left count measures earlier starts, and the right count later ends.
+Thus the assignment can be read from either side of the enclosing word.
+
+\pagepart{The inverse move}
+\section{Splitting and reassembly}
+Remove the intervals for \(w\). If an interval \([h,l)\) has \(t\ge1\) assigned
+copies \([i_1,j_1),\ldots,[i_t,j_t)\) in order, replace it by
+\[
+     [h,j_1),\qquad [i_s,j_{s+1})\quad(1\le s<t),\qquad [i_t,l).
+\]
+Keep all other intervals unchanged. Take \(B\) to be the set of words on the new
+intervals. Every start and end is still used exactly once. Cell coverage
+is unchanged, since the indicators of the pieces sum to the indicator
+of the old interval plus those of its assigned copies, even with overlaps.
+
+\lead{Independence of context.}
+We need every occurrence of every word of \(B\) to be a new interval.
+For a retained word this follows from \eqref{tests}. For a first piece
+\([h,j_1)\), every copy has no \(X\)-prefix, being a proper prefix
+of an \(X\)-word. The old interval from its start therefore extends
+beyond it. The prefix tests in \eqref{tests} assign the terminal \(w\)
+to that interval and exclude all earlier assignments.
+For a last piece \([i_t,l)\) there is no \(X\)-suffix. The old interval
+ending there starts earlier, and the suffix tests assign the initial
+\(w\) to it and exclude all later assignments.
+
+For a middle piece \([i,j')\) write \([i,j)\), \([i',j')\) for the
+two assigned copies. The earliest end enclosing the first lies beyond
+\(j'\), so \(E_X(i,j')=r\). In every occurrence of the piece these
+\(r\) enclosures are common to both copies, exhausting both sets.
+Any intervening copy would share them and have the same assignment.
+There is none by consecutiveness. Thus the piece reappears in every
+context, including when \(i'<j\).
+
+A proper prefix or suffix relation in \(B\) would now give two intervals
+with the same start or end. Every factor is prefix-comparable with the
+word starting there. Hence \(B\) is \(F\)-maximal bifix and has degree
+\(d\) by coverage. Its words are factors of \(X\)-words.
+
+\lead{The inverse is exact.}
+First, middle and last pieces are precisely \(G_1w\), \(wD_0=G_0w\)
+and \(wD_1\) for \(B\). Indeed, an old word other than \(w\) can neither
+start nor end in \(w\). Each split word reads as \(G_1wD_0^*D_1\).
+Conversely realize any such product in \(F\) on the line.
+Its first piece begins a split. At the start of its terminal copy of
+\(w\), the next specified piece occurs, so it must be the unique new
+interval starting there. Continue until the last piece, which ends the
+same split. This proves \(M_w(B)=X\).
+
+\section{Overlaps and finiteness}
+For the factors of \((0001)^{\mathbb Z}\), take \(X=\{00,010001,100010\}\).
+The four starting lengths \(2,2,6,6\) give distinct end phases and mean
+\(4\), the cell coverage. For \(w=00\), both copies inside \(010001\)
+are assigned there by \eqref{tests}, since \(f_X(0100)=f_X(01000)=4\). The two copies overlap, and each
+has two strict enclosures. The other long word receives no marks.
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.65cm]
+\foreach \x/\a in {0/0,1/1,2/0,3/0,4/0,5/1}
+  \node[font=\ttfamily\bfseries] at (\x+.5,0){\a};
+\foreach \s/\t/\y in {2/4/.48,3/5/.79}
+  \draw[teal,very thick] (\s,\y)--(\t,\y);
+\foreach \s/\t/\y in {0/4/-.48,2/5/-.79,3/6/-1.10}
+  \draw[ink,very thick] (\s,\y)--(\t,\y);
+\node[anchor=west,text=teal] at (7,.55){Two copies of \(00\)};
+\node[anchor=west,text=ink] at (7,-.60){Pieces \(0100,\ 000,\ 001\)};
+\end{tikzpicture}
+\end{center}
+The predecessor is \(\{0100,000,001,100010\}\). In the forward direction
+\(0100\cdot0\cdot1\) uses a middle step shorter than \(w\).
+Without it the product would be \(01001\), absent from this language.
+
+\subsection{What can a single move guarantee?}
+In \(F=\{a,b\}^*\), take \(B=\{aa,ab,ba,bb\}\) and \(w=a\).
+The output is \(\{a,bb\}\cup\{ba^m b:m\ge1\}\)
+\cite[Example~6.2.9]{BPR}. Here \(D_0=\{a\}\).
+This disproves the preservation claim on slide~7. The full binary language fails uniform recurrence.
+
+\lead{Earlier bounds.}
+Let \(B\) be finite \(F\)-maximal bifix of degree \(d\), with pivot
+\(w\) as in §2. If \(G_0=\varnothing\), finiteness, maximality and
+degree are preserved \cite[Proposition~4.4.5]{St}. For uniformly
+recurrent \(F\) and nonempty \(G_1,D_1\), Berthé et al.\
+\cite[Proposition~2.9, 2015]{FI} prove that \(M_w(B)\) is finite and
+\(F\)-maximal bifix of degree \emph{at most} \(d\).
+They report no strict example. Section 7 gives one.
+
+\pagepart{Which moves work?}
+\section{A criterion for an individual move}
+Fix a finite \(F\)-maximal bifix code \(B\) of degree \(d\) and a
+word \(w\) as in §2. Write \(Y=M_w(B)\).
+If \(w\in B\), both quotients are \(\{\varepsilon\}\)
+and the formula just deletes \(w\), hence the properness assumption.
+
+\smallskip
+\noindent\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\vspace{3pt}
+\lead{Single-move theorem.}
+The output \(Y\) is finite, \(F\)-maximal bifix and of degree \(d\)
+if and only if \(wD_0^*\cap F\) is finite.
+\vspace{3pt}
+\end{minipage}}
+
+\subsection{Counting inside a finite factor}
+For \(v\in F\) place a vertex at each occurrence of \(w\) entirely in \(v\).
+Each occurrence of a word of \(wD_0=G_0w\) in \(v\) links its initial
+vertex to its terminal vertex. The start moves strictly right even when
+the two copies overlap. An occurrence of \(G_1w\) supplies a left flank
+at its terminal vertex. An occurrence of \(wD_1\) supplies a right flank
+at its initial vertex. Bifixness gives at most one incoming and one
+outgoing word per vertex, including flanks. The components are paths,
+possibly single vertices. A left flank can occur only at a path's start
+and a right flank only at its end.
+
+A path with both flanks gives one occurrence of a new word from
+\(G_1wD_0^*D_1\), and each such occurrence gives exactly one such path.
+Indeed its initial \(B\)-word is forced by its start, and each successive
+\(B\)-word is forced at the start of the current terminal \(w\).
+In reverse order the same holds at ends. Thus two such new words cannot
+be properly prefix- or suffix-comparable. They start with a removed
+\(B\)-word in \(G_1w\) and end with one in \(wD_1\).
+This excludes conflicts with the retained words and \(w\).
+Consequently \(Y\) is bifix, even if infinite.
+
+A path with \(s\) vertices and \(b\in\{0,1,2\}\) flanks loses
+\(s-1+b\) old occurrences. It gains \(s\) copies of \(w\) and one
+further occurrence exactly when \(b=2\). With \(q(v)\) the number of
+paths with no flank in \(v\), this gives
+\begin{equation}
+ f_Y(v)=f_B(v)-q(v),\qquad q(w)=1. \label{diff}
+\end{equation}
+
+\subsection{Proof of the criterion}
+If \(wD_0^*\cap F\) is infinite, it contains arbitrarily long words
+\(v\). Each displays a path from its initial to its final \(w\)
+with neither flank inside \(v\). Thus \(f_Y(v)<d\) at unbounded lengths,
+impossible for finite \(Y\) of degree \(d\) by §3.
+
+Conversely suppose the words of \(wD_0^*\cap F\) have length at most
+\(K\). Every added word has bounded length, so \(Y\) is finite.
+A path without flanks inside \(v\) spans at most \(K\) letters.
+By properness and bifixness, the \(B\)-words starting at a copy's start
+or ending at its end are strictly longer than \(w\).
+The \(B\)-word ending with the first copy must start before \(v\),
+since otherwise it supplies a left flank or another link.
+Dually the \(B\)-word starting at its last copy must end after \(v\).
+Thus \(|v|\le K+2\max_{x\in B}|x|\) whenever \(q(v)>0\).
+Equation \eqref{diff} bounds all parse counts by \(d\) and gives equality
+on all sufficiently long words. Finite degree gives coverage by §3,
+hence \(F\)-maximality.\done
+
+\lead{Containment along any valid move.}
+On the bi-infinite line, bounded path spans force all paths to be finite.
+Coverage then supplies both flanks, so each removed word occurs inside
+an added product. Every input word is therefore a factor of an output
+word. This persists along the sequence.
+
+\subsection{When is the degree bound an equality?}
+For uniformly recurrent \(F\) and nonempty \(G_1,D_1\), the degree
+stays \(d\) exactly when \(F\not\subseteq\Fac(G_0^*)\). The sufficient
+condition in \href{https://arxiv.org/pdf/1305.0127v4\#page=9}{Berthé et al.'s
+2013 preprint (v4, Proposition~2.9)} is thus necessary too.
+
+Indeed \(G_0^*w=wD_0^*\) since \(G_0w=wD_0\).
+If \(F\) contains arbitrarily long words in \(G_0^*w\), deleting the
+last \(w\) leaves arbitrarily long products in \(F\cap G_0^*\).
+Uniform recurrence puts each word of \(F\) inside one of them.
+
+Conversely suppose \(F\subseteq\Fac(G_0^*)\). Locate a long word
+of \(F\) in a product of \(G_0\)-words. Take the first product boundary
+in the word and the last leaving at least \(|w|\) letters in it.
+The intervening product is arbitrarily long since block lengths are
+bounded. The next \(|w|\) letters spell \(w\), since any product
+of length at least \(|w|\) starts with \(w\) by the identity above.
+Apply the single-move theorem.\done
+
+\pagepart{Termination and scope}
+\subsection{Strict inequality in Berthé et al.'s 2015 bound}
+Let \(F=\Fac((aab)^{\mathbb Z})\), \(B=\{aab,abaa,ba\}\) and \(w=a\).
+Every length-\(m\) factor occurs in every block of length \(m+2\),
+so \(F\) is uniformly recurrent. At the three phases the starting lengths
+\(3,4,2\) give distinct end phases. Here \(G_0=\{aba\}\),
+\(D_0=\{baa\}\), \(G_1=\{b\}\) and \(D_1=\{ab\}\).
+All \(a(baa)^k\) occur, but \(ba(baa)^k ab\) occurs only for \(k=0\),
+since \(bab\) is absent. Thus \(Y=\{a,baab\}\) has starting lengths
+\(1,1,4\), again with distinct end phases.
+Averaging coverage over one period gives degrees \(9/3=3\) and
+\(6/3=2\). This answers the remark after \cite[Proposition~2.9]{FI}.
+It also answers the 2013 preprint's question about the extra hypothesis. Since \(aba\)
+is a cyclic shift of \(aab\), \(\Fac((aba)^*)=F\), so the extra
+hypothesis there fails.
+
+\section{Termination and the construction from the target alone}
+Start with \(X=T\) and repeat §§4--5.
+Every intermediate word belongs to the set \(S=\Fac^+(T)\)
+of nonempty factors of words in \(T\). Give \(X\) the potential
+\[
+                  P(X)=\sum_{v\in S}(d-f_X(v)).
+\]
+Each backward step \(X\mapsto B\) decreases this nonnegative integer
+by at least one by \eqref{diff}, since \(w\in S\).
+For a fixed \(v\in S\), choose one occurrence on the line.
+Its \(d-f_T(v)\) strict enclosures inject into the strict internal
+occurrences of \(v\) in the listed words of \(T\).
+The enclosing word and the offset fix its start. Different factors
+occupy different subintervals in this count. Thus
+\[
+                  P(T)\le\sum_{x\in T}\binom{|x|-1}{2}.
+\]
+We must reach the uniform layer by §4. Reverse the moves to obtain \(T\).
+In \emph{any} successful sequence a pivot \(w\) satisfies
+\(f_T(w)\le f_B(w)-1\le d-1\) by \eqref{diff}, where \(B\) is the
+code just before that move. By \eqref{count}, \(w\) is strictly inside
+a word of \(T\), so \(w\in S\). Each move therefore increases \(P\)
+by at least one. The same bound holds for every such sequence.\done
+
+\lead{Effective form.}
+On the promise of the theorem, compute \(d=f_T(x)\) for any longest
+\(x\in T\) by \eqref{count}. For each chosen \(w\), mark an internal
+copy precisely when the prefix through its end has \(d\) parses,
+by \eqref{tests}. Split at these marks. No membership queries to \(F\)
+are needed. For total input length \(n\), at most \(n(n+1)/2\) distinct factors of length at most \(n\) occur. Direct scans for occurrences and parse counts therefore give polynomial time.
+
+\section{Relation to earlier results}
+Césari's theorem for \(F=A^*\) uses backward induction and a
+factor-maximal internal codeword \cite[Theorem~6.5.4]{BPR}.
+The starred move also has a full-monoid antecedent
+\cite[Proposition~6.2.8]{BPR}. Here the assignment replaces a complete
+rectangle of possible contexts. Equation \eqref{count} interprets the
+classical degree deficit \cite[(6.26)]{BPR} on a recurrent language.
+No priority claim is made.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\bibitem{P} D. Perrin. \emph{Open problems on words and groups}. Slides 3--7, 15 January 2011.
+\bibitem{BPR} J. Berstel, D. Perrin and C. Reutenauer. \emph{Codes and Automata}.
+Cambridge University Press, 2010. Chapter 6, especially pp.~228, 233--236, 240 and 256--257.
+\bibitem{St} J. Berstel, C. De Felice, D. Perrin, C. Reutenauer and G. Rindone.
+\href{https://arxiv.org/pdf/1011.5369v4\#page=37}{\emph{Bifix codes and Sturmian words}}. J. Algebra 369 (2012), 146--202.
+\bibitem{FI} V. Berthé, C. De Felice, F. Dolce, J. Leroy, D. Perrin, C. Reutenauer and G. Rindone.
+\href{https://doi.org/10.1016/j.jpaa.2014.09.014}{\emph{The finite index basis property}}.
+J. Pure Appl. Algebra 219 (2015), 2521--2537.
+\href{https://arxiv.org/pdf/1305.0127v7\#page=8}{arXiv:1305.0127v7, p.~8}.
+Earlier \href{https://arxiv.org/pdf/1305.0127v4\#page=9}{v4 (2013), p.~9}.
+\end{thebibliography}
+\endgroup
+\end{document}

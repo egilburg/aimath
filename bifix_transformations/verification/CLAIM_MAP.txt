@@ -1,0 +1,13 @@
+Generating bifix codes in recurrent languages — A constructive answer to Perrin’s question on internal transformations
+Revision r1 · 31 December 2026
+
+Every finite F-maximal bifix code T of degree d over a nonempty recurrent factorial language F on a finite alphabet can be generated from the length-d layer of F by modified internal transformations. The intermediate codes are finite and F-maximal of degree d, with words drawn from factors of T. The construction takes polynomial time given T under this promise. The report bounds every such sequence and characterizes which individual moves preserve finiteness, maximality and degree together. A uniformly recurrent example drops from degree three to two.
+
+§2 states the generation theorem and fixes the starred move, following Berthé et al. (2015), §2.2.3, equation (2.5).
+§§3–5 count strict enclosures, choose a pivot from the target and reassemble the words, including overlaps. The parse count controls strict progress.
+§6 gives an overlapping example and shows that the output of an arbitrary move may be infinite.
+§7 proves the single-step criterion for a nonempty proper prefix and suffix pivot. The joint conclusion holds exactly when w D₀* ∩ F is finite. Under uniform recurrence and nonempty G₁ and D₁, equality of degrees is equivalent to the earlier extra condition F ⊈ Fac(G₀*). The period aab gives strict inequality in the setting of Proposition 2.9 of the 2015 paper.
+§8 proves termination, the sum of (|x|−1)(|x|−2)/2 over x in T as a bound on the number of moves, and the polynomial construction under the target promise. It does not find a target from prescribed word lengths or decide the promise.
+§9 identifies the earlier arguments and their hypotheses.
+
+AI review of a written proof. Finite computations check examples only. No formal proof, independent human review or priority assessment.
