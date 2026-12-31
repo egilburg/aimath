@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[scaled=.93]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,booktabs,array,mathtools,microtype}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=23mm,headheight=23pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{titlesec,xcolor,fancyhdr,lastpage}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162F42}
+\definecolor{sea}{HTML}{006964}
+\definecolor{muted}{HTML}{476073}
+\definecolor{line}{HTML}{95BDB8}
+\hypersetup{pdfauthor={},pdftitle={A finite maximal prefix code whose group has no full cycle},
+ pdfsubject={The natural permutation group of a finite maximal code},
+ colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,bookmarksnumbered=true}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus .4pt minus .3pt}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\linespread{1.045}
+\raggedbottom
+\setcounter{secnumdepth}{1}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection.}}{.42em}{}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titleformat{\subsection}{\large\bfseries\color{sea}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\newcommand{\topic}{The question}
+\newcommand{\nextpage}[1]{\clearpage\gdef\topic{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Full cycles in groups of prefix codes}
+\fancyhead[R]{\small\color{sea}\topic}
+\fancyfoot[L]{\small\color{muted}Revision r1\quad\textbar\quad 31 December 2026}
+\fancyfoot[R]{\small\color{sea}\bfseries\thepage\enspace/\enspace\pageref*{LastPage}}
+\renewcommand{\headrule}{\textcolor{line}{\hrule width\headwidth height .45pt}\vskip-.45pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}\fancyfoot[L]{}}
+\newcommand{\lead}[1]{\textbf{\textcolor{sea}{#1}}}
+\newcommand{\Hrule}{\mathsf H}
+\newcommand{\Srule}{\mathsf S}
+\newcommand{\emptyw}{\varepsilon}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\Alt}{\mathfrak A}
+\newcommand{\qedsq}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\bpr}{\hyperlink{bpr}{[1]}}
+\newcommand{\block}[1]{\mathrm{B}(#1)}
+\newcommand{\ind}[1]{[\,#1\,]}
+\begin{document}
+\thispagestyle{opening}
+{\color{ink}\fontsize{22}{25}\selectfont\bfseries
+A finite maximal prefix code\\whose group has no full cycle\par}
+Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\par
+{\small\color{muted}Revision r1 \enspace\textperiodcentered\enspace 31 December 2026 \enspace\textperiodcentered\enspace
+\href{https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r1/full_cycles_in_prefix_codes}{Archived edition}}\par
+\vspace{5pt}{\color{sea}\hrule height 1.1pt}
+\input{disclosure}
+
+\section*{Abstract}
+The group of a finite maximal bifix code of degree \(d\) contains a
+\(d\)-cycle. We show that the conclusion fails for prefix codes, even
+over a binary alphabet. Our example has degree ten. Its group consists of
+all even permutations preserving a partition into two sets of five.
+The construction gives examples of degree \(2k\) for every odd \(k\ge5\).
+For the fixed parsing rule and memory specified below, ten is the least
+possible degree of a counterexample. At degree ten the least possible
+maximum word length in this family is 28.
+
+\section{The question}\label{sec2}
+A \emph{code} is a set \(X\) of nonempty words for which every word in
+\(X^*\) has a unique factorization into elements of \(X\). It is
+\emph{maximal} if no larger code on the same alphabet contains it.
+In a \emph{prefix code}, no codeword is a proper prefix of another.
+A \emph{bifix code} satisfies the analogous condition on suffixes as well.
+
+Dominique Perrin asked whether the group \(G(X)\) of a finite maximal
+code always contains a circular permutation, that is, a single cycle
+on all \(d(X)\) points of its natural action. For finite maximal bifix
+codes, each letter yields such a cycle
+(\bpr, Propositions 11.6.2 and 11.6.4). The following example gives
+a negative answer under the prefix assumption alone.
+
+\hypertarget{th1}{\lead{Theorem 1.}} There exist finite maximal binary prefix codes of degree
+ten whose groups contain no ten-cycle. We give two such codes. The first
+has \(471\,790\) words in total, with maximum length 28. For the second,
+the minimal complete deterministic automaton for \(X^*\) has \(50\) states.
+
+Transitivity alone does not answer the question. Even an element of
+order ten can fail to be a ten-cycle. For instance, the product of a
+five-cycle and two disjoint transpositions on the remaining five points
+has order ten and fixes a point.
+
+The idea is to read letters in pairs. The two possible alignments give
+two sets of five points. Each letter reverses the parity of both
+alignments. Listing the even alignment first gives an odd exchange
+of the two sets at each step. We arrange for the permutations within them to cancel
+this sign. Sections~\ref{sec3} and~\ref{sec4} prove the failure of a full cycle without enumeration. Section~\ref{sec5} gives the counts.
+
+\smallskip
+{\small\href{https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r1/full_cycles_in_prefix_codes/automata}{Automata for both codes}
+\enspace\textperiodcentered\enspace
+\href{https://github.com/egilburg/aimath/blob/full_cycles_in_prefix_codes-r1/full_cycles_in_prefix_codes/verification/CLAIM_MAP.txt}{Verification and scope}}\par
+
+\nextpage{Construction}
+\section{Two codes from the same ten words}\label{sec3}
+Let \(A=\{a,b\}\). Divide the input into successive words of the prefix code
+\[
+                 R=\{ab,ba\}\ \cup\ \{aa,bb\}A^2.
+\]
+We call these words \emph{tokens}. Take the first two letters alone if
+they differ. If they agree, take the next two letters as well.
+
+\subsection{A counter with an occasional interchange}
+Start the counter at \(0\) and count modulo \(k\), initially with \(k=5\).
+On completing a token \(s\), normally add one. Sometimes we first
+interchange positions \(h\) and \(h+1\). The table specifies exactly
+when this happens. It depends on the preceding token \(r\) and the
+one just read. Write \(\iota(t)\) for the first letter of \(t\).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Previous token \(r\)} & \textbf{Short \(s\) giving a swap} &
+\textbf{Long \(s\) giving a swap}\\
+\midrule
+\(aaaa,bbbb\) & both & \(\iota(s)\ne\iota(r)\)\\
+\(aabb,bbaa\) & neither & \(\iota(s)\ne\iota(r)\)\\
+ends in \(ab\) & \(ba\) & none\\
+ends in \(ba\) & \(ab\) & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the main construction \(\Hrule\), take \(h=1\) if \(r\) begins with
+\(a\), and \(h=2\) otherwise. In the variant \(\Srule\), take \(h=1\) if
+\(s\) begins with \(b\), and \(h=2\) otherwise. In either rule the increment
+follows the interchange. From zero the new position is always one,
+so we forget the preceding token whenever the counter returns to zero.
+
+Let \(X\) be the words read up to and including a first nonempty return
+to zero at a token boundary. For example, under \(\Hrule\) the word
+\(a^8b^8a^{12}\) is read as follows.
+\[
+\begin{array}{c|ccccccc}
+  \text{token}&aaaa&aaaa&bbbb&bbbb&aaaa&aaaa&aaaa\\ \hline
+  \text{position after reading}&1&2&\mathbf 2&3&\mathbf 3&4&0
+\end{array}
+\]
+The two bold entries mark pauses. At the first, the swap sends 2 to 1
+and the increment returns it to 2. In particular we have one codeword of
+length 28 without having to list the code.
+
+\subsection{Why the first return is bounded}
+A step either advances by one or two, or pauses at 2 or 3.
+Under \(\Hrule\), two successive pauses at one position require the first
+new token to start with the same letter as its predecessor. By the table
+it must be short. The next swap then requires the other short token,
+ending that run of pauses. Thus pauses at either position consume at most
+four letters. At most five advancing steps give the bound \(5\cdot4+2\cdot4=28\).
+
+Under \(\Srule\), the targets of successive pauses at one position must
+all begin with the same letter. After the first such token there can be
+at most one more, necessarily short. This gives \(5\cdot4+2\cdot6=32\).
+
+\lead{Why both codes are prefix and maximal.}
+Suppose that \(u,v\in X\) and \(u\) is a proper prefix of \(v\). The parsing
+is deterministic, so reading \(v\) would already return the counter to zero
+at the end of \(u\). This contradicts the definition of \(v\) by its first
+return. Thus \(X\) is a prefix code.
+
+The length bound makes \(X\) finite. Every binary word of length 32
+begins with exactly one word of \(X\), so
+\(\sum_{u\in X}2^{32-|u|}=2^{32}\). The Kraft sum is therefore one.
+Adding any word would violate the Kraft--McMillan inequality
+(\bpr, Theorem 2.4.12). Hence \(X\) is maximal among all codes.
+
+\nextpage{The natural action}
+\section{Why a full cycle is impossible}\label{sec4}
+We prove the assertion about the group for both rules, allowing any odd \(k\ge5\). The
+argument just given bounds the first return by \(4k+8\) letters for
+\(\Hrule\) and \(4k+12\) for \(\Srule\).
+
+\subsection{Two alignments}
+The decoder stores the counter, the preceding token when the counter
+is nonzero, and the unfinished prefix \(p\) of the current token.
+The root has counter zero and \(p=\emptyw\), the empty word. It is
+the sole initial and final state, so the decoder recognizes \(X^*\).
+Repeating a token advances normally. Thus all counter positions with
+that preceding token are accessible, and any pending prefix can then
+be appended. Every state can return to the root.
+
+For such a trim, complete deterministic automaton the minimum size of
+the image of its state set under a word is \(d(X)\). On a minimum image
+the words mapping it to itself induce \(G(X)\) in its natural action.
+Indeed, take an idempotent \(e\) with that image. For the transition
+monoid \(M\), restriction of \(eMe\) gives precisely these permutations.
+This is the minimum-rank description in \bpr, Proposition 9.1.7,
+Example 9.3.5, Theorem 9.3.15 and Proposition 9.5.2. The automaton is
+unambiguous and strongly connected. A finite code is very thin, since
+a sufficiently long power of a codeword cannot be a factor of a codeword.
+
+Write \(\block{r,p}\) for the \(k\) positions with these data, using
+the common zero state at fixed \(p\). A letter that leaves a token unfinished changes only \(p\).
+At completion it applies the same permutation on all \(k\) positions,
+since the choice of swap is independent of the position and fixes zero.
+Thus each letter sends a block bijectively to a block and reverses the parity of \(|p|\). Two blocks
+of opposite parity can never meet. The word \(z=ababa\) has exactly the image
+\[
+           D=\block{ba,\emptyw}\ \cup\ \block{ab,a}.
+\]
+Indeed, from even pending length the pairs \(ab,ab\) leave \(a\) pending.
+From odd length one reads \(a\), then \(ba,ba\). In either reading
+the first indicated pair may finish a long token, and the second stands
+alone. Hence \(d(X)=2k\). The word \(z\) permutes \(D\), so a positive
+power is the required idempotent. Every group element can therefore
+be represented by a word ending in \(z\). The two readings of \(z\)
+itself on \(D\) will also be useful.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Starting data \((r,p)\) & Tokens completed & Ending data \((r,p)\)\\
+\midrule
+\((ba,\emptyw)\)& \(ab\mid ab\) & \((ab,a)\)\\
+\((ab,a)\)& \(aaba\mid ba\) & \((ba,\emptyw)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Cancellation of signs}
+Give consecutive pairs the weight
+\(W(uv,xy)=1+\ind{u=x=a}+\ind{v=y=a}\) modulo two, with brackets denoting
+indicators. Put \(T(r)=\ind{r\in\{aaaa,aabb\}}\).
+If \(q_0\) is the last pair of \(r\) and \(s=q_1\cdots q_m\) is written
+in pairs, the swap indicator in Section~\ref{sec3} is
+\[
+          T(r)+T(s)+\sum_{j=1}^m W(q_{j-1},q_j).                 \tag{1}\label{eq:sign}
+\]
+For \(s=ab,ba\) the weight tests respectively whether the first or second
+letter of \(q_0\) is \(b\). For long \(s\), the sum of weights is zero if
+\(s\) begins with \(bb\), and otherwise tests whether just one of
+\(q_0,q_2\) is mixed. Adding the two \(T\)'s gives exactly the four rows.
+
+\nextpage{The sign and the group}
+\subsection{One pair ends at each letter}
+Start in \(D\) with history \(z\), and read a word \(x_1\cdots x_n\)
+ending in \(z\). Order the blocks by pending length parity, even first,
+and within each by position. At every letter their exchange contributes
+\((-1)^k=-1\). The increment is even. Each swap contributes a minus sign.
+
+In \eqref{eq:sign} the \(T\)-terms cancel along each reading except at the ends.
+Together the two readings have the same two preceding tokens at both
+ends. Across the readings exactly one pair ends at each letter. A long
+token defers the weight of its first pair until the second, and no whole
+pair is pending at either endpoint. Thus the sum of the swap indicators is
+\[
+ \sum_{i=1}^n W(x_{i-3}x_{i-2},x_{i-1}x_i)
+   =\sum_{i=1}^n(1+F_{i-1}+F_i)=n\pmod 2,\qquad
+ F_i=\ind{x_{i-2}=x_i=a}.
+\]
+Here the nonpositive indices refer to the initial history, so \(F_0=F_n\).
+The internal sign \((-1)^n\) cancels the sign of the block exchanges. Every group element is even, whereas a
+\(2k\)-cycle is odd. This proves the group assertion of \hyperlink{th1}{Theorem~1} and its extension. Section~\ref{sec5} verifies the numerical claims.\qedsq
+
+\subsection{How large is the group?}
+In fact \(G(X)\) is the entire even subgroup preserving the unordered
+partition of \(D\) into two blocks. Its order is \((k!)^2\), hence
+\(14\,400\) for \(k=5\).
+
+Write \(c(j)=j+1\bmod k\), composing maps from right to left.
+Reading \((ba)^3\) and \((ba)^4\) on \(D\) gives
+\((c^3,c^3)\) and \((c^4,c^4)\), so \((c,c)\) belongs to the group.
+The word \(z\) exchanges the blocks. Its two readings complete \(ab,ab\)
+and \(aaba,ba\), respectively. The only swap is \(\tau=(2\ 3)\) on
+the first reading, for both rules. The two maps are \(c^2\tau\) and \(c^2\).
+
+Conjugate \((c,c)\) by this exchange and multiply by \((c,c)^{-1}\).
+The result is trivial on one block and on the other is a translate of
+\(\tau(c\tau c^{-1})\), a 3-cycle on consecutive positions.
+Conjugating by \((c,c)\) gives all consecutive triples. They generate
+\(\Alt_k\), by induction since adding the last triple gives a transitive
+group with point stabilizer containing \(\Alt_{k-1}\).
+Conjugating by the exchange now gives \(\Alt_k\times\Alt_k\). The square of the exchange is odd on
+each block, giving both possible equal-sign pairs in the block stabilizer.
+Together with the exchange this proves the assertion.\qedsq
+
+\subsection{What the suffix condition prevents}
+Let \(X\) be any finite maximal prefix code of degree \(d\), with
+\(x^m\in X\) for a letter \(x\). In the prefix tree with leaves redirected
+to the root, a high power of \(x\) has image exactly the \(m\) positions
+\(\emptyw,x,\ldots,x^{m-1}\). Indeed, repeated \(x\) takes every state
+through the root and then cycles through these positions. Thus \(d\le m\), and
+\[
+ d<m\quad\Longleftrightarrow\quad u,\ x^iu\in X^*
+       \quad\text{for some word }u\text{ and }0<i<m.
+\]
+If \(d<m\), a word \(w\) of rank \(d\) merges two positions \(x^j,x^\ell\)
+with \(j<\ell\). Append a path \(v\) back to the root. Take \(u=x^jwv\)
+and \(i=\ell-j\). Conversely, \(u\) merges \(\emptyw\) and \(x^i\), so a high
+power of \(x\) followed by \(u\) has rank below \(m\).
+
+For a bifix code, cancellation from the right would give \(x^i\in X^*\),
+which is impossible. Thus \(m=d\), and \(x\) acts on a minimum image as a
+full cycle. Even one such letter suffices. Since \(d\mid m\)
+(\bpr, Proposition 12.2.11), failure requires \(m\ge2d\) for every letter.
+
+\lead{One change restores a full cycle.} In both rules the pure codewords
+are \(a^{4k},b^{4k}\), attaining \(m=2d\). At \(k=5\) the two words
+\(ab\mid ba\mid ba\mid ab\) and \(aaab\mid ba\mid ba\mid ab\) both give
+\(1,3,4,0\). The first is a proper suffix of the second. This remains true
+if we suppress just the swap from \(ba\) to \(ab\). The length bounds,
+orders and degree persist, but now \(z\) acts by \(c^2\) in both directions.
+Its square advances by four in each block, so \(z\) is a \(2k\)-cycle for
+odd \(k\).
+
+\nextpage{Size and scope}
+\section{The tradeoff between length and states}\label{sec5}
+For \(k=5\) each decoder uses nine proper token prefixes (including the
+empty one) and \(1+4\cdot10\) counter and memory settings, giving
+369 states. Many states have the same possible continuations.
+Here the code with more words and greater maximum length needs fewer
+states after minimization.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rule & \textbf{Codewords} & \textbf{Maximum length} & \textbf{States for \(X^*\)}\\
+\midrule
+\(\Hrule\), based on \(r\) & \(471\,790\)&28&58\\
+\(\Srule\), based on \(s\) & \(549\,550\)&32&50\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The state counts are for the minimal complete deterministic automata of
+these particular languages. We do not claim that 50 is a minimum over
+counterexamples. For \(\Srule\) a word attaining length 32 is
+\[
+   aaaa\mid aaaa\mid bbab\mid ba\mid bbaa\mid aaaa\mid ab\mid aaaa\mid aaaa.
+\]
+Its successive positions are \(1,2,2,2,3,3,3,4,0\).
+
+\subsection{Reproducing the counts}
+Cut the decoder at each return to the root, replacing the return by
+a leaf. There are no cycles before return. For a leaf put \(P=1\) and
+give it label 0. For each internal node \(q\), with ordered children
+\(u,v\) for \(a,b\), compute
+\[
+   P_q(t)=t(P_u(t)+P_v(t)),\qquad
+   \ell(q)=\operatorname{index}\bigl(\ell(u),\ell(v)\bigr).
+\]
+Assign a fresh positive index to each new ordered pair and reuse it on
+every occurrence. Evaluate once per decoder state, children first.
+At the root \(P(1)\) counts the codewords and \(\deg P\) is the maximum
+length. The numbers of words of maximum length are \(51\,200\) and
+\(8\,192\), respectively.
+
+The number of different positive indices is the last column of the table.
+Indeed, at a nonroot state the first returns are exactly the prefix-minimal
+accepted continuations. These determine the labeled tree, and after a
+return the decoder starts afresh. Thus two such states have the same
+right language exactly when their indices agree. Only the root accepts
+the empty word, and its tree is taller than every proper subtree.
+
+\section{What can be made smaller?}\label{sec6}
+Vary \(k\ge1\), but keep \(R\), the counter modulo \(k\), and exactly
+the memory described in Section~\ref{sec4}.
+For each ordered pair \(r,s\), allow \emph{any} permutation fixing zero
+before the increment. Keep the same rule at zero, in particular forgetting the previous token.
+Require a trim decoder and bounded first returns.
+
+\hypertarget{th2}{\lead{Theorem 2.}} In this family the least degree of a counterexample
+is ten. At that degree the least possible maximum word length is 28.
+
+The proof has two parts. First, counterexamples with at most five
+positions per block would have to act by even permutations. Next,
+the parity equations force a pair of long tokens whose transitions
+delay the first return. Only this second part uses a small finite
+calculation. Our argument does not determine the least degree for arbitrary finite maximal prefix codes.
+
+\nextpage{The two block projections}
+\subsection{Reduction to a question of sign}
+We first show that for \(k=3,4,5\), if the group in Section~\ref{sec6} has no
+\(2k\)-cycle, all its elements are even. This implication is special
+to the family. The converse holds in any even degree.
+
+\subsection{Repeat transitions and paths}
+In the block for a token \(r\), reading \(r\) again acts by a \(k\)-cycle.
+Any orbit missing zero would allow arbitrarily long paths avoiding the
+root, by accessibility. Relabel the positions separately for each \(r\)
+in order along this cycle starting at zero. This fixes both zero and one.
+Write \(U_{rs}\) for the transition on completing \(s\) after \(r\).
+Now \(U_{rr}=c\) and \(U_{rs}(0)=1\). The two-block description of \(D\) still applies. In particular the degree is \(2k\).
+
+Let \(K\) be the subgroup preserving both blocks of \(D\) individually and let \(L\) be its projection
+on the first. The projections are conjugate by \(z\).
+Reading \((ba)^3\) and \((ba)^4\) gives \((c,c)\) by taking a quotient.
+For any token path \(U\) from \(ba\) to \(r\), compare following it by
+\((ba)^3\) with inserting one repeat of \(r\) before that ending.
+Both words have even length and end in \(z\). Their actions on the first block are \(VU\)
+and \(VcU\), with the common ending acting by \(V\). Thus
+\[
+               (VU)^{-1}VcU=U^{-1}cU\in L.
+\]
+
+\subsection{Small projections}
+For \(k=3\), a proper \(L\) contains only even permutations.
+Every path \(ba\to r\to s\to ba\) is even, as we can append \((ba)^3\).
+Setting \(s=r\) shows that the two edges
+between \(ba\) and \(r\) have equal signs. Comparing the two orientations
+of the triangle then gives equal signs for \(U_{rs}\) and \(U_{sr}\). The only
+alternative to \(c\) is \((0\ 1)\), fixing 2. Using it both ways allows
+an endless pause at 2 after two copies of \(r\). Hence all edges use \(c\).
+
+For \(k=4\), a proper \(L\) containing \(c\) is cyclic of order four
+or dihedral of order eight. Indeed its order divides 24, and the only
+index-two subgroup is \(\Alt_4\). For \(k=5\), either \(L\) normalizes
+\(\langle c\rangle\) or it contains all six Sylow 5-subgroups of
+\(\Sym_5\), by Sylow's theorem. Indeed the number divides 24 and is one modulo five. In the latter case it contains
+\(\Alt_5\), since the 5-cycles generate this simple group.
+
+In the cyclic and dihedral cases for four, and the normalizer case
+for five, \(\langle c\rangle\) is the unique cyclic subgroup of order
+\(k\) in \(L\). Thus every path \(U\) normalizes it. Extending a path
+by one edge shows that each edge does too. Consequently every transition
+has the form \(j\mapsto aj+1\bmod k\), with \(a\) a unit.
+
+For four the nonidentity multiplier is \(-1\). It sends 3 to 2, and either reverse transition
+returns 2 to 3. For five, multipliers \(2,3,4\) give descents
+\(3\to2,4\to3,4\to2\), respectively. Reach a descent by repeating
+its source token. If the reverse edge has a descent, ordinary repeats
+can advance to its source, and similarly on the way back. If the
+reverse edge is an increment it lands no higher than the starting
+position, which we regain by repeating the original token as necessary. In either case we can avoid zero forever, a contradiction.
+
+With only increments, \(aaab\cdot z\) completes \(aaab,ab,ab\) on
+one side and \(aaaa,ba,ba,ba\) on the other. Its square advances by
+seven on both blocks, giving a full cycle for \(k\le5\). This also
+settles \(k=1,2\), when increments are automatic.
+
+\nextpage{When the projections are large}
+\subsection{Large projections}
+We are left with \(L=\Sym_k\) or \(L=\Alt_5\).
+The elements of \(K\) acting trivially on the second block induce a
+normal subgroup \(N\) of \(L\) on the first. Its counterpart on the other
+side is conjugate to it. If \(N\) contains \(\Alt_k\), then
+\(K\) contains \(\Alt_k\times\Alt_k\). Any odd element supplies
+an odd block exchange, since \(z\) exchanges the blocks and we can use
+\(z\) itself if it is odd. For such an exchange the composite of the two
+internal maps has sign \((-1)^{k-1}\), the sign of a \(k\)-cycle.
+Multiplying the exchange by an even permutation of one block lets us
+make the composite a \(k\)-cycle, giving a \(2k\)-cycle as required.
+
+Suppose instead \(N\) does not contain \(\Alt_k\).
+The possibilities are \(N=1\) for \(k=3,5\) and \(N\le V_4\) for \(k=4\),
+where \(V_4\) consists of the identity and the three double transpositions.
+For three and four this follows immediately by listing conjugacy
+classes. For five use simplicity of \(\Alt_5\). A normal subgroup of
+\(\Sym_5\) meeting \(\Alt_5\) trivially has order at most two and so,
+if nontrivial, would be central.
+
+\subsection{Odd block size}
+For \(k=3,5\) both projections are faithful. A point stabilizer on the
+first block fixes exactly one point on the second. For three it has
+order two. For five its order is 12 or 24, excluding transitivity and
+two fixed points. Orbits of sizes two and three would allow at most
+6 elements in \(\Alt_5\), or 12 in \(\Sym_5\).
+Thus there is exactly one \(K\)-equivariant matching of the blocks.
+Since \(K\) is normal, the whole group preserves these pairs.
+
+Let \(J\) interchange the partners in every pair. We show \(J\in G(X)\).
+Use right action notation for words. For large \(m\), reading \(a^m\)
+puts every state on the unique cycle of the letter \(a\), since every
+cycle must pass through the root. Choose partners \(x,y\) in \(D\) and
+\(\delta\ge0\) with \(xa^{m+\delta}=ya^m\).
+Every \(a^{m+i}z\) preserves partners. Thus for \(t=xa^{m+i}\) we have
+\(J(tz)=ta^\delta z\). As \(i\) varies this holds on the entire cycle. Hence for every \(q\in D\), taking \(t=qa^m\) gives
+\[
+               J(qa^m z)=qa^{m+\delta}z.
+\]
+Following \(a^m z\) on \(D\) by \(J\) therefore gives \(a^{m+\delta}z\).
+Taking the quotient puts \(J\) in the group. Every group element respects the matching. Thus \(J\) commutes with
+\((c,c)\), so their product is a full cycle for odd \(k\). Indeed the product exchanges the blocks while its
+square is a \(k\)-cycle on each.
+
+\subsection{Block size four}
+On each block act on the three partitions into pairs. The kernel of
+this action of \(\Sym_4\) is \(V_4\). The image of \(K\) on the two
+triples is the graph of an automorphism of \(\Sym_3\). Indeed the paired
+coordinates of \(K\) identify their quotients by the two copies of \(N\).
+If \(N=1\) this identification preserves the unique normal subgroup of
+order four. If \(N=V_4\) the quotients already act on the triples.
+
+Relabel so this graph is diagonal, since every automorphism of \(\Sym_3\)
+is inner. An exchange normalizing the diagonal acts by the same map both ways.
+Indeed, conjugating any diagonal element by the exchange gives equal
+components, so the quotient of its two maps centralizes \(\Sym_3\)
+and is trivial. Sign on four points equals sign on
+the three partitions, as is seen on transpositions. Hence both block
+preservers and exchanges are even. This completes the sign reduction.
+
+\nextpage{The lower bound on length}
+\subsection{The decisive transitions}
+For \(k=4\) there is always an odd element. Multiply the signs of the
+four words \(a^i z\), \(3\le i\le6\), acting on \(D\). The block
+exchanges are even. The two lists of completed tokens for \(i\) come
+from parsing \(a^i z\) and \(a^{i+1}z\) from scratch. Each begins with
+\(u=aaaa\), so the incoming edges from \(ba\) and \(ab\) each occur four
+times. The intermediate lists cancel in pairs. The extreme lists
+\((u,ba,ba)\) and \((u,u,ba,ba)\) leave only \(U_{uu}=c\), an odd
+permutation. This excludes \(k=4\) by the sign reduction.
+
+For \(k=3,5\), assume every group element is even. We show that
+\emph{two distinct long tokens have odd transitions in both directions}.
+Here is the finite calculation, with its reduction specified for reproduction.
+Number the tokens from 0 to 9 in the order
+\[
+       aaaa,\ aaab,\ aaba,\ aabb,\ ab,\ ba,\ bbaa,\ bbab,\ bbba,\ bbbb.
+\]
+Let \(e_{ij}\) be the sign exponent of \(U_{ij}\), using token indices.
+Work modulo two, with \(e_{ii}=0\). For each word \(w=pz\), \(|p|\le8\),
+the two readings together give
+\[
+             \sum_{\text{completed transitions }i\to j} e_{ij}=|w|\pmod2 .
+\]
+To form a row, start with constant \(|w|\bmod2\). Parse \(w\) with
+previous token 5 and \(aw\) with previous token 4. Toggle \(e_{ij}\)
+at each completed transition with \(i\ne j\), dropping the final
+incomplete token. Reduce the 511 rows by binary elimination with the
+lexicographically largest remaining variable as pivot. The resulting rank is~77.
+
+Put \(d_{ij}=e_{ij}+e_{ji}\), \(u=d_{03}\), \(u'=d_{96}\), \(v=d_{36}\).
+Reduction gives \(u+u'=v\) and the following identities. Each row goes
+round a circuit including its closing edge. To check an entry, add
+its displayed value to the corresponding edge sum and reduce by the
+same pivots. The remainder is zero in each case.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Circuit & Successive \(d_{ij}\) & Sum of directed \(e_{ij}\)\\
+\midrule
+\(0\,3\,7\,6\) & \(u,1+u',0,u\) & \(v\)\\
+\(1\,3\,6\,8\) & \(0,v,0,v\) & \(1+v\)\\
+\(9\,6\,2\,3\) & \(u',1+u,0,u'\) & \(v\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+If \(v=0\) take the middle circuit. If \(v=1\) choose the first for
+\(u=0\) and the last for \(u'=0\). The chosen circuit has all differences
+zero and odd sum, proving the assertion.
+
+For \(k=3\) both odd edges fix 2. Repeat the first token twice and then alternate the two forever, contradicting bounded return.
+
+
+For \(k=5\) each odd edge sends some \(j>0\) to \(0<t\le j\), since
+otherwise it is the increment. Indeed, 0 goes to 1, and if all nonzero images of positive positions strictly increase, 2 must come from 1, 3 from 2 and 4 from 3. A strict descent gives a first return
+\(r^j s^{1+5-t}\) of at least seven long tokens. Otherwise the two
+edges have pauses at distinct positions \(j<\ell\), interchanging \(r,s\)
+if needed. Equal positions would allow endless alternation. Now
+\(r^j s^{1+\ell-j} r^{1+5-\ell}\) is a first return of seven long tokens.
+This proves the bound 28 and finishes \hyperlink{th2}{Theorem~2}.\qedsq
+
+\subsection{Reference}
+\hypertarget{bpr}{[1]} J.~Berstel, D.~Perrin and C.~Reutenauer.
+\emph{Codes and Automata}. Cambridge University Press, 2010.
+\href{https://doi.org/10.1017/CBO9781139195768}{doi:10.1017/CBO9781139195768}.
+
+\end{document}

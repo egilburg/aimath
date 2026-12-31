@@ -1,0 +1,19 @@
+{
+  "version": "r1",
+  "source_files": {
+    "automata/H.csv": "b0605490f5032ee368989298d5f1dba3128481a14212da072926a44629c0b2e4",
+    "automata/S.csv": "40acfd80a372a40a97c3cc66a792d213f5656b7827014a6ee548e2e2cc0b8df0",
+    "build_report.sh": "2482ab9c740b59d1f98748d169fdd9b45ecc745a1cd6c8856d4f2c7b0db8f14b",
+    "check_tables.py": "15a0e8b64a5a9304a9d7002a30c0a0237a6531bf56b865f161c76e07db5ab637",
+    "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+    "full_cycles_in_prefix_codes.tex": "3d5cb5324e4a20a1a115d63055e95bbc39df4d8a82066cc70d187496ee1980aa",
+    "verify.py": "168cd9481542c85ce700285e8483724802c0b26b9902b023e548b4f5febfd5d7"
+  },
+  "bibliography": "Embedded in the TeX source",
+  "required_tools": [
+    "Python 3.11+",
+    "pdfLaTeX",
+    "latexmk",
+    "a POSIX shell"
+  ]
+}

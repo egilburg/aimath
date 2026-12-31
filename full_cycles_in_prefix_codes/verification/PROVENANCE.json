@@ -1,0 +1,60 @@
+{
+  "publication_id": "full_cycles_in_prefix_codes",
+  "title": "A finite maximal prefix code whose group has no full cycle",
+  "version": "r1",
+  "date": "2026-12-31",
+  "edition_url": "https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r1/full_cycles_in_prefix_codes",
+  "revision": "r1",
+  "checked_on": "2026-12-31",
+  "scope": "A finite maximal binary prefix code can have a group with no full cycle in its natural action. For every odd k ≥ 5 the examples have degree 2k and realize all even permutations preserving an unordered pair of k-element blocks. In the specified ten-token decoder family, the first possible degree is ten and the least maximum word length at that degree is 28.",
+  "review": [
+    {
+      "model": "OpenAI Codex (GPT-6)",
+      "role": "Independent adversarial reader",
+      "date": "2026-12-31",
+      "method": "Adversarial review of both written theorems, the book references, bounded return, maximality, natural action, parity, the small projections and circuit reduction, with separate checks of the suffix argument and the minimal automata. No unresolved defect was found.",
+      "outcome": "passed",
+      "disposition": "Clarified the ordering of the blocks, the scope of the minima, the number of words, and the prefix and suffix arguments. The reader separately checked the suffix criterion and both example words."
+    },
+    {
+      "model": "OpenAI Codex (GPT-6)",
+      "role": "Mathematical cross-check",
+      "date": "2026-12-31",
+      "method": "Checked the small permutation groups, the three sign circuits and the reduction of the length bound. Compared the final mathematical text with the reviewed version.",
+      "outcome": "passed"
+    }
+  ],
+  "limits": "The minimum degree, length and state count across arbitrary prefix counterexamples are not determined. The DFA counts concern the two specified stars. No priority, expert review or formal verification is claimed.",
+  "expert_review": "None recorded",
+  "formalization": null,
+  "checks": [
+    {
+      "tool": "Python 3.12.14, standard library",
+      "date": "2026-12-31",
+      "commands": [
+        "(cd automata && python3 ../check_tables.py)",
+        "mkdir replay",
+        "(cd replay && python3 ../verify.py)",
+        "cmp automata/H.csv replay/H.csv",
+        "cmp automata/S.csv replay/S.csv"
+      ],
+      "outcome": "Both automata match exactly. See verification/check_tables.txt and verification/verify.txt. A separate computation on ordered images from the tables confirmed both group orders, the counts and the three circuit identities."
+    },
+    {
+      "tool": "TeX Live 2025/dev (Debian), pdfTeX 1.40.26, latexmk 4.86",
+      "date": "2026-12-31",
+      "command": "sh build_report.sh 1798675200 full_cycles_in_prefix_codes.tex",
+      "outcome": "Two clean builds under different parent paths agreed byte for byte. Eight pages, title, hyperlinks, disclosure and mathematical content checked."
+    }
+  ],
+  "sha256": {
+    "automata/H.csv": "b0605490f5032ee368989298d5f1dba3128481a14212da072926a44629c0b2e4",
+    "automata/S.csv": "40acfd80a372a40a97c3cc66a792d213f5656b7827014a6ee548e2e2cc0b8df0",
+    "build_report.sh": "2482ab9c740b59d1f98748d169fdd9b45ecc745a1cd6c8856d4f2c7b0db8f14b",
+    "check_tables.py": "15a0e8b64a5a9304a9d7002a30c0a0237a6531bf56b865f161c76e07db5ab637",
+    "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
+    "full_cycles_in_prefix_codes.pdf": "925b8aafb32c90caeec517cc1c43a021965a2ffdcafce98286450b013685502c",
+    "full_cycles_in_prefix_codes.tex": "3d5cb5324e4a20a1a115d63055e95bbc39df4d8a82066cc70d187496ee1980aa",
+    "verify.py": "168cd9481542c85ce700285e8483724802c0b26b9902b023e548b4f5febfd5d7"
+  }
+}

@@ -1,0 +1,4 @@
+H distinguishing depth 8 states 58 words 471790 max length 28
+H generated subgroup 14400 maximum orbit of point 0 under one element 8
+S distinguishing depth 8 states 50 words 549550 max length 32
+S generated subgroup 14400 maximum orbit of point 0 under one element 8

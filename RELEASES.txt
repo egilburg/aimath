@@ -686,3 +686,12 @@ PDF: https://github.com/egilburg/aimath/blob/finite_group_rank-r4/finite_group_r
 Edition archive: https://github.com/egilburg/aimath/tree/finite_group_rank-r4/finite_group_rank
 Lean proof: https://github.com/egilburg/aimath/tree/be7717d9288f0820a999f2b4562a4383a3a073a2/finite_group_rank
 Claim map: https://github.com/egilburg/aimath/blob/be7717d9288f0820a999f2b4562a4383a3a073a2/finite_group_rank/verification/CLAIM_MAP.md
+
+31 December 2026 — full_cycles_in_prefix_codes-r1
+A finite maximal prefix code whose group has no full cycle
+First edition. Two finite maximal binary prefix codes with no full cycle,
+the general family, sharp bounds within the specified decoder family,
+and the two minimal deterministic automata for the stars.
+PDF: https://github.com/egilburg/aimath/blob/full_cycles_in_prefix_codes-r1/full_cycles_in_prefix_codes/full_cycles_in_prefix_codes.pdf
+Automata: https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r1/full_cycles_in_prefix_codes/automata
+Edition archive: https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r1/full_cycles_in_prefix_codes

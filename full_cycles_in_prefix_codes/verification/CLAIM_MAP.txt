@@ -1,0 +1,45 @@
+A finite maximal prefix code whose group has no full cycle
+Revision r1 · 31 December 2026
+
+Theorem 1, pages 1–5
+  The group is the natural permutation group on a minimum image of the
+  decoder for X*. Its degree differs from the number of decoder states.
+  The first returns give a prefix code maximal among all codes. The two
+  alignments give rank 2k. The cancellation of signs excludes every
+  2k-cycle for odd k at least 5. The group is the even subgroup preserving
+  the unordered partition into the two blocks. The argument for this
+  infinite family does not require a computation.
+
+  On page 4 the suffix test characterizes when a pure letter has order
+  greater than the degree. The two examples and a one-rule modification
+  separate that condition from the absence of a full cycle.
+
+  At k = 5 the programs verify the H and S automata, their state counts,
+  the number and length distribution of first returns, and the action on
+  ten points. The direct CSV check establishes reachability, pairwise
+  distinguishability, the suffix example and pure-letter orders. Three
+  words generate 14,400 permutations in each case, meeting the upper
+  bound from parity. No orbit of 0 under a single element has length ten.
+
+Theorem 2, pages 5–8
+  The two minima apply to the fixed tokens, memory, accessibility and
+  bounded first returns of Section 6, with the allowed counter permutations.
+  The first degree permitting failure is ten. At that degree the least
+  possible maximum word length is 28. There is no assertion that 50
+  states are necessary for every example.
+
+  The group reductions are written arguments. For the finite calculation
+  on page 8, verify.py forms 511 equations on 90 ordered transitions.
+  Binary elimination gives rank 77 and verifies the three circuit
+  identities. A second check traverses all 8,192 solutions of this
+  necessary system. A solution of the equations alone need not give
+  a code. Instructions and expected outputs are in README.txt and
+  this directory.
+
+Review
+  OpenAI Codex (GPT-6) reviewed the arguments and the scope of both
+  theorems on 31 December 2026, including an independent adversarial
+  reading and a separate reconstruction from the tables. No unresolved
+  mathematical defect was found. These are finite checks and a review
+  of a written proof. No Lean proof, expert validation or priority claim
+  is included. See PROVENANCE.json for the verification record.
