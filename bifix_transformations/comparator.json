@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BifixTransformationsPalomar.counting_and_enclosures",
+    "BifixTransformationsPalomar.inverse_construction_and_tests",
+    "BifixTransformationsPalomar.single_move_theorem",
+    "BifixTransformationsPalomar.generation_theorem",
+    "BifixTransformationsPalomar.effective_algorithm_and_potential",
+    "BifixTransformationsPalomar.fibonacci_example",
+    "BifixTransformationsPalomar.periodic_overlapping_cuts_example",
+    "BifixTransformationsPalomar.unrestricted_proposition_counterexamples"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

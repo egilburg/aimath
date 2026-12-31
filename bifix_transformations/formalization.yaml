@@ -1,0 +1,138 @@
+version: "v0.4"
+
+project:
+  name: "Generating bifix codes in recurrent languages"
+  description: >-
+    Generating finite maximal bifix codes in recurrent factorial languages
+    from the uniform layer by starred internal transformations. The eight
+    statements include a quadratic bound on all valid chains, an algorithm
+    using the target alone, an exact criterion for one move, and a uniformly
+    recurrent example where the degree drops from three to two.
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [math.CO, cs.FL]
+  msc2020: ["68R15", "94A45", "68Q45"]
+
+sources:
+  - title: "Generating bifix codes in recurrent languages"
+    type: original-proof
+    relationship: other
+    note: >-
+      Original mathematical work formalized from Draft 2 (31 December 2026).
+      Public edition r3 identifies the same eight statements and specifies
+      the scope of the abstract cost bound. See verification/CLAIM_MAP.md.
+    location: https://github.com/egilburg/aimath/tree/bifix_transformations-r3/bifix_transformations
+  - title: "Open problems on words and groups"
+    type: other
+    authors: [Dominique Perrin]
+    relationship: background
+    note: >-
+      Slides 3-7, 15 January 2011. Poses the question of generating finite
+      maximal bifix codes in recurrent languages by internal transformations.
+  - title: "Codes and Automata"
+    type: book
+    authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
+    id: doi:10.1017/CBO9781139195768
+    location: https://doi.org/10.1017/CBO9781139195768
+    relationship: adapts
+    note: >-
+      Cambridge University Press, 2010. The inverse argument extends
+      the strategy of Césari's theorem (Theorem 6.5.4), and uses the ideas of
+      starred moves and degree deficit (Proposition 6.2.8 and (6.26)).
+  - title: "Bifix codes and Sturmian words"
+    type: paper
+    authors: [Jean Berstel, Clelia De Felice, Dominique Perrin, Christophe Reutenauer, Giuseppina Rindone]
+    location: https://arxiv.org/pdf/1011.5369v4#page=37
+    relationship: background
+    note: >-
+      J. Algebra 369 (2012), 146-202. Background reference on bifix codes in
+      Sturmian and uniformly recurrent languages.
+  - title: "The finite index basis property"
+    type: paper
+    authors: [Valérie Berthé, Clelia De Felice, Francesco Dolce, Julien Leroy, Dominique Perrin, Christophe Reutenauer, Giuseppina Rindone]
+    id: doi:10.1016/j.jpaa.2014.09.014
+    location: https://doi.org/10.1016/j.jpaa.2014.09.014
+    relationship: adapts
+    note: >-
+      J. Pure Appl. Algebra 219 (2015), 2521-2537 (arXiv:1305.0127v7, p. 8;
+      earlier v4 (2013), p. 9). Uses the starred move of equation (2.5)
+      and the Fibonacci example. The degree criterion and the periodic
+      example address the equality remark following Proposition 2.9.
+
+status:
+  scope: >-
+    Lean v4.37.1 proves the results mapped to public §§2–8, including
+    degree preservation alone and jointly with finiteness and maximality
+    under uniform recurrence with nonempty G₁ and D₁, the Fibonacci
+    obstruction, and the bound 128*(n+1)^9 on the defined counter.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: >-
+        Lean 4 formalization in the Lean v4.37.1 module system, exact statement
+        comparison, and local 6-kernel independent-kernel Comparator checks.
+  notes: >-
+    AI agents assisted with the original mathematical proof development and the
+    Lean v4.37.1 module-system formalization. Independent human expert review
+    has not yet been recorded.
+
+fidelity:
+  divergences: >-
+    The eight statements use the same mathematical definitions as the library.
+    Binary alphabets use Fin 2. The predecessor excludes degenerate middle
+    pieces. The target-only procedure uses a list of words and never queries F.
+    For n equal to the sum of the input lengths, targetMoveSeqWithCost has the
+    same pivot list as targetMoveSeqC and abstract cost at most 128*(n+1)^9.
+    The counter can omit recomputation of list lengths. The direct-scan time
+    argument in §8 is separate from the formal inequality.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Clean builds, transitive axiom audit, six-kernel source comparison and
+    AI review of the formal correspondence to public r3, 31 December 2026.
+    See verification/PORT.md. No independent human expert review is recorded.
+
+alignment:
+  namespace: BifixTransformationsPalomar
+  statements:
+    - source: "Section 3 (Counting, bi-infinite coverage, strict enclosures)"
+      lean: BifixTransformationsPalomar.counting_and_enclosures
+      module: Solution
+      status: proved
+    - source: "Sections 4–5 (Choosing w, no inversion, assignment, context independence, inverse)"
+      lean: BifixTransformationsPalomar.inverse_construction_and_tests
+      module: Solution
+      status: proved
+    - source: "Section 7 (Path identity, single move, containment and degree criterion)"
+      lean: BifixTransformationsPalomar.single_move_theorem
+      module: Solution
+      status: proved
+    - source: "Sections 2 and 8 (Generation, no-letter case and quadratic chain bound)"
+      lean: BifixTransformationsPalomar.generation_theorem
+      module: Solution
+      status: proved
+    - source: "Section 8 (Potential, nonempty factors, target-only construction, identical pivots and abstract cost ≤ 128*(n+1)^9)"
+      lean: BifixTransformationsPalomar.effective_algorithm_and_potential
+      module: Solution
+      status: proved
+    - source: "Section 2 (Fibonacci example and non-generation with empty G₀)"
+      lean: BifixTransformationsPalomar.fibonacci_example
+      module: Solution
+      status: proved
+    - source: "Section 6 (Periodic example with overlapping cuts)"
+      lean: BifixTransformationsPalomar.periodic_overlapping_cuts_example
+      module: Solution
+      status: proved
+    - source: "Sections 6–7 (Infinite output and uniformly recurrent degree drop)"
+      lean: BifixTransformationsPalomar.unrestricted_proposition_counterexamples
+      module: Solution
+      status: proved

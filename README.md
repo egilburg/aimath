@@ -116,3 +116,9 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](shor_and_strong_triangle/) ·
 [Claim map](shor_and_strong_triangle/verification/CLAIM_MAP.md) ·
 [Report edition r5](https://github.com/egilburg/aimath/tree/shor_and_strong_triangle-r5/shor_and_strong_triangle)
+
+## Generating bifix codes in recurrent languages
+
+[Lean project and build instructions](bifix_transformations/) ·
+[Claim map](bifix_transformations/verification/CLAIM_MAP.md) ·
+[Report edition r3](https://github.com/egilburg/aimath/tree/bifix_transformations-r3/bifix_transformations)
