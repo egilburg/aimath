@@ -1,5 +1,5 @@
 Generating bifix codes in recurrent languages — A constructive answer to Perrin’s question on internal transformations
-Revision r2 · 31 December 2026
+Revision r3 · 31 December 2026
 
 Every finite F-maximal bifix code T of degree d over a nonempty recurrent factorial language F on a finite alphabet can be generated from the length-d layer of F by modified internal transformations. The intermediate codes are finite and F-maximal of degree d, with words drawn from factors of T. The construction takes polynomial time given T under this promise. The report bounds every such sequence and characterizes which individual moves preserve finiteness, maximality and degree together. A uniformly recurrent example drops from degree three to two.
 
@@ -10,4 +10,42 @@ Every finite F-maximal bifix code T of degree d over a nonempty recurrent factor
 §8 proves termination, the sum of (|x|−1)(|x|−2)/2 over x in T as a bound on the number of moves, and the polynomial construction under the target promise. It does not find a target from prescribed word lengths or decide the promise.
 §9 identifies the earlier arguments and their hypotheses.
 
-AI review of a written proof. Finite computations check examples only. No formal proof, independent human review or priority assessment.
+Lean proof notice
+
+Lean 4.37.1 checked eight theorems, including generation, the quadratic move bound, the single-move criterion and the strict degree drop. The instrumented algorithm returns the same pivots as the target-only algorithm. Its abstract cost is at most 128(n + 1)⁹ for total input length n. The counter can omit work such as recomputing list lengths at each offset.
+
+The following declarations are in Solution.lean.
+https://github.com/egilburg/aimath/blob/78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0/bifix_transformations/Solution.lean
+
+§3 · Counting and strict enclosures
+BifixTransformationsPalomar.counting_and_enclosures
+
+§§4–5 · Inverse transformation and assignment tests
+BifixTransformationsPalomar.inverse_construction_and_tests
+
+§7 · Individual moves and preservation of degree
+BifixTransformationsPalomar.single_move_theorem
+
+§§2 and 8 · Generation and the bound on all valid chains
+BifixTransformationsPalomar.generation_theorem
+
+§8 · Potential, nonempty factors, pivot agreement and abstract cost
+BifixTransformationsPalomar.effective_algorithm_and_potential
+
+§2 · Fibonacci example and the empty-G₀ obstruction
+BifixTransformationsPalomar.fibonacci_example
+
+§6 · Overlapping cuts
+BifixTransformationsPalomar.periodic_overlapping_cuts_example
+
+§§6–7 · Infinite output and strict degree drop
+BifixTransformationsPalomar.unrestricted_proposition_counterexamples
+
+Standalone project
+https://github.com/egilburg/aimath/tree/78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0/bifix_transformations
+Supporting lemmas and representations
+https://github.com/egilburg/aimath/blob/78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0/bifix_transformations/verification/CLAIM_MAP.md
+Reproduction and verification
+https://github.com/egilburg/aimath/blob/78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0/bifix_transformations/verification/PORT.md
+
+The formal cost bound applies to the defined counter. Polynomial running time follows separately from the written scan argument. The formalization covers the mapped statements under their encoded assumptions. Finite tests check examples only. No human expert review or priority assessment is recorded.

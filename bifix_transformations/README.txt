@@ -1,15 +1,28 @@
 Generating bifix codes in recurrent languages
 A constructive answer to Perrin’s question on internal transformations
-Revision r2 · 31 December 2026
-https://github.com/egilburg/aimath/tree/bifix_transformations-r2/bifix_transformations
+Revision r3 · 31 December 2026
+https://github.com/egilburg/aimath/tree/bifix_transformations-r3/bifix_transformations
 
 Read bifix_transformations.pdf (5 pages). The editable source is bifix_transformations.tex and includes the references.
 
 Every finite F-maximal bifix code T of degree d over a nonempty recurrent factorial language F on a finite alphabet can be generated from the length-d layer of F by modified internal transformations. The intermediate codes are finite and F-maximal of degree d, with words drawn from factors of T. The construction takes polynomial time given T under this promise. The report bounds every such sequence and characterizes which individual moves preserve finiteness, maximality and degree together. A uniformly recurrent example drops from degree three to two.
 
+Lean proof notice
+
+Lean 4.37.1 checked eight theorems, including generation, the quadratic move bound, the single-move criterion and the strict degree drop. The instrumented algorithm returns the same pivots as the target-only algorithm. Its abstract cost is at most 128(n + 1)⁹ for total input length n. The counter can omit work such as recomputing list lengths at each offset.
+
+Standalone proof and reproduction instructions
+https://github.com/egilburg/aimath/tree/78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0/bifix_transformations
+Correspondence to the eight theorems
+https://github.com/egilburg/aimath/blob/78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0/bifix_transformations/verification/CLAIM_MAP.md
+
 Verification
 
-Compared Perrin’s slides, the earlier transformation arguments and both versions of the finite index basis paper. Re-derived the inverse step including overlap, the parse identities, the termination bound and the degree-drop example. Finite tests cover 4,083 periodic orbit/code pairs for construction and 5,034 pivots for individual moves, including 942 degree drops. The submitter reported that Gemini Neon verified the mathematics. The review date, exact inputs, procedure and transcript were not supplied. AI review of a written proof. Finite computations check examples only. No formal proof, independent human review or priority assessment. See verification/CLAIM_MAP.txt for the proof by section and verification/PROVENANCE.json for the review record.
+Two clean builds of the Lean project, a transitive axiom audit of 48 declarations and a six-kernel comparison of the eight statements passed on 31 December 2026. The written argument was reviewed separately by AI. See verification/CLAIM_MAP.txt and verification/PROVENANCE.json for coverage, earlier reviews and limitations.
+
+The formal cost bound applies to the defined counter. Polynomial running time follows separately from the written scan argument. The formalization covers the mapped statements under their encoded assumptions. Finite tests check examples only. No human expert review or priority assessment is recorded.
+
+This edition adds the Lean proof and its claim map. It makes explicit the finite-code hypothesis for coverage, the use of finite maximality when testing degree alone, and the restriction to nonempty factors in the count. The generation theorem and the counterexamples are unchanged.
 
 Rebuild
 
@@ -26,3 +39,6 @@ Run sha256sum -c SHA256SUMS to check the archive files. See CORRECTIONS.txt or h
 Third-party notices
 
 The reader supplies the build tools. TeX Live distributes packages under their individual licenses. See the TeX Live distribution’s LICENSE.TL and the corresponding texmf-dist/doc entries, including pdfTeX (GPL), LaTeX (LPPL), Latin Modern (GUST Font License), AMSFonts (SIL Open Font License for current releases) and the URW base fonts (see the URW notices for Nimbus Sans). Latexmk is GPL version 2 or later. Debian packages include their notices under /usr/share/doc in each package’s copyright file. Referenced works retain their own licenses.
+
+Lean and its dependencies are installed separately. Their sources and license notices are listed with the proof.
+https://github.com/egilburg/aimath/blob/78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0/bifix_transformations/THIRD_PARTY_NOTICES.txt

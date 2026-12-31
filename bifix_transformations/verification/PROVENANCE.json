@@ -1,30 +1,76 @@
 {
-  "version": "r2",
+  "version": "r3",
   "edition": "public",
   "checked_on": "2026-12-31",
   "scope": "Every finite F-maximal bifix code T of degree d over a nonempty recurrent factorial language F on a finite alphabet can be generated from the length-d layer of F by modified internal transformations. The intermediate codes are finite and F-maximal of degree d, with words drawn from factors of T. The construction takes polynomial time given T under this promise. The report bounds every such sequence and characterizes which individual moves preserve finiteness, maximality and degree together. A uniformly recurrent example drops from degree three to two.",
-  "verification": "written proof with AI review",
+  "verification": "AI-reviewed written proof with a standalone Lean proof of the mapped statements",
   "checks": [
     {
       "reviewer": "OpenAI Codex GPT-6",
       "date": "2026-12-31",
       "method": "Compared Perrin’s slides, the earlier transformation arguments and both versions of the finite index basis paper. Re-derived the inverse step including overlap, the parse identities, the termination bound and the degree-drop example. Finite tests cover 4,083 periodic orbit/code pairs for construction and 5,034 pivots for individual moves, including 942 degree drops.",
-      "outcome": "passed"
+      "outcome": "passed",
+      "scope": "Earlier written proof, retained for unchanged arguments"
     },
     {
       "reviewer": "Gemini Neon",
       "basis": "submitter report",
       "confirmation_received": "2026-12-31",
-      "limits": "The submitter reported that Gemini Neon verified the mathematics. The review date, exact inputs, procedure and transcript were not supplied."
+      "limits": "The submitter reported that Gemini Neon verified the mathematics. The review date, exact inputs, procedure and transcript were not supplied.",
+      "scope": "Earlier mathematical argument. No new r3 review by this model is implied."
+    },
+    {
+      "reviewer": "OpenAI Codex GPT-6",
+      "date": "2026-12-31",
+      "method": "Read the complete r3 argument and compared the definitions and all eight statements to the formalization. Checked the use of uniform recurrence, the two directions of the degree criterion, the inverse with overlaps, the empty target and the interpretation of the cost counter. The final text incorporates the resulting clarifications.",
+      "outcome": "No outstanding mathematical gap identified in this review."
+    },
+    {
+      "tool": "Lean 4.37.1 and Lake Comparator",
+      "date": "2026-12-31",
+      "method": "Recorded clean statement and full project builds on Linux, transitive axiom audit of 48 declarations and six-kernel comparison of the eight statements. All verified inputs were retained for r3.",
+      "outcome": "Passed. Only the eight intentional holes in the statement file generated warnings. No proof depends on them."
     }
   ],
-  "limits": "AI review of a written proof. Finite computations check examples only. No formal proof, independent human review or priority assessment.",
-  "source_sha256": "a639533092a0b17a0c7711bd3cca853a0879076cd6c28b769aeaed0f4c47b868",
-  "pdf_sha256": "f1f7cbbdc450037f54b0c52a7c9aab566effd913eaa0671d94bd3c0cb403c542",
+  "limits": "The formal cost bound applies to the defined counter. Polynomial running time follows separately from the written scan argument. The formalization covers the mapped statements under their encoded assumptions. Finite tests check examples only. No human expert review or priority assessment is recorded.",
+  "source_sha256": "62a00412f767c4b8e8aad7396c03a944d54a568458b5d3e39bfea23068791880",
+  "pdf_sha256": "6deb691cc2782e06e1944e5b8765f7636eaf2a1f9691cc49b13747a5a5d9072e",
   "pages": 5,
   "build": "sh build_report.sh 1798675200 bifix_transformations.tex",
   "dependencies": "pdfTeX 1.40.26, TeX Live 2025/dev (Debian), Latexmk 4.86",
   "artifact_review": "Two isolated builds with identical PDF bytes. Checked page renderings, edition labels, internal citations and PDF link targets.",
-  "revision": "r2",
-  "comparison": "All mathematical text and build inputs except for the edition labels and archive link match r1. The proof review remains applicable."
+  "revision": "r3",
+  "comparison": "This edition adds the Lean proof and its claim map. It makes explicit the finite-code hypothesis for coverage, the use of finite maximality when testing degree alone, and the restriction to nonempty factors in the count. The generation theorem and the counterexamples are unchanged.",
+  "standalone_lean": {
+    "repository": "egilburg/aimath",
+    "branch": "lean",
+    "revision": "78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0",
+    "path": "bifix_transformations",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "mathlib_commit": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "url": "https://github.com/egilburg/aimath/tree/78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0/bifix_transformations",
+    "claim_map_url": "https://github.com/egilburg/aimath/blob/78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0/bifix_transformations/verification/CLAIM_MAP.md",
+    "audit_url": "https://github.com/egilburg/aimath/blob/78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0/bifix_transformations/Audit.lean",
+    "verification_notes_url": "https://github.com/egilburg/aimath/blob/78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0/bifix_transformations/verification/PORT.md",
+    "comparator_endpoints": 8,
+    "audited_declarations": 48,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "verification_kernels_end_to_end": [
+      "Lean paranoid",
+      "lean4lean",
+      "nanoda",
+      "con-leche",
+      "con-ron",
+      "Lean default"
+    ]
+  },
+  "verification_environment": {
+    "system": "Linux 6.18.65 x86_64, Lean 4.37.1",
+    "inputs": "The original checks used the pinned dependencies. The statement build and the full project build each started with an empty project build directory and the Lake artifact cache disabled.",
+    "reuse": "This edition reuses the successful checks of 31 December 2026 on the unchanged proof, build, audit and comparison inputs. Reader documentation and checksums were updated for r3. No fresh Lean run is claimed for this edition."
+  }
 }

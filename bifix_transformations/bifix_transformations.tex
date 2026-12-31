@@ -33,7 +33,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\color{teal}\bfseries BIFIX CODES IN RECURRENT LANGUAGES}
 \fancyhead[R]{\small\color{muted}\runningtopic}
-\fancyfoot[L]{\small\color{muted}Revision r2\quad\textbar\quad 31 December 2026}
+\fancyfoot[L]{\small\color{muted}Revision r3\quad\textbar\quad 31 December 2026}
 \fancyfoot[R]{\small\color{ink}\bfseries\thepage\enspace\textcolor{ruleline}{/}\enspace\pageref*{LastPage}}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{ruleline}\leaders\hrule height .6pt\hfill}}
 \fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
@@ -46,10 +46,12 @@
 \thispagestyle{opening}
 {\fontsize{22}{27}\selectfont\bfseries\color{ink}Generating bifix codes in recurrent languages\par}
 {\fontsize{13}{16}\selectfont\color{teal}A constructive answer to Perrin's question on internal transformations\par}
-Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\hfill
-{\small\color{muted}Revision r2\enspace\textperiodcentered\enspace 31 December 2026\enspace\textperiodcentered\enspace \href{https://github.com/egilburg/aimath/tree/bifix_transformations-r2/bifix_transformations}{Archived edition}}\par
+{\small Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\hfill
+\href{https://github.com/egilburg/aimath/tree/78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0/bifix_transformations}{Lean proof}}\hfill
+{\small\color{muted}Revision r3\enspace\textperiodcentered\enspace 31 December 2026\enspace\textperiodcentered\enspace \href{https://github.com/egilburg/aimath/tree/bifix_transformations-r3/bifix_transformations}{Archived edition}}\par
 \vspace{-3pt}\textcolor{teal}{\rule{\linewidth}{1.1pt}}\par
 \newcommand{\ReportAIAttribution}{Astra developed and checked the argument. Sol assisted with source comparisons and finite tests. The submitter reports that Gemini Neon verified the mathematics.}
+\newcommand{\ReportLeanVerified}{}
 \input{disclosure}
 
 \section*{Abstract}
@@ -69,7 +71,7 @@ Recurrence means that any \(u,v\in F\) admit a bridge \(t\) with
 In a bifix code \(B\subseteq F\setminus\{\varepsilon\}\),
 no word is a proper prefix or suffix of another. It is \(F\)-maximal if no further nonempty word
 of \(F\) can be added while retaining this property.
-Its \(F\)-degree is the largest number of parses of a word in \(F\) (§3).
+Its \(F\)-degree is the supremum of the parse counts on \(F\), possibly infinite (§3).
 
 Take \(w\ne\varepsilon\) both a proper prefix and a proper suffix
 of words of \(B\), possibly different words. Put
@@ -133,7 +135,7 @@ by \(L\), since only prefixes or suffixes of length below \(L\) can contribute.
 Failure of the other property would give unbounded counts. Recurrence
 puts arbitrarily many disjoint copies of the offending length-\(L\)
 word into one factor, each giving a distinct prefix without a codeword suffix or a distinct suffix without a codeword prefix.
-This last argument also proves coverage from finite degree alone.
+For finite \(X\), this argument also gives coverage from finite degree alone.
 
 Choose a bi-infinite word with factor language \(F\). Enumerate the
 nonempty words in \(F\) and use recurrence twice at each stage to attach
@@ -255,6 +257,8 @@ recurrent \(F\) and nonempty \(G_1,D_1\), Berthé et al.\
 They report no strict example. Section 7 gives one.
 
 \pagepart{Which moves work?}
+\linespread{.975}\selectfont
+\setlength{\parskip}{3pt plus .2pt minus .2pt}
 \section{A criterion for an individual move}
 Fix a finite \(F\)-maximal bifix code \(B\) of degree \(d\) and a
 word \(w\) as in §2. Write \(Y=M_w(B)\).
@@ -341,9 +345,12 @@ in the word and the last leaving at least \(|w|\) letters in it.
 The intervening product is arbitrarily long since block lengths are
 bounded. The next \(|w|\) letters spell \(w\), since any product
 of length at least \(|w|\) starts with \(w\) by the identity above.
-Apply the single-move theorem.\done
+By §6, \(Y\) is finite and \(F\)-maximal bifix here. The single-move
+theorem thus tests precisely whether its degree is \(d\).\done
 
 \pagepart{Termination and scope}
+\linespread{.97}\selectfont
+\setlength{\parskip}{2.8pt plus .2pt minus .2pt}
 \subsection{Strict inequality in Berthé et al.'s 2015 bound}
 Let \(F=\Fac((aab)^{\mathbb Z})\), \(B=\{aab,abaa,ba\}\) and \(w=a\).
 Every length-\(m\) factor occurs in every block of length \(m+2\),
@@ -384,11 +391,18 @@ a word of \(T\), so \(w\in S\). Each move therefore increases \(P\)
 by at least one. The same bound holds for every such sequence.\done
 
 \lead{Effective form.}
-On the promise of the theorem, compute \(d=f_T(x)\) for any longest
+For \(T=\varnothing\) return no moves. Otherwise compute \(d=f_T(x)\) for any longest
 \(x\in T\) by \eqref{count}. For each chosen \(w\), mark an internal
 copy precisely when the prefix through its end has \(d\) parses,
 by \eqref{tests}. Split at these marks. No membership queries to \(F\)
-are needed. For total input length \(n\), at most \(n(n+1)/2\) distinct factors of length at most \(n\) occur. Direct scans for occurrences and parse counts therefore give polynomial time.
+are needed. At total input length \(n\) there are at most \(n(n+1)/2\) distinct
+nonempty factors, each of length at most \(n\). Direct scans for occurrences
+and parse counts over quadratically many moves take polynomial time.
+
+\href{https://github.com/egilburg/aimath/blob/78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0/bifix_transformations/verification/CLAIM_MAP.md}{\textbf{Lean verification.}}
+Lean proves that the instrumented algorithm returns the same pivots
+and that its abstract cost is at most \(128(n+1)^9\). The counter can omit
+work such as recomputing list lengths at each offset.
 
 \section{Relation to earlier results}
 Césari's theorem for \(F=A^*\) uses backward induction and a
@@ -399,7 +413,7 @@ rectangle of possible contexts. Equation \eqref{count} interprets the
 classical degree deficit \cite[(6.26)]{BPR} on a recurrent language.
 No priority claim is made.
 
-\begingroup\small
+\begingroup\fontsize{9.5}{10.8}\selectfont
 \begin{thebibliography}{9}
 \setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
 \bibitem{P} D. Perrin. \emph{Open problems on words and groups}. Slides 3--7, 15 January 2011.

@@ -662,3 +662,11 @@ Revision numbering and dependency notices updated. The proof and results are unc
 PDF: https://github.com/egilburg/aimath/blob/finite_group_rank-r2/finite_group_rank/finite_group_rank_conjecture.pdf
 Edition archive: https://github.com/egilburg/aimath/tree/finite_group_rank-r2/finite_group_rank
 Claim map: https://github.com/egilburg/aimath/blob/finite_group_rank-r2/finite_group_rank/verification/CLAIM_MAP.txt
+
+2026-12-31 · bifix_transformations-r3
+Generating bifix codes in recurrent languages — A constructive answer to Perrin’s question on internal transformations
+Adds a standalone Lean proof of eight statements and clarifies the abstract cost bound in §8.
+PDF: https://github.com/egilburg/aimath/blob/bifix_transformations-r3/bifix_transformations/bifix_transformations.pdf
+Edition archive: https://github.com/egilburg/aimath/tree/bifix_transformations-r3/bifix_transformations
+Lean proof: https://github.com/egilburg/aimath/tree/78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0/bifix_transformations
+Claim map: https://github.com/egilburg/aimath/blob/78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0/bifix_transformations/verification/CLAIM_MAP.md

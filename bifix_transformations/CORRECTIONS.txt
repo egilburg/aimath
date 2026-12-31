@@ -1,3 +1,11 @@
 Generating bifix codes in recurrent languages
-Revision r2 · 31 December 2026
-This edition clarifies the revision numbering and dependency notices. The mathematical text is unchanged from r1. To report a correction, give the edition tag bifix_transformations-r2, page, claim and proposed change at https://github.com/egilburg/aimath/issues
+Revision r3 · 31 December 2026
+
+This edition adds the Lean proof and its claim map. It makes explicit the finite-code hypothesis for coverage, the use of finite maximality when testing degree alone, and the restriction to nonempty factors in the count. The generation theorem and the counterexamples are unchanged.
+
+The numerical cost bound in §8 applies to the instrumented counter only. A literal count of all operations would require a separate model.
+
+Earlier public edition
+https://github.com/egilburg/aimath/tree/bifix_transformations-r2/bifix_transformations
+
+For corrections, give the edition tag bifix_transformations-r3, page, claim and proposed change at https://github.com/egilburg/aimath/issues. For a proof issue, include the theorem and proof commit 78f9b4a49c4f4d38a14ee25b5b2ba854102fcfc0.
