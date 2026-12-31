@@ -13,6 +13,10 @@ specified decoder family. The minima over all prefix codes remain open.
 
 Using the automata
 ------------------
+Download automata.zip for both tables, a standalone checker, expected
+output, instructions and license. This convenience copy was added on
+31 December 2026 after the r1 tag. The PDF and tables are unchanged.
+
 The two CSV files encode the minimal complete deterministic automata for
 X*, the set of all concatenations of codewords, including the empty word.
 State 0 is both the initial state and the only accepting state. Row i

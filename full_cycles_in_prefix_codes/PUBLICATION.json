@@ -15,6 +15,7 @@
     "PUBLICATION.json",
     "README.txt",
     "SHA256SUMS",
+    "automata.zip",
     "automata/H.csv",
     "automata/S.csv",
     "build_report.sh",
@@ -33,7 +34,8 @@
   "sha256": {
     "CORRECTIONS.txt": "06400bf8d8a6ace76836d0554f2dbbe9d694a16cc59b48f17c129366596a823e",
     "LICENSE.txt": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
-    "README.txt": "72a9c9f474b47cec3ceca58e7527d5da00af5c0586954ab777c369bf7cfd4f04",
+    "README.txt": "d8ce10818737616959f4ce3344d10019e3c9b18f06d7c8e374e9172b30ac88c9",
+    "automata.zip": "98bec21dc283174993a6be6c7cc0bf264e8a1869fc5381c973a90df8717e2c34",
     "automata/H.csv": "b0605490f5032ee368989298d5f1dba3128481a14212da072926a44629c0b2e4",
     "automata/S.csv": "40acfd80a372a40a97c3cc66a792d213f5656b7827014a6ee548e2e2cc0b8df0",
     "build_report.sh": "2482ab9c740b59d1f98748d169fdd9b45ecc745a1cd6c8856d4f2c7b0db8f14b",
@@ -48,5 +50,12 @@
     "verification/source_closure.json": "06a1b2c4003eab0ae590e6169977bec81eb060cabb673434736e8e7c7da14092",
     "verification/verify.txt": "9c629a10916d79165df748a1273f3dc63613b27e113f4e12662cd6860a2ada70",
     "verify.py": "168cd9481542c85ce700285e8483724802c0b26b9902b023e548b4f5febfd5d7"
-  }
+  },
+  "support_updates": [
+    {
+      "date": "2026-12-31",
+      "change": "Added automata.zip and updated instructions and inventories. Report and table bytes unchanged.",
+      "original_edition": "https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r1/full_cycles_in_prefix_codes"
+    }
+  ]
 }
