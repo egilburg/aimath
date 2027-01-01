@@ -1,12 +1,24 @@
-H words, longest, states: 471790 28 58
-lengths: [(8, 4), (10, 90), (12, 712), (14, 3744), (16, 15328), (18, 41640), (20, 73472), (22, 98848), (24, 107392), (26, 79360), (28, 51200)]
-a longest word: aaaaaaaaabbabbaaaaaaaaaaaaaa
-marker rank, reachable images: 10 18
-S words, longest, states: 549550 32 50
-lengths: [(8, 4), (10, 82), (12, 720), (14, 3928), (16, 15312), (18, 41088), (20, 71488), (22, 92192), (24, 109056), (26, 95360), (28, 73216), (30, 38912), (32, 8192)]
-a longest word: aaaaaaaabbabbabbaaaaaaabaaaaaaaa
-marker rank, reachable images: 10 14
-checked circuit: [0, 3, 7, 6]
-checked circuit: [1, 3, 6, 8]
-checked circuit: [9, 6, 2, 3]
-rank, solutions, minimum: 77 8192 1
+base 7e322ae76edd1228464c76dd1269c75d8c93b9e45fb8382d4e70608dc57fbdd0
+ minimal states 73 first returns 37990 min/max 8 36
+ shortest minimum-rank words ['baaaaab']
+ start (0, 7, 11, 31, 36, 40) ordered 1440 unordered 40 group 36 even 36 proper non-singleton blocks at 0 [[0, 11, 40]]
+ h_0 to h_13 and recurrence verified, extra cycle () on b-cycle [0, 2, 4, 7, 11, 17, 23, 31, 40, 49, 28, 36]
+ all passing inner states [0, 28, 36, 40]
+simple 75a59e58c749b8e913ce93e063e7887ac79410ac4569cfacf3f96170234c250c
+ minimal states 70 first returns 48406 min/max 8 36
+ shortest minimum-rank words ['baaaaab']
+ start (0, 7, 11, 31, 35, 37) ordered 14400 unordered 40 group 360 even 360 proper non-singleton blocks at 0 []
+ h_0 to h_13 and recurrence verified, extra cycle (7, 11, 8) on b-cycle [0, 2, 4, 7, 11, 17, 23, 31, 37, 45, 28, 35]
+ all passing inner states [0, 35]
+ after baaaabaa remaining nontrivial candidates [28, 37, 40, 41, 51, 64]
+ second word end states [35, 44, 48, 49, 64, 68]
+ after bbbbaaaaabbbaaa remaining nontrivial candidates []
+symm 3ed9d8fc96e45851af8a778f8d8f50de885d740a903cdfb6e751ae042a0c10e6
+ minimal states 73 first returns 41126 min/max 8 36
+ shortest minimum-rank words ['baaaaab']
+ start (0, 7, 11, 31, 36, 40) ordered 28800 unordered 40 group 720 even 360 proper non-singleton blocks at 0 []
+ h_0 to h_13 and recurrence verified, extra cycle (7, 8) on b-cycle [0, 2, 4, 7, 11, 17, 23, 31, 40, 49, 28, 36]
+ all passing inner states [0, 36]
+ after baaaabaa remaining nontrivial candidates [28, 40, 41, 42, 53, 65]
+ second word end states [36, 48, 50, 51, 65, 69]
+ after bbbbaaaaabbbaaa remaining nontrivial candidates []

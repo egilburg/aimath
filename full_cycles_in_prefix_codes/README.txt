@@ -1,63 +1,69 @@
-A finite maximal prefix code whose group has no full cycle
-Revision r1 · 31 December 2026
-https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r1/full_cycles_in_prefix_codes
+Full cycles in the groups of finite maximal codes
+Revision r2 · 31 December 2026
+https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r2/full_cycles_in_prefix_codes
 
-The answer to Dominique Perrin’s question is negative even for finite
-maximal binary prefix codes. For bifix codes the answer is affirmative.
-The report explains what the suffix condition prevents and why changing
-one interchange in the construction restores a full cycle.
+A full cycle visits every point of the group action before returning.
+Dominique Perrin asked whether every finite maximal code has one and
+whether primitivity would suffice. Both questions have a negative
+answer even for binary prefix codes. The least possible degree of
+failure among all finite maximal codes is six.
 
-Read full_cycles_in_prefix_codes.pdf. Pages 1–4 prove the main result.
-Page 5 compares the sizes. Pages 6–8 establish sharp bounds within the
-specified decoder family. The minima over all prefix codes remain open.
-
-Using the automata
+Reading the report
 ------------------
-Download automata.zip for both tables, a standalone checker, expected
-output, instructions and license. This convenience copy was added on
-31 December 2026 after the r1 tag. The PDF and tables are unchanged.
+Start with full_cycles_in_prefix_codes.pdf. Pages 1–2 introduce the
+group of a code and explain why bifix codes have a full cycle.
+Pages 3–5 give three binary examples. Changing the action of a single
+word gives the two groups without a six-cycle and a symmetric group
+for comparison.
 
-The two CSV files encode the minimal complete deterministic automata for
-X*, the set of all concatenations of codewords, including the empty word.
-State 0 is both the initial state and the only accepting state. Row i
-lists the next state on a and on b. To read one codeword, start at 0
-and stop at the first nonempty return to 0. For example, in either table
-abbabaab and aaabbabaab are both codewords.
+Pages 6–8 prove the lower bound without a prefix assumption. The key
+step excludes degree four by comparing two factorizations of the same
+cyclic group. The classification of the groups in degree six needs an
+additional hypothesis. Pages 8–10 give it for finite maximal prefix
+codes and also for codes with a letter of order a prime times the degree.
+Pages 10–12 extend the construction to all even degrees other than
+powers of two and prove indecomposability.
 
-File               Rule in Section 3     States     Words     Max length
-automata/H.csv     previous token          58      471,790       28
-automata/S.csv     incoming token          50      549,550       32
+Start with automata/simple.csv for the alternating group on six points.
+The 70 states recognize the star of the code. Just six states form
+the image of the whole set under baaaaab. Page 5 compares the action
+of aaaaab on that image with its actions in the two other examples.
+For the sharp bound on the orders of the letters see alternating10.csv
+in the same directory. See automata/README.txt for the numbering and
+the degree-twelve case.
 
-Reproduction
-------------
-With Python 3.11 or later and assertions enabled, run from this folder.
+Verification and reproduction
+-----------------------------
+Adversarial LLM review and finite checks are recorded in
+verification/PROVENANCE.json. See verification/CLAIM_MAP.txt for scope.
+No independent expert review or formal verification is recorded.
+The general proofs are independent of the examples. Simultaneous
+equality for the two letter orders uses the finite calculation on
+page 12. The report includes the entire table for this calculation.
+
+From this directory, with Python 3.11 or later and assertions enabled,
+use an empty directory called replay for the generated tables.
 
   (cd automata && python3 ../check_tables.py)
+  python3 verify.py
   mkdir replay
-  (cd replay && python3 ../verify.py)
-  cmp automata/H.csv replay/H.csv
-  cmp automata/S.csv replay/S.csv
+  (cd replay && python3 ../generate.py)
+  for f in automata/*.csv; do cmp "$f" "replay/${f##*/}" || exit 1; done
 
-The first command reads the supplied tables. The second script generates
-fresh tables. Both scripts use only the standard library. Compare their
-outputs with verification/check_tables.txt and verification/verify.txt.
-Use a fresh directory for each run. See verification/CLAIM_MAP.txt for
-the hypotheses, checks and limits, and verification/PROVENANCE.json
-for the recorded results. Written proof with adversarial AI review and
-finite computational checks. No expert review or formal proof is claimed.
+Compare the output of each program with the file of the same stem
+in verification/. Only the standard library is needed.
 
-Build the PDF with pdfLaTeX and latexmk.
+To rebuild with pdfLaTeX and latexmk, run
 
-  sh build_report.sh 1798675200 full_cycles_in_prefix_codes.tex
+  sh build_report.sh 1798750200 full_cycles_in_prefix_codes.tex
 
-The output is build/full_cycles_in_prefix_codes.pdf. The references are
-in the TeX source. To verify the supplied files on a system with GNU
-coreutils, run sha256sum -c SHA256SUMS before rebuilding.
+The output is build/full_cycles_in_prefix_codes.pdf. The bibliography
+is in the TeX source. To check the distribution with GNU coreutils,
+run sha256sum -c SHA256SUMS before rebuilding.
 
 Citation, license and corrections
 ---------------------------------
 Use citation.bib for this edition. The report and accompanying original
 materials are available under CC BY 4.0. See LICENSE.txt. The cited book
 is not distributed. Python and TeX are supplied separately under their
-own licenses. Their distributions contain the applicable notices.
-See CORRECTIONS.txt to report an error.
+own licenses. See CORRECTIONS.txt to report an error.

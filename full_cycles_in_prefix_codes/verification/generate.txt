@@ -1,0 +1,5 @@
+base 73 states
+simple 70 states
+symm 73 states
+alternating10 74 states
+alternating12 298 states

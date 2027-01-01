@@ -1,8 +1,6 @@
-A finite maximal prefix code whose group has no full cycle
-Revision r1 · 31 December 2026
+Full cycles in the groups of finite maximal codes
+Revision r2 · 31 December 2026
 
-This is the first edition. Please report a correction at
-https://github.com/egilburg/aimath/issues
-and include the edition tag full_cycles_in_prefix_codes-r1, page or file,
-the claim or table entry in question and a reproducible example if
-available. Cite the tag to identify this edition after a revision.
+Please report corrections at https://github.com/egilburg/aimath/issues
+with the edition tag full_cycles_in_prefix_codes-r2, page or filename,
+the claim in question and a reproducible example where possible.

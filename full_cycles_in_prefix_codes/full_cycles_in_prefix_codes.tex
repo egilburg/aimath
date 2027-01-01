@@ -12,18 +12,18 @@
 \definecolor{sea}{HTML}{006964}
 \definecolor{muted}{HTML}{476073}
 \definecolor{line}{HTML}{95BDB8}
-\hypersetup{pdfauthor={},pdftitle={A finite maximal prefix code whose group has no full cycle},
+\hypersetup{pdfauthor={},pdftitle={Full cycles in the groups of finite maximal codes},
  pdfsubject={The natural permutation group of a finite maximal code},
  colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,bookmarksnumbered=true}
 \urlstyle{same}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4.5pt plus .4pt minus .3pt}
+\setlength{\parskip}{4.2pt plus .4pt minus .3pt}
 \setlength{\emergencystretch}{1.3em}
 \setlength{\abovedisplayskip}{6pt}
 \setlength{\belowdisplayskip}{6pt}
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{4pt}
-\linespread{1.045}
+\linespread{1.027}
 \raggedbottom
 \setcounter{secnumdepth}{1}
 \titleformat{\section}{\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection.}}{.42em}{}
@@ -34,9 +34,9 @@
 \newcommand{\nextpage}[1]{\clearpage\gdef\topic{#1}}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{muted}Full cycles in groups of prefix codes}
+\fancyhead[L]{\small\color{muted}Full cycles in groups of finite maximal codes}
 \fancyhead[R]{\small\color{sea}\topic}
-\fancyfoot[L]{\small\color{muted}Revision r1\quad\textbar\quad 31 December 2026}
+\fancyfoot[L]{\small\color{muted}Revision r2\quad\textbar\quad 31 December 2026}
 \fancyfoot[R]{\small\color{sea}\bfseries\thepage\enspace/\enspace\pageref*{LastPage}}
 \renewcommand{\headrule}{\textcolor{line}{\hrule width\headwidth height .45pt}\vskip-.45pt}
 \fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}\fancyfoot[L]{}}
@@ -50,522 +50,908 @@
 \newcommand{\bpr}{\hyperlink{bpr}{[1]}}
 \newcommand{\block}[1]{\mathrm{B}(#1)}
 \newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\D}{\mathcal D}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cat}[2]{#1_{#2}}
 \begin{document}
 \thispagestyle{opening}
 {\color{ink}\fontsize{22}{25}\selectfont\bfseries
-A finite maximal prefix code\\whose group has no full cycle\par}
+Full cycles in the groups\\of finite maximal codes\par}
 Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\par
-{\small\color{muted}Revision r1 \enspace\textperiodcentered\enspace 31 December 2026 \enspace\textperiodcentered\enspace
-\href{https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r1/full_cycles_in_prefix_codes}{Archived edition}}\par
+{\small\color{muted}\href{https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r2/full_cycles_in_prefix_codes}{Revision r2} \enspace\textperiodcentered\enspace 31 December 2026}\par
 \vspace{5pt}{\color{sea}\hrule height 1.1pt}
 \input{disclosure}
 
 \section*{Abstract}
-The group of a finite maximal bifix code of degree \(d\) contains a
-\(d\)-cycle. We show that the conclusion fails for prefix codes, even
-over a binary alphabet. Our example has degree ten. Its group consists of
-all even permutations preserving a partition into two sets of five.
-The construction gives examples of degree \(2k\) for every odd \(k\ge5\).
-For the fixed parsing rule and memory specified below, ten is the least
-possible degree of a counterexample. At degree ten the least possible
-maximum word length in this family is 28.
+Dominique Perrin asked whether the group of a finite maximal code
+of degree \(d\) must contain a circular permutation, that is, a
+\(d\)-cycle. He also asked whether primitivity of the group suffices.
+We answer both questions in the negative. For every even \(d\) that
+is not a power of two, we construct an indecomposable finite maximal
+binary prefix code whose group is the alternating group \(\Alt_d\)
+in its natural action. This primitive nonabelian simple group has
+the largest order \(d!/2\) and the highest transitivity \(d-2\)
+possible without a \(d\)-cycle.
 
-\section{The question}\label{sec2}
-A \emph{code} is a set \(X\) of nonempty words for which every word in
-\(X^*\) has a unique factorization into elements of \(X\). It is
-\emph{maximal} if no larger code on the same alphabet contains it.
-In a \emph{prefix code}, no codeword is a proper prefix of another.
-A \emph{bifix code} satisfies the analogous condition on suffixes as well.
+Among all finite maximal codes, six is the least degree for which
+a full cycle can be absent. In degree six exactly two groups arise in
+this way from finite maximal prefix codes. They are \(\Alt_6\) and the
+solvable group of the 36 even permutations preserving a partition into
+two triples. Both occur over a binary alphabet.
 
-Dominique Perrin asked whether the group \(G(X)\) of a finite maximal
-code always contains a circular permutation, that is, a single cycle
-on all \(d(X)\) points of its natural action. For finite maximal bifix
-codes, each letter yields such a cycle
-(\bpr, Propositions 11.6.2 and 11.6.4). The following example gives
-a negative answer under the prefix assumption alone.
+For finite maximal prefix codes, primitivity together with the existence
+of a nontrivial solvable normal subgroup guarantees a full cycle.
+For an arbitrary finite maximal code whose group has no full cycle,
+each letter has order at least \(2d\). A binary example of degree ten
+attains this bound for both letters.
 
-\hypertarget{th1}{\lead{Theorem 1.}} There exist finite maximal binary prefix codes of degree
-ten whose groups contain no ten-cycle. We give two such codes. The first
-has \(471\,790\) words in total, with maximum length 28. For the second,
-the minimal complete deterministic automaton for \(X^*\) has \(50\) states.
+\section{The question}
+Let \(X\) be a finite maximal code on an alphabet \(A\). Its group \(G(X)\) is a transitive
+permutation group on \(d=d(X)\) points, in the terminology of Berstel,
+Perrin and Reutenauer~\bpr. Given two points, some permutation in
+\(G(X)\) takes the first to the second. Can one choose a single
+permutation whose powers suffice for all pairs?
 
-Transitivity alone does not answer the question. Even an element of
-order ten can fail to be a ten-cycle. For instance, the product of a
-five-cycle and two disjoint transpositions on the remaining five points
-has order ten and fixes a point.
+For a finite maximal bifix code every letter induces such a permutation
+(\bpr, Propositions 11.6.2 and 11.6.4). To see what can happen when
+only the prefix condition is retained, consider six points divided
+into two triples. The even permutations preserving this partition
+form a transitive group. Adjoining a three-cycle meeting both triples
+gives the primitive group \(\Alt_6\). Neither group contains a six-cycle,
+since a six-cycle is odd. Adjoining a transposition between the triples
+instead gives the full symmetric group. We realize all three groups
+by varying the action of one word.
 
-The idea is to read letters in pairs. The two possible alignments give
-two sets of five points. Each letter reverses the parity of both
-alignments. Listing the even alignment first gives an odd exchange
-of the two sets at each step. We arrange for the permutations within them to cancel
-this sign. Sections~\ref{sec3} and~\ref{sec4} prove the failure of a full cycle without enumeration. Section~\ref{sec5} gives the counts.
+On four points the alternating group is also primitive and has no
+full cycle. Why can it not occur as \(G(X)\)? A letter of order \(m\) gives a
+cycle of length \(m\) in the flower automaton of \(X\). We use two
+factorizations of \(\Z/m\Z\) arising from this cycle to show that in
+degree four an odd permutation is unavoidable.
 
-\smallskip
-{\small\href{https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r1/full_cycles_in_prefix_codes/automata}{Automata for both codes}
-\enspace\textperiodcentered\enspace
-\href{https://github.com/egilburg/aimath/blob/full_cycles_in_prefix_codes-r1/full_cycles_in_prefix_codes/verification/CLAIM_MAP.txt}{Verification and scope}}\par
+\nextpage{From the code to its group}
+\section{The group of a code}\label{test}
+A subset \(X\) of \(A^+\) is a \emph{code} if each word of \(X^*\)
+has a unique factorization into words of \(X\). It is \emph{maximal}
+if no larger subset of \(A^+\) is a code. In a prefix code no word is
+a proper prefix of another. The suffix condition is defined symmetrically.
+A bifix code satisfies both conditions.
 
-\nextpage{Construction}
-\section{Two codes from the same ten words}\label{sec3}
-Let \(A=\{a,b\}\). Divide the input into successive words of the prefix code
+\subsection{The flower automaton}
+Make one closed path for each word of \(X\), with that word as label.
+The paths have only their origin \(0\) in common. This is the flower
+automaton of \(X\), with \(0\) as its unique initial and terminal state.
+It recognizes \(X^*\). It is unambiguous, that is, between two given
+states there is at most one path with a given label. Indeed one could
+extend two such paths in the same way to obtain two factorizations.
+
+A word acts by the relation consisting of the pairs of states it joins.
+The relations form a finite monoid \(M\). Their matrices multiply by
+ordinary matrix multiplication, by unambiguity. No word acts by the
+empty relation, since every word is a factor of a word of \(X^*\)
+by completeness (\bpr, Theorems 2.5.5 and 4.2.2).
+
+Let \(f\) be an idempotent in the minimal ideal of \(M\), and let \(D\)
+be its set of fixed points. The group \(G(X)\) is the Suschkewitch
+group of \(M\). In the present representation it is the group of
+permutations of \(D\) induced by \(fMf\), and \(d(X)=|D|\).
+We may use any trim unambiguous automaton recognizing \(X^*\) with
+one state both initial and terminal (\bpr, Sections 9.3 and 9.5,
+Theorem 9.3.15 and Proposition 9.5.2).
+We read products from left to right, writing \(qw\) for the state
+reached from \(q\) by \(w\) in a deterministic automaton.
+
+\subsection{The deterministic case}
+For a finite maximal prefix code the literal automaton of \(X^*\)
+has the proper prefixes as states. Reading a letter appends it to
+the current prefix, returning to the empty word when a codeword is
+formed. This automaton is complete (\bpr, Section 3.2).
+In a trim complete deterministic automaton of this kind with state set \(Q\), choose a word of least rank, with image \(D\). Then
 \[
-                 R=\{ab,ba\}\ \cup\ \{aa,bb\}A^2.
+ d(X)=\min_{w\in A^*}|Qw|,\qquad
+ G(X)=\{\,w|_D : Dw=D\,\}.
 \]
-We call these words \emph{tokens}. Take the first two letters alone if
-they differ. If they agree, take the next two letters as well.
+Indeed the chosen word permutes \(D\) by minimality. A power is an
+idempotent with image \(D\), and each permutation in the display is
+unchanged by preceding and following the word by this idempotent
+(\bpr, Example 9.3.5).
 
-\subsection{A counter with an occasional interchange}
-Start the counter at \(0\) and count modulo \(k\), initially with \(k=5\).
-On completing a token \(s\), normally add one. Sometimes we first
-interchange positions \(h\) and \(h+1\). The table specifies exactly
-when this happens. It depends on the preceding token \(r\) and the
-one just read. Write \(\iota(t)\) for the first letter of \(t\).
+\subsection{The order of a letter}
+For each letter \(b\) there is a unique \(m>0\) with \(b^m\in X\)
+(\bpr, Proposition 2.5.15). It is called the \emph{order} of \(b\).
+In the literal automaton of a finite maximal prefix code a long enough run of \(b\)'s
+passes through the initial state. Thus there is just one cycle of
+length \(m\), and \(d\le m\). In fact
+\[
+ d<m\quad\Longleftrightarrow\quad
+ u,\ b^i u\in X^*\quad\text{for some }u\text{ and }0<i<m. \tag{1}
+\]
+Indeed a word of rank \(d<m\) identifies two positions \(j<\ell\) on
+the cycle, numbered from the initial state. Append a path back to that
+state and prepend \(b^j\) to obtain \(u\), with \(i=\ell-j\).
+Conversely, \(u\) identifies positions 0 and \(i\), so \(b^N u\) has
+rank less than \(m\) for \(N\) large enough.
 
+If \(X\) is bifix, cancellation on the right gives \(b^i\in X^*\),
+a contradiction. Thus \(m=d\). Even for a prefix code, a single letter
+of order \(d\) yields a \(d\)-cycle on a minimal image.
+
+We shall use the converse construction as well. In a finite complete
+deterministic automaton take \(0\) as the only initial and terminal state.
+If every sufficiently long path visits \(0\), the labels of the
+nonempty first returns to \(0\) form a finite maximal prefix code.
+Indeed the tree of first returns is complete, so its Kraft sum is one.
+The Kraft--McMillan inequality gives maximality among all codes.
+
+\nextpage{The construction}
+\section{Three binary prefix codes}\label{construct}
+We first construct the two examples of degree six and a third code
+whose group is symmetric. The same construction works in degree twice
+any odd integer at least three. The reader may take \(k=3\) throughout.
+We use a \(b\)-cycle of twice the degree. The word \(a^5b\) sends this
+cycle onto half its points. How it permutes those points will be decisive.
+
+Let \(k\ge3\) be odd and put \(d=2k\). On a cycle of length \(4k\) with
+initial state 0, the letter \(b\) acts by \(R\colon i\mapsto i+1\)
+modulo \(4k\). Arrange the states in four columns
+\[
+ A_x=4x,\qquad B_x=4x+1,\qquad C_x=4x+2,\qquad D_x=4x+3
+ \qquad (0\le x<k).
+\]
+We use \(A,B,C,D\) for the columns and take subscripts modulo \(k\). Put \(t=(0\ 1)\), \(u=(-1\ 0)\).
+Starting at \(i\), let \(T_i\) be the number of \(a\)'s until the first
+visit to 0 after leaving \(i\). We prescribe
+\[
+ (T_{A_x},T_{B_x},T_{C_x},T_{D_x})=(s,s-5,s-6,s-7),\quad s=8(k-x).
+\]
+We want \(i\cdot a^jb=h_j(i)\), where
+\[
+ h_j=R^{j+1}\ (0\le j\le3),\qquad
+ h_j=R^{j-3}\ (9\le j\le11),\qquad
+ h_{j+8}(i)=h_j(i+4)\ (j\ge6).
+\]
+For the remaining values use the table with \(y=t(x)\)
+and \(z=u(x)\).
 \begin{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}lll@{}}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{c@{\hspace{14pt}}cccc}
 \toprule
-\textbf{Previous token \(r\)} & \textbf{Short \(s\) giving a swap} &
-\textbf{Long \(s\) giving a swap}\\
+\(j\) & \(h_j(A_x)\) & \(h_j(B_x)\) & \(h_j(C_x)\) & \(h_j(D_x)\)\\
 \midrule
-\(aaaa,bbbb\) & both & \(\iota(s)\ne\iota(r)\)\\
-\(aabb,bbaa\) & neither & \(\iota(s)\ne\iota(r)\)\\
-ends in \(ab\) & \(ba\) & none\\
-ends in \(ba\) & \(ab\) & none\\
+4 & \(D_x\) & \(C_{y+1}\) & \(D_{y+1}\) & \(A_{y+2}\)\\
+5, 7 & \(A_{x+1}\) & \(D_{y+1}\) & \(A_{y+2}\) & \(D_{x+1}\)\\
+6 & \(D_x\) & \(A_{x+2}\) & \(D_{y+1}\) & \(A_{y+2}\)\\
+8 & \(B_{x+1}\) & \(A_{y+2}\) & \(D_{x+1}\) & \(A_{x+2}\)\\
+12 & \(D_{y+1}\) & \(C_{x+2}\) & \(D_{x+2}\) & \(A_{x+3}\)\\
+13 & \(A_{y+2}\) & \(D_{x+2}\) & \(A_{x+3}\) & \(D_{z+2}\)\\
 \bottomrule
 \end{tabular}
 \end{center}
-
-In the main construction \(\Hrule\), take \(h=1\) if \(r\) begins with
-\(a\), and \(h=2\) otherwise. In the variant \(\Srule\), take \(h=1\) if
-\(s\) begins with \(b\), and \(h=2\) otherwise. In either rule the increment
-follows the interchange. From zero the new position is always one,
-so we forget the preceding token whenever the counter returns to zero.
-
-Let \(X\) be the words read up to and including a first nonempty return
-to zero at a token boundary. For example, under \(\Hrule\) the word
-\(a^8b^8a^{12}\) is read as follows.
+Only for \(j=5\), follow the indicated map by a permutation \(\rho\). We take
 \[
-\begin{array}{c|ccccccc}
-  \text{token}&aaaa&aaaa&bbbb&bbbb&aaaa&aaaa&aaaa\\ \hline
-  \text{position after reading}&1&2&\mathbf 2&3&\mathbf 3&4&0
+       \rho=1,\qquad (7\ 11\ 8),\qquad (7\ 8).
+\]
+Here \(7,11,8\) are \(D_1,D_2,A_2\). The states are \((i,j)\),
+\(0\le j<T_i\), with \((i,0)\) identified with \(i\). Define
+\[
+ (i,j)\cdot a=\begin{cases}(i,j+1)&j+1<T_i,\\ 0&j+1=T_i,\end{cases}
+ \qquad (i,j)\cdot b=h_j(i).
+\]
+Let \(X_\rho\) consist of the labels of first returns to 0. The orders of
+\(a,b\) are \(8k,4k\), respectively.
+
+\section{First returns}\label{returns}
+For \(0\le j<T_i\) we have
+\[
+                  h_j(i)=0\quad\text{or}\quad h_j(i)>i.              \tag{2}
+\]
+It suffices to check \(j<14\), since otherwise \(i+4<4k\),
+\(T_{i+4}=T_i-8\), and we can replace \((i,j)\) by \((i+4,j-8)\).
+
+Before reduction modulo \(k\) each entry advances strictly. In row 13
+use \(u(0)=-1\), and note that \(D_{k-1}\) cannot occur there. Subscripts
+increase by at most three. For \(x=k-1,k-2,k-3\) the bounds \(T_i-1\)
+in the four columns are respectively
+\[
+ (7,2,1,0),\qquad(15,10,9,8),\qquad(23,18,17,16).
+\]
+\nextpage{The minimal image}
+Substituting up to these limits for \(j\le13\) gives no reduction
+except to \(A_0\) (use \(t(0)=1,t(1)=0\) also for \(k=3\)).
+In row 5 the inverse images of \(7,11,8\) before applying \(\rho\) are
+\(\{3,5\},\{1,7\},\{4,6\}\), so (2) still holds.
+
+
+Between two visits to 0 there are boundedly many \(b\)'s by (2),
+and each run of \(a\)'s is bounded. Thus the first returns form a
+finite maximal prefix code by Section~\ref{test}.
+
+\subsection{The action on the cycle after a return to 0}
+We verify \(h_{T_i+j}(i)=h_j(0)\) for all \(j\ge0\). Put
+\(\lambda_i=8k-T_i\). For \(n\ge6\) the table gives
+\[
+                 h_n(i)=h_{n+\lambda_i}(0).
+\]
+Indeed the recurrence moves from \(A_0\) to \(A_x\) at cost \(8x\).
+For \(B_x,C_x,D_x\), compare their entries with those for \(A_x\)
+respectively \(5,6,7\) rows later. Only \(6\le n\le13\) need be
+checked by the recurrence. For clarity, the ten entries for \(A_x\)
+from row 11 through row 20 are
+\[
+ A_{x+2},D_{y+1},A_{y+2},D_{x+1},A_{x+2},
+ B_{x+2},C_{x+2},D_{x+2},A_{x+3},D_{z+2}.
+\]
+The entries of the other three columns are the first, middle and last
+eight of these ten, respectively. The last equality uses
+\(t(x+1)=u(x)+1\).
+
+Also \(h_{8k+j}(0)=h_j(0)\) for \(j\ge6\)
+by periodicity, and for \(0\le j<6\) row \(8+j\) of \(A_{k-1}\)
+gives \(1,2,3,4,3,4\) in order. This proves the identity unless
+\(T_i+j<6\), when \(i\) is one of the last three positions and the
+first six rows give it directly. The permutation \(\rho\) fixes the
+outputs in row 5 on those positions. Thus \(a^jb\) acts by \(h_j\)
+on the entire cycle, for every \(j\).
+
+\section{Computing the group}\label{group}
+Order each column by \(x=0,\ldots,k-1\), and consider the four ordered
+pairs of columns
+\[
+                  (A,D),\quad(B,A),\quad(C,B),\quad(D,C).
+\]
+Each gives a list of \(2k\) positions, reading the first column and
+then the second. Let \(F=A\cup D\). For instance, at \(k=3\) the first
+list is \((0,4,8,3,7,11)\).
+
+\subsection{Minimal images and signs}
+View \(A,B,C,D\), in this order, as the vertices of a square.
+The letter \(b\) rotates the square. Before applying \(\rho\),
+each \(h_j\) maps adjacent vertices to adjacent vertices. In particular,
+\(h_5\) maps the square onto the edge \(\{A,D\}\).
+
+More precisely, the restriction to each ordered pair of columns
+is a bijection onto another pair, and the permutation relative to
+the indicated orders is even. Indeed a shift of subscripts is even
+since \(k\) is odd. Exchanging columns is odd and occurs precisely
+when a single column uses \(t\) or \(u\). For example, \(h_4\) takes \((A,D)\) to \((D,A)\), and the
+interchange is compensated by the \(t\) in the last column. The same
+check gives the following reversed pairs,
+numbered from 1 to 4.
+\[
+\begin{array}{c|rrrrrr}
+ j&4&5,7&6&8&12&13\\ \hline
+ \text{reversed pairs}&1,2&2,4&1,3&2,3&1,2&2,4
 \end{array}
 \]
-The two bold entries mark pauses. At the first, the swap sends 2 to 1
-and the increment returns it to 2. In particular we have one codeword of
-length 28 without having to list the code.
+Powers of \(R\) preserve the order of the two columns up to cyclic
+shifts inside them. This covers the recurrence too.
 
-\subsection{Why the first return is bounded}
-A step either advances by one or two, or pauses at 2 or 3.
-Under \(\Hrule\), two successive pauses at one position require the first
-new token to start with the same letter as its predecessor. By the table
-it must be short. The next swap then requires the other short token,
-ending that run of pauses. Thus pauses at either position consume at most
-four letters. At most five advancing steps give the bound \(5\cdot4+2\cdot4=28\).
+Each pair has image \(F\) under \(h_5\), so the extra permutation
+acts on \(F\) and contributes its own sign. In particular \(ba^5b\)
+maps the set of states onto \(F\). No word can have smaller rank.
+Indeed, after appending \(b\) we obtain a product of words \(a^jb\), each injective
+on every pair. For a word mapping \(F\) to itself we can append
+\(b^{4k}\) without changing its action. Thus the sign calculation
+covers every element of the group.
 
-Under \(\Srule\), the targets of successive pauses at one position must
-all begin with the same letter. After the first such token there can be
-at most one more, necessarily short. This gives \(5\cdot4+2\cdot6=32\).
+\nextpage{The permutation groups}
+\subsection{The permutations preserving the partition}
+On \(F\), \(h_3\) advances both subscripts by one. The permutation
+\(h_4\) sends \(A_x\) to \(D_x\) and \(D_x\) to \(A_{t(x)+2}\).
+Its square, followed by \(h_3^{-2}\), applies \(t\) on both sides.
+Hence we have every simultaneous permutation of the two columns,
+since the cyclic shifts of \(t\) include all adjacent transpositions.
 
-\lead{Why both codes are prefix and maximal.}
-Suppose that \(u,v\in X\) and \(u\) is a proper prefix of \(v\). The parsing
-is deterministic, so reading \(v\) would already return the counter to zero
-at the end of \(u\). This contradicts the definition of \(v\) by its first
-return. Thus \(X\) is a prefix code.
+With permutations acting on the right, the product \(h_4h_3h_4^{-1}h_3^{-1}\)
+fixes \(A\) pointwise. On \(D\) it applies \(t\) followed by
+\(u\), giving \((D_0\ D_1\ D_{-1})\). Conjugation gives all three-cycles
+on either side. We therefore have \(\Alt_k\times\Alt_k\), a simultaneous
+odd permutation, and an interchange of the two sides. These generate
+the entire even subgroup preserving \(\{A,D\}\), of order \((k!)^2\).
 
-The length bound makes \(X\) finite. Every binary word of length 32
-begins with exactly one word of \(X\), so
-\(\sum_{u\in X}2^{32-|u|}=2^{32}\). The Kraft sum is therefore one.
-Adding any word would violate the Kraft--McMillan inequality
-(\bpr, Theorem 2.4.12). Hence \(X\) is maximal among all codes.
 
-\nextpage{The natural action}
-\section{Why a full cycle is impossible}\label{sec4}
-We prove the assertion about the group for both rules, allowing any odd \(k\ge5\). The
-argument just given bounds the first return by \(4k+8\) letters for
-\(\Hrule\) and \(4k+12\) for \(\Srule\).
-
-\subsection{Two alignments}
-The decoder stores the counter, the preceding token when the counter
-is nonzero, and the unfinished prefix \(p\) of the current token.
-The root has counter zero and \(p=\emptyw\), the empty word. It is
-the sole initial and final state, so the decoder recognizes \(X^*\).
-Repeating a token advances normally. Thus all counter positions with
-that preceding token are accessible, and any pending prefix can then
-be appended. Every state can return to the root.
-
-For such a trim, complete deterministic automaton the minimum size of
-the image of its state set under a word is \(d(X)\). On a minimum image
-the words mapping it to itself induce \(G(X)\) in its natural action.
-Indeed, take an idempotent \(e\) with that image. For the transition
-monoid \(M\), restriction of \(eMe\) gives precisely these permutations.
-This is the minimum-rank description in \bpr, Proposition 9.1.7,
-Example 9.3.5, Theorem 9.3.15 and Proposition 9.5.2. The automaton is
-unambiguous and strongly connected. A finite code is very thin, since
-a sufficiently long power of a codeword cannot be a factor of a codeword.
-
-Write \(\block{r,p}\) for the \(k\) positions with these data, using
-the common zero state at fixed \(p\). A letter that leaves a token unfinished changes only \(p\).
-At completion it applies the same permutation on all \(k\) positions,
-since the choice of swap is independent of the position and fixes zero.
-Thus each letter sends a block bijectively to a block and reverses the parity of \(|p|\). Two blocks
-of opposite parity can never meet. The word \(z=ababa\) has exactly the image
-\[
-           D=\block{ba,\emptyw}\ \cup\ \block{ab,a}.
-\]
-Indeed, from even pending length the pairs \(ab,ab\) leave \(a\) pending.
-From odd length one reads \(a\), then \(ba,ba\). In either reading
-the first indicated pair may finish a long token, and the second stands
-alone. Hence \(d(X)=2k\). The word \(z\) permutes \(D\), so a positive
-power is the required idempotent. Every group element can therefore
-be represented by a word ending in \(z\). The two readings of \(z\)
-itself on \(D\) will also be useful.
+\section{Breaking the partition}\label{break}
+On \(F\), \(h_5\) acts as \(h_3\) followed by \(\rho\). Thus \(\rho\)
+belongs to the group. The resulting groups are
 \begin{center}
-\begin{tabular}{@{}lcl@{}}
+\begin{tabular}{lllc}
 \toprule
-Starting data \((r,p)\) & Tokens completed & Ending data \((r,p)\)\\
+\(\rho\)& \(G(X_\rho)\) on \(d=2k\) points & Full cycle & \(a^5b\) at \(k=3\)\\
 \midrule
-\((ba,\emptyw)\)& \(ab\mid ab\) & \((ab,a)\)\\
-\((ab,a)\)& \(aaba\mid ba\) & \((ba,\emptyw)\)\\
+identity& even subgroup preserving \(\{A,D\}\) & no & \((0\ 4\ 8)(3\ 7\ 11)\)\\
+\((7\ 11\ 8)\)& alternating group \(\Alt_d\) & no & \((0\ 4\ 7\ 8)(3\ 11)\)\\
+\((7\ 8)\)& symmetric group \(\Sym_d\) & yes & \((0\ 4\ 7\ 11\ 3\ 8)\)\\
 \bottomrule
 \end{tabular}
 \end{center}
+Thus in degree six the same word \(a^5b\) induces three different
+permutations of \(F\), the last of which is a six-cycle.
 
-\subsection{Cancellation of signs}
-Give consecutive pairs the weight
-\(W(uv,xy)=1+\ind{u=x=a}+\ind{v=y=a}\) modulo two, with brackets denoting
-indicators. Put \(T(r)=\ind{r\in\{aaaa,aabb\}}\).
-If \(q_0\) is the last pair of \(r\) and \(s=q_1\cdots q_m\) is written
-in pairs, the swap indicator in Section~\ref{sec3} is
+With \(\rho=1\), every map sending \(F\) back to itself preserves
+the partition into the two columns, by the calculation in
+Section~\ref{group}. For the middle row, the three-cycle meets both columns. Independent
+even permutations are transitive on the points and on the unordered
+pairs in each column, even for \(k=3\). By conjugation and inversion
+we get all three-cycles meeting both columns. Together with those
+within the columns, these generate \(\Alt_d\). All permutations are
+even by Section~\ref{group}. In the last row we get every transposition
+across the two columns, and these generate \(\Sym_d\).
+
+In particular the first group for \(k=3\) has order 36. It is
+solvable, being a subgroup of an extension of \(\Sym_3\times\Sym_3\)
+by a group of order two. Solvability alone does not suffice.
+
+For \(d\ge6\), the alternating group is \((d-2)\)-transitive, since we can correct
+the parity of a permutation on the two remaining points. It is
+primitive, that is, it preserves no nontrivial partition. A larger subgroup of \(\Sym_d\) has
+index less than two, and a \((d-1)\)-transitive action on these points gives every
+permutation. Thus both bounds
+for a group without a full cycle are sharp in every even degree constructed here.
+
+\lead{The three examples in degree six.} The accompanying
+\href{https://github.com/egilburg/aimath/blob/full_cycles_in_prefix_codes-r2/full_cycles_in_prefix_codes/automata.zip}{transition tables}
+give, in the same order, minimal automata for \(X_\rho^*\) with
+73, 70 and 73 states. The codes have respectively \(37\,990\),
+\(48\,406\) and \(41\,126\) words. These counts follow by counting
+paths from 0 to 0 with no internal visit to 0. Minimality is for
+each language separately.
+
+\subsection{A useful observation on three-cycles}
+Here and below we use the following fact. A family of
+three-cycles generates the alternating group on its support if its
+triples are connected, meaning that one can pass from any point to
+any other along intersecting triples.
+
+Indeed two triples meeting in two points generate the alternating
+group on their union, by conjugating the cycles to get the other two
+triples. More generally, if we already have the alternating group
+on a set of at least three points, a cycle adjoining a new point to
+two old ones supplies all such cycles by conjugation and inversion.
+If a triple meets the old set in only one point, conjugate an old
+cycle containing this point by the new cycle. This first adjoins
+one new point and then the original triple adjoins the other.
+
+\nextpage{The first degree of failure}
+\section{Why the degree cannot be smaller}\label{four}
+\lead{Theorem.} \emph{The group of every finite maximal code of degree
+four contains a four-cycle. Consequently the least degree in which a
+full cycle can be absent is six, even if one requires the group to be
+primitive.}
+
+In degree one take the identity, and in degrees two, three and five
+use Cauchy's theorem. Section~\ref{break} gives the examples in degree
+six. It remains to consider degree four. We first describe what takes
+the place of the letter cycle of a prefix code.
+
+\subsection{Two factorizations of the same cyclic group}
+Let \(X\) be a finite maximal code of any degree \(d\), and \(a\) a
+letter of order \(m\). In the flower automaton let \(e\) be an
+idempotent power of \(a\) with positive exponent divisible by \(m\).
+Its fixed points \(S\) are the \(m\) positions on the path for \(a^m\),
+since every closed path labeled by a power of \(a\) lies on this petal.
+Number them modulo \(m\). Restriction to \(S\) preserves products in
+\(eMe\), and \(eae\) acts there by the rotation \(P\) by one
+(\bpr, Proposition 9.1.7).
+
+Choose an idempotent \(f\) in \(eKe\), where \(K\) is the minimal
+ideal of \(M\), by taking a power in \(eKe\). Its \(d\) fixed
+points form a subset \(D\) of \(S\). Indeed, for \(x\in D\) the
+unique path from \(x\) to \(x\) through \(fef=f\) passes through
+\(x\) after the first factor since \(ef=f\), and after the second
+since \(fe=f\). Thus \(e\) fixes \(x\).
+
+Let \(V\) consist of the rows of \(f|_S\) indexed by \(D\), and \(U\)
+of the columns indexed by \(D\). The restriction of \(f(eae)^tf\)
+to \(D\) has matrix \(VP^tU\). Thus for every shift \(t\) we have a
+permutation \(g_t\in G(X)\), with \(g_0=1\).
+To see where each point goes, consider the entry in row \(x\) and
+column \(y\). For \(x,y\in D\), let \(R_x\) be the negatives of the positions in row
+\(x\) of \(V\) and \(C_y\) the positions in column \(y\) of \(U\).
+Then
 \[
-          T(r)+T(s)+\sum_{j=1}^m W(q_{j-1},q_j).                 \tag{1}\label{eq:sign}
+ g_t(x)=y\quad\Longleftrightarrow\quad
+ t=i+j\quad\text{for some }i\in R_x,\; j\in C_y .
 \]
-For \(s=ab,ba\) the weight tests respectively whether the first or second
-letter of \(q_0\) is \(b\). For long \(s\), the sum of weights is zero if
-\(s\) begins with \(bb\), and otherwise tests whether just one of
-\(q_0,q_2\) is mixed. Adding the two \(T\)'s gives exactly the four rows.
-
-\nextpage{The sign and the group}
-\subsection{One pair ends at each letter}
-Start in \(D\) with history \(z\), and read a word \(x_1\cdots x_n\)
-ending in \(z\). Order the blocks by pending length parity, even first,
-and within each by position. At every letter their exchange contributes
-\((-1)^k=-1\). The increment is even. Each swap contributes a minus sign.
-
-In \eqref{eq:sign} the \(T\)-terms cancel along each reading except at the ends.
-Together the two readings have the same two preceding tokens at both
-ends. Across the readings exactly one pair ends at each letter. A long
-token defers the weight of its first pair until the second, and no whole
-pair is pending at either endpoint. Thus the sum of the swap indicators is
+Indeed we may start at a position \(-i\), turn \(t\) steps to \(j\),
+and finish at \(y\). Unambiguity makes this choice unique. Conversely
+each choice contributes to this entry. Each row and each column has
+sum one. Hence, with \(R=\bigcup_x R_x\) and
+\(C=\bigcup_y C_y\), the unions are disjoint and
 \[
- \sum_{i=1}^n W(x_{i-3}x_{i-2},x_{i-1}x_i)
-   =\sum_{i=1}^n(1+F_{i-1}+F_i)=n\pmod 2,\qquad
- F_i=\ind{x_{i-2}=x_i=a}.
+ R_x\oplus C=\Z/m\Z=R\oplus C_y.                                  \tag{3}
 \]
-Here the nonpositive indices refer to the initial history, so \(F_0=F_n\).
-The internal sign \((-1)^n\) cancels the sign of the block exchanges. Every group element is even, whereas a
-\(2k\)-cycle is odd. This proves the group assertion of \hyperlink{th1}{Theorem~1} and its extension. Section~\ref{sec5} verifies the numerical claims.\qedsq
+Here \(\oplus\) means that each element has a unique expression as
+a sum. Counting gives \(|R_x|=r,\ |C_y|=c\) independent of the labels,
+and \(m=drc\). In particular \(d\mid m\) (\bpr, Proposition 12.2.11).
+If \(m=d\), then \(D=S\) and \(g_1\) is the rotation by one. Thus
+\emph{every letter in a counterexample has order at least \(2d\)}.
 
-\subsection{How large is the group?}
-In fact \(G(X)\) is the entire even subgroup preserving the unordered
-partition of \(D\) into two blocks. Its order is \((k!)^2\), hence
-\(14\,400\) for \(k=5\).
+\subsection{The sign in degree four}
+Without a four-cycle a transitive group of degree four lies in
+\(\Alt_4\). Indeed its Sylow 2-subgroup is transitive by orbit-stabilizer
+(the 2-part of the group order is four times that of a point
+stabilizer). Its order is four since each subgroup of order eight in \(\Sym_4\) contains a four-cycle.
+It is therefore the regular Klein group. A transposition times a
+suitable double transposition gives a four-cycle, so no odd permutation
+is possible.
 
-Write \(c(j)=j+1\bmod k\), composing maps from right to left.
-Reading \((ba)^3\) and \((ba)^4\) on \(D\) gives
-\((c^3,c^3)\) and \((c^4,c^4)\), so \((c,c)\) belongs to the group.
-The word \(z\) exchanges the blocks. Its two readings complete \(ab,ab\)
-and \(aaba,ba\), respectively. The only swap is \(\tau=(2\ 3)\) on
-the first reading, for both rules. The two maps are \(c^2\tau\) and \(c^2\).
+We shall now change the sets \(R_x\) in (3) while keeping \(C_y\) fixed.
+If all \(g_t\) are even, the new permutations must also be even. Yet we can
+choose the change so that exactly two points exchange partners.
 
-Conjugate \((c,c)\) by this exchange and multiply by \((c,c)^{-1}\).
-The result is trivial on one block and on the other is a translate of
-\(\tau(c\tau c^{-1})\), a 3-cycle on consecutive positions.
-Conjugating by \((c,c)\) gives all consecutive triples. They generate
-\(\Alt_k\), by induction since adding the last triple gives a transitive
-group with point stabilizer containing \(\Alt_{k-1}\).
-Conjugating by the exchange now gives \(\Alt_k\times\Alt_k\). The square of the exchange is odd on
-each block, giving both possible equal-sign pairs in the block stabilizer.
-Together with the exchange this proves the assertion.\qedsq
-
-\subsection{What the suffix condition prevents}
-Let \(X\) be any finite maximal prefix code of degree \(d\), with
-\(x^m\in X\) for a letter \(x\). In the prefix tree with leaves redirected
-to the root, a high power of \(x\) has image exactly the \(m\) positions
-\(\emptyw,x,\ldots,x^{m-1}\). Indeed, repeated \(x\) takes every state
-through the root and then cycles through these positions. Thus \(d\le m\), and
+Here is why degree four is special. Label the four points by \(\FF_4\).
+An even permutation has the form \(x\mapsto ax+b\), \(a\ne0\).
+Indeed the translations are even and multiplication by a generator
+is a three-cycle. This gives twelve permutations. The other twelve
+are \(x\mapsto ax^2+b\), since squaring interchanges two points.
+As \(\sum x=\sum x^2=0\) and \(\sum x^3=1\) in this field, we obtain
 \[
- d<m\quad\Longleftrightarrow\quad u,\ x^iu\in X^*
-       \quad\text{for some word }u\text{ and }0<i<m.
+             g\text{ is even}\quad\Longleftrightarrow\quad
+                   \sum_{x\in\FF_4} xg(x)=0 .
 \]
-If \(d<m\), a word \(w\) of rank \(d\) merges two positions \(x^j,x^\ell\)
-with \(j<\ell\). Append a path \(v\) back to the root. Take \(u=x^jwv\)
-and \(i=\ell-j\). Conversely, \(u\) merges \(\emptyw\) and \(x^i\), so a high
-power of \(x\) followed by \(u\) has rank below \(m\).
 
-For a bifix code, cancellation from the right would give \(x^i\in X^*\),
-which is impossible. Thus \(m=d\), and \(x\) acts on a minimum image as a
-full cycle. Even one such letter suffices. Since \(d\mid m\)
-(\bpr, Proposition 12.2.11), failure requires \(m\ge2d\) for every letter.
+\nextpage{The sign of a permutation}
+\subsection{Changing one factor}\label{digits}
+Write \(m=hN\) with \(h\) odd and \(N=2^n\). In characteristic two
+represent a subset \(B\) of \(\Z/m\Z\) by \(B(z)=\sum_{i\in B}z^i\),
+using the representatives \(0,\ldots,m-1\). Products are taken modulo
+\(z^m-1\). Put \(J=1+z+\cdots+z^{m-1}\).
 
-\lead{One change restores a full cycle.} In both rules the pure codewords
-are \(a^{4k},b^{4k}\), attaining \(m=2d\). At \(k=5\) the two words
-\(ab\mid ba\mid ba\mid ab\) and \(aaab\mid ba\mid ba\mid ab\) both give
-\(1,3,4,0\). The first is a proper suffix of the second. This remains true
-if we suppress just the swap from \(ba\) to \(ab\). The length bounds,
-orders and degree persist, but now \(z\) acts by \(c^2\) in both directions.
-Its square advances by four in each block, so \(z\) is a \(2k\)-cycle for
-odd \(k\).
+\lead{Preserving the sign.}
+If a product is zero or \(J\), replacing \(z\) by \(z^k\) in
+\emph{one factor} preserves the product for every odd \(k>0\) with
+\(k\equiv1\bmod h\). Indeed \(z^m-1=(z^h-1)^N\). The substitution
+fixes every \(h\)-th root of unity and has derivative 1 there, so it
+preserves the order of vanishing and the leading coefficient at each
+root. For \(J\) the only term of order below \(N\) is the term of
+order \(N-1\) at 1.
 
-\nextpage{Size and scope}
-\section{The tradeoff between length and states}\label{sec5}
-For \(k=5\) each decoder uses nine proper token prefixes (including the
-empty one) and \(1+4\cdot10\) counter and memory settings, giving
-369 states. Many states have the same possible continuations.
-Here the code with more words and greater maximum length needs fewer
-states after minimization.
+Replace each \(R_x\) by \(kR_x\). Both factorizations (3) persist.
+Their products are still \(J\) modulo two and there are only \(m\)
+pairs to distribute among \(m\) residues. Denote the new permutations
+by \(g'_t\). They need not belong to \(G(X)\).
 
+Apply the sign test to all \(g_t\) at once. If all are even, then
+\[
+       \left(\sum_x xR_x(z)\right)\left(\sum_y yC_y(z)\right)=0
+                    \pmod {z^m-1}.
+\]
+The coefficient of \(z^t\) is precisely the test for \(g_t\).
+Substitution in the first factor proves that all \(g'_t\) are even.
+
+\lead{How a summand changes.}
+For a factorization \(A\oplus B=\Z/m\Z\) write \(a(t)\in A\)
+for the first summand of \(t\). Let \(\mu\) be the multiplicity of
+1 as a root of \(A(z)\). The multiplicity for \(B(z)\) is \(N-1-\mu\)
+since \(A(z)B(z)=J\). Thus each of the \(n\) binary positions occurs
+in exactly one of these two integers. We number positions from zero.
+
+\lead{Lemma.} \emph{Let \(0\le j<n\). If \(t'-t\) is an odd multiple of \(h2^j\), then
+\(a(t')\) and \(a(t)\) agree modulo \(2^j\). Their digits in position
+\(j\) differ if and only if the corresponding digit of \(\mu\) is 1.}
+
+Put \(q=2^j\). The polynomial whose coefficient at \(t\) is digit \(j\)
+of \(a(t)\) is
+\[
+ W_j(z)=z^q\big([u^q]A(z+u)\big)B(z).
+\]
+Indeed \(\binom{i}{q}\) modulo two is digit \(j\) of \(i\), by
+expanding \((1+u)^i\) using the binary expansion of \(i\).
+At each root the extraction lowers multiplicity by at most \(q\).
+At 1 the drop is exactly \(q\) if and only if \(\binom{\mu}{q}\)
+is odd, by expanding \(A\) in powers of \(z-1\).
+
+The factor \(1+z^{hq}\) restores \(q\) at every \(h\)-th root. Hence
+\((1+z^{hq})W_j\) vanishes to order at least \(N\) except at 1,
+where its order is at least \(N-1\). Modulo \(z^m-1\) this gives
+\(J\) if digit \(j\) of \(\mu\) is 1 and zero otherwise, since the
+coefficients lie in \(\FF_2\). A shift by \(hq\) thus changes or
+preserves the digit as asserted. Each lower digit is preserved,
+since its shift is repeated an even number of times.\qedsq
+
+\lead{Two positions that change every partner.}
+If \(\mu\) has \(b\) nonzero digits, then \(2^b\) divides \(|A|\).
+Indeed fix \(t\bmod h\) and the digits of \(t\bmod N\) outside these
+\(b\) positions. The \(2^b\) choices for the remaining digits give
+distinct patterns in the same positions of \(a(t)\), by the lemma at
+the first position of difference. All patterns therefore occur equally
+often. Each element of \(A\) occurs \(|B|\) times, proving divisibility.
+
+Apply this to \(R_x\) and \(C_y\) in (3). The multiplicities for the
+\(R_x\) are equal since the other factor \(C\) is fixed, and likewise
+for the \(C_y\). Together their nonzero digits occupy at most
+\(v_2(r)+v_2(c)=n-2\) positions, where \(v_2\) is the exponent of 2.
+Choose two of the remaining positions \(\ell<L\).
+
+Write \(r_x(t),c_y(t)\) for the summands of \(t\) in \(R_x,C_y\)
+respectively. For \(j=\ell,L\), a shift by an odd multiple of \(h2^j\)
+preserves each of these summands at fixed labels modulo \(2^{j+1}\).
+It must change every partner, since \(r_x(t)+c_{g_t(x)}(t)=t\)
+and the right side changes modulo \(2^{j+1}\).
+
+\nextpage{The sign and the letter cycle}
+\subsection{Reversing the sign}
+Put \(u=h2^\ell\), \(v=h2^L\). For fixed \(x\), the shifts
+\(t,t+u,t+v,t+u+v\) give four distinct partners, by taking
+differences. Moreover \(g_{t+2v}=g_t\), since the last three
+shifts exclude the same three partners for \(t+2v\) as for \(t\).
+This period holds for \(g'_t\) too, as dilation preserves both
+multiplicities at 1.
+
+Across \(0,u,v,u+v\) the summands at fixed labels are unchanged
+modulo \(2^{\ell+1}\). Fix \(y\). Each \(x\) is matched to \(y\)
+once, so the four sums \(r_x(0)+c_y(0)\) give the two residues
+\(0,2^\ell\) twice each. The four \(r_x(0)\) thus have residues
+\(s,s+2^\ell\), each twice.
+
+Take \(k=1+h2^{L-\ell}\). The match in row \(x\) at \(t\) becomes
+the same match at \(t+(k-1)r_x(t)\) after dilation. Work modulo \(2v\).
+At the new shift \((k-1)s\), the two rows with residue \(s\) keep
+their partners from \(g_0\). The other two get their partners from
+\(g_v\), since \(r_x(v)\equiv r_x(0)\bmod 2^{\ell+1}\) and
+\((k-1)2^\ell=v\). Both change. Hence a single transposition
+separates the new permutation from \(g_0\), contradicting preservation
+of evenness. This proves the theorem.\qedsq
+
+
+\section{A condition on a letter cycle}\label{affine}
+To classify the failures in degree six we use a simpler description
+of the permutations. Write \(\Omega\) for the set of \(d\) points
+on which \(G(X)\) acts. Suppose \(F\colon\Z/m\Z\to\Omega\) and
+positions \(s_x\) can be chosen so that
+\[
+       x\longmapsto F(t+s_x)\quad\text{belongs to }G(X)
+          \quad\text{for every }t,\qquad F(s_x)=x.               \tag{4}
+\]
+We may number the positions so that one of the \(s_x\) is zero.
+
+\lead{Prefix codes.}
+In the literal automaton follow a word of minimal rank by a high
+power of a letter of order \(m\). An idempotent power of the result
+still has rank \(d\) and its image \(\Omega\) lies on the letter cycle.
+Let \(s_x\) be the position of \(x\) and \(F\) the restriction of the
+idempotent to the cycle. Reading \(t\) letters and applying the
+idempotent gives (4).
+
+\lead{A condition on a single letter.}
+For an arbitrary finite maximal code, suppose \(m/d\) is prime.
+Then \(r=1\) or \(c=1\) in (3). Write \(p_x\) for the position of
+\(x\in D\). If \(r=1\), then \(R_x=\{-p_x\}\), since \(f\) fixes
+\(x\). The \(C_y\) partition the cycle. Labeling \(C_y\) by \(y\)
+gives \(g_t(x)=F(t+p_x)\). If \(c=1\), label \(R_x\) by \(x\)
+instead. Since \(C_y=\{p_y\}\), we have \(g_t^{-1}(y)=F(t-p_y)\).
+Thus (4) holds in either case.
+
+\lead{Normalization.}
+Restrict \(F\) to the subgroup generated by the \(s_x\), then take
+the quotient by the group of periods of the restriction. In the resulting cyclic
+group \(\Z/n\Z\) the offsets \(s_x\) still satisfy (4), so are distinct.
+They include zero, generate the group and \(F\) has least period \(n\).
+For each \(w\in\Omega\) count pairs \((i,x)\) with \(F(i+s_x)=w\).
+There is one \(x\) for each \(i\), and \(|F^{-1}(w)|\) choices of
+\(i\) for each \(x\). Hence
+\(n=d\,|F^{-1}(w)|\). Thus \(d\mid n\).
+
+\lead{An affine test.}
+Suppose \(\Omega\) is a set of points in a vector space over a finite
+field \(K\) of characteristic \(p\mid n\), and each permutation in (4) is the
+restriction of an affine map. Write \(n=p^a h\), \(p\nmid h\), and set
+\(P=p^{a-1}\). For the shift \(SF(i)=F(i+1)\), let \(Q\) be the monic
+polynomial of least degree with \(Q(S)F=0\). Then
+\[
+                    x\longmapsto z^{s_x}\bmod Q
+\]
+is the restriction of an affine map over \(K\). Indeed the linear map
+\(L\bmod Q\mapsto L(S)F\) is injective, and \(S^{s_x}F\) has the
+affine coordinates \(F(i+s_x)\) by (4). Apply a linear left inverse.
+
+
+Now \(Q\mid z^n-1\) but \(Q\nmid z^{n/p}-1\), by least period.
+Since \(z^h-1\) has simple roots, some root \(\alpha\) of \(Q\)
+has multiplicity greater than \(P\). In a splitting field \(E\) we
+may therefore substitute \(z=\alpha(1+v)\) modulo \(v^{P+1}\).
+Thus the following map also extends to an affine map over \(K\).
+\[
+              x\longmapsto\alpha^{s_x}(1+v)^{s_x}
+                        \pmod {v^{P+1}}                         \tag{5}
+\]
+\nextpage{A sufficient condition}
+\section{A sufficient condition for primitive groups}\label{positive}
+Let \(X\) be a finite maximal code satisfying (4), of degree \(d\).
+\emph{If \(G(X)\) is primitive and has a nontrivial solvable normal
+subgroup, then it contains a \(d\)-cycle.}
+
+Suppose first that \(G(X)\) acts by affine maps on a vector space
+\(\Omega\) over \(K=\FF_p\) of size \(d=p^r\)
+with \(r\ge2\). Then \(a\ge r\), so \(P>1\). Reduce (5) modulo \(v^P\).
+Since \((1+v)^P=1\) in this quotient, the result is
+\[
+                \alpha^{s_x}(1+v)^{s_x\bmod P}.
+\]
+The polynomials \(1,1+v,\ldots,(1+v)^{P-1}\) are a basis over \(E\)
+by their different degrees. The coefficient of the \(j\)-th power
+is nonzero precisely on the class \(s_x\equiv j\bmod P\).
+It is an affine function over \(K\). A nonzero such function has at
+most \(d/|K|\) zeros, since the zero set is empty or a proper affine
+subspace. Hence every occupied class has size at least \(d-d/|K|\).
+
+There are at least two occupied classes since the offsets include 0
+and generate. Thus \(p=2\), with two classes of size \(d/2\).
+Count solutions of \(F(i+s_x)=w\) for \(i\) a multiple of \(P\).
+There are \(n/P=2h\) solutions. All offsets in the same class
+contribute equally, so \(d/2\mid 2h\). As \(h\) is odd, \(d=4\).
+
+
+Degree four has already been settled in Section~\ref{four}.
+\subsection{The role of primitivity}
+Let \(N\) be the last nontrivial term of the derived series of a
+nontrivial solvable normal subgroup. It is abelian and normal.
+For a prime \(p\) dividing \(|N|\), the elements of \(N\) of order
+dividing \(p\) form a nontrivial normal elementary abelian subgroup. Its orbits form an invariant partition, so primitivity makes it transitive. It is regular, since in an abelian transitive
+group an element fixing one point fixes every point. Identifying the
+points with this subgroup makes its action one of translations.
+Its normalizer acts affinely, as an element fixing zero acts by
+conjugation on the translations. The preceding argument leaves only
+degree four and prime degrees. In prime degree transitivity and
+Cauchy's theorem give a full cycle.\qedsq
+
+\section{The two possibilities in degree six}\label{six}
+Assume (4), and let \(G=G(X)\) have degree six and no six-cycle.
+We prove that up to relabeling the only possibilities are the first two
+groups of Section~\ref{break}.
+Both groups occur for \(m=12\) by the construction with \(k=3\)
+and the letter \(b\).
+
+\lead{Three pairs.} If \(G\) preserves three pairs, take partners \(x,y\). By (4)
+\(F(i+s_y-s_x)\) is the partner of \(F(i)\) for every \(i\).
+Thus the permutation in (4) for \(t=s_y-s_x\) interchanges the points in every pair. Transitivity gives a three-cycle on
+the pairs. Its lift is a six-cycle or two three-cycles. In the latter
+case multiplication by this involution gives a six-cycle. This excludes pairs.
+
+\subsection{Two triples}
+Suppose \(G\) preserves two triples. The kernel of the action on
+the triples is transitive on each. Its subgroup \(N\) acting evenly
+on both is normal in \(G\) of index dividing eight. Thus \(N\) induces
+all rotations on each triple. If \(|N|=3\), a generator rotates both.
+It fixes exactly three matchings between them. The action of \(G\)
+on these matchings factors through \(G/N\), a 2-group, so fixes
+one matching. This gives three pairs, already excluded. Thus \(|N|=9\).
+
+If \(g\) exchanges the triples, \(g^2\) induces a transposition on
+each. Otherwise we could precede \(g\) by a rotation of one triple
+so that its square rotates both nontrivially, giving a six-cycle.
+Thus \(g\) is a four-cycle times a transposition, by doubling the
+cycle lengths on one triple. Such exchanges generate \(G\), so \(G\)
+is even. Its order is divisible by nine and four. It is therefore the
+full even stabilizer of the partition.
+
+\nextpage{The primitive case in degree six}
+\subsection{The primitive case}
+Suppose \(G\) is primitive. If it contains a three-cycle, the supports
+of its conjugates connect all points by primitivity. Thus \(G=\Alt_6\)
+by Section~\ref{break}, since \(\Sym_6\) contains a six-cycle.
+
+If \(G\) contains no three-cycle, a point stabilizer is transitive on the other five points.
+Indeed it fixes no further point, since equal stabilizers define an
+invariant equivalence and a regular group of degree six is imprimitive.
+The only possible split is \(2+3\). Translating the unique orbit of
+size two gives an invariant graph of valency two (reversing arrows
+gives the same orbit by uniqueness). Its components or the opposite
+pairs of a hexagon contradict primitivity.
+
+Label the points by \(\infty,0,1,2,3,4\) so that \(G_\infty\)
+contains \(V\colon i\mapsto i+1\) modulo five. \( |G_\infty|\) divides
+\(120\) and is prime to three. Its Sylow 5-subgroup is unique since
+the number divides eight and is \(1\bmod 5\). Thus \(G_\infty\)
+consists of maps \(i\mapsto ci+b\). An element \(T\) of order three
+in \(G\) is a product of two three-cycles. By an affine relabeling
+of the five points we may write
+\[
+ T=(\infty\ 0\ 1)(2\ 3\ 4)\quad\text{or}\quad
+ T=(\infty\ 0\ 1)(2\ 4\ 3).
+\]
+In the first case \(V\) followed by \(T^2\) is \((\infty\ 1\ 4)\).
+In the second, multiplication by 2 cannot belong to \(G_\infty\),
+since following \(T\) by it gives \((0\ 2\ 3\ 4\ 1\ \infty)\).
+Hence \(c=\pm1\), and \(G\) is contained in the group generated by
+\(V,T\) and \(J\colon i\mapsto-i\), since \(\langle V,T\rangle\)
+is transitive.
+
+We now apply (5) in characteristic two. For this we need a plane
+in which the six points have no three collinear, and in which the
+three generators act by affine maps. Write \(w^2=w+1\) in \(\FF_4\).
+Represent \(0,1,2,3,4,\infty\) respectively by
+\[
+ (1,w),\ (1,w^2),\ (w,1),\ (w^2,w^2),\ (w,w),\ (w^2,1).
+\]
+No three are collinear. Indeed the slopes from the last point are
+\(w,1,0,\infty,w^2\), and \(V,T,J\) act transitively by the affine maps
+\[
+ (w^2 y,w(x+y+1)),\qquad (w^2x+wy+1,wy),\qquad (w^2y,wx).
+\]
+Write \(b_x=s_x\bmod 2\). By (5), \(\alpha^{s_x}b_x\) and
+\(\alpha^{s_x}(1-b_x)\) are restrictions of affine functions.
+Neither vanishes identically since the offsets include 0 and generate
+a cyclic group of even order. Each thus vanishes at most twice, since
+three noncollinear points determine an affine function. Yet their
+zero sets cover all six points, a contradiction.\qedsq
+
+Thus the two actions in Section~\ref{break} exhaust the failures
+under (4). The proof uses (4) both to exclude three pairs and to
+exclude the last primitive action. Whether other groups occur in
+degree six for arbitrary finite maximal codes remains open here.
+
+
+\section{Multiplying the degree by a power of two}\label{multiple}
+We return to the construction. So far it gives the natural alternating
+group in degree twice an odd integer. To obtain larger even degrees,
+we first make several copies of a minimal image. A single three-cycle
+will then join the copies, just as it joined the two columns in
+Section~\ref{break}.
+
+Let \(q\ge2\) be a power of two. Starting with the alternating example
+of degree \(2k\), we construct one of degree \(2kq\). Write \(\widehat v\)
+for the word obtained by repeating each letter of \(v\) exactly \(q\)
+times. For example \(\widehat{ab}=a^qb^q\).
+Adjoin a second coordinate \(r\in\Z/q\Z\). For a letter \(c\) put
+\[
+  (s,r)\cdot c=(s,r+1)\ \ (r\ne q-1),\qquad
+  (s,q-1)\cdot c=(s\cdot c,0).
+\]
+We call \(r\) the phase.
+The initial state is \((0,0)\). Set
+\[
+   E=Fb=A\cup B,\qquad L=\widehat{ba^5bb},\qquad W=\widehat{aba^7bb}.
+\]
+Whatever the initial phase, precisely one letter in each group of
+\(q\) copies is read. Hence \(L,W\) both map the original automaton
+onto \(E\) within every phase, since \(h_5,h_7\) send the cycle
+onto \(F\).
+
+\nextpage{Multiplying the degree}
+\subsection{Joining the copies}
+At the end of each occurrence of \(W\) since the last visit to the
+initial state, apply the cycle
+\[
+ ((A_{k-1},0)\ (B_{k-1},0)\ (A_{k-1},1)).
+\]
+For this purpose retain as a third coordinate the longest proper
+prefix of \(W\) which is a suffix of the word read since that visit.
+Reset it to the empty word on returning to the initial state.
+Keep the accessible states and take the first returns as codewords.
+
+The word \(W\) is unbordered. Indeed no proper prefix ends in
+\(b^{2q}\), and shorter suffixes begin with \(b\). Thus occurrences
+cannot overlap. From \(B_{k-1}\) a return requires at most three
+letters of the original automaton and from \(A_{k-1}\) at most eight
+by the table. The cycle, when effective, therefore forces a return
+within \(8q<|W|\) letters. Before it acts, returns are bounded as
+in the original automaton. This gives a finite maximal prefix code.
+
+An occurrence of \(W\) straddling a return to \(0\) would have no effect.
+The letters read in the original automaton after that visit form a suffix of \(aba^7bb\).
+These proper suffixes, in order of increasing length starting with
+the empty word, take 0 to \(0,1,2,3,4,5,4,5,4,5,12\bmod 4k\), all fixed. Thus, in computing the effect on position and phase,
+we may apply the extra cycle at every occurrence.
+
+\lead{The minimal image.}
+After \(b^{2q}\), \(L\) or \(W\) the third coordinate is the empty word.
+Hence \(b^{2q}L\) maps all states into the \(q\) copies of \(E\) with
+empty third coordinate. All these points are accessible. Indeed \(b^{qi}\)
+reaches position \(i\) at phase zero and up to \(q-1\) more copies
+of \(b\) give the desired phase.
+
+Consider a word mapping this union into itself. Cut after every
+occurrence of \(W\), including those straddling a return. Before the
+extra cycle, each piece ending in \(W\) permutes the copies of \(E\)
+by a cyclic shift and induces an even bijection on each, since its
+last letters in the original automaton are \(aba^7bb\) and Section~\ref{group} applies.
+The last piece maps the union into itself by hypothesis, so the same
+argument applies by minimality of \(E\). As each copy has even size,
+the resulting permutation is even. Appending \(b^{2q}L\) to any word
+now proves that its rank is at least \(2kq\).
+
+\lead{The group.}
+The words \(Y_j=b^{4k-1}a^jbb\), \(j=3,4,5\), generate
+\(\Alt_{2k}\) on \(E\) by transport from \(F\). Their expansions act
+simultaneously on the copies. Interleave \(q\) words of equal length,
+one letter from each in turn. Each initial phase then samples one
+of these words. Use \(Y_3Y_4\) in one copy and
+\(Y_4Y_3\) in all others. No run of \(a\)'s reaches \(7q\), and the
+third coordinate is empty at the end. Canceling the common action isolates a nonidentity
+commutator on one copy, the three-cycle computed in
+Section~\ref{group} up to conjugacy. Conjugation by the simultaneous
+permutations gives every three-cycle in this copy.
+
+Finally \(W\) supplies the extra three-cycle
+after canceling its ordinary action, and \(bL\), which cannot contain \(W\), rotates the copies
+one step. The extra cycle joins two neighboring copies. Its conjugates
+by this rotation join every neighboring pair. By Section~\ref{break}
+these cycles and the individual alternating groups generate
+\(\Alt_{2kq}\). Together with \(q=1\) this gives the asserted degrees.
+
+\section{Indecomposability of the construction}\label{indecomp}
+Let \(X\) be one of the two primitive examples of Section~\ref{break}
+(\(q=1\)) or a code of Section~\ref{multiple}. Put \(d=2kq\). The orders of \(a,b\) are \(4d,2d\), since \(W\) contains both letters when \(q>1\).
+Suppose \(X=Y\circ Z\) nontrivially, substituting the words of \(Z\)
+bijectively for the letters of \(Y\). Both are finite maximal prefix
+codes and, by primitivity, one has degree \(d\), the other degree
+one (\bpr, Propositions 2.6.6, 3.4.11 and 11.1.2). Write \(b^r\in Z\).
+The corresponding letter of \(Y\) has order \(2d/r\). Here nontrivial means
+that neither factor consists just of the letters of its alphabet.
+
+\nextpage{Indecomposability and letter orders}
+There are words \(v,b^{2q}v\in X^*\). Indeed, in the original
+automaton \(b^4,b^6\) reach \(A_1,C_1\), and \(h_7\) sends both
+to \(A_2\). Append \(b^{4k-8}\) and repeat each letter \(q\) times.
+There is no occurrence of \(W\). By divisibility of letter orders, if \(d(Z)=d\),
+then \(r=d\) or \(2d\). The former contradicts (1) since
+\(X^*\subseteq Z^*\) and \(2q<d\).
+If \(Y\) has degree \(d\), then \(r=1\) or 2, and \(r=2\) contradicts
+(1) in \(Y^*\) after parsing the two words over \(Z\). Their
+parsings differ by \(q<d\) initial copies of the letter for \(b^2\).
+
+Take an internal vertex of greatest depth in the tree of \(Y\).
+All its children are leaves. Thus its label expands to a nonempty proper
+prefix of a word of \(X\). The words read from there until the first visit to 0 are
+exactly the words of \(Z\).
+No state other than 0 needs \(2d\) copies of \(b\) to return. Indeed in
+the original automaton only 0 goes to position 1 on \(b\),
+by (2) and the table on \(A_0\). In the expanded one sampling shortens
+the wait from any positive phase. An effective change on a run of
+\(b\)'s occurs within \(2q\) letters and leaves at most \(4q\) more.
+This excludes \(r=2d\).
+
+Thus \(r=1\). At a state returning on \(b\), the return time on
+\(a\) alone is odd. For \(q=1\), \(h_j(i)=0\) implies \(i+j\)
+odd by the table, so \(T_i-j\) is odd. For \(q>1\) the phase must
+be \(q-1\), so this time is \(1\bmod q\). This order of \(a\)
+in \(Z\) divides \(4d/d=4\), since \(Y\) has degree \(d\). It is one,
+making \(Z\) the alphabet, a contradiction.\qedsq
+
+\section{Equality for both letters}\label{equality}
+Section~\ref{four} gives \(m\ge 2d\) for every letter in a counterexample.
+The codes just constructed attain equality for \(b\) alone. Can both
+letters have order \(2d\)? Here is a binary example with \(d=10\). The \href{https://github.com/egilburg/aimath/blob/full_cycles_in_prefix_codes-r2/full_cycles_in_prefix_codes/automata/alternating10.csv}{table} gives
+the successors of states 0 through 73 in order, two digits per state.
+The initial and only terminal state is 0.
 \begin{center}
-\renewcommand{\arraystretch}{1.18}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Rule & \textbf{Codewords} & \textbf{Maximum length} & \textbf{States for \(X^*\)}\\
-\midrule
-\(\Hrule\), based on \(r\) & \(471\,790\)&28&58\\
-\(\Srule\), based on \(s\) & \(549\,550\)&32&50\\
-\bottomrule
+\footnotesize\ttfamily
+\begin{tabular}{@{}l@{\quad}l@{}}
+\(a\colon\ 0\text{--}36\)&01\,03\,05\,07\,09\,09\,12\,14\,15\,17\,19\,21\,05\,05\,24\,24\,26\,28\,30\,31\,33\,35\,09\,26\,17\,19\,17\,40\,41\,42\,44\,45\,46\,47\,40\,44\,40\\
+\(a\colon\ 37\text{--}73\)&50\,51\,53\,35\,55\,55\,56\,57\,58\,59\,31\,53\,50\,45\,62\,19\,44\,66\,44\,44\,37\,46\,68\,00\,46\,35\,69\,56\,59\,31\,69\,72\,45\,19\,50\,00\,46\\
+\(b\colon\ 0\text{--}36\)&02\,04\,06\,08\,10\,11\,13\,04\,16\,18\,20\,20\,22\,23\,25\,11\,27\,29\,27\,32\,34\,25\,36\,36\,37\,38\,39\,38\,18\,43\,37\,37\,45\,48\,49\,46\,20\\
+\(b\colon\ 37\text{--}73\)&32\,52\,27\,54\,11\,25\,10\,57\,58\,60\,25\,61\,61\,46\,63\,64\,65\,38\,18\,67\,37\,46\,00\,68\,38\,32\,70\,70\,32\,71\,32\,72\,73\,45\,45\,00\,60\\
 \end{tabular}
 \end{center}
+All states are accessible. Deleting 0 leaves an acyclic graph (the longest path has 26 edges). Thus the labels of
+nonempty paths from 0 to 0 without an intermediate visit to 0 form
+a finite complete prefix code, hence a maximal code. Both \(a\)
+and \(b\) first return after 20 steps.
 
-The state counts are for the minimal complete deterministic automata of
-these particular languages. We do not claim that 50 is a minimum over
-counterexamples. For \(\Srule\) a word attaining length 32 is
+Put \(D=Q\cdot bbababa\). Starting
+with \(D\) in increasing order, apply each letter to each new set,
+keeping the first ordering obtained. One finds 22 sets, all of size
+ten. Every repeated set has the same ordering up to an even permutation.
+No word can therefore reduce \(D\) further,
+and every word taking \(D\) onto itself induces an even permutation. Thus \(d=10\) and \(G(X)\subseteq\Alt_{10}\).
+On \(D\) the words \(ba\) and \((aabbababa)^7\) induce respectively
 \[
-   aaaa\mid aaaa\mid bbab\mid ba\mid bbaa\mid aaaa\mid ab\mid aaaa\mid aaaa.
+ (0\ 5\ 21\ 19\ 46)(1\ 9\ 30\ 50\ 59),\qquad (5\ 46\ 30).
 \]
-Its successive positions are \(1,2,2,2,3,3,3,4,0\).
+Conjugating the second by powers of the first gives five triples
+connecting all ten points. Thus \(G(X)=\Alt_{10}\) by the elementary
+observation in Section~\ref{break}.
 
-\subsection{Reproducing the counts}
-Cut the decoder at each return to the root, replacing the return by
-a leaf. There are no cycles before return. For a leaf put \(P=1\) and
-give it label 0. For each internal node \(q\), with ordered children
-\(u,v\) for \(a,b\), compute
-\[
-   P_q(t)=t(P_u(t)+P_v(t)),\qquad
-   \ell(q)=\operatorname{index}\bigl(\ell(u),\ell(v)\bigr).
-\]
-Assign a fresh positive index to each new ordered pair and reuse it on
-every occurrence. Evaluate once per decoder state, children first.
-At the root \(P(1)\) counts the codewords and \(\deg P\) is the maximum
-length. The numbers of words of maximum length are \(51\,200\) and
-\(8\,192\), respectively.
+\subsection{Further questions}
+Can a finite maximal prefix code realize \(\Alt_d\)
+in its natural action for \(d=2^r\ge8\)?
 
-The number of different positive indices is the last column of the table.
-Indeed, at a nonroot state the first returns are exactly the prefix-minimal
-accepted continuations. These determine the labeled tree, and after a
-return the decoder starts afresh. Thus two such states have the same
-right language exactly when their indices agree. Only the root accepts
-the empty word, and its tree is taller than every proper subtree.
+All the counterexamples constructed here give subgroups of \(\Alt_d\). In any degree \(d\), can
+a finite maximal prefix code have a primitive group containing an odd
+permutation but no \(d\)-cycle?
 
-\section{What can be made smaller?}\label{sec6}
-Vary \(k\ge1\), but keep \(R\), the counter modulo \(k\), and exactly
-the memory described in Section~\ref{sec4}.
-For each ordered pair \(r,s\), allow \emph{any} permutation fixing zero
-before the increment. Keep the same rule at zero, in particular forgetting the previous token.
-Require a trim decoder and bounded first returns.
-
-\hypertarget{th2}{\lead{Theorem 2.}} In this family the least degree of a counterexample
-is ten. At that degree the least possible maximum word length is 28.
-
-The proof has two parts. First, counterexamples with at most five
-positions per block would have to act by even permutations. Next,
-the parity equations force a pair of long tokens whose transitions
-delay the first return. Only this second part uses a small finite
-calculation. Our argument does not determine the least degree for arbitrary finite maximal prefix codes.
-
-\nextpage{The two block projections}
-\subsection{Reduction to a question of sign}
-We first show that for \(k=3,4,5\), if the group in Section~\ref{sec6} has no
-\(2k\)-cycle, all its elements are even. This implication is special
-to the family. The converse holds in any even degree.
-
-\subsection{Repeat transitions and paths}
-In the block for a token \(r\), reading \(r\) again acts by a \(k\)-cycle.
-Any orbit missing zero would allow arbitrarily long paths avoiding the
-root, by accessibility. Relabel the positions separately for each \(r\)
-in order along this cycle starting at zero. This fixes both zero and one.
-Write \(U_{rs}\) for the transition on completing \(s\) after \(r\).
-Now \(U_{rr}=c\) and \(U_{rs}(0)=1\). The two-block description of \(D\) still applies. In particular the degree is \(2k\).
-
-Let \(K\) be the subgroup preserving both blocks of \(D\) individually and let \(L\) be its projection
-on the first. The projections are conjugate by \(z\).
-Reading \((ba)^3\) and \((ba)^4\) gives \((c,c)\) by taking a quotient.
-For any token path \(U\) from \(ba\) to \(r\), compare following it by
-\((ba)^3\) with inserting one repeat of \(r\) before that ending.
-Both words have even length and end in \(z\). Their actions on the first block are \(VU\)
-and \(VcU\), with the common ending acting by \(V\). Thus
-\[
-               (VU)^{-1}VcU=U^{-1}cU\in L.
-\]
-
-\subsection{Small projections}
-For \(k=3\), a proper \(L\) contains only even permutations.
-Every path \(ba\to r\to s\to ba\) is even, as we can append \((ba)^3\).
-Setting \(s=r\) shows that the two edges
-between \(ba\) and \(r\) have equal signs. Comparing the two orientations
-of the triangle then gives equal signs for \(U_{rs}\) and \(U_{sr}\). The only
-alternative to \(c\) is \((0\ 1)\), fixing 2. Using it both ways allows
-an endless pause at 2 after two copies of \(r\). Hence all edges use \(c\).
-
-For \(k=4\), a proper \(L\) containing \(c\) is cyclic of order four
-or dihedral of order eight. Indeed its order divides 24, and the only
-index-two subgroup is \(\Alt_4\). For \(k=5\), either \(L\) normalizes
-\(\langle c\rangle\) or it contains all six Sylow 5-subgroups of
-\(\Sym_5\), by Sylow's theorem. Indeed the number divides 24 and is one modulo five. In the latter case it contains
-\(\Alt_5\), since the 5-cycles generate this simple group.
-
-In the cyclic and dihedral cases for four, and the normalizer case
-for five, \(\langle c\rangle\) is the unique cyclic subgroup of order
-\(k\) in \(L\). Thus every path \(U\) normalizes it. Extending a path
-by one edge shows that each edge does too. Consequently every transition
-has the form \(j\mapsto aj+1\bmod k\), with \(a\) a unit.
-
-For four the nonidentity multiplier is \(-1\). It sends 3 to 2, and either reverse transition
-returns 2 to 3. For five, multipliers \(2,3,4\) give descents
-\(3\to2,4\to3,4\to2\), respectively. Reach a descent by repeating
-its source token. If the reverse edge has a descent, ordinary repeats
-can advance to its source, and similarly on the way back. If the
-reverse edge is an increment it lands no higher than the starting
-position, which we regain by repeating the original token as necessary. In either case we can avoid zero forever, a contradiction.
-
-With only increments, \(aaab\cdot z\) completes \(aaab,ab,ab\) on
-one side and \(aaaa,ba,ba,ba\) on the other. Its square advances by
-seven on both blocks, giving a full cycle for \(k\le5\). This also
-settles \(k=1,2\), when increments are automatic.
-
-\nextpage{When the projections are large}
-\subsection{Large projections}
-We are left with \(L=\Sym_k\) or \(L=\Alt_5\).
-The elements of \(K\) acting trivially on the second block induce a
-normal subgroup \(N\) of \(L\) on the first. Its counterpart on the other
-side is conjugate to it. If \(N\) contains \(\Alt_k\), then
-\(K\) contains \(\Alt_k\times\Alt_k\). Any odd element supplies
-an odd block exchange, since \(z\) exchanges the blocks and we can use
-\(z\) itself if it is odd. For such an exchange the composite of the two
-internal maps has sign \((-1)^{k-1}\), the sign of a \(k\)-cycle.
-Multiplying the exchange by an even permutation of one block lets us
-make the composite a \(k\)-cycle, giving a \(2k\)-cycle as required.
-
-Suppose instead \(N\) does not contain \(\Alt_k\).
-The possibilities are \(N=1\) for \(k=3,5\) and \(N\le V_4\) for \(k=4\),
-where \(V_4\) consists of the identity and the three double transpositions.
-For three and four this follows immediately by listing conjugacy
-classes. For five use simplicity of \(\Alt_5\). A normal subgroup of
-\(\Sym_5\) meeting \(\Alt_5\) trivially has order at most two and so,
-if nontrivial, would be central.
-
-\subsection{Odd block size}
-For \(k=3,5\) both projections are faithful. A point stabilizer on the
-first block fixes exactly one point on the second. For three it has
-order two. For five its order is 12 or 24, excluding transitivity and
-two fixed points. Orbits of sizes two and three would allow at most
-6 elements in \(\Alt_5\), or 12 in \(\Sym_5\).
-Thus there is exactly one \(K\)-equivariant matching of the blocks.
-Since \(K\) is normal, the whole group preserves these pairs.
-
-Let \(J\) interchange the partners in every pair. We show \(J\in G(X)\).
-Use right action notation for words. For large \(m\), reading \(a^m\)
-puts every state on the unique cycle of the letter \(a\), since every
-cycle must pass through the root. Choose partners \(x,y\) in \(D\) and
-\(\delta\ge0\) with \(xa^{m+\delta}=ya^m\).
-Every \(a^{m+i}z\) preserves partners. Thus for \(t=xa^{m+i}\) we have
-\(J(tz)=ta^\delta z\). As \(i\) varies this holds on the entire cycle. Hence for every \(q\in D\), taking \(t=qa^m\) gives
-\[
-               J(qa^m z)=qa^{m+\delta}z.
-\]
-Following \(a^m z\) on \(D\) by \(J\) therefore gives \(a^{m+\delta}z\).
-Taking the quotient puts \(J\) in the group. Every group element respects the matching. Thus \(J\) commutes with
-\((c,c)\), so their product is a full cycle for odd \(k\). Indeed the product exchanges the blocks while its
-square is a \(k\)-cycle on each.
-
-\subsection{Block size four}
-On each block act on the three partitions into pairs. The kernel of
-this action of \(\Sym_4\) is \(V_4\). The image of \(K\) on the two
-triples is the graph of an automorphism of \(\Sym_3\). Indeed the paired
-coordinates of \(K\) identify their quotients by the two copies of \(N\).
-If \(N=1\) this identification preserves the unique normal subgroup of
-order four. If \(N=V_4\) the quotients already act on the triples.
-
-Relabel so this graph is diagonal, since every automorphism of \(\Sym_3\)
-is inner. An exchange normalizing the diagonal acts by the same map both ways.
-Indeed, conjugating any diagonal element by the exchange gives equal
-components, so the quotient of its two maps centralizes \(\Sym_3\)
-and is trivial. Sign on four points equals sign on
-the three partitions, as is seen on transpositions. Hence both block
-preservers and exchanges are even. This completes the sign reduction.
-
-\nextpage{The lower bound on length}
-\subsection{The decisive transitions}
-For \(k=4\) there is always an odd element. Multiply the signs of the
-four words \(a^i z\), \(3\le i\le6\), acting on \(D\). The block
-exchanges are even. The two lists of completed tokens for \(i\) come
-from parsing \(a^i z\) and \(a^{i+1}z\) from scratch. Each begins with
-\(u=aaaa\), so the incoming edges from \(ba\) and \(ab\) each occur four
-times. The intermediate lists cancel in pairs. The extreme lists
-\((u,ba,ba)\) and \((u,u,ba,ba)\) leave only \(U_{uu}=c\), an odd
-permutation. This excludes \(k=4\) by the sign reduction.
-
-For \(k=3,5\), assume every group element is even. We show that
-\emph{two distinct long tokens have odd transitions in both directions}.
-Here is the finite calculation, with its reduction specified for reproduction.
-Number the tokens from 0 to 9 in the order
-\[
-       aaaa,\ aaab,\ aaba,\ aabb,\ ab,\ ba,\ bbaa,\ bbab,\ bbba,\ bbbb.
-\]
-Let \(e_{ij}\) be the sign exponent of \(U_{ij}\), using token indices.
-Work modulo two, with \(e_{ii}=0\). For each word \(w=pz\), \(|p|\le8\),
-the two readings together give
-\[
-             \sum_{\text{completed transitions }i\to j} e_{ij}=|w|\pmod2 .
-\]
-To form a row, start with constant \(|w|\bmod2\). Parse \(w\) with
-previous token 5 and \(aw\) with previous token 4. Toggle \(e_{ij}\)
-at each completed transition with \(i\ne j\), dropping the final
-incomplete token. Reduce the 511 rows by binary elimination with the
-lexicographically largest remaining variable as pivot. The resulting rank is~77.
-
-Put \(d_{ij}=e_{ij}+e_{ji}\), \(u=d_{03}\), \(u'=d_{96}\), \(v=d_{36}\).
-Reduction gives \(u+u'=v\) and the following identities. Each row goes
-round a circuit including its closing edge. To check an entry, add
-its displayed value to the corresponding edge sum and reduce by the
-same pivots. The remainder is zero in each case.
-\begin{center}
-\begin{tabular}{@{}ccc@{}}
-\toprule
-Circuit & Successive \(d_{ij}\) & Sum of directed \(e_{ij}\)\\
-\midrule
-\(0\,3\,7\,6\) & \(u,1+u',0,u\) & \(v\)\\
-\(1\,3\,6\,8\) & \(0,v,0,v\) & \(1+v\)\\
-\(9\,6\,2\,3\) & \(u',1+u,0,u'\) & \(v\)\\
-\bottomrule
-\end{tabular}
-\end{center}
-If \(v=0\) take the middle circuit. If \(v=1\) choose the first for
-\(u=0\) and the last for \(u'=0\). The chosen circuit has all differences
-zero and odd sum, proving the assertion.
-
-For \(k=3\) both odd edges fix 2. Repeat the first token twice and then alternate the two forever, contradicting bounded return.
-
-
-For \(k=5\) each odd edge sends some \(j>0\) to \(0<t\le j\), since
-otherwise it is the increment. Indeed, 0 goes to 1, and if all nonzero images of positive positions strictly increase, 2 must come from 1, 3 from 2 and 4 from 3. A strict descent gives a first return
-\(r^j s^{1+5-t}\) of at least seven long tokens. Otherwise the two
-edges have pauses at distinct positions \(j<\ell\), interchanging \(r,s\)
-if needed. Equal positions would allow endless alternation. Now
-\(r^j s^{1+\ell-j} r^{1+5-\ell}\) is a first return of seven long tokens.
-This proves the bound 28 and finishes \hyperlink{th2}{Theorem~2}.\qedsq
-
-\subsection{Reference}
+\lead{Reference.}
 \hypertarget{bpr}{[1]} J.~Berstel, D.~Perrin and C.~Reutenauer.
 \emph{Codes and Automata}. Cambridge University Press, 2010.
 \href{https://doi.org/10.1017/CBO9781139195768}{doi:10.1017/CBO9781139195768}.

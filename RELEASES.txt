@@ -695,3 +695,13 @@ and the two minimal deterministic automata for the stars.
 PDF: https://github.com/egilburg/aimath/blob/full_cycles_in_prefix_codes-r1/full_cycles_in_prefix_codes/full_cycles_in_prefix_codes.pdf
 Automata: https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r1/full_cycles_in_prefix_codes/automata
 Edition archive: https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r1/full_cycles_in_prefix_codes
+
+31 December 2026 — full_cycles_in_prefix_codes-r2
+Full cycles in the groups of finite maximal codes
+Six is the least degree of failure among all finite maximal codes.
+The report classifies the failures in degree six for prefix codes,
+constructs alternating groups and proves a sharp bound on letter orders.
+Five automata are included.
+PDF: https://github.com/egilburg/aimath/blob/full_cycles_in_prefix_codes-r2/full_cycles_in_prefix_codes/full_cycles_in_prefix_codes.pdf
+Automata: https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r2/full_cycles_in_prefix_codes/automata
+Edition archive: https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r2/full_cycles_in_prefix_codes

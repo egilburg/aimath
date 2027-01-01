@@ -1,211 +1,186 @@
-"""Reproduce the tables and length certificate. Python 3.11+, no dependencies."""
-
-from collections import Counter, deque
-from fractions import Fraction
+"""Independent degree-six verification. Run python3 verify.py."""
+import csv
+import hashlib
+from collections import Counter
 from functools import cache
 from itertools import combinations, product
 from pathlib import Path
 
-A = "ab"
-R = "aaaa aaab aaba aabb ab ba bbaa bbab bbba bbbb".split()
-root = (0, "", "")
-z = "ababa"
+if not __debug__:
+    raise RuntimeError('Run with assertions enabled')
 
 
-def swap(r, s):
-    """The four rows in the report."""
-    if r[-2:] in ("ab", "ba"):
-        return len(s) == 2 and s != r[-2:]
-    if len(s) == 2:
-        return r in ("aaaa", "bbbb")
-    return r[0] != s[0]
+def load(name):
+    file = Path(__file__).resolve().parent / 'automata' / (name + '.csv')
+    print(name, hashlib.sha256(file.read_bytes()).hexdigest())
+    with file.open() as f:
+        rows = csv.reader(f)
+        assert next(rows) == ['state', 'a', 'b']
+        p = []
+        for q, a, b in rows:
+            assert int(q) == len(p)
+            p.append((int(a), int(b)))
+    assert set(x for row in p for x in row) == set(range(len(p)))
+    return p
 
 
-def exponent(r, s):
-    def T(t):
-        return t in ("aaaa", "aabb")
-
-    e = T(r) ^ T(s)
-    u, v = r[-2:]
-    for i in range(0, len(s), 2):
-        x, y = s[i : i + 2]
-        e ^= True ^ (u == x == "a") ^ (v == y == "a")
-        u, v = x, y
-    return e
-
-
-def step(rule, q, x):
-    j, r, p = q
-    s = p + x
-    if s not in R:
-        assert any(t.startswith(s) for t in R)
-        return j, r, s
-    if j and swap(r, s):
-        h = 1 + (r[0] == "b" if rule == "H" else s[0] == "a")
-        j += (j == h) - (j == h + 1)
-    return root if j == 4 else (j + 1, s, "")
-
-
-def automaton(rule):
-    nodes, visiting = {}, set()
-
+def structure(p, size):
+    # Positive-length first returns, counting separately even for parallel edges.
+    pending = set()
+    @cache
+    def first(q):
+        assert q not in pending
+        pending.add(q)
+        answer = Counter()
+        for v in p[q]:
+            if not v:
+                answer[1] += 1
+            else:
+                answer.update({k + 1: n for k, n in first(v).items()})
+        pending.remove(q)
+        return answer
+    lengths = first(0)
+    assert (first.cache_info().currsize, sum(lengths.values()), min(lengths), max(lengths)) == (len(p), size, 8, 36)
+    assert sum(n << (36 - k) for k, n in lengths.items()) == 2**36
+    # Nonzero states have different first-hit languages iff their finite labeled
+    # binary trees with stop leaves differ. Tree IDs give separating suffixes.
+    signatures = {}
     @cache
     def tree(q):
-        assert q not in visiting, "cycle before a first return"
-        visiting.add(q)
-        counts, children = Counter(), []
-        for x in A:
-            nxt = step(rule, q, x)
-            if nxt == root:
-                counts[1] += 1
-                children.append(0)
-            else:
-                child, hist = tree(nxt)
-                children.append(child)
-                for n, m in hist.items():
-                    counts[n + 1] += m
-        visiting.remove(q)
-        return nodes.setdefault(tuple(children), len(nodes) + 1), counts
-
-    start, hist = tree(root)
-    assert tree.cache_info().currsize == 369
-    assert sum(Fraction(m, 2**n) for n, m in hist.items()) == 1
-    # Redirect leaves to the root. Number states breadth first, a before b.
-    edges = {i: (a or start, b or start) for (a, b), i in nodes.items()}
-    order, label, table = [start], {start: 0}, []
-    for q in order:
-        for dest in edges[q]:
-            if dest not in label:
-                label[dest] = len(order)
-                order.append(dest)
-        table.append(tuple(label[t] for t in edges[q]))
-    assert len(order) == len(nodes)
-    lines = ["state,a,b"] + [f"{j},{a},{b}" for j, (a, b) in enumerate(table)]
-    Path(f"{rule}.csv").write_bytes(("\n".join(lines) + "\n").encode("ascii"))
-    print(rule, "words, longest, states:", sum(hist.values()), max(hist), len(table))
-    print("lengths:", sorted(hist.items()))
-
-    @cache
-    def longest(q):
-        return max(
-            (x + (longest(t) if t else "") for x, t in zip(A, table[q])), key=len
-        )
-
-    print("a longest word:", longest(0))
-    if rule == "H":
-        q = 0
-        for i, x in enumerate("a" * 8 + "b" * 8 + "a" * 12, 1):
-            q = table[q][A.index(x)]
-            assert (q == 0) == (i == 28)
-
-    # Check rank and parity independently on the reduced automaton.
-    def image(T, w):
-        for x in w:
-            T = sorted({table[j][A.index(x)] for j in T})
-        return tuple(T)
-
-    start_image = image(range(len(table)), z)
-    assert len(start_image) == 10
-    parity, todo = {start_image: 0}, deque([start_image])
-    while todo:
-        U = todo.popleft()
-        for x in (0, 1):
-            targets = [table[q][x] for q in U]
-            assert len(set(targets)) == 10
-            V = tuple(sorted(targets))
-            inversions = sum(a > b for a, b in combinations(targets, 2))
-            sign = parity[U] ^ (inversions % 2)
-            if V not in parity:
-                todo.append(V)
-                parity[V] = sign
-            assert parity[V] == sign
-    print("marker rank, reachable images:", len(start_image), len(parity))
-    return sum(hist.values()), max(hist), len(table)
+        key = tuple(tree(v) if v else 0 for v in p[q])
+        return signatures.setdefault(key, len(signatures) + 1)
+    assert len({tree(q) for q in range(1, len(p))}) == len(p) - 1
+    print(' minimal states', len(p), 'first returns', sum(lengths.values()), 'min/max', min(lengths), max(lengths))
 
 
-def readings(w):
-    for r, t in (("ba", w), ("ab", "a" + w)):
-        while len(t) >= 2:
-            n = 2 if t[0] != t[1] else 4
-            s, t = t[:n], t[n:]
-            assert s in R
-            yield r, s
-            r = s
-        assert (r, t) in (("ba", ""), ("ab", "a"))
+def image(p, line, word):
+    for ch in word:
+        line = tuple(p[q]['ab'.index(ch)] for q in line)
+    return line
 
 
-def lower_bound():
-    # Coefficient of the constant occupies bit zero. Pivot on highest variable.
-    variable = {
-        e: 1 << j for j, e in enumerate(((r, s) for r in R for s in R if r != s), 1)
-    }
-    basis = {}
-    for n in range(9):
-        for prefix in product(A, repeat=n):
-            w = "".join(prefix) + z
-            row = len(w) % 2
-            for edge in readings(w):
-                row ^= variable.get(edge, 0)
-            while row:
-                pivot = row.bit_length() - 1
-                assert pivot > 0
-                if pivot not in basis:
-                    basis[pivot] = row
-                    break
-                row ^= basis[pivot]
+def exhaustive(p, target_order, even_count):
+    # Every reachable ordered tuple records one restriction, without quotienting
+    # by any possible relabeling or using a list of putative generator words.
+    start = tuple(sorted(set(image(p, range(len(p)), 'baaaaab'))))
+    assert len(start) == 6
+    first_words = [''.join(w) for k in range(8) for w in product('ab', repeat=k)
+                   if len(set(image(p, range(len(p)), w))) <= 6]
+    assert first_words == ['baaaaab']
+    print(' shortest minimum-rank words', first_words)
+    frontier = [start]
+    seen = {start}
+    for line in frontier:
+        assert len(set(line)) == 6
+        for j in (0, 1):
+            dest = tuple(p[q][j] for q in line)
+            if dest not in seen:
+                seen.add(dest)
+                frontier.append(dest)
+    loops = [line for line in frontier if set(line) == set(start)]
+    even = sum(sum(a > b for a, b in combinations(line, 2)) % 2 == 0 for line in loops)
+    unord = len({frozenset(t) for t in frontier})
+    assert (len(seen), unord, len(loops), even) == (40 * target_order, 40, target_order, even_count)
+    assert {line[0] for line in loops} == set(start)
+    blocks = []
+    for i in (1, 2):
+        for rest in combinations(range(1, 6), i):
+            positions = (0,) + rest
+            block = {start[j] for j in positions}
+            if all(len(block.intersection(line[j] for j in positions)) in (0, i + 1) for line in loops):
+                blocks.append(sorted(block))
+    assert blocks == ([[0, 11, 40]] if target_order == 36 else [])
+    print(' start', start, 'ordered', len(frontier), 'unordered', unord, 'group', len(loops), 'even', even, 'proper non-singleton blocks at 0', blocks)
 
-    def reduce_row(row):
-        while row:
-            pivot = row.bit_length() - 1
-            if pivot not in basis:
-                return row
-            row ^= basis[pivot]
-        return row
 
-    def e(i, j):
-        return variable.get((R[i], R[j]), 0)
+def compact(p, delta):
+    # A separate certificate evaluated only on Qb and certain paths from Qb.
+    b = [0]
+    while p[b[-1]][1]:
+        v = p[b[-1]][1]
+        assert v not in b
+        b.append(v)
+    assert len(b) == 12 and set(b) == {row[1] for row in p}
+    assert image(p, b, 'a'*14) == image(p, b[4:] + b[:4], 'a'*6)
+    h = [tuple(b.index(v) for v in image(p, b, 'a'*k + 'b')) for k in range(14)]
+    H = tuple(int(ch, 12) for ch in '3AB07678B234')
+    def expr(*factors):
+        s = tuple(range(12))
+        for r in factors:
+            s = tuple(H[j] if r == 'H' else (j + r) % 12 for j in s)
+        return s
+    assert h[:5] == [expr(t) for t in range(1, 5)] + [H]
+    assert h[6:9] == [expr('H', 2, 'H', 'H', 8), expr('H', 11, 'H', 'H'), expr(7, 'H', 3, 'H', 1)]
+    assert h[9:12] == [expr(t) for t in (6, 7, 8)]
+    assert h[12:14] == [expr(4, 'H', 7, 'H'), expr(4, 'H', 8, 'H')]
+    change = dict(zip(delta, delta[1:] + delta[:1]))
+    assert h[5] == tuple(change.get(v, v) for v in h[7])
+    charts = [tuple((x + j) % 12 for x in [0, 3, 4, 7, 8, 11]) for j in range(4)]
+    assert set(h[5]) == set(h[7]) == set(charts[0])
+    def induced(f):
+        ans = []
+        for s in charts:
+            y = tuple(f[x] for x in s)
+            j = [set(t) for t in charts].index(set(y))
+            perm = tuple(charts[j].index(v) for v in y)
+            assert len(set(perm)) == 6
+            assert sum(x > y for x, y in combinations(perm, 2)) % 2 == 0
+            assert len({v % 2 for v in perm[::2]}) == 1
+            ans.append((j, ''.join(map(str, perm))))
+        return ans
+    assert induced(h[0]) == [(1, '012345'), (2, '012345'), (3, '012345'), (0, '234501')]
+    assert induced(H) == [(0, '103452'), (3, '321450'), (3, '412503'), (0, '034125')]
+    print(' h_0 to h_13 and recurrence verified, extra cycle', delta, 'on b-cycle', b)
 
-    def d(i, j):
-        return e(i, j) ^ e(j, i)
 
-    u, other, v = d(0, 3), d(9, 6), d(3, 6)
-    assert reduce_row(u ^ other ^ v) == 0
-    for circuit, differences, total in [
-        ([0, 3, 7, 6], [u, 1 ^ other, 0, u], v),
-        ([1, 3, 6, 8], [0, v, 0, v], 1 ^ v),
-        ([9, 6, 2, 3], [other, 1 ^ u, 0, other], v),
+def composition(p, eligible):
+    # Candidate q passes exactly when all first returns parse into R_q words.
+    def viable(q):
+        frontier = [(0, q)]
+        seen = {(0, q)}
+        for i, j in frontier:
+            for v, w in zip(p[i], p[j]):
+                if v == 0:
+                    if w != 0:
+                        return False
+                elif (v, w or q) not in seen:
+                    frontier.append((v, w or q))
+                    seen.add((v, w or q))
+        return True
+    viable_states = [q for q in range(len(p)) if viable(q)]
+    assert viable_states == eligible
+    print(' all passing inner states', viable_states)
+    if len(eligible) > 2:
+        return
+    def hits(q, word):
+        v = q
+        times = []
+        for k, c in enumerate(word, 1):
+            v = p[v or q]['ab'.index(c)]
+            if v == 0:
+                times.append(k)
+        return times, v
+    candidates = {q for q in range(1, len(p)) if p[q] != (0, 0)}
+    for w in ['baaaabaa', 'bbbbaaaaabbbaaa']:
+        assert hits(0, w) == ([len(w)], 0)
+        if len(w) == 15:
+            print(' second word end states', [hits(q, w)[1] for q in sorted(candidates)])
+        candidates = {q for q in candidates if len(w) in hits(q, w)[0]}
+        print(' after', w, 'remaining nontrivial candidates', sorted(candidates))
+    assert not candidates
+
+
+def run():
+    for name, count, ord_, even, delta, eligible in [
+        ('base', 37990, 36, 36, (), [0, 28, 36, 40]),
+        ('simple', 48406, 360, 360, (7, 11, 8), [0, 35]),
+        ('symm', 41126, 720, 360, (7, 8), [0, 36]),
     ]:
-        for i, j, target in zip(circuit, circuit[1:] + circuit[:1], differences):
-            assert reduce_row(d(i, j) ^ target) == 0
-            total ^= e(i, j)
-        assert reduce_row(total) == 0
-        print("checked circuit:", circuit)
-    # Cross-check the circuit deduction by enumerating all free-variable choices.
-    free = sorted(set(range(1, 91)) - basis.keys())
-    pairs = list(combinations([t for t in R if len(t) == 4], 2))
-    hist = Counter()
-    for bits in product((0, 1), repeat=len(free)):
-        sol = 1 + sum(bit << i for i, bit in zip(free, bits))
-        for pivot in sorted(basis):
-            if (basis[pivot] & sol).bit_count() % 2:
-                sol |= 1 << pivot
-        assert all((row & sol).bit_count() % 2 == 0 for row in basis.values())
-        hist[
-            sum(
-                bool(sol & variable[r, s]) and bool(sol & variable[s, r])
-                for r, s in pairs
-            )
-        ] += 1
-    print("rank, solutions, minimum:", len(basis), hist.total(), min(hist))
-    assert (len(basis), hist.total(), min(hist)) == (77, 8192, 1)
-    counts = Counter(e for i in range(3, 7) for e in readings("a" * i + z))
-    assert [e for e, n in counts.items() if n % 2] == [("aaaa", "aaaa")]
+        p = load(name)
+        structure(p, count)
+        exhaustive(p, ord_, even)
+        compact(p, delta)
+        composition(p, eligible)
 
-
-if __name__ == "__main__":
-    if not __debug__:
-        raise SystemExit("Run without -O so checks are enabled.")
-    assert all(swap(r, s) == exponent(r, s) for r in R for s in R)
-    assert automaton("H") == (471790, 28, 58)
-    assert automaton("S") == (549550, 32, 50)
-    lower_bound()
+if __name__ == '__main__':
+    run()

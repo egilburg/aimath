@@ -1,45 +1,67 @@
-A finite maximal prefix code whose group has no full cycle
-Revision r1 · 31 December 2026
+Full cycles in the groups of finite maximal codes
+Revision r2 · 31 December 2026
 
-Theorem 1, pages 1–5
-  The group is the natural permutation group on a minimum image of the
-  decoder for X*. Its degree differs from the number of decoder states.
-  The first returns give a prefix code maximal among all codes. The two
-  alignments give rank 2k. The cancellation of signs excludes every
-  2k-cycle for odd k at least 5. The group is the even subgroup preserving
-  the unordered partition into the two blocks. The argument for this
-  infinite family does not require a computation.
+Pages 1–2, Sections 2–3. The question concerns the natural transitive
+action of the Suschkewitch group. We use the flower automaton for
+arbitrary finite maximal codes and the literal automaton for prefix
+codes. Equation (1) explains the role of the suffix condition. The
+cited group and composition results are from Berstel, Perrin and
+Reutenauer, Codes and Automata (2010).
 
-  On page 4 the suffix test characterizes when a pure letter has order
-  greater than the degree. The two examples and a one-rule modification
-  separate that condition from the absence of a full cycle.
+Pages 3–5, Sections 4–7. A single construction gives three binary
+prefix codes in degree 2k for every odd k at least three. For k = 3
+the groups are the even stabilizer of a partition into two triples,
+the alternating group and the symmetric group. The first two have
+no full cycle. The second is primitive. Section 7 proves the bounds
+on group order and transitivity in the degrees constructed.
 
-  At k = 5 the programs verify the H and S automata, their state counts,
-  the number and length distribution of first returns, and the action on
-  ten points. The direct CSV check establishes reachability, pairwise
-  distinguishability, the suffix example and pure-letter orders. Three
-  words generate 14,400 permutations in each case, meeting the upper
-  bound from parity. No orbit of 0 under a single element has length ten.
+Pages 6–8, Section 8. Every finite maximal code of degree four has a
+four-cycle. Equation (3) gives two cyclic factorizations. Dilation
+preserves the test for even permutations over the field of four
+elements. The binary digit lemma gives a dilation changing precisely
+two partners, a contradiction. Together with the degree-six examples
+this proves the least degree of failure, with or without primitivity.
+Every letter of a counterexample has order at least twice the degree.
 
-Theorem 2, pages 5–8
-  The two minima apply to the fixed tokens, memory, accessibility and
-  bounded first returns of Section 6, with the allowed counter permutations.
-  The first degree permitting failure is ten. At that degree the least
-  possible maximum word length is 28. There is no assertion that 50
-  states are necessary for every example.
+Pages 8–10, Sections 9–11. Under (4), a primitive group with a
+nontrivial solvable normal subgroup has a full cycle. In degree six
+the two groups without a six-cycle are classified up to relabeling.
+Condition (4) holds for finite maximal prefix codes and whenever some
+letter order divided by the degree is prime. The classification of
+arbitrary groups in degree six is not claimed.
 
-  The group reductions are written arguments. For the finite calculation
-  on page 8, verify.py forms 511 equations on 90 ordered transitions.
-  Binary elimination gives rank 77 and verifies the three circuit
-  identities. A second check traverses all 8,192 solutions of this
-  necessary system. A solution of the equations alone need not give
-  a code. Instructions and expected outputs are in README.txt and
-  this directory.
+Pages 10–12, Sections 12–13. Reading every q-th letter for a power
+of two q and joining copies by a three-cycle gives the alternating
+group in every even degree that is not a power of two. The two
+primitive base examples and the extended alternating construction
+are indecomposable. The question for powers of two from eight on
+remains open in the report.
 
-Review
-  OpenAI Codex (GPT-6) reviewed the arguments and the scope of both
-  theorems on 31 December 2026, including an independent adversarial
-  reading and a separate reconstruction from the tables. No unresolved
-  mathematical defect was found. These are finite checks and a review
-  of a written proof. No Lean proof, expert validation or priority claim
-  is included. See PROVENANCE.json for the verification record.
+Page 12, Section 14. At degree ten both letter orders can equal 20.
+The 74-state table suffices to check this separate example. There are
+22 minimal images. Two explicit permutations give the alternating
+group by Section 7. No minimum degree for simultaneous equality, or
+global minimum of word count, length or state count, is asserted.
+
+Finite checks
+-------------
+generate.py constructs the accessible automata of Sections 4 and 12
+and minimizes them by partition refinement. For Section 14 it also
+provides an independent construction of the printed table by counting
+blocks modulo five and changing three states at the word bbababa.
+check_tables.py verifies reachability, minimality, first-return counts,
+Kraft equality, letter orders, the permutations on pages 5 and 12,
+minimum rank and group order. For each minimum image choose a path
+from the starting image. Compare each chosen path followed by one
+letter to the chosen path to its destination, closing both paths with
+the same word of minimum rank. Taking the quotient cancels this last
+word. Such quotients telescope along any loop. Thus the collected
+permutations generate the group. The stabilizer chain gives its order.
+verify.py independently checks the degree-six triples by enumerating
+all ordered images and actual permutations returning to the starting
+set. It also checks the rules on the b-cycle and tests candidate
+inner factors by their residual languages.
+
+The receipts in verification/PROVENANCE.json distinguish the written
+proof review from the example checks. No human expert signoff, Lean
+verification or priority determination is claimed.
