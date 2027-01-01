@@ -128,3 +128,9 @@ The [project instructions](AGENTS.md) and
 [Lean project and build instructions](finite_group_rank/) ·
 [Claim map](finite_group_rank/verification/CLAIM_MAP.md) ·
 [Report edition r3](https://github.com/egilburg/aimath/tree/finite_group_rank-r3/finite_group_rank)
+
+## Full cycles in the groups of finite maximal codes
+
+[Lean project and build instructions](full_cycles_in_prefix_codes/) ·
+[Claim map](full_cycles_in_prefix_codes/verification/CLAIM_MAP.md) ·
+[Report edition r3](https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r3/full_cycles_in_prefix_codes)

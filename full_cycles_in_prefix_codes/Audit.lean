@@ -1,0 +1,183 @@
+module
+
+public import Solution
+
+@[expose] public section
+
+/-!
+# Full Verification Audit for `FullCyclesInPrefixCodes` (Palomar Package)
+
+Runs `#check` and `#print axioms` on all 14 Palomar Comparator endpoints in `Solution.lean`
+and key internal library theorems spanning Sections 2–14 of
+*Full cycles in the groups of finite maximal codes*.
+
+Expected axioms for every declaration: strictly a subset of
+`{propext, Classical.choice, Quot.sound}`.
+-/
+
+open FullCyclesInPrefixCodes
+
+set_option pp.funBinderTypes true
+
+/-! ## 1. Comparator Headline Endpoints (14) -/
+
+#check @FullCyclesInPrefixCodesPalomar.bifix_letter_order_eq_degree
+#print axioms FullCyclesInPrefixCodesPalomar.bifix_letter_order_eq_degree
+
+#check @FullCyclesInPrefixCodesPalomar.prefix_letter_order_eq_degree_hasFullCycle
+#print axioms FullCyclesInPrefixCodesPalomar.prefix_letter_order_eq_degree_hasFullCycle
+
+#check @FullCyclesInPrefixCodesPalomar.arbitrary_code_letter_order_ge_two_mul_degree
+#print axioms FullCyclesInPrefixCodesPalomar.arbitrary_code_letter_order_ge_two_mul_degree
+
+#check @FullCyclesInPrefixCodesPalomar.base_k3_code_groups
+#print axioms FullCyclesInPrefixCodesPalomar.base_k3_code_groups
+
+#check @FullCyclesInPrefixCodesPalomar.base_family_groups
+#print axioms FullCyclesInPrefixCodesPalomar.base_family_groups
+
+#check @FullCyclesInPrefixCodesPalomar.general_no_full_cycle_bounds
+#print axioms FullCyclesInPrefixCodesPalomar.general_no_full_cycle_bounds
+
+#check @FullCyclesInPrefixCodesPalomar.degree_four_hasFullCycle
+#print axioms FullCyclesInPrefixCodesPalomar.degree_four_hasFullCycle
+
+#check @FullCyclesInPrefixCodesPalomar.least_degree_six
+#print axioms FullCyclesInPrefixCodesPalomar.least_degree_six
+
+#check @FullCyclesInPrefixCodesPalomar.condition_four_criteria
+#print axioms FullCyclesInPrefixCodesPalomar.condition_four_criteria
+
+#check @FullCyclesInPrefixCodesPalomar.primitive_solvable_normal_code_hasFullCycle
+#print axioms FullCyclesInPrefixCodesPalomar.primitive_solvable_normal_code_hasFullCycle
+
+#check @FullCyclesInPrefixCodesPalomar.degree_six_classification_cond4
+#print axioms FullCyclesInPrefixCodesPalomar.degree_six_classification_cond4
+
+#check @FullCyclesInPrefixCodesPalomar.degree_six_prefix_code_classification
+#print axioms FullCyclesInPrefixCodesPalomar.degree_six_prefix_code_classification
+
+#check @FullCyclesInPrefixCodesPalomar.even_non_pow_two_alternating_indecomposable
+#print axioms FullCyclesInPrefixCodesPalomar.even_non_pow_two_alternating_indecomposable
+
+#check @FullCyclesInPrefixCodesPalomar.alt10_simultaneous_equality
+#print axioms FullCyclesInPrefixCodesPalomar.alt10_simultaneous_equality
+
+/-! ## 2. Key Internal Library Declarations (Sections 2–14) -/
+
+#check @FullCyclesInPrefixCodes.flowerAutomaton_trim
+#print axioms FullCyclesInPrefixCodes.flowerAutomaton_trim
+
+#check @FullCyclesInPrefixCodes.flowerAutomaton_recognizes
+#print axioms FullCyclesInPrefixCodes.flowerAutomaton_recognizes
+
+#check @FullCyclesInPrefixCodes.flowerAutomaton_unambiguous
+#print axioms FullCyclesInPrefixCodes.flowerAutomaton_unambiguous
+
+#check @FullCyclesInPrefixCodes.isComplete_of_isMaximalCode
+#print axioms FullCyclesInPrefixCodes.isComplete_of_isMaximalCode
+
+#check @FullCyclesInPrefixCodes.flower_doubleCyclicFactorization
+#print axioms FullCyclesInPrefixCodes.flower_doubleCyclicFactorization
+
+#check @FullCyclesInPrefixCodes.isCodeGroupOf_firstReturns
+#print axioms FullCyclesInPrefixCodes.isCodeGroupOf_firstReturns
+
+#check @FullCyclesInPrefixCodes.firstReturns_isFiniteMaximalPrefixCode
+#print axioms FullCyclesInPrefixCodes.firstReturns_isFiniteMaximalPrefixCode
+
+#check @FullCyclesInPrefixCodes.eq_one_suffix_cond
+#print axioms FullCyclesInPrefixCodes.eq_one_suffix_cond
+
+#check @FullCyclesInPrefixCodes.baseDFA_isFiniteMaximalPrefixCode
+#print axioms FullCyclesInPrefixCodes.baseDFA_isFiniteMaximalPrefixCode
+
+#check @FullCyclesInPrefixCodes.baseDFA_letter_orders
+#print axioms FullCyclesInPrefixCodes.baseDFA_letter_orders
+
+#check @FullCyclesInPrefixCodes.baseDFA_minImage_F
+#print axioms FullCyclesInPrefixCodes.baseDFA_minImage_F
+
+#check @FullCyclesInPrefixCodes.base_group_eq_partition_stab
+#print axioms FullCyclesInPrefixCodes.base_group_eq_partition_stab
+
+#check @FullCyclesInPrefixCodes.base_k3_group_solvable_order_36
+#print axioms FullCyclesInPrefixCodes.base_k3_group_solvable_order_36
+
+#check @FullCyclesInPrefixCodes.simple_group_eq_alternating
+#print axioms FullCyclesInPrefixCodes.simple_group_eq_alternating
+
+#check @FullCyclesInPrefixCodes.symm_group_eq_symmetric
+#print axioms FullCyclesInPrefixCodes.symm_group_eq_symmetric
+
+#check @FullCyclesInPrefixCodes.degree_four_no_doubleCyclicFactorization
+#print axioms FullCyclesInPrefixCodes.degree_four_no_doubleCyclicFactorization
+
+#check @FullCyclesInPrefixCodes.affine_test_mod_vP_succ
+#print axioms FullCyclesInPrefixCodes.affine_test_mod_vP_succ
+
+#check @FullCyclesInPrefixCodes.primitive_solvable_normal_hasFullCycle
+#print axioms FullCyclesInPrefixCodes.primitive_solvable_normal_hasFullCycle
+
+#check @FullCyclesInPrefixCodes.no_three_pairs_of_cond4
+#print axioms FullCyclesInPrefixCodes.no_three_pairs_of_cond4
+
+#check @FullCyclesInPrefixCodes.not_pgl2_5_cond4
+#print axioms FullCyclesInPrefixCodes.not_pgl2_5_cond4
+
+#check @FullCyclesInPrefixCodes.two_triples_eq_evenStabTwoTriples
+#print axioms FullCyclesInPrefixCodes.two_triples_eq_evenStabTwoTriples
+
+#check @FullCyclesInPrefixCodes.primitive_six_no_cycle_eq_alt
+#print axioms FullCyclesInPrefixCodes.primitive_six_no_cycle_eq_alt
+
+#check @FullCyclesInPrefixCodes.degree_six_classification
+#print axioms FullCyclesInPrefixCodes.degree_six_classification
+
+#check @FullCyclesInPrefixCodes.expandedDFA_isFiniteMaximalPrefixCode
+#print axioms FullCyclesInPrefixCodes.expandedDFA_isFiniteMaximalPrefixCode
+
+#check @FullCyclesInPrefixCodes.expandedDFA_letter_orders
+#print axioms FullCyclesInPrefixCodes.expandedDFA_letter_orders
+
+#check @FullCyclesInPrefixCodes.expandedDFA_minImage_E
+#print axioms FullCyclesInPrefixCodes.expandedDFA_minImage_E
+
+#check @FullCyclesInPrefixCodes.expanded_group_eq_alternating
+#print axioms FullCyclesInPrefixCodes.expanded_group_eq_alternating
+
+#check @FullCyclesInPrefixCodes.expanded_isCodeGroupOf
+#print axioms FullCyclesInPrefixCodes.expanded_isCodeGroupOf
+
+#check @FullCyclesInPrefixCodes.prefix_decompose_dichotomy
+#print axioms FullCyclesInPrefixCodes.prefix_decompose_dichotomy
+
+#check @FullCyclesInPrefixCodes.indecomposable_of_witness
+#print axioms FullCyclesInPrefixCodes.indecomposable_of_witness
+
+#check @FullCyclesInPrefixCodes.base_simple_indecomposable
+#print axioms FullCyclesInPrefixCodes.base_simple_indecomposable
+
+#check @FullCyclesInPrefixCodes.base_symm_indecomposable
+#print axioms FullCyclesInPrefixCodes.base_symm_indecomposable
+
+#check @FullCyclesInPrefixCodes.expanded_indecomposable
+#print axioms FullCyclesInPrefixCodes.expanded_indecomposable
+
+#check @FullCyclesInPrefixCodes.alt10DFA_eventuallyReturns
+#print axioms FullCyclesInPrefixCodes.alt10DFA_eventuallyReturns
+
+#check @FullCyclesInPrefixCodes.alt10_accessible
+#print axioms FullCyclesInPrefixCodes.alt10_accessible
+
+#check @FullCyclesInPrefixCodes.alt10_letter_orders
+#print axioms FullCyclesInPrefixCodes.alt10_letter_orders
+
+#check @FullCyclesInPrefixCodes.alt10_isMinImage
+#print axioms FullCyclesInPrefixCodes.alt10_isMinImage
+
+#check @FullCyclesInPrefixCodes.alt10_group_eq_alternating
+#print axioms FullCyclesInPrefixCodes.alt10_group_eq_alternating
+
+#check @FullCyclesInPrefixCodes.alt10_simultaneous_equality
+#print axioms FullCyclesInPrefixCodes.alt10_simultaneous_equality
