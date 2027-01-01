@@ -1,6 +1,6 @@
 Full cycles in the groups of finite maximal codes
-Revision r2 · 31 December 2026
+Revision r3 · 1 January 2027
 
 Please report corrections at https://github.com/egilburg/aimath/issues
-with the edition tag full_cycles_in_prefix_codes-r2, page or filename,
+with the edition tag full_cycles_in_prefix_codes-r3, page or filename,
 the claim in question and a reproducible example where possible.

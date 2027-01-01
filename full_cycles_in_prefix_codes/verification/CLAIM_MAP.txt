@@ -1,12 +1,14 @@
 Full cycles in the groups of finite maximal codes
-Revision r2 · 31 December 2026
+Revision r3 · 1 January 2027
 
 Pages 1–2, Sections 2–3. The question concerns the natural transitive
 action of the Suschkewitch group. We use the flower automaton for
 arbitrary finite maximal codes and the literal automaton for prefix
 codes. Equation (1) explains the role of the suffix condition. The
 cited group and composition results are from Berstel, Perrin and
-Reutenauer, Codes and Automata (2010).
+Reutenauer, Codes and Automata (2010); the Lean formalization proves the
+required composition and degree dichotomy directly without external
+citations.
 
 Pages 3–5, Sections 4–7. A single construction gives three binary
 prefix codes in degree 2k for every odd k at least three. For k = 3
@@ -34,14 +36,28 @@ Pages 10–12, Sections 12–13. Reading every q-th letter for a power
 of two q and joining copies by a three-cycle gives the alternating
 group in every even degree that is not a power of two. The two
 primitive base examples and the extended alternating construction
-are indecomposable. The question for powers of two from eight on
-remains open in the report.
+are indecomposable. Revision r3 makes explicit that d(Y) = d divides
+the letter order s_Y in Y by equation (3), giving (s_Y / d) s = 4 and
+hence s | 4. The question for powers of two from eight on remains open
+in the report.
 
 Page 12, Section 14. At degree ten both letter orders can equal 20.
 The 74-state table suffices to check this separate example. There are
 22 minimal images. Two explicit permutations give the alternating
 group by Section 7. No minimum degree for simultaneous equality, or
 global minimum of word count, length or state count, is asserted.
+
+Formal verification (Lean v4.37.1)
+----------------------------------
+Pinned commit: e3e00a84367ec4d22486c67161e2331d2f88537c
+Proof tree:    https://github.com/egilburg/aimath/tree/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes
+Claim map:     https://github.com/egilburg/aimath/blob/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes/verification/CLAIM_MAP.md
+
+All 14 Comparator headline endpoints (and 39 key internal declarations,
+53 total in Audit.lean) are proved unconditionally with zero sorry
+outside Challenge.lean, using only {propext, Classical.choice,
+Quot.sound}, and accepted by all six independent kernels under
+sandboxed lake comparator --paranoid.
 
 Finite checks
 -------------
@@ -51,17 +67,12 @@ provides an independent construction of the printed table by counting
 blocks modulo five and changing three states at the word bbababa.
 check_tables.py verifies reachability, minimality, first-return counts,
 Kraft equality, letter orders, the permutations on pages 5 and 12,
-minimum rank and group order. For each minimum image choose a path
-from the starting image. Compare each chosen path followed by one
-letter to the chosen path to its destination, closing both paths with
-the same word of minimum rank. Taking the quotient cancels this last
-word. Such quotients telescope along any loop. Thus the collected
-permutations generate the group. The stabilizer chain gives its order.
-verify.py independently checks the degree-six triples by enumerating
-all ordered images and actual permutations returning to the starting
-set. It also checks the rules on the b-cycle and tests candidate
-inner factors by their residual languages.
+minimum rank and group order. verify.py independently checks the
+degree-six triples by enumerating all ordered images and actual
+permutations returning to the starting set. It also checks the rules
+on the b-cycle and tests candidate inner factors by their residual
+languages.
 
-The receipts in verification/PROVENANCE.json distinguish the written
-proof review from the example checks. No human expert signoff, Lean
-verification or priority determination is claimed.
+The receipts in verification/PROVENANCE.json distinguish the Lean
+verification, the written proof review and the example checks. No human
+expert signoff or priority determination is claimed.

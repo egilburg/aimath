@@ -1,11 +1,11 @@
 {
   "publication_id": "full_cycles_in_prefix_codes",
   "title": "Full cycles in the groups of finite maximal codes",
-  "version": "r2",
-  "date": "2026-12-31",
-  "edition_url": "https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r2/full_cycles_in_prefix_codes",
-  "revision": "r2",
-  "checked_on": "2026-12-31",
+  "version": "r3",
+  "date": "2027-01-01",
+  "edition_url": "https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r3/full_cycles_in_prefix_codes",
+  "revision": "r3",
+  "checked_on": "2027-01-01",
   "scope": "A finite maximal binary prefix code can have a primitive group without a full cycle. Six is the least degree of failure among all finite maximal codes. In degree six the only failures for finite maximal prefix codes are the even stabilizer of two triples and the natural alternating group. Both occur over two letters. For finite maximal prefix codes, primitivity with a nontrivial solvable normal subgroup guarantees a full cycle. Both restrictions on the group extend when some letter order divided by the degree is prime. Every even degree other than a power of two admits an indecomposable finite maximal binary prefix code with the natural alternating group. In every counterexample each letter has order at least twice the degree. Both letters attain equality in a binary example of degree ten.",
   "review": [
     {
@@ -48,9 +48,36 @@
       "disposition": "Finite computations verify the examples. No priority determination."
     }
   ],
-  "limits": "The degree-six classification uses condition (4). Unrestricted classification in degree six and realization of the alternating group in degrees that are powers of two from eight onward are unsettled here. No minimum of word count, word length or automaton size, priority, formalization or expert review is claimed.",
+  "limits": "The degree-six classification uses condition (4). Unrestricted classification in degree six and realization of the alternating group in degrees that are powers of two from eight onward are unsettled here. No minimum of word count, word length or automaton size, priority, or expert review is claimed. Lean verification establishes only the encoded propositions from their encoded assumptions in the recorded environment; it does not by itself verify prose, interpretation, literature coverage, novelty, or significance.",
   "expert_review": "None recorded",
-  "formalization": null,
+  "formalization": {
+    "status": "verified-unconditional",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "lean_commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+    "mathlib_rev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "lean_branch_commit": "e3e00a84367ec4d22486c67161e2331d2f88537c",
+    "proof_tree_url": "https://github.com/egilburg/aimath/tree/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes",
+    "claim_map_url": "https://github.com/egilburg/aimath/blob/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes/verification/CLAIM_MAP.md",
+    "audit_url": "https://github.com/egilburg/aimath/blob/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes/Audit.lean",
+    "comparator_endpoints": 14,
+    "audited_declarations": 53,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_outside_challenge": 0,
+    "kernels_accepted": [
+      "Lean paranoid",
+      "lean4lean (34,761 declarations)",
+      "nanoda",
+      "con-leche (34,764 declarations, --verified, 43.1s check, 0.39 GiB peak RSS)",
+      "con-ron (34,764 declarations, --verified)",
+      "Lean default"
+    ],
+    "palomar_source_check": "20 package files and 802 whole-checkout Lean files passed with 0 issues; checkout size 58 MiB (< 500 MiB).",
+    "independent_readback_review": "Completed against r2 TeX source; 0 critical defects; minor docstring/clarification notes applied (including the Section 13 d(Y)=d | s_Y step)."
+  },
   "checks": [
     {
       "tool": "Python 3.12.14, standard library",
@@ -69,6 +96,27 @@
       "date": "2026-12-31",
       "command": "sh build_report.sh 1798750200 full_cycles_in_prefix_codes.tex",
       "outcome": "Two clean builds produced identical PDFs. Checked all twelve pages, links, edition labels, disclosure and mathematical scope."
+    },
+    {
+      "tool": "Lean 4.37.1, Mathlib 58f6e1ab, lake comparator --paranoid (bubblewrap 0.9.0)",
+      "date": "2027-01-01",
+      "commands": [
+        "rm -rf .lake/build && LAKE_ARTIFACT_CACHE=false lake build Challenge",
+        "rm -rf .lake/build && LAKE_ARTIFACT_CACHE=false lake build",
+        "lake env lean -DwarningAsError=true Audit.lean",
+        "LAKE_ARTIFACT_CACHE=false lake comparator --paranoid"
+      ],
+      "outcome": "All four checks exited 0 with 0 errors and 0 warnings outside Challenge.lean (14 intentional Challenge.lean sorry stubs). All 53 audited declarations use only {propext, Classical.choice, Quot.sound}. All six Comparator kernels accepted (Your solution is okay!; wall 765.82s, max RSS 628,152 KB)."
+    },
+    {
+      "tool": "pdfTeX 1.40.25 (two clean builds), Python 3.12.16 standard library",
+      "date": "2027-01-01",
+      "commands": [
+        "TEXINPUTS=\"$PWD:\" TZ=UTC SOURCE_DATE_EPOCH=1798800000 FORCE_SOURCE_DATE=1 pdflatex -interaction=nonstopmode -halt-on-error full_cycles_in_prefix_codes.tex (3 passes, two clean dirs)",
+        "python3 ../check_tables.py (in automata/)",
+        "python3 verify.py"
+      ],
+      "outcome": "Two clean builds produced byte-identical 12-page PDFs (empty Author, 0 pass-2/3 warnings, 0 overfull/underfull boxes, all 10 embedded URIs verified with 0 stale r2 or private refs). Bundled check_tables.py and verify.py both passed."
     }
   ],
   "sha256": {
@@ -80,9 +128,9 @@
     "build_report.sh": "2482ab9c740b59d1f98748d169fdd9b45ecc745a1cd6c8856d4f2c7b0db8f14b",
     "check_tables.py": "88f159852512497d77d492eec3073ea3e450d312f14c3fbf5733d8f19c249e71",
     "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
-    "full_cycles_in_prefix_codes.tex": "bcde20bbd723854651aaed5089e54095633c62cd328f73fe0e63cd5e1d761637",
+    "full_cycles_in_prefix_codes.tex": "c2e37de1b42b73a408ceca12eba08dec4428011bbea4b5db37ff7f8f33204568",
     "generate.py": "6e93af726a6b309b1b07f6c6d84c5e0c6cd9c738d91e1d2657c5c6dd1ae2d7df",
     "verify.py": "c626fe030f6681a09b6dfb02c6f1320d66f5d83663892586d0e27348d5e8dc9e",
-    "full_cycles_in_prefix_codes.pdf": "f8a64827a61798e63c3dfcb18c7e085be445ddb7c02c53e5d6bb14469ecdecc5"
+    "full_cycles_in_prefix_codes.pdf": "6ed5fb0a75c89d9544df20d91e93c3dea4e39aa26af0d5d02c310663822a9167"
   }
 }

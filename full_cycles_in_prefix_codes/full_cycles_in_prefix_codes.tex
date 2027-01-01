@@ -36,7 +36,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\color{muted}Full cycles in groups of finite maximal codes}
 \fancyhead[R]{\small\color{sea}\topic}
-\fancyfoot[L]{\small\color{muted}Revision r2\quad\textbar\quad 31 December 2026}
+\fancyfoot[L]{\small\color{muted}Revision r3\quad\textbar\quad 1 January 2027}
 \fancyfoot[R]{\small\color{sea}\bfseries\thepage\enspace/\enspace\pageref*{LastPage}}
 \renewcommand{\headrule}{\textcolor{line}{\hrule width\headwidth height .45pt}\vskip-.45pt}
 \fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}\fancyfoot[L]{}}
@@ -56,12 +56,25 @@
 \newcommand{\cat}[2]{#1_{#2}}
 \begin{document}
 \thispagestyle{opening}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 {\color{ink}\fontsize{22}{25}\selectfont\bfseries
 Full cycles in the groups\\of finite maximal codes\par}
 Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\par
-{\small\color{muted}\href{https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r2/full_cycles_in_prefix_codes}{Revision r2} \enspace\textperiodcentered\enspace 31 December 2026}\par
-\vspace{5pt}{\color{sea}\hrule height 1.1pt}
+{\small\color{muted}\href{https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r3/full_cycles_in_prefix_codes}{Revision r3} \enspace\textperiodcentered\enspace 1 January 2027}\par
+\vspace{4pt}{\color{sea}\hrule height 1.1pt}
+\begingroup
+\setlength{\parskip}{2.6pt plus .3pt minus .2pt}
+\titlespacing*{\section}{0pt}{6.5pt}{3pt}
+\newcommand{\ReportAIAttribution}{The submitter reports using Astra, Gemini Neon, and Antigravity for mathematical development, cross-checking, and Lean~4.37.1 formalization.}
+\newcommand{\ReportLeanVerified}{}
 \input{disclosure}
+\noindent{\small\lead{Formal verification.} Lean~4.37.1 proof at
+\href{https://github.com/egilburg/aimath/tree/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes}{\texttt{e3e00a84}}:
+\href{https://github.com/egilburg/aimath/blob/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes/Solution.lean}{\texttt{Solution.lean}} (14 targets),
+\href{https://github.com/egilburg/aimath/blob/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes/Audit.lean}{\texttt{Audit.lean}} (53 checks),
+6-kernel \texttt{lake comparator {-}{-}paranoid}; see
+\href{https://github.com/egilburg/aimath/blob/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes/verification/CLAIM_MAP.md}{claim map}
+and \href{https://github.com/egilburg/aimath/blob/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes/README.md}{guide}.\par}
 
 \section*{Abstract}
 Dominique Perrin asked whether the group of a finite maximal code
@@ -108,6 +121,7 @@ full cycle. Why can it not occur as \(G(X)\)? A letter of order \(m\) gives a
 cycle of length \(m\) in the flower automaton of \(X\). We use two
 factorizations of \(\Z/m\Z\) arising from this cycle to show that in
 degree four an odd permutation is unavoidable.
+\endgroup
 
 \nextpage{From the code to its group}
 \section{The group of a code}\label{test}
@@ -389,7 +403,7 @@ permutation. Thus both bounds
 for a group without a full cycle are sharp in every even degree constructed here.
 
 \lead{The three examples in degree six.} The accompanying
-\href{https://github.com/egilburg/aimath/blob/full_cycles_in_prefix_codes-r2/full_cycles_in_prefix_codes/automata.zip}{transition tables}
+\href{https://github.com/egilburg/aimath/blob/full_cycles_in_prefix_codes-r3/full_cycles_in_prefix_codes/automata.zip}{transition tables}
 give, in the same order, minimal automata for \(X_\rho^*\) with
 73, 70 and 73 states. The codes have respectively \(37\,990\),
 \(48\,406\) and \(41\,126\) words. These counts follow by counting
@@ -905,14 +919,15 @@ This excludes \(r=2d\).
 Thus \(r=1\). At a state returning on \(b\), the return time on
 \(a\) alone is odd. For \(q=1\), \(h_j(i)=0\) implies \(i+j\)
 odd by the table, so \(T_i-j\) is odd. For \(q>1\) the phase must
-be \(q-1\), so this time is \(1\bmod q\). This order of \(a\)
-in \(Z\) divides \(4d/d=4\), since \(Y\) has degree \(d\). It is one,
-making \(Z\) the alphabet, a contradiction.\qedsq
+be \(q-1\), so this time is \(1\bmod q\). Letting \(s\) be the order of \(a\) in \(Z\)
+and \(s_Y\) the order of the corresponding letter in \(Y\), we have \(s_Ys=4d\); since
+\(d(Y)=d\), equation~(3) gives \(d\mid s_Y\), so \((s_Y/d)s=4\) and hence \(s\mid 4\).
+Thus \(s=1\), making \(Z\) the alphabet, a contradiction.\qedsq
 
 \section{Equality for both letters}\label{equality}
 Section~\ref{four} gives \(m\ge 2d\) for every letter in a counterexample.
 The codes just constructed attain equality for \(b\) alone. Can both
-letters have order \(2d\)? Here is a binary example with \(d=10\). The \href{https://github.com/egilburg/aimath/blob/full_cycles_in_prefix_codes-r2/full_cycles_in_prefix_codes/automata/alternating10.csv}{table} gives
+letters have order \(2d\)? Here is a binary example with \(d=10\). The \href{https://github.com/egilburg/aimath/blob/full_cycles_in_prefix_codes-r3/full_cycles_in_prefix_codes/automata/alternating10.csv}{table} gives
 the successors of states 0 through 73 in order, two digits per state.
 The initial and only terminal state is 0.
 \begin{center}
