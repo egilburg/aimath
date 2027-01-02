@@ -1,5 +1,5 @@
 Full cycles in the groups of finite maximal codes
-Revision r2 · 31 December 2026
+Revision r3 · 2 January 2027
 
 Each CSV gives a minimal complete deterministic automaton for X*.
 The columns are state, successor under a, successor under b.
@@ -42,4 +42,4 @@ Use Python 3.11 or later with assertions enabled. The generator writes
 five CSVs to the current directory. The two checkers read the supplied
 CSVs directly. Expected outputs are in verification/. The mathematical
 arguments are in the report at
-https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r2/full_cycles_in_prefix_codes
+https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r3/full_cycles_in_prefix_codes
