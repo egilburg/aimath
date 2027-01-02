@@ -1,0 +1,172 @@
+version: "v0.4"
+
+project:
+  name: "Full cycles in the groups of finite maximal codes"
+  description: >-
+    Resolves Dominique Perrin's questions on whether the Suschkewitch group of
+    every finite maximal code contains a full cycle and whether primitivity
+    suffices. Both answers are negative even for finite maximal binary prefix
+    codes. The formalization covers Sections 2–14 unconditionally in Lean v4.37.1:
+    flower and deterministic literal automata, the bifix equality m = d and the
+    prefix full-cycle criterion, the arbitrary-code letter-order lower bound
+    m >= 2d, the binary prefix family in every degree 2k (odd k >= 3) realizing
+    the even block stabilizer (for k = 3, solvable of order 36), Alt_{2k}
+    (primitive, simple, order (2k)!/2, (2k-2)-transitive, no 2k-cycle), and
+    Sym_{2k}, general order and transitivity bounds without a full cycle, the
+    unconditional Degree 4 Theorem for arbitrary finite maximal codes and least
+    degree 6 (with or without primitivity), Condition (4) criteria (prefix codes
+    and prime m/d), the primitive solvable normal subgroup theorem under
+    Condition (4) (all degrees including d = 4), the exact degree-6
+    classification under Condition (4) (and unconditionally for all finite
+    maximal prefix codes of degree 6), the 2^r degree multiplication realizing
+    Alt_d for every even non-power-of-two d >= 6, self-contained
+    indecomposability of the primitive base examples and all extended Alt_{2kq}
+    codes, and the explicit 74-state degree-10 binary maximal prefix code with
+    group Alt_{10} and simultaneous equality m_a = m_b = 20 = 2d.
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [math.CO, math.GR, cs.FL]
+  msc2020: ["94A45", "68Q45", "20M35", "20B15"]
+
+sources:
+  - title: "Full cycles in the groups of finite maximal codes, public r2"
+    type: paper
+    location: https://github.com/egilburg/aimath/blob/full_cycles_in_prefix_codes-r2/full_cycles_in_prefix_codes/full_cycles_in_prefix_codes.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: Codes and Automata
+    type: book
+    authors: [Jean Berstel, Dominique Perrin, Christophe Reutenauer]
+    id: doi:10.1017/CBO9781139195768
+    location: https://doi.org/10.1017/CBO9781139195768
+    relationship: background
+    note: >-
+      Cambridge University Press, 2010; standard background on finite maximal
+      codes, flower automata, Suschkewitch groups, and prefix code
+      decompositions. The formalization proves the required composition and
+      degree dichotomy directly in Lean without external axioms or citations.
+
+status:
+  scope: >-
+    Complete unconditional scope of Sections 2–14 of the r2 report (14
+    Comparator headline targets in Challenge.lean / Solution.lean and 39 key
+    internal declarations audited in Audit.lean). Unrestricted degree-6
+    classification for arbitrary (non-prefix, non-Condition-(4)) finite maximal
+    codes is not claimed, and realizing Alt_d for powers of two d = 2^r >= 8
+    remains open, matching the r2 report.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: >-
+        Lean 4 formalization in the Lean v4.37.1 module system, exact statement
+        comparison, and local 6-kernel independent-kernel Comparator checks.
+  notes: >-
+    AI agents assisted with the Lean v4.37.1 module-system formalization.
+    Independent human expert review has not yet been recorded. The public
+    formalization is maintained in https://github.com/egilburg/aimath.
+
+fidelity:
+  divergences: >-
+    All 14 Comparator targets in Challenge.lean unfold codes, maximality,
+    prefix/suffix/bifix conditions, letter orders (unique under IsCode),
+    flower automata, minimal-ideal idempotents, Suschkewitch groups, complete
+    deterministic automata, first returns, minimal images, permutation-group
+    isomorphism, primitivity, k-transitivity, full cycles, Condition (4), and
+    prefix-code indecomposability (ruling out nontrivial decompositions
+    X = Y ∘ Z into finite maximal prefix codes; β : Type loses no generality
+    because Set.range φ is finite) directly from Mathlib primitives. Binary
+    alphabets are encoded as Fin 2 (0 = a, 1 = b), avoiding String/Char
+    primitives. Two prefix-code criteria (condition_four_criteria part (a) and
+    degree_six_prefix_code_classification) are stated on complete DFAs via
+    firstReturns M (equivalent to arbitrary finite maximal prefix codes via
+    their literal automaton prefixDFA). The divisibility d | m from Equation (3)
+    is proved internally via flower_doubleCyclicFactorization rather than as a
+    separate conjunct of arbitrary_code_letter_order_ge_two_mul_degree.
+    Descriptive table statistics (base k = 3 minimal state counts 73/70/73 and
+    word counts 37990/48406/41126, and alt10's 22 minimal images and max
+    acyclic path 26) are verified by check_tables.py rather than exposed as
+    Comparator conjuncts. In Section 13, the proof explicitly uses d(Y) = d | s_Y
+    from Equation (3), giving (s_Y / d) * s = 4 and hence s | 4, and restricts
+    expandedDFA to its accessible sub-DFA via accDFA (preserving firstReturns,
+    minimal images, and the Suschkewitch group) rather than claiming unreachable
+    product states are accessible. The 74-state alternating10.csv table is
+    encoded directly in Alternating10.lean (verified state-for-state against
+    the CSV) and exposed as an existential theorem in Challenge.lean (and
+    audited directly on alt10DFA in Audit.lean).
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Machine-checked with Lean v4.37.1, Audit.lean (-DwarningAsError=true), and
+    local 6-kernel source-mode lake comparator --paranoid (bubblewrap), plus
+    independent read-back review against the r2 report. Verification receipts
+    are recorded in verification/PORT.md. Independent human expert review is
+    unrecorded.
+
+alignment:
+  namespace: FullCyclesInPrefixCodesPalomar
+  statements:
+    - source: Section 3.3 (Bifix letter order equals degree)
+      lean: FullCyclesInPrefixCodesPalomar.bifix_letter_order_eq_degree
+      module: Solution
+      status: proved
+    - source: Section 3.3 (Prefix letter order equal to degree yields a full cycle)
+      lean: FullCyclesInPrefixCodesPalomar.prefix_letter_order_eq_degree_hasFullCycle
+      module: Solution
+      status: proved
+    - source: Section 8.1 (Arbitrary finite maximal code letter-order bound m >= 2d)
+      lean: FullCyclesInPrefixCodesPalomar.arbitrary_code_letter_order_ge_two_mul_degree
+      module: Solution
+      status: proved
+    - source: Sections 4–7 and 13 (k = 3 degree-6 binary prefix codes)
+      lean: FullCyclesInPrefixCodesPalomar.base_k3_code_groups
+      module: Solution
+      status: proved
+    - source: Sections 4–7 and 13 (Infinite odd-k binary prefix code family in degree 2k)
+      lean: FullCyclesInPrefixCodesPalomar.base_family_groups
+      module: Solution
+      status: proved
+    - source: Section 7 (Order and transitivity bounds without a full cycle)
+      lean: FullCyclesInPrefixCodesPalomar.general_no_full_cycle_bounds
+      module: Solution
+      status: proved
+    - source: Section 8 (Degree 4 Theorem for arbitrary finite maximal codes)
+      lean: FullCyclesInPrefixCodesPalomar.degree_four_hasFullCycle
+      module: Solution
+      status: proved
+    - source: Sections 4–8 (Least degree 6 with or without primitivity)
+      lean: FullCyclesInPrefixCodesPalomar.least_degree_six
+      module: Solution
+      status: proved
+    - source: Section 9 (Condition (4) for prefix codes and prime m/d)
+      lean: FullCyclesInPrefixCodesPalomar.condition_four_criteria
+      module: Solution
+      status: proved
+    - source: Sections 8 and 10 (Primitive solvable normal subgroup under Condition (4))
+      lean: FullCyclesInPrefixCodesPalomar.primitive_solvable_normal_code_hasFullCycle
+      module: Solution
+      status: proved
+    - source: Section 11 (Degree-6 classification under Condition (4))
+      lean: FullCyclesInPrefixCodesPalomar.degree_six_classification_cond4
+      module: Solution
+      status: proved
+    - source: Section 11 (Unconditional degree-6 prefix-code classification)
+      lean: FullCyclesInPrefixCodesPalomar.degree_six_prefix_code_classification
+      module: Solution
+      status: proved
+    - source: Sections 12–13 (Indecomposable Alt_d binary prefix codes for even non-power-of-two d >= 6)
+      lean: FullCyclesInPrefixCodesPalomar.even_non_pow_two_alternating_indecomposable
+      module: Solution
+      status: proved
+    - source: Section 14 (Degree-10 Alt_10 prefix code with m_a = m_b = 20 = 2d)
+      lean: FullCyclesInPrefixCodesPalomar.alt10_simultaneous_equality
+      module: Solution
+      status: proved

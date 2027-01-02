@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FullCyclesInPrefixCodesPalomar.bifix_letter_order_eq_degree",
+    "FullCyclesInPrefixCodesPalomar.prefix_letter_order_eq_degree_hasFullCycle",
+    "FullCyclesInPrefixCodesPalomar.arbitrary_code_letter_order_ge_two_mul_degree",
+    "FullCyclesInPrefixCodesPalomar.base_k3_code_groups",
+    "FullCyclesInPrefixCodesPalomar.base_family_groups",
+    "FullCyclesInPrefixCodesPalomar.general_no_full_cycle_bounds",
+    "FullCyclesInPrefixCodesPalomar.degree_four_hasFullCycle",
+    "FullCyclesInPrefixCodesPalomar.least_degree_six",
+    "FullCyclesInPrefixCodesPalomar.condition_four_criteria",
+    "FullCyclesInPrefixCodesPalomar.primitive_solvable_normal_code_hasFullCycle",
+    "FullCyclesInPrefixCodesPalomar.degree_six_classification_cond4",
+    "FullCyclesInPrefixCodesPalomar.degree_six_prefix_code_classification",
+    "FullCyclesInPrefixCodesPalomar.even_non_pow_two_alternating_indecomposable",
+    "FullCyclesInPrefixCodesPalomar.alt10_simultaneous_equality"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
