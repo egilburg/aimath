@@ -706,12 +706,12 @@ PDF: https://github.com/egilburg/aimath/blob/full_cycles_in_prefix_codes-r2/full
 Automata: https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r2/full_cycles_in_prefix_codes/automata
 Edition archive: https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r2/full_cycles_in_prefix_codes
 
-1 January 2027 — full_cycles_in_prefix_codes-r3
+2 January 2027 — full_cycles_in_prefix_codes-r3
 Full cycles in the groups of finite maximal codes
-Adds the unconditional standalone Lean v4.37.1 formalization covering
-Sections 2–14 (14 Comparator endpoints, 53 standard-axiom checks, all six
-Comparator kernels under --paranoid) and clarifies the equation (3)
-divisibility step d(Y) | s_Y in Section 13.
+Adds standalone Lean 4.37.1 proofs of the main results. All six
+Comparator kernels accepted the solution to the 14 targets. The axiom
+audit covers 53 declarations. Section 13 states the prefix composition
+hypotheses explicitly and explains why d(Y) divides s_Y.
 PDF: https://github.com/egilburg/aimath/blob/full_cycles_in_prefix_codes-r3/full_cycles_in_prefix_codes/full_cycles_in_prefix_codes.pdf
 Automata: https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r3/full_cycles_in_prefix_codes/automata
 Edition archive: https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r3/full_cycles_in_prefix_codes

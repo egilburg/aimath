@@ -36,7 +36,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\color{muted}Full cycles in groups of finite maximal codes}
 \fancyhead[R]{\small\color{sea}\topic}
-\fancyfoot[L]{\small\color{muted}Revision r3\quad\textbar\quad 1 January 2027}
+\fancyfoot[L]{\small\color{muted}Revision r3\quad\textbar\quad 2 January 2027}
 \fancyfoot[R]{\small\color{sea}\bfseries\thepage\enspace/\enspace\pageref*{LastPage}}
 \renewcommand{\headrule}{\textcolor{line}{\hrule width\headwidth height .45pt}\vskip-.45pt}
 \fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}\fancyfoot[L]{}}
@@ -60,19 +60,18 @@
 {\color{ink}\fontsize{22}{25}\selectfont\bfseries
 Full cycles in the groups\\of finite maximal codes\par}
 Source: \href{https://github.com/egilburg/aimath}{github.com/egilburg/aimath}\par
-{\small\color{muted}\href{https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r3/full_cycles_in_prefix_codes}{Revision r3} \enspace\textperiodcentered\enspace 1 January 2027}\par
+{\small\color{muted}\href{https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r3/full_cycles_in_prefix_codes}{Revision r3} \enspace\textperiodcentered\enspace 2 January 2027}\par
 \vspace{4pt}{\color{sea}\hrule height 1.1pt}
 \begingroup
 \setlength{\parskip}{2.6pt plus .3pt minus .2pt}
 \titlespacing*{\section}{0pt}{6.5pt}{3pt}
-\newcommand{\ReportAIAttribution}{The submitter reports using Astra, Gemini Neon, and Antigravity for mathematical development, cross-checking, and Lean~4.37.1 formalization.}
 \newcommand{\ReportLeanVerified}{}
-\input{disclosure}
-\noindent{\small\lead{Formal verification.} Lean~4.37.1 proof at
-\href{https://github.com/egilburg/aimath/tree/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes}{\texttt{e3e00a84}}:
-\href{https://github.com/egilburg/aimath/blob/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes/Solution.lean}{\texttt{Solution.lean}} (14 targets),
-\href{https://github.com/egilburg/aimath/blob/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes/Audit.lean}{\texttt{Audit.lean}} (53 checks),
-6-kernel \texttt{lake comparator {-}{-}paranoid}; see
+\input{disclosure}\par
+\noindent{\small\lead{Formal verification.} The Lean~4.37.1 proofs at
+\href{https://github.com/egilburg/aimath/tree/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes}{\texttt{e3e00a84}} cover the main results.
+\href{https://github.com/egilburg/aimath/blob/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes/Solution.lean}{\texttt{Solution.lean}} proves 14 targets and
+\href{https://github.com/egilburg/aimath/blob/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes/Audit.lean}{\texttt{Audit.lean}} checks 53 declarations.
+Six kernels accepted the solution. See the
 \href{https://github.com/egilburg/aimath/blob/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes/verification/CLAIM_MAP.md}{claim map}
 and \href{https://github.com/egilburg/aimath/blob/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes/README.md}{guide}.\par}
 
@@ -81,9 +80,9 @@ Dominique Perrin asked whether the group of a finite maximal code
 of degree \(d\) must contain a circular permutation, that is, a
 \(d\)-cycle. He also asked whether primitivity of the group suffices.
 We answer both questions in the negative. For every even \(d\) that
-is not a power of two, we construct an indecomposable finite maximal
-binary prefix code whose group is the alternating group \(\Alt_d\)
-in its natural action. This primitive nonabelian simple group has
+is not a power of two, we construct a finite maximal binary prefix code
+indecomposable under prefix composition. Its group is the alternating
+group \(\Alt_d\) in its natural action. This primitive nonabelian simple group has
 the largest order \(d!/2\) and the highest transitivity \(d-2\)
 possible without a \(d\)-cycle.
 
@@ -792,8 +791,7 @@ zero sets cover all six points, a contradiction.\qedsq
 
 Thus the two actions in Section~\ref{break} exhaust the failures
 under (4). The proof uses (4) both to exclude three pairs and to
-exclude the last primitive action. Whether other groups occur in
-degree six for arbitrary finite maximal codes remains open here.
+exclude the last primitive action.
 
 
 \section{Multiplying the degree by a power of two}\label{multiple}
@@ -887,12 +885,14 @@ these cycles and the individual alternating groups generate
 \section{Indecomposability of the construction}\label{indecomp}
 Let \(X\) be one of the two primitive examples of Section~\ref{break}
 (\(q=1\)) or a code of Section~\ref{multiple}. Put \(d=2kq\). The orders of \(a,b\) are \(4d,2d\), since \(W\) contains both letters when \(q>1\).
-Suppose \(X=Y\circ Z\) nontrivially, substituting the words of \(Z\)
-bijectively for the letters of \(Y\). Both are finite maximal prefix
-codes and, by primitivity, one has degree \(d\), the other degree
-one (\bpr, Propositions 2.6.6, 3.4.11 and 11.1.2). Write \(b^r\in Z\).
-The corresponding letter of \(Y\) has order \(2d/r\). Here nontrivial means
-that neither factor consists just of the letters of its alphabet.
+We prove that \(X\) is indecomposable under prefix composition.
+Suppose \(X=Y\circ Z\) for finite maximal prefix codes \(Y,Z\), substituting
+the words of \(Z\) bijectively for the letters of \(Y\). We require every
+letter of the outer alphabet to occur in \(Y\) and each factor to contain
+a word of length at least two.
+By primitivity, one factor has degree \(d\) and the other degree
+one (\bpr, Proposition 11.1.2). Write \(b^r\in Z\).
+The corresponding letter of \(Y\) has order \(2d/r\).
 
 \nextpage{Indecomposability and letter orders}
 There are words \(v,b^{2q}v\in X^*\). Indeed, in the original

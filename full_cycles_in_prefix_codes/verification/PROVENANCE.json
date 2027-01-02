@@ -2,11 +2,11 @@
   "publication_id": "full_cycles_in_prefix_codes",
   "title": "Full cycles in the groups of finite maximal codes",
   "version": "r3",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "edition_url": "https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r3/full_cycles_in_prefix_codes",
   "revision": "r3",
-  "checked_on": "2027-01-01",
-  "scope": "A finite maximal binary prefix code can have a primitive group without a full cycle. Six is the least degree of failure among all finite maximal codes. In degree six the only failures for finite maximal prefix codes are the even stabilizer of two triples and the natural alternating group. Both occur over two letters. For finite maximal prefix codes, primitivity with a nontrivial solvable normal subgroup guarantees a full cycle. Both restrictions on the group extend when some letter order divided by the degree is prime. Every even degree other than a power of two admits an indecomposable finite maximal binary prefix code with the natural alternating group. In every counterexample each letter has order at least twice the degree. Both letters attain equality in a binary example of degree ten.",
+  "checked_on": "2027-01-02",
+  "scope": "A finite maximal binary prefix code can have a primitive group without a full cycle. Six is the least degree of failure among all finite maximal codes. In degree six the only failures for finite maximal prefix codes are the even stabilizer of two triples and the natural alternating group. Both occur over two letters. For finite maximal prefix codes, primitivity with a nontrivial solvable normal subgroup guarantees a full cycle. Both restrictions on the group extend when some letter order divided by the degree is prime. Every even degree other than a power of two admits a finite maximal binary prefix code with the natural alternating group, indecomposable under prefix composition. In every counterexample each letter has order at least twice the degree. Both letters attain equality in a binary example of degree ten.",
   "review": [
     {
       "model": "OpenAI Codex (GPT-6)",
@@ -46,9 +46,17 @@
       "source_sha256": "bcde20bbd723854651aaed5089e54095633c62cd328f73fe0e63cd5e1d761637",
       "outcome": "passed",
       "disposition": "Finite computations verify the examples. No priority determination."
+    },
+    {
+      "model": "OpenAI Codex (GPT-6)",
+      "role": "Review of the r3 manuscript and its correspondence with the pinned proof",
+      "date": "2027-01-02",
+      "method": "Compared the r2 argument and r3 changes with the formal definitions, target statements and supporting proofs. Checked the action, degree hypotheses, witnesses, order bounds and composition convention. The earlier reviews concern the predecessor text.",
+      "outcome": "The main conclusions agree. Section 13 now states exactly the prefix decomposition hypotheses. The degree-six classification retains condition (4).",
+      "source_sha256": "668851d4672f1a12df0a4fa9ca09bdca73e489905d1f32d54751e80303c0ccdf"
     }
   ],
-  "limits": "The degree-six classification uses condition (4). Unrestricted classification in degree six and realization of the alternating group in degrees that are powers of two from eight onward are unsettled here. No minimum of word count, word length or automaton size, priority, or expert review is claimed. Lean verification establishes only the encoded propositions from their encoded assumptions in the recorded environment; it does not by itself verify prose, interpretation, literature coverage, novelty, or significance.",
+  "limits": "The degree-six classification uses condition (4). Unrestricted classification in degree six and realization of the alternating group in degrees that are powers of two from eight onward are unsettled here. No minimum of word count, word length or automaton size, priority, or expert review is claimed. Section 13 uses the prefix factors specified in IsPrefixDecomposable. The preliminary reduction from arbitrary code factors cited in r2 is outside this formalization. Lean verification establishes only the encoded propositions from their encoded assumptions in the recorded environment; it does not by itself verify prose, interpretation, literature coverage, novelty, or significance.",
   "expert_review": "None recorded",
   "formalization": {
     "status": "verified-unconditional",
@@ -75,7 +83,7 @@
       "con-ron (34,764 declarations, --verified)",
       "Lean default"
     ],
-    "palomar_source_check": "20 package files and 802 whole-checkout Lean files passed with 0 issues; checkout size 58 MiB (< 500 MiB).",
+    "palomar_source_check": "20 package files and 802 whole-checkout Lean files passed with 0 issues; checkout size 57,202,410 bytes (< 500 MiB).",
     "independent_readback_review": "Completed against r2 TeX source; 0 critical defects; minor docstring/clarification notes applied (including the Section 13 d(Y)=d | s_Y step)."
   },
   "checks": [
@@ -116,7 +124,21 @@
         "python3 ../check_tables.py (in automata/)",
         "python3 verify.py"
       ],
-      "outcome": "Two clean builds produced byte-identical 12-page PDFs (empty Author, 0 pass-2/3 warnings, 0 overfull/underfull boxes, all 10 embedded URIs verified with 0 stale r2 or private refs). Bundled check_tables.py and verify.py both passed."
+      "outcome": "Two clean builds produced byte-identical 12-page PDFs (empty Author, 0 pass-2/3 warnings, 0 overfull/underfull boxes, all 10 embedded URIs verified with 0 stale r2 or private refs). Bundled check_tables.py and verify.py both passed.",
+      "scope": "January 1 candidate before the final editorial changes"
+    },
+    {
+      "tool": "Python 3.12, pdfLaTeX, latexmk, Poppler and Git",
+      "date": "2027-01-02",
+      "commands": [
+        "(cd automata && python3 ../check_tables.py)",
+        "python3 verify.py",
+        "mkdir replay",
+        "(cd replay && python3 ../generate.py)",
+        "for f in automata/*.csv; do cmp \"$f\" \"replay/${f##*/}\" || exit 1; done",
+        "sh build_report.sh 1798848000 full_cycles_in_prefix_codes.tex (twice from clean directories)"
+      ],
+      "outcome": "All five regenerated tables and the three program outputs matched. Both clean 12-page PDFs agreed byte for byte. Checked the rendered pages and links. All 32 pinned proof files matched the January 1 verification inventory. Rechecked the recorded results for 14 targets, 53 axiom audits and six kernels. The Lean build was unchanged and was not repeated."
     }
   ],
   "sha256": {
@@ -128,9 +150,9 @@
     "build_report.sh": "2482ab9c740b59d1f98748d169fdd9b45ecc745a1cd6c8856d4f2c7b0db8f14b",
     "check_tables.py": "88f159852512497d77d492eec3073ea3e450d312f14c3fbf5733d8f19c249e71",
     "disclosure.tex": "22ec5bb326bc6bb3527fc2f4a7126cef9e943c709cd679244e956e051d6d8d1c",
-    "full_cycles_in_prefix_codes.tex": "c2e37de1b42b73a408ceca12eba08dec4428011bbea4b5db37ff7f8f33204568",
+    "full_cycles_in_prefix_codes.tex": "668851d4672f1a12df0a4fa9ca09bdca73e489905d1f32d54751e80303c0ccdf",
     "generate.py": "6e93af726a6b309b1b07f6c6d84c5e0c6cd9c738d91e1d2657c5c6dd1ae2d7df",
     "verify.py": "c626fe030f6681a09b6dfb02c6f1320d66f5d83663892586d0e27348d5e8dc9e",
-    "full_cycles_in_prefix_codes.pdf": "6ed5fb0a75c89d9544df20d91e93c3dea4e39aa26af0d5d02c310663822a9167"
+    "full_cycles_in_prefix_codes.pdf": "642cefb22c46e5be050ee38281555dc73492b307f3265c0f1d020d051d889205"
   }
 }

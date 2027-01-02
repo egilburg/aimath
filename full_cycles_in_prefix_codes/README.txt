@@ -1,5 +1,5 @@
 Full cycles in the groups of finite maximal codes
-Revision r3 · 1 January 2027
+Revision r3 · 2 January 2027
 https://github.com/egilburg/aimath/tree/full_cycles_in_prefix_codes-r3/full_cycles_in_prefix_codes
 
 A full cycle visits every point of the group action before returning.
@@ -11,7 +11,8 @@ failure among all finite maximal codes is six.
 Lean v4.37.1 formalization
 --------------------------
 Edition r3 adds an unconditional standalone Lean v4.37.1 formalization
-(Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) covering Sections 2–14:
+(Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) for the main results of
+Sections 2–14.
   Proof tree: https://github.com/egilburg/aimath/tree/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes
   Claim map:  https://github.com/egilburg/aimath/blob/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes/verification/CLAIM_MAP.md
   Audit:      https://github.com/egilburg/aimath/blob/e3e00a84367ec4d22486c67161e2331d2f88537c/full_cycles_in_prefix_codes/Audit.lean
@@ -34,7 +35,9 @@ cyclic group. The classification of the groups in degree six needs an
 additional hypothesis. Pages 8–10 give it for finite maximal prefix
 codes and also for codes with a letter of order a prime times the degree.
 Pages 10–12 extend the construction to all even degrees other than
-powers of two and prove indecomposability.
+powers of two and prove indecomposability under prefix composition.
+See verification/CLAIM_MAP.txt for the exact factor hypotheses and
+the distinction between the formal results and the table checks.
 
 Start with automata/simple.csv for the alternating group on six points.
 The 70 states recognize the star of the code. Just six states form
@@ -67,7 +70,7 @@ in verification/. Only the standard library is needed.
 
 To rebuild with pdfLaTeX and latexmk, run
 
-  sh build_report.sh 1798800000 full_cycles_in_prefix_codes.tex
+  sh build_report.sh 1798848000 full_cycles_in_prefix_codes.tex
 
 The output is build/full_cycles_in_prefix_codes.pdf. The bibliography
 is in the TeX source. To check the distribution with GNU coreutils,
